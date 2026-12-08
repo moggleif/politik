@@ -599,6 +599,27 @@
         Folkpartiet)&rdquo;. Ett parti som inte går att tolka läggs bland
         övriga, men bara om det är försumbart: går det över en halv procent
         av de giltiga rösterna avbryts hämtningen i stället.</dd>
+      <dt>Valsedlar, ledamöter och uppdrag i regionfullmäktige</dt>
+      <dd>Sidan <a href="efter-regionvalet.html">Efter regionvalet</a>
+        bygger på Valmyndighetens valsedlar till regionfullmäktige i Region
+        Halland (valtyp RF, län 13) och på filerna över ledamöter, byten och
+        ersättare, hämtade med
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/hamta_rf_valsedlar.py">scripts/hamta_rf_valsedlar.py</a>
+        och
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/hamta_rf_valda.py">scripts/hamta_rf_valda.py</a>
+        till
+        <a href="https://github.com/moggleif/politik/tree/main/data/regionfullmaktige">data/regionfullmaktige/</a>.
+        Uppdragen i regionstyrelsen, arbetsutskottet och nämndernas presidier
+        läses ur regionfullmäktiges valbeslut 2022-12-14 och regionstyrelsens
+        2023-01-11 med
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/extrahera_rf_uppdrag.py">scripts/extrahera_rf_uppdrag.py</a>,
+        och varje organ kontrolleras mot förteckningens eget antal
+        ledamöter och ersättare. Valsedlarna saknar kandidatnummer, så
+        personerna kopplas till platserna på namn. Ett namn som bara liknar
+        platsens märks som osäkert, och ett som inte går att koppla listas
+        för sig i stället för att gissas. Ett parti med flera valsedlar visas
+        valsedel för valsedel. Uppdragen för 2027&ndash;2030 är inte beslutade
+        än och visas som det.</dd>
       <dt>Partier under tre procent samlas i en restpost</dt>
       <dd>Ett parti redovisas för sig om det någon gång i de fem valen
         nått över 3&nbsp;% av de giltiga rösterna i hela kommunen.
@@ -997,6 +1018,7 @@ python3 scripts/build_nian_gymnasiet.py  # från nian till gymnasiet
 python3 scripts/build_kostnader.py    # kostnaden per elev i grundskolan
 python3 scripts/build_resurser.py     # resurserna mot referenskostnaden
 python3 scripts/build_valresultat.py  # valresultat per valdistrikt
+python3 scripts/build_efter_regionvalet.py  # efter regionvalet
 python3 -m unittest discover tests    # kontrollräkna beräkningarna</code></pre></div>
     <p class="forklaring">
       Skripten kräver bara Python 3 (utan paket). Att även hämta om

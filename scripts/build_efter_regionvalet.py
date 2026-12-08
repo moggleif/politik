@@ -113,7 +113,7 @@ def koppla_alla(personer: list, alla: list, index: dict, satt) -> list:
     return okopplade
 
 
-def bygg_parti(p: dict, kalla: dict, ar: int) -> dict:
+def bygg_parti(p: dict, kalla: dict) -> dict:
     kod, namn = PARTI[p["namn"]]
     index = {(s["listnummer"], k["plats"]): tom_rad(k) for s in p["listor"] for k in s["kandidater"]}
     alla, led = platser(p["listor"]), [r for r in kalla["led"] if r["parti"] == kod]
@@ -135,7 +135,7 @@ def bygg_val(ar: int) -> dict:
     kand, led, ers, upp = (las(f"{n}_{ar}.json") for n in ("kandidater", "ledamoter", "ersattare", "uppdrag"))
     kalla = {"led": led["ledamoter"], "ers": ers["ersattare"], "uppdrag": upp}
     mandat = {r["parti"] for r in led["ledamoter"]}
-    partier = [bygg_parti(p, kalla, ar) for p in kand["partier"] if PARTI.get(p["namn"], ("",))[0] in mandat]
+    partier = [bygg_parti(p, kalla) for p in kand["partier"] if PARTI.get(p["namn"], ("",))[0] in mandat]
     partier.sort(key=lambda q: (-q["mandat"], q["namn"]))
     return {"ar": ar, "mandatperiod": PERIOD[ar], "uppdragStatus": "komplett" if upp else "ejBeslutat",
             "kallor": {"listor": kand["kalla"], "ledamoter": {"url": led["kalla"], "per": led["uppgift_per"]},

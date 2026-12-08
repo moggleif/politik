@@ -435,6 +435,10 @@ data/
                                 nämndernas ordförande och vice), per val
   styre.json                    Vilka partier som styrde per mandatperiod (bara för
                                 sorteringen på efter-valet.html); källa per period
+  regionfullmaktige/            Regionfullmäktige i Region Halland, 2022 och 2026:
+                                kandidater_<år> (alla valsedlar), ledamoter_<år> (med
+                                byten), ersattare_<år> (per ersättargrupp) ur
+                                Valmyndigheten, och uppdrag_<val> ur regionens valbeslut
   valda/ersattare_<val>.json    Ersättarna i fullmäktige med listplats, 2022 och 2026
                                 (Valmyndighetens nuvarande; inga ersättarfiler för äldre val)
   matchning/forslag.json        Namnförslag med säkerhetsgrad för platser där
@@ -573,6 +577,12 @@ scripts/
                                 och vice ordförande, till data/valdes_till/<val>.json
   hamta_kf_ersattare.py         Hämtar ersättarna i fullmäktige 2022 och 2026 med
                                 listplats, till data/valda/ersattare_<val>.json
+  hamta_rf_valsedlar.py         Hämtar valsedlarna till regionfullmäktige (RF_13)
+  hamta_rf_valda.py             Hämtar regionfullmäktiges ledamöter och ersättare
+  extrahera_rf_uppdrag.py       Läser RS, AU och presidier ur regionens valbeslut (PDF);
+                                tolkningen av texten i valforteckning.py
+  build_efter_regionvalet.py    Bygger docs/data-efter-regionvalet.json; kopplar namn
+                                till platser med rf_matchning.py och rf_uppdrag.py
   build_efter_valet.py          Bygger docs/data-efter-valet.json: partiernas listor i
                                 nummerordning med vad varje plats blev
   hamta_narvaro.py              Hämtar närvarolistan ur första protokollet med
@@ -664,6 +674,14 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 Med ett parti valt: platskarta och lista över var på listan
                                 uppdragen hamnade, val för val. Källor och
                                 luckor (2018/2010 delvis, 2026 ej beslutat) längst ner
+  efter-regionvalet.html        Samma sak för regionfullmäktige i Region Halland, 2022
+                                och 2026: valsedlarna i nummerordning, ledamöter (med
+                                personval och byten), ersättare per ersättargrupp, RS,
+                                AU och ordförande/vice i utskott och nämnder
+                                (?val=, ?parti=, ?lista= för partier med flera valsedlar)
+  efter-regionvalet-tabell.js   Tabellen för ett parti på efter-regionvalet.html
+  efter-valet-vy.js             Visningen som efter-valet.js och efter-regionvalet.js
+                                delar: cellernas tecken, platskartan, listan i text
   kommunval.html                Sidans gamla adress; skickar vidare till
                                 valresultat.html med frågesträngen i behåll
   metod.html                    Metodsidan: källor, transformationer, viktning
@@ -716,6 +734,7 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 område, plus index.json (genereras)
   data-kommunval.json           Data till sidan om valresultat per
   data-regionval.json           valdistrikt, en fil per val (genereras)
+  data-efter-regionvalet.json   Data till sidan Efter regionvalet (genereras)
   data-riksdagsval.json
   rapporter/*.pdf               Lokala kopior av käll­rapporterna
   rapporter/slutbetyg-*.csv     Skolverkets exportfiler, en per läsår
@@ -765,6 +784,19 @@ GR publicerar en ny rapport efter varje slutantagning i juni. Skriptet varnar
 om samma utbildning läses olika i rapportens två sorteringar, och
 `build_meritvarden.py` varnar om ett programnamn inte känns igen &ndash; båda
 är tecken på att layouten ändrats och att inläsningen behöver ses över.
+
+Efter regionvalet (regionfullmäktige i Region Halland; uppdragen kräver
+pdfplumber). När regionfullmäktiges och regionstyrelsens valbeslut för
+2027–2030 finns läggs de till i `BESLUT` i `extrahera_rf_uppdrag.py`; källor
+och luckor står i [data/KALLOR.md](data/KALLOR.md):
+
+```bash
+python3 scripts/hamta_rf_valsedlar.py       # valsedlarna ur Valmyndighetens valpresentation
+python3 scripts/hamta_rf_valda.py           # ledamöter, byten och ersättare
+python3 scripts/extrahera_rf_uppdrag.py     # RS, AU och presidier ur valbesluten
+python3 scripts/build_efter_regionvalet.py  # bygger om docs/data-efter-regionvalet.json
+cp docs/data-efter-regionvalet.json tests/fixtures/data/
+```
 
 Slutbetygen:
 

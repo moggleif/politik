@@ -154,7 +154,7 @@ class TestByggParti(unittest.TestCase):
                     {"roll": "2:e vice ordförande", "parti": "M", "namn": "Eva Ström"},
                     {"roll": "ersättare", "parti": "M", "namn": "Per Okänd"}]}]}]},
         }
-        self.p = bygg.bygg_parti(self.parti, self.kalla, 2022)
+        self.p = bygg.bygg_parti(self.parti, self.kalla)
         self.varberg, self.kungsbacka = self.p["listor"]
 
     def test_valsedlarna_visas_var_for_sig(self):
@@ -191,7 +191,7 @@ class TestByggParti(unittest.TestCase):
             {"namn": "Lars-Göran Nilsson", "skal": "saknas", "som": "ledamot i regionfullmäktige"}])
 
     def test_utan_beslut_ar_uppdragen_tomma_inte_nej(self):
-        p = bygg.bygg_parti(self.parti, {**self.kalla, "uppdrag": None}, 2026)
+        p = bygg.bygg_parti(self.parti, {**self.kalla, "uppdrag": None})
         rad = p["listor"][0]["rader"][0]
         self.assertEqual((rad["styrelse"], rad["au"], rad["ordforande"]), (None, None, []))
 
