@@ -51,6 +51,7 @@ const SIDOR = [
   "valresultat.html",
   "fullmaktige.html",
   "efter-valet.html",
+  "efter-regionvalet.html",
 ];
 
 /* Hur många alternativ per väljare som provas. Fler ger inte mer: det som

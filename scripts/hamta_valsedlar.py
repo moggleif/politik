@@ -39,13 +39,14 @@ ADRESS = ("https://data.val.se/assets/valtillfallen/val{ar}/valdata/"
           "partier/kandidatur_KF_{kommun}.json")
 
 
-def granska(ar: int, data: dict) -> None:
-    if data.get("fileKey") != f"KF_{KOMMUN}":
-        sys.exit(f"{ar}: fileKey {data.get('fileKey')!r}, väntade KF_{KOMMUN}")
+def granska(ar: int, data: dict, nyckel: str) -> None:
+    """`nyckel` är filens fileKey: "KF_1384" för kommunvalet, "RF_13" för regionvalet."""
+    if data.get("fileKey") != nyckel:
+        sys.exit(f"{ar}: fileKey {data.get('fileKey')!r}, väntade {nyckel}")
     for parti in data["partier"]:
         for sedel in parti["valsedlar"]:
             # Raderna ligger sorterade som text ("1, 10, 11 … 2"); sorteras
-            # numeriskt här, och på samma sätt i forenkla().
+            # numeriskt här, och på samma sätt i partier_med_listor().
             sedel["rader"].sort(key=lambda r: int(r["ordning"]))
             ordning = [int(r["ordning"]) for r in sedel["rader"]]
             if ordning != list(range(1, len(ordning) + 1)):
@@ -56,7 +57,7 @@ def granska(ar: int, data: dict) -> None:
                     sys.exit(f"{ar}: {parti['namn']} har en kandidat utan namn")
 
 
-def forenkla(ar: int, data: dict) -> dict:
+def partier_med_listor(data: dict) -> list:
     partier = []
     for p in data["partier"]:
         if not p["valsedlar"]:
@@ -75,12 +76,16 @@ def forenkla(ar: int, data: dict) -> dict:
                 } for r in s["rader"]],
             } for s in p["valsedlar"]],
         })
+    return partier
+
+
+def forenkla(ar: int, data: dict) -> dict:
     return {
         "val": ar,
         "valtyp": "KF",
         "kommun": KOMMUN,
         "kalla": ADRESS.format(ar=ar, kommun=KOMMUN),
-        "partier": partier,
+        "partier": partier_med_listor(data),
     }
 
 
@@ -97,7 +102,7 @@ def main() -> None:
             saknas.append(ar)
             print(f"{ar}: finns inte hos Valmyndigheten (404)")
             continue
-        granska(ar, data)
+        granska(ar, data, f"KF_{KOMMUN}")
         ut = forenkla(ar, data)
         (UT / f"{ar}.json").write_text(
             json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

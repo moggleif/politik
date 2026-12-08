@@ -61,6 +61,7 @@ MENY = [
         ("fortidsrostning.html", "Förtidsröstningen 2026"),
         ("valresultat.html", "Valresultat per distrikt"),
         ("efter-valet.html", "Efter valet: listor och uppdrag"),
+        ("efter-regionvalet.html", "Efter regionvalet: listor och uppdrag"),
         ("rodalinjer.html", "Röda linjer i regeringsfrågan"),
         ("fullmaktige.html", "Inspelade möten i fullmäktige"),
     ]),

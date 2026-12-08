@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://moderat.goatcounter.com; img-src 'self' data: https://moderat.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Efter regionvalet – listorna och vad platserna blev</title>
+<meta name="description" content="Partiernas valsedlar till regionfullmäktige i Region Halland 2022 och 2026 i nummerordning: vem som stod på varje plats, vilka som blev ledamöter och ersättare, och vad de blev i regionstyrelsen, dess arbetsutskott och som ordförande eller vice ordförande i en nämnd eller ett utskott.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/giffa/sajter.css">
+<script src="/giffa/tema.js"></script>
+<script src="/giffa/sajter.js" defer></script>
+</head>
+<body>
+
+<a class="hoppa" href="#huvudinnehall">Hoppa till innehållet</a>
+
+<header class="sidhuvud">
+<nav class="sajtmeny" aria-label="Webbplatsens sidor">
+  <a class="sajtnamn" href="index.html">Kungsbacka i siffror</a>
+  <ul>
+    <li>
+      <details>
+        <summary>Befolkning</summary>
+        <ul>
+          <li><a href="befolkningsprognos.html">Hela befolkningen</a></li>
+          <li><a href="barn-och-unga.html">0–15 år</a></li>
+          <li><a href="gymnasiealdern.html">16–19 år</a></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Skolan</summary>
+        <div class="grupper">
+          <div>
+            <p class="grupp">Grundskolan</p>
+            <ul>
+              <li><a href="grundskolor.html">Skola för skola i nian</a></li>
+              <li><a href="amnesbetyg.html">Betyg per ämne i nian</a></li>
+              <li><a href="kostnad-per-elev.html">Kostnad per elev</a></li>
+              <li><a href="resurser-till-skolan.html">Resurser mot referenskostnad</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="grupp">Gymnasiet</p>
+            <ul>
+              <li><a href="platser.html">Platser på programmen</a></li>
+              <li><a href="meritvarden.html">Meritvärden vid antagningen</a></li>
+              <li><a href="slutbetyg.html">Slutbetyg från gymnasiet</a></li>
+              <li><a href="antagning-till-examen.html">Från antagning till examen</a></li>
+              <li><a href="nian-till-gymnasiet.html">Från nian till gymnasiet</a></li>
+              <li><a href="feriejobb.html">Feriejobb för ettorna</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="grupp">Elevenkäter</p>
+            <ul>
+              <li><a href="enkater.html">Skola för skola</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Valen och fullmäktige</summary>
+        <ul>
+          <li><a href="fortidsrostning.html">Förtidsröstningen 2026</a></li>
+          <li><a href="valresultat.html">Valresultat per distrikt</a></li>
+          <li><a href="efter-valet.html">Efter valet: listor och uppdrag</a></li>
+          <li><a href="efter-regionvalet.html" aria-current="page">Efter regionvalet: listor och uppdrag</a></li>
+          <li><a href="rodalinjer.html">Röda linjer i regeringsfrågan</a></li>
+          <li><a href="fullmaktige.html">Inspelade möten i fullmäktige</a></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Jämför</summary>
+        <div class="grupper">
+          <div>
+            <p class="grupp">Varberg</p>
+            <ul>
+              <li><a href="varberg-befolkningsprognos.html">Hela befolkningen</a></li>
+              <li><a href="varberg-barn-och-unga.html">0–15 år</a></li>
+              <li><a href="varberg-gymnasiealdern.html">16–18 år</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </li>
+    <li><a href="metod.html">Metod</a></li>
+  </ul>
+</nav>
+  <div class="sidhuvud-inre">
+    <h1>Efter regionvalet: listorna och vad platserna blev</h1>
+    <p class="ingress">
+      Varje partis valsedlar till regionfullmäktige i Region Halland, 2022 och
+      2026, i nummerordning, och vad platserna blev: ledamot eller ersättare i
+      regionfullmäktige (RF), regionstyrelsen (RS), dess arbetsutskott (AU) eller
+      ordförande i en nämnd eller ett utskott. Sidan gäller hela regionen, inte
+      bara kandidaterna från Kungsbacka.
+    </p>
+  </div>
+</header>
+
+<main id="huvudinnehall">
+
+  <div id="status" class="status-ruta" hidden></div>
+
+  <section id="sektion-reglage" class="ev-reglage" aria-label="Välj val, parti och valsedel" hidden>
+    <div class="valjarrad">
+      <div class="valj-ar">
+        <label for="val-valjare">Val</label>
+        <select id="val-valjare"></select>
+      </div>
+      <div class="valj-ar">
+        <label for="parti-valjare">Parti</label>
+        <select id="parti-valjare"></select>
+      </div>
+      <div class="valj-ar" id="valj-lista" hidden>
+        <label for="lista-valjare">Valsedel</label>
+        <select id="lista-valjare"></select>
+      </div>
+    </div>
+    <div id="val-forklaring"></div>
+    <p class="dold">Teckenförklaring:</p>
+    <ul class="ev-tecken" id="teckenforklaring"></ul>
+  </section>
+
+  <section id="sektion-platskarta" class="kort" aria-labelledby="platskarta-rubrik" hidden>
+    <h2 id="platskarta-rubrik">Platsen på listan och uppdraget, val för val</h2>
+    <div id="platskarta-innehall"></div>
+  </section>
+
+  <section id="sektion-partier" aria-live="polite" hidden></section>
+
+  <details id="om-sidan" class="kallor-dolda" hidden>
+    <summary>Källor, metod och osäkerheter</summary>
+    <div id="om-sidan-innehall">
+      <h2>Så är sidan gjord</h2>
+      <p><strong>Valsedlarna</strong> kommer från Valmyndighetens valpresentation
+        (<a href="https://data.val.se/val2022/partier/valsedlar/valtyp/RF/omrade/13">2022</a>,
+        <a href="https://data.val.se/val2026/partier/valsedlar/valtyp/RF/omrade/13">2026</a>). Där står varje plats med namn
+        och kandidatens egen uppgift om ålder, yrke och ort. En kandidat som inte lämnat samtycke till att namnet
+        publiceras står som &quot;Namnet visas inte&quot;. För 2010, 2014 och 2018 har tjänsten inga valsedlar, och
+        de valen finns inte på sidan än.</p>
+      <p><strong>Flera valsedlar.</strong> Ett parti kan ha flera valsedlar i samma val. Rösterna på dem räknas samman,
+        och mandaten går till kandidaterna i den ordning valsystemets jämförelsetal ger, så ingen av dem är
+        &quot;partiets lista&quot;. Sidan visar därför varje valsedel för sig, och väljaren Valsedel låter läsaren se en
+        i taget. Moderaterna hade 2022 fyra, en per del av länet. Sverigedemokraterna hade 2026 två med nästan samma
+        namn i förskjuten ordning. Den som står på flera valsedlar får sina uppdrag på alla sina platser, och raden
+        säger var personen också står.</p>
+      <p><strong>Ledamöterna och ersättarna</strong> kommer ur Valmyndighetens filer
+        &quot;ledamöter med historik&quot; och &quot;ledamöter och ersättare&quot;
+        (<a href="https://www.val.se/valresultat-och-statistik/riksdags--region--och-kommunval/nuvarande-och-avgangna-ledamoter">nuvarande och avgångna ledamöter</a>).
+        En bock betyder att platsen fick ett mandat när valet räknades, och p att det skedde på personröster. En
+        personvald kandidat kan komma in före platser högre upp på valsedeln, så de valda följer inte alltid
+        listordningen. Den som lämnat under perioden har &quot;avgick&quot; med datum, och den som tagit över ett
+        mandat har &quot;ledamot från&quot;. Ersättarna är Valmyndighetens vid dagen som står under Mer om valet,
+        inte de ursprungligen utsedda. De är ordnade i ersättargrupper, och ordningen gäller inom gruppen.</p>
+      <p><strong>Uppdragen 2023–2026</strong> kommer ur två valbeslut. Regionfullmäktige utsåg regionstyrelsen och
+        nämnderna 2022-12-14 (§ 128), enligt valberedningens valförteckning som är bilagd protokollet. Regionstyrelsen
+        utsåg sitt arbetsutskott, sina utskott och beredningen för social hållbarhet 2023-01-11 (§ 4), enligt
+        valförteckningen i kallelsen. RS och AU visar ledamot (även ordförande och vice) eller ersättare. Ordförande
+        och vice ordförande gäller regionstyrelsen, arbetsutskottet, hälso- och sjukvårdsutskottet,
+        tillväxtutskottet, beredningen för social hållbarhet, krisledningsnämnden, de sju driftnämnderna och de två
+        nämnder som är gemensamma med länets kommuner. Bolag, stiftelser, revisorer och samverkansorgan ingår inte.
+        Uppdragen är de som beslutades vid periodens början. Byten under perioden syns inte.</p>
+      <p><strong>Uppdragen 2027–2030</strong> är inte beslutade än. Regionfullmäktige väljer regionstyrelse och
+        nämnder vid sammanträdet 2026-12-09, och regionstyrelsen väljer sedan sina utskott. Valberedningens förslag
+        visas inte som uppdrag. Sidan byggs om när protokollen finns.</p>
+      <p><strong>Personerna kopplas på namn.</strong> Valsedlarna saknar kandidatnummer, så ledamöter, ersättare och
+        uppdrag kopplas till platserna genom namnet, inom partiet. Fler förnamn i Valmyndighetens filer och
+        skillnader i accenter räknas som samma namn. Ett namn som bara liknar platsens, till exempel
+        &quot;Charlotta Jonsson&quot; i beslutet och &quot;Charlotta Jonson&quot; på valsedeln, kopplas men märks
+        <em>(osäker koppling)</em>, och muspekaren visar vad som stod i källan. Ett namn som inte finns på
+        valsedlarna, eller som passar flera platser, kopplas inte. Det listas under partiets tabell, till exempel
+        ett tilltalsnamn som inte står på valsedeln eller en ledamot i en nämnd som inte stod på någon valsedel.</p>
+      <p><strong>Platskartan</strong> ritar samma uppgifter per plats, en valsedel per rad. Den räknar och väger inget
+        och visar bara var på listan uppdragen hamnade.</p>
+      <p>Allt är öppet. <a href="https://github.com/moggleif/politik/blob/main/data/KALLOR.md">data/KALLOR.md</a> på
+        GitHub beskriver varje källa och varje beslut, och <a href="https://github.com/moggleif/politik">koden och alla
+        data</a> finns där.</p>
+      <p class="liten">Sidan drar inga slutsatser och är fristående från Region Halland.</p>
+    </div>
+  </details>
+
+</main>
+
+<footer class="sidfot">
+  <div class="sidfot-inre">
+    <nav class="sidfot-nav" aria-label="Om webbplatsen">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="metod.html">Metod och källor</a></li>
+        <li><a href="https://github.com/moggleif/politik">Källkod och data på GitHub</a></li>
+        <li><a href="https://github.com/moggleif/politik/issues">Hittade du ett fel?</a></li>
+      </ul>
+    </nav>
+    <p class="sidfot-data">Data: Valmyndigheten (valsedlar, ledamöter och ersättare), regionfullmäktiges och regionstyrelsens valbeslut (Region Halland).</p>
+    <p class="sidfot-not">Fristående sammanställning av offentliga siffror &ndash; sidorna drivs inte av Kungsbacka kommun. Alla beräkningar är öppna och koden är MIT-licensierad.</p>
+  </div>
+</footer>
+
+<script src="chart.umd.js"></script>
+<script src="gemensam.js"></script>
+<script src="efter-valet-vy.js"></script>
+<script src="efter-regionvalet.js"></script>
+<script data-goatcounter="https://moderat.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
