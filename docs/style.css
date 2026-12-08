@@ -1066,3 +1066,8 @@ details.utfall-lista { margin-top: 1rem; max-width: none; }
 .parti-sektion .ev-status { margin-top: 0; }
 .parti-sektion .kort { margin-top: 0.75rem; }
 ul.ev-tecken .osaker { color: var(--ink-2); font-style: italic; }   /* orange-dark klarar inte kontrastkravet i liten text på sidans bakgrund */
+/* Efter regionvalet: datum och ersättarordning bryts inte mitt i, och varje valsedel har en egen rubrik. */
+table.efter-valet td.mitt .liten { white-space: nowrap; }
+h3.ev-lista { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+h3.ev-lista:first-child { margin-top: 0; }
+.osaker-koppling { font-size: 0.85rem; color: var(--ink-2); font-style: italic; }   /* som .osaker i teckenförklaringen: orange klarar inte kontrastkravet */

@@ -2213,3 +2213,106 @@ Sidan visar `data/valdes_till/` och `data/personer/` per listplats; inget nytt d
   folkbokföringskommunen ("Kungsbacka" för alla) och används inte – ett första försök tog det, fel.
   2010 saknar uppgiftsrad; övriga år saknar orten bara för enstaka kandidater som angav ålder och yrke.
 - Namnmatchningen mot listan normaliserar nu accenter ("Nyhlén" i filen, "Nyhlen" på listan).
+
+## Efter regionvalet: regionfullmäktige i Region Halland (2026-12-08)
+
+Sidan `docs/efter-regionvalet.html` motsvarar "Efter valet" för regionfullmäktige. Allt rådata ligger
+i `data/regionfullmaktige/` och hämtas av tre skript; `scripts/build_efter_regionvalet.py` bygger
+`docs/data-efter-regionvalet.json` ur dem utan att hämta något.
+
+### Valsedlarna (`kandidater_<år>.json`, `scripts/hamta_rf_valsedlar.py`)
+
+- Källa: <https://data.val.se/assets/valtillfallen/val2022/valdata/partier/kandidatur_RF_13.json> och
+  samma adress för `val2026` (sidan för människor: <https://data.val.se/val2022/partier/valsedlar/valtyp/RF/omrade/13>).
+  Formatet är detsamma som för kommunvalet, med fileKey `RF_13`; båda åren kontrollerades.
+  `val2010`, `val2014` och `val2018` ger 404 (kontrollerat 2026-12-08).
+- **Flera valsedlar per parti.** 2022 hade Moderaterna fyra (listnummer 2673 Falkenberg-Hylte, 2674
+  Halmstad-Laholm, 2876 Varberg, 2879 Kungsbacka), utan namn gemensamma. 2026 hade Sverigedemokraterna
+  två, båda "Region Halland" (7939 med 65 platser, 10538 med 62): samma namn ett steg förskjutet, och 7939
+  har fem platser "inte lämnat förklaring". Rösterna på ett partis valsedlar räknas samman, så ingen
+  av dem är partiets lista: sidan visar varje valsedel för sig och låter läsaren välja.
+- **Utan samtycke.** En kandidat som inte lämnat samtycke till publicering står som "inte lämnat
+  förklaring" med `samtycke: false` (2022: S plats 19 och 66, C 20, KD 4; 2026: L 14 och 17, SD 7939
+  plats 1, 22, 36, 59 m.fl.). Namnet visas inte, och platsen kopplas aldrig till en person.
+- Valsedlarna saknar kandidatnummer. Kopplingen till ledamöter och ersättare görs därför på namn.
+
+### Ledamöter och ersättare (`ledamoter_<år>.json`, `ersattare_<år>.json`, `scripts/hamta_rf_valda.py`)
+
+- Källor: <https://resultat.val.se/filer/val2022/info/ledamoter_med_historik.csv>,
+  <https://resultat.val.se/filer/val2022/info/ledamoter_och_ersattare_utokad.csv> och samma för
+  `val2026` (länkade från val.se, "Nuvarande och avgångna ledamöter"). Raderna med valtyp `RF`, länskod
+  13 och "Val till" = "Regionfullmäktige i Region Halland". Kolumnerna är desamma båda åren
+  (kontrollerat); radslut är CR, och filens första rad bär datumet (`uppgift_per`: 2026-10-30 för 2022,
+  2026-12-08 för 2026).
+- 71 ursprungligen valda båda åren. 2022: S 21, M 17, SD 12, C 7, KD 6, L 4, V 4 (MP fick inga mandat).
+  2026: S 19, M 18, SD 12, KD 7, C 5, V 4, L 3, MP 3.
+- **Byten.** Den som tagit över ett mandat har invalsdatum och samma "Mandat (invalsordning)" som den
+  som avgick, med avgångsdatum samma dag. 2022: elva byten (bl.a. två i M redan 2022-12-06). 2026: ett
+  (L, 2026-11-27).
+- **Personval** står i kolumnen Personvald. 2022: C plats 1 och SD plats 1. De valda följer inte alltid
+  listordningen: S 2022 fick mandat på plats 1–18 och 20–22 (plats 19 har inte lämnat samtycke och fick
+  inget mandat), KD 2022 på plats 1–3 och 5–7.
+- **Ersättarna** är indelade i ersättargrupper, och ordningen gäller inom gruppen. Moderaterna 2022
+  har fyra grupper, en per valsedel; övriga partier en. Filen visar ersättarna vid `uppgift_per`, inte
+  de ursprungligen utsedda.
+
+### Uppdragen 2023–2026 (`uppdrag_2022.json`, `scripts/extrahera_rf_uppdrag.py`, `scripts/valforteckning.py`)
+
+- **Regionfullmäktige 2022-12-14 § 128**, "Val till styrelse, nämnder och uppdrag för
+  mandatperioden 2023-2026" (RS220689): fullmäktige utsåg ledamöter och ersättare "i enlighet med
+  valberedningens förslag". Valförteckningen (valberedningens förslag 2022-12-09) är bilagd protokollet,
+  s. 18–39:
+  <https://politik.regionhalland.se/committees/regionfullmaktige/mote-2022-12-14/protocol/fullmaktige-protokoll-14-december-2022pdf?downloadMode=open>
+  (sha256 `265a79ee20d950f0666251392cec178b9db1e1a7d2169f99138724c78b7a921c`, samma fil som i datapoolen regionhalland).
+- **Regionstyrelsen 2023-01-11 § 4**, "Beslut - Valärende 2023-2026 för Regionstyrelsen" (RS220690):
+  styrelsen utsåg arbetsutskottet, hälso- och sjukvårdsutskottet, tillväxtutskottet och beredningen
+  för social hållbarhet enligt "Valärenden för regionstyrelsen". Den förteckningen ligger i kallelsen,
+  inte i protokollet:
+  <https://politik.regionhalland.se/welcome-sv/namnder-styrelser/regionstyrelsen/mote-2023-01-11/agenda/valarenden-for-regionstyrelsenpdf?downloadMode=open>.
+  Protokollet nämner inga ändringar på mötet; skulle sådana ha gjorts syns de inte här.
+- PDF:erna läses med pdfplumber, vars text kommer i läsordning (datapoolens Markdown lägger
+  tabellerna efter sidans text, så ett organs rubrik och rader hamnar isär där). Varje organ i
+  `ORGAN` i skriptet kontrolleras mot förteckningens egen rad "Antal ledamöter: X + Y". De två nämnder
+  som är gemensamma med länets kommuner anger hela nämnden (11 + 11) men listar bara regionens fem plus
+  fem och en vice ordförande som kommunerna nominerar; där kontrolleras 6 + 5. Källans stavfel
+  "Ordförade" läses som ordförande.
+- Med: regionstyrelsen och arbetsutskottet (ledamot eller ersättare), och ordförande och vice
+  ordförande i dem, i utskotten, beredningen, krisledningsnämnden, de sju driftnämnderna och de två
+  gemensamma nämnderna. Inte med: bolag, stiftelser, revisorer, valberedningen och samverkansorgan
+  utanför regionen. Uppdragen är besluten vid periodens början; byten under perioden syns inte.
+- **2027–2030 är inte beslutat.** Regionfullmäktige väljer vid sammanträdet 2026-12-09 (valberedningens
+  förslag 2026-12-05 ligger i kallelsen men visas inte). Arbetsutskottet väljs av regionstyrelsen
+  därefter. När protokollen finns läggs besluten till i `BESLUT` i `extrahera_rf_uppdrag.py`.
+
+### Kopplingen av namn till platser (`scripts/rf_matchning.py`)
+
+Inom partiet, över alla dess valsedlar. Accenter och tecken tas bort ("Babic´" = "Babic"). Säker:
+samma ord, eller det kortare namnets ord i det längre med samma efternamn (fler förnamn i
+Valmyndighetens fil: "Anna Margit Bik" = "Margit Bik"). Osäker (märks på sidan, med källans stavning):
+samma förnamn och ett tillagt efternamn ("Louise Uvenfeldt Hermelin"), eller ett efternamn eller
+förnamn som bara liknar ("Charlotta Jonsson"/"Jonson", "Agnes Hulthén"/"Hultén", "Patrik Thorsson
+Nilsson"/"Patrik T. Nilsson"). Samma namn på två valsedlar är samma person bara om uppgiftsraden också
+är densamma (SD 2026). Inte kopplade, och listade under partiets tabell:
+
+- 2022: Lars-Göran Nilsson (KD, ersättare; valsedeln har "Bobbo Nilsson"), Hanna Axelsson (M,
+  ersättare; valsedeln har "Houda Axelsson"), Karl Fredrik Jensen (S, ersättare; valsedeln har "Fredrik
+  Jarlestål Jensen"), Peter Wesley (KD, 1:e vice ordförande i Ambulans, diagnostik och hälsa; stod inte
+  på någon valsedel) och Andreas Engebrethsen (S, vice ordförande i den gemensamma nämnden, nominerad av
+  kommunerna).
+- 2026: Lars-Göran Nilsson (KD, ledamot; valsedeln har "Bobbo Nilsson" på plats 7). Partiet har därför
+  sju mandat men sex bockar.
+
+Ingen av dessa är gissad som samma person.
+
+### Ombyggnad när ny data kommer
+
+```
+python3 scripts/hamta_rf_valsedlar.py      # valsedlarna
+python3 scripts/hamta_rf_valda.py          # ledamöter, byten och ersättare (uppgift_per flyttas fram)
+python3 scripts/extrahera_rf_uppdrag.py    # valbesluten i BESLUT (kräver pdfplumber)
+python3 scripts/build_efter_regionvalet.py
+cp docs/data-efter-regionvalet.json tests/fixtures/data/
+```
+
+Fler val (2010–2018) kräver valsedlar ur annan källa och läggs till i `VAL` i byggskriptet; sidan
+läser valen ur datafilen och behöver inte ändras.

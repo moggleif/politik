@@ -116,6 +116,14 @@ const SIDOR = [
   "efter-valet.html?val=2018&parti=m",
   "efter-valet.html?val=2026&parti=kd",
   "efter-valet.html?val=alla&parti=m",
+  /* Efter regionvalet: standardvyn, ett parti med fyra valsedlar och en av dem
+     ur adressen, två valsedlar med samma personer, och obeslutade uppdrag med
+     en ledamot som inte går att koppla till en plats. */
+  "efter-regionvalet.html",
+  "efter-regionvalet.html?val=2022&parti=m",
+  "efter-regionvalet.html?val=2022&parti=m&lista=2879",
+  "efter-regionvalet.html?val=2026&parti=sd",
+  "efter-regionvalet.html?val=2026&parti=kd",
   "rodalinjer.html",
   "feriejobb.html",
 ];
