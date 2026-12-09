@@ -1,6 +1,8 @@
 # Behövs bara för PDF- och Excel-extraheringen; hämtnings- och byggskripten
-# klarar sig med standardbiblioteket.
-pdfplumber>=0.11    # extrahera_antagning.py
-pypdf>=3.17.0       # extrahera_prognos.py, extrahera_budget.py
-openpyxl>=3.1      # extrahera_enkater.py
-xlrd>=2.0          # hamta_valda_historik.py (Excel 97, valda ledamöter 2018)
+# klarar sig med standardbiblioteket. Versionerna är låsta så att en
+# extrahering går att göra om med samma resultat; Dependabot föreslår nya
+# versioner och CI frågar pip-audit om kända sårbarheter.
+pdfplumber==0.11.11  # extrahera_antagning.py
+pypdf==7.3.1         # extrahera_prognos.py, extrahera_budget.py
+openpyxl==3.1.5      # extrahera_enkater.py
+xlrd==2.0.2          # hamta_valda_historik.py (Excel 97, valda ledamöter 2018)

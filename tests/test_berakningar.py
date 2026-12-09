@@ -10,6 +10,7 @@ Två sorters test:
     data/ – annars har någon ändrat utdatan för hand eller glömt bygga om
 """
 
+import ast
 import importlib
 import io
 import itertools
@@ -5197,7 +5198,7 @@ class TestMatchning(unittest.TestCase):
     def test_oberoende_kontroller_hittar_inga_fel(self):
         d = json.loads((ROT / "data" / "matchning" / "kontroller.json").read_text(encoding="utf-8"))
         for ar, k in d.items():
-            self.assertNotIn(False, [eval(x)[1] for x in k["resultat"]["B_kon"]], ar)       # inga könsavvikelser
+            self.assertNotIn(False, [ast.literal_eval(x)[1] for x in k["resultat"]["B_kon"]], ar)       # inga könsavvikelser
             for a in k["avvikelser"]:
                 self.assertEqual((a[0], a[4]), ("ålder", "Kenth Wallin"), a)                   # enda avvikelse: källfel hos Wallin
         # Renée Sylvan på S 48 2018 (man) togs bort efter kön-kontrollen

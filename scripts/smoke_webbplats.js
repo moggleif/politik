@@ -10,7 +10,7 @@
    säger sig markera.
 
    Körs:  node scripts/smoke_webbplats.js
-   Kräver playwright (npm install playwright && npx playwright install chromium).
+   Kräver playwright (npm ci --ignore-scripts && npx playwright install chromium).
    Sätt CHROMIUM_BIN för att peka på en egen Chromium-binär. */
 
 "use strict";
