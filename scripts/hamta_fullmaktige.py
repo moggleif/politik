@@ -41,6 +41,8 @@ YouTube kräver ibland inloggning för att visa en videosida för en
 okänd klient ("bekräfta att du inte är en robot"). Uppgifterna som
 behövs står ändå i sidans data; saknas de avbryter skriptet.
 
+YouTube läses i `fullmaktige_youtube.py`.
+
 Körs:  python3 scripts/hamta_fullmaktige.py
 """
 
@@ -53,6 +55,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from filer import skriv_json
+from fullmaktige_youtube import las_spellistan, las_video
 from hamtning import hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
@@ -72,6 +76,11 @@ SCREEN9_LANK = re.compile(
     r"https://(?:qcnl\.tv/p/|api\.screen9\.com/preview/)[A-Za-z0-9_-]+")
 
 
+RUBRIK_ELLER_LANK = re.compile(
+    r'<h2[^>]*>(.*?)</h2>|<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S)
+ARSRUBRIK = re.compile(r"\d{4}(?:-\d{4})?")
+
+
 def hamta(url: str, paus: float = 0) -> str:
     """Sidan som text. YouTube svarar 429 på för täta anrop; då väntar
     skriptet allt längre (10, 20, 40 s …) och försöker igen."""
@@ -85,6 +94,26 @@ def text(markup: str) -> str:
 
 # ---------- Kommunens sida ----------
 
+def lankar_under_ar(sida: str):
+    ar = None
+    for m in RUBRIK_ELLER_LANK.finditer(sida):
+        if m.group(1) is not None:
+            rubrik = text(m.group(1))
+            ar = rubrik if ARSRUBRIK.fullmatch(rubrik) else None
+        elif ar is not None and SCREEN9_LANK.fullmatch(m.group(2)):
+            etikett = text(m.group(3)).replace("Länk till annan webbplats.", "").strip()
+            yield {"rubrik": ar, "text": etikett, "url": m.group(2)}
+
+
+def kontrollera_kommunsidan(sida: str, lankar: list[dict]) -> None:
+    if not lankar:
+        raise SystemExit("Kommunsidan: hittade inga länkar till Screen9 under någon årsrubrik")
+    if not any(re.fullmatch(r"\d{4}", l["rubrik"]) for l in lankar):
+        raise SystemExit("Kommunsidan: inga länkar under en årsrubrik – har sidan byggts om?")
+    if SPELLISTA_ID not in sida:
+        raise SystemExit("Kommunsidan länkar inte längre till YouTube-spellistan")
+
+
 def las_kommunsidan(sida: str) -> list[dict]:
     """Länkarna till Screen9 under varje årsrubrik, i sidans ordning.
 
@@ -93,25 +122,8 @@ def las_kommunsidan(sida: str) -> list[dict]:
     första länken i årslistan; den räknas inte. Länktexten avslutas av
     kommunens webbplats med en osynlig "Länk till annan webbplats.", som
     skalas av."""
-    lankar = []
-    ar = None
-    monster = re.compile(r'<h2[^>]*>(.*?)</h2>|<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S)
-    for m in monster.finditer(sida):
-        if m.group(1) is not None:
-            rubrik = text(m.group(1))
-            ar = rubrik if re.fullmatch(r"\d{4}(?:-\d{4})?", rubrik) else None
-            continue
-        url = m.group(2)
-        if ar is None or not SCREEN9_LANK.fullmatch(url):
-            continue
-        etikett = text(m.group(3)).replace("Länk till annan webbplats.", "").strip()
-        lankar.append({"rubrik": ar, "text": etikett, "url": url})
-    if not lankar:
-        raise SystemExit("Kommunsidan: hittade inga länkar till Screen9 under någon årsrubrik")
-    if not any(re.fullmatch(r"\d{4}", l["rubrik"]) for l in lankar):
-        raise SystemExit("Kommunsidan: inga länkar under en årsrubrik – har sidan byggts om?")
-    if SPELLISTA_ID not in sida:
-        raise SystemExit("Kommunsidan länkar inte längre till YouTube-spellistan")
+    lankar = list(lankar_under_ar(sida))
+    kontrollera_kommunsidan(sida, lankar)
     return lankar
 
 
@@ -133,90 +145,38 @@ def las_screen9(url: str, sida: str) -> dict:
             "sekunder": float(langd.group(1)), "kapitel": kapitel}
 
 
-# ---------- YouTube ----------
+# ---------- Hämtningen ----------
 
-def ytdata(sida: str, namn: str) -> dict:
-    m = re.search(r"var ytInitialData = (\{.*?\});</script>", sida, re.S)
-    if not m:
-        raise SystemExit(f"YouTube: hittade ingen sidata i {namn}")
-    return json.loads(m.group(1))
-
-
-def noder(o, nyckel):
-    if isinstance(o, dict):
-        if nyckel in o:
-            yield o[nyckel]
-        for v in o.values():
-            yield from noder(v, nyckel)
-    elif isinstance(o, list):
-        for v in o:
-            yield from noder(v, nyckel)
-
-
-def texter(o) -> list[str]:
-    return [t for k in ("text", "content", "simpleText")
-            for t in noder(o, k) if isinstance(t, str)]
-
-
-LANGD = re.compile(r"(?:\d+:)?\d{1,2}:\d{2}")
-
-
-def las_spellistan(sida: str) -> tuple[list[dict], int]:
-    """Videorna i spellistan och det antal spellistan själv anger."""
-    data = ytdata(sida, "spellistan")
-    videor = []
-    for post in noder(data, "lockupViewModel"):
-        vid = post.get("contentId")
-        alla = texter(post)
-        langder = [t for t in alla if LANGD.fullmatch(t)]
-        titlar = [t for t in alla if "ullmäktige" in t]
-        if not vid or len(langder) != 1 or not titlar:
-            raise SystemExit(f"Spellistan: kunde inte läsa längd och titel för {vid}")
-        videor.append({"id": vid, "titel": titlar[0], "langd": langder[0]})
-    antal = re.search(r'"(\d+) videor"', sida) or re.search(r"(\d+) videor", sida)
-    if not videor or not antal:
-        raise SystemExit("Spellistan: inga videor, eller inget antal angivet")
-    return videor, int(antal.group(1))
-
-
-def las_video(vid: str, sida: str) -> dict:
-    """Exakta visningar och sändningsdatum ur videons sida."""
-    data = ytdata(sida, vid)
-    vy = next(noder(data, "videoViewCountRenderer"), None)
-    visn = texter(vy.get("viewCount", {})) if vy else []
-    datum = [t for t in texter(next(noder(data, "dateText"), {}))]
-    if len(visn) != 1 or not re.fullmatch(r"[\d\s  ]+ visningar?", visn[0]):
-        raise SystemExit(f"YouTube {vid}: kunde inte läsa antalet visningar ({visn})")
-    if len(datum) != 1:
-        raise SystemExit(f"YouTube {vid}: kunde inte läsa sändningsdatumet")
-    return {"visningar": int(re.sub(r"\D", "", visn[0])), "datumtext": datum[0]}
-
-
-def skriv(namn: str, innehall: dict):
-    UT_MAPP.mkdir(parents=True, exist_ok=True)
-    (UT_MAPP / namn).write_text(
-        json.dumps(innehall, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-
-
-def main():
-    nu = datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d %H:%M")
-
-    lankar = las_kommunsidan(hamta(KOMMUNSIDA))
-    print(f"Kommunsidan: {len(lankar)} länkar")
-
+def hamta_sandningar(lankar: list[dict]) -> list[dict]:
     sandningar = []
     for url in dict.fromkeys(l["url"] for l in lankar):
         s = las_screen9(url, hamta(url))
         print(f"  {s['titel']}: {s['sekunder'] / 3600:.2f} h, {len(s['kapitel'])} kapitel")
         sandningar.append(s)
+    return sandningar
 
+
+def hamta_videor() -> tuple[list[dict], int]:
     videor, angivet = las_spellistan(hamta(SPELLISTA))
     if angivet < len(videor):
         raise SystemExit(f"Spellistan anger {angivet} videor men {len(videor)} gick att läsa")
     for v in videor:
         v.update(las_video(v["id"], hamta(VIDEO.format(id=v["id"]), paus=3)))
         print(f"  {v['titel']}: {v['langd']}, {v['visningar']} visningar, {v['datumtext']}")
+    return videor, angivet
 
+
+def skriv(namn: str, innehall: dict):
+    UT_MAPP.mkdir(parents=True, exist_ok=True)
+    skriv_json(UT_MAPP / namn, innehall)
+
+
+def main():
+    nu = datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d %H:%M")
+    lankar = las_kommunsidan(hamta(KOMMUNSIDA))
+    print(f"Kommunsidan: {len(lankar)} länkar")
+    sandningar = hamta_sandningar(lankar)
+    videor, angivet = hamta_videor()
     skriv("kommunsidan.json", {"hamtad": nu, "url": KOMMUNSIDA, "lankar": lankar})
     skriv("screen9.json", {"hamtad": nu, "sandningar": sandningar})
     skriv("youtube.json", {"hamtad": nu, "spellista": SPELLISTA,
