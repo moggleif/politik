@@ -39,7 +39,8 @@ class TestExaktSummering(unittest.TestCase):
         for namn in ("build_data", "prognosmatt", "kohortframskrivning",
                      "build_amnesbetyg", "build_meritvarden",
                      "meritvarden_ar", "meritvarden_program",
-                     "build_slutbetyg", "build_nian_gymnasiet",
+                     "build_slutbetyg", "slutbetyg_serie", "slutbetyg_utdata",
+                     "build_nian_gymnasiet",
                      "build_kostnader"):
             kod = (ROT / "scripts" / f"{namn}.py").read_text(encoding="utf-8")
             self.assertNotIn("round(sum(", kod, namn)

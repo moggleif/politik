@@ -530,6 +530,10 @@ scripts/
                                 platser_namn.py, platser_elevtal.py,
                                 platser_serier.py och platser_utdata.py)
   build_slutbetyg.py            Bygger docs/data-slutbetyg.json, på samma sätt
+                                (stegen i slutbetyg_skolor.py,
+                                slutbetyg_rader.py, slutbetyg_serie.py,
+                                slutbetyg_utbildningar.py och
+                                slutbetyg_utdata.py)
   build_kull.py                 Bygger docs/data-kull.json: antagningen år X
                                 parad med avgångseleverna år X+3, per program
   build_amnesbetyg.py           Bygger docs/data-amnesbetyg.json, en serie per

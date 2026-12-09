@@ -946,7 +946,7 @@ i exporten har bytt namn i statistiken utan att byta skola:
 | Drottning Blankas Gymn. Kungsbacka | Drottning Blankas Gymnasieskola Kungsbacka (2018/19) |
 | LBS Ljud & Bildskolan Kungsbacka | LBS Kreativa Gymnasiet Kungsbacka (2018/19) |
 
-Namnen slås ihop i `SKOLNAMN` i `build_slutbetyg.py`. Listan tar med
+Namnen slås ihop i `SKOLNAMN` i `slutbetyg_skolor.py`. Listan tar med
 också de skolor som sorteras bort, just för att en bortsorterad skola ska
 gå att skilja från en okänd: ett skolnamn som inte står där ger en
 varning vid bygget – annars skulle skolan tyst bli två linjer i stället

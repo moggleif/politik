@@ -111,9 +111,9 @@ class TestGenereradeFiler(unittest.TestCase):
             json.loads(f.read_text(encoding="utf-8"))
             for f in sorted((ROT / "data" / "slutbetyg").glob("slutbetyg_*.json"))
         ]
-        ombyggd, okanda_skolor, okanda_program, _ = build_slutbetyg.bygg(argangar)
-        self.assertEqual(okanda_skolor, set())
-        self.assertEqual(okanda_program, set())
+        ombyggd, avvikelser = build_slutbetyg.bygg(argangar)
+        self.assertEqual(avvikelser.okanda_skolor, set())
+        self.assertEqual(avvikelser.okanda_program, set())
         self.assertEqual(ombyggd, self.las("data-slutbetyg.json"))
 
     def test_data_kull_ar_reproducerbar(self):
