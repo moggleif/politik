@@ -43,12 +43,17 @@ läsaren ser hur långt in i perioden ögonblicksbilden är tagen.
 Partierna sorteras i sidan: styrande först (data/styre.json), därefter efter
 antal mandat.
 
+Uppdragen skrivs i efter_valet_uppdrag.py, partierna och orterna står i
+efter_valet_kandidat.py och ett partis rader byggs i efter_valet_parti.py.
+
 Körs: python3 scripts/build_efter_valet.py
 """
 
 from datetime import date
 from pathlib import Path
 
+from efter_valet_kandidat import PARTI_AB, PARTIER
+from efter_valet_parti import Valet, partipost
 from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
@@ -58,31 +63,8 @@ UT = ROT / "docs" / "data-efter-valet.json"
 VAL = [2026, 2022, 2018, 2014, 2010]
 PERIOD = {2010: "2011–2014", 2014: "2015–2018", 2018: "2019–2022", 2022: "2023–2026", 2026: "2027–2030"}
 UPPDRAG_STATUS = {2022: "komplett", 2014: "komplett", 2018: "partiell", 2010: "partiell", 2026: "ejBeslutat"}
-PARTIER = {
-    "M": "Moderaterna", "S": "Socialdemokraterna", "C": "Centerpartiet", "L": "Liberalerna",
-    "KD": "Kristdemokraterna", "MP": "Miljöpartiet", "SD": "Sverigedemokraterna",
-    "V": "Vänsterpartiet", "KB": "Kungsbackaborna",
-}
-PARTI_AB = {
-    "Moderaterna": "M", "Moderata Samlingspartiet": "M", "Arbetarepartiet-Socialdemokraterna": "S",
-    "Centerpartiet": "C", "Liberalerna (tidigare Folkpartiet)": "L", "Folkpartiet liberalerna": "L",
-    "Kristdemokraterna": "KD", "Miljöpartiet de gröna": "MP", "Sverigedemokraterna": "SD",
-    "Vänsterpartiet": "V", "Kungsbackaborna": "KB",
-}
-KS, KSAU = "Kommunstyrelsen", "Kommunstyrelsens arbetsutskott"
-ORDNING = {"1:e vice ordförande": "1:e", "2:e vice ordförande": "2:e", "vice ordförande": ""}
-
-
 def las(sokvag: str):
     return lasa_json(DATA / sokvag)
-
-
-def kortnamn_organ(organ: str) -> str:
-    """'Nämnden för Teknik' -> 'Teknik'; övriga namn som de står."""
-    for prefix in ("Nämnden för ", "nämnden för "):
-        if organ.startswith(prefix):
-            return organ[len(prefix):]
-    return organ
 
 
 def personer_per_plats() -> dict:
@@ -99,53 +81,6 @@ def personer_per_plats() -> dict:
     return ut
 
 
-def sakerhetsord(s):
-    """Normaliserar personfilernas säkerhetsgrad ('stark', 'möjlig', 'bestämd …') till tre värden."""
-    if not s:
-        return None
-    s = s.lower()
-    if s.startswith("bestämd"):
-        return "bestämd"
-    if s.startswith("trolig") or s.startswith("mycket trolig"):
-        return "stark"
-    if s.startswith("stark"):
-        return "stark"
-    if s.startswith("möjlig"):
-        return "möjlig"
-    return None
-
-
-# Orter som förekommer i Valmyndighetens uppgiftsrader 2014–2026 (kandidatens egen
-# uppgift; Billdal ligger i Göteborg men stod så på valsedeln). Uppgiftsraden är
-# fritext och ordningen skiljer mellan partier ("59, Kolla, Kommunalråd",
-# "57 år, trädgårdsmästare, Onsala", "kommunalråd, Kullavik, 55 år"), så orten
-# känns igen på namnet, inte på platsen i raden. Valmyndighetens eget ortfält
-# (2018) är folkbokföringskommunen och används inte.
-ORTER = {
-    "Kungsbacka", "Onsala", "Fjärås", "Vallda", "Åsa", "Kullavik", "Frillesås", "Särö", "Älvsåker",
-    "Gällinge", "Förlanda", "Anneberg", "Hanhals", "Malevik", "Hammerö", "Södra Hammarö", "Hede",
-    "Kolla", "Hjälm", "Innerstaden", "Presse", "Varla", "Alslöv", "Björkris", "Gottskär", "Idala",
-    "Skällared", "Spårhaga", "Tölö", "Västra Villastaden", "Östra Villastaden", "Billdal", "Bröndome",
-    "Budskär", "Centrum", "Fors", "Forsbäck", "Iserås", "Signeskulle", "Strannegården", "Tingberget",
-    "Vallda Sandö", "Ölmanäs",
-}
-
-
-def ort_ur(k: dict):
-    """Orten ur uppgiftsraden: den del (mellan kommatecken) som är en känd ort, annars
-    en del vars sista ord är det ("lärare. Frillesås"). None där ingen ort står
-    (2010 saknar uppgiftsrad; enstaka kandidater anger bara ålder och yrke)."""
-    delar = [d.strip() for d in (k.get("uppgift") or "").split(",") if d.strip()]
-    for d in delar:
-        if d in ORTER:
-            return d
-    for d in delar:
-        sista = d.split()[-1] if d.split() else ""
-        if sista in ORTER:
-            return sista
-    return None
-
-
 def protokolldatum(period: str) -> dict:
     """{'KS': datum, 'KSAU': datum} för första protokollet med text i perioden, ur narvaro.json."""
     d = las("uppdrag/narvaro.json")
@@ -156,108 +91,55 @@ def protokolldatum(period: str) -> dict:
     return ut
 
 
-def uppdrag_rad(uppdrag: list) -> dict:
-    ks = ksau = None
-    ordf, vice = [], []
-    for u in uppdrag:
-        organ, roll = u["organ"], u["roll"]
-        senare = u["kalla"].get("fran_forsta_motet") is False
-        if organ in (KS, KSAU):
-            niva = "ledamot" if roll != "ersättare" else "ersättare"
-            if organ == KS:
-                ks = "ledamot" if ks == "ledamot" or niva == "ledamot" else "ersättare"
-            else:
-                ksau = "ledamot" if ksau == "ledamot" or niva == "ledamot" else "ersättare"
-        if roll == "ordförande":
-            ordf.append({"organ": kortnamn_organ(organ), "senare": senare})
-        elif roll in ORDNING:
-            vice.append({"organ": kortnamn_organ(organ), "ordning": ORDNING[roll], "senare": senare})
-    # samma organ två gånger (ordförande tidigt och senare) – behåll en rad per organ
-    return {"ks": ks, "ksau": ksau, "ordforande": _unika(ordf), "vice": _unika(vice)}
+def las_om_finns(sokvag: str):
+    return las(sokvag) if (DATA / sokvag).exists() else None
 
 
-def _unika(rader: list) -> list:
-    """En rad per organ. Står samma organ både med ordning ("1:e") och utan – närvarolistor
-    skriver titeln olika vid olika möten – slås raderna ihop: ordningen behålls, och `senare`
-    är sant bara om ingen av raderna kommer från organets första möte."""
-    per = {}
-    for r in rader:
-        g = per.get(r["organ"])
-        if g is None:
-            per[r["organ"]] = dict(r)
-            continue
-        if not g.get("ordning") and r.get("ordning"):
-            g["ordning"] = r["ordning"]
-        g["senare"] = g["senare"] and r["senare"]   # syntes vid första mötet i någon av raderna
-    return list(per.values())
-
-
-def bygg_val(ar: int, personer: dict, styre: dict) -> dict:
-    kand = las(f"kandidater/{ar}.json")
-    valda = las(f"valda/{ar}.json")["ledamoter"]
-    vald_set = {(r["parti"], r["listplats"]) for r in valda}
-    mandat = {}
-    for r in valda:
-        mandat[r["parti"]] = mandat.get(r["parti"], 0) + 1
-    vt = las(f"valdes_till/{ar}.json") if (DATA / "valdes_till" / f"{ar}.json").exists() else None
-    ers_fil = DATA / "valda" / f"ersattare_{ar}.json"
-    ers = las(f"valda/ersattare_{ar}.json") if ers_fil.exists() else None
-    ers_plats = {(e["parti"], e["listplats"]): e["ordning"] for e in (ers["ersattare"] if ers else [])}
-    uppdrag_pl, utan_plats = {}, {}
+def uppdrag_per_plats(vt) -> tuple[dict, dict]:
+    """Uppdragsfilens personer per (parti, plats), och de utan plats per parti."""
+    per_plats, utan_plats = {}, {}
     for p in (vt["personer"] if vt else []):
         if p["listplats"] is None:
             utan_plats.setdefault(p["parti"], []).append(p)
         else:
-            uppdrag_pl[(p["parti"], p["listplats"])] = p
+            per_plats[(p["parti"], p["listplats"])] = p
+    return per_plats, utan_plats
+
+
+def las_valet(ar: int, personer: dict, st) -> tuple[Valet, dict, dict]:
+    """Valet ur valda-, ersättar- och uppdragsfilerna; ger också uppdrags- och ersättarfilen."""
+    vt = las_om_finns(f"valdes_till/{ar}.json")
+    ers = las_om_finns(f"valda/ersattare_{ar}.json")
+    per_plats, utan_plats = uppdrag_per_plats(vt)
+    valet = Valet(ar, personer, las(f"valda/{ar}.json")["ledamoter"],
+                  ersattare={(e["parti"], e["listplats"]): e["ordning"]
+                             for e in (ers["ersattare"] if ers else [])},
+                  uppdrag=per_plats, utan_plats=utan_plats,
+                  styrande=st["partier"] if st else [])
+    return valet, vt, ers
+
+
+def partier(valet: Valet) -> list:
+    """De kända partiernas poster, styrande först och sedan efter mandat."""
+    kand = las(f"kandidater/{valet.ar}.json")
+    ut = [partipost(valet, PARTI_AB.get(p["namn"]), p["listor"][0]["kandidater"])
+          for p in kand["partier"] if PARTI_AB.get(p["namn"]) in PARTIER]
+    return sorted(ut, key=lambda q: (not q["styrande"], -q["mandat"], q["namn"]))
+
+
+def bygg_val(ar: int, personer: dict, styre: dict) -> dict:
+    """Ett val: vilka som valdes, vilka uppdrag de fick och hur raderna skrivs."""
     period = PERIOD[ar]
     st = styre["perioder"].get(period)
-    partier = []
-    for p in kand["partier"]:
-        kort = PARTI_AB.get(p["namn"])
-        if kort not in PARTIER:
-            continue
-        rader = []
-        for k in p["listor"][0]["kandidater"]:
-            plats = k["plats"]
-            namn, sak = personer.get((kort, ar, plats), (None, None))
-            if ar >= 2022:                 # namnen står på Valmyndighetens lista
-                namn, sak = k["namn"], None
-            rad = {"plats": plats, "namn": namn, "namnSakerhet": sakerhetsord(sak),
-                   "alder": k.get("alder"), "kon": k.get("kon"), "uppgift": k.get("uppgift"),
-                   "ort": ort_ur(k), "vald": (kort, plats) in vald_set,
-                   "kfErsattare": ers_plats.get((kort, plats))}
-            if vt:
-                rad.update(uppdrag_rad(uppdrag_pl[(kort, plats)]["uppdrag"]) if (kort, plats) in uppdrag_pl
-                           else {"ks": None, "ksau": None, "ordforande": [], "vice": []})
-            else:
-                rad.update({"ks": None, "ksau": None, "ordforande": [], "vice": []})
-            rader.append(rad)
-        # Valda platser som saknas på den hämtade listan (SD 2010 plats 3: Valmyndighetens XML-fil
-        # har bara två SD-platser) läggs till med ålder och kön ur mandatfilen.
-        har = {r["plats"] for r in rader}
-        for v in valda:
-            if v["parti"] == kort and v["listplats"] not in har:
-                namn, sak = personer.get((kort, ar, v["listplats"]), (None, None))
-                rad = {"plats": v["listplats"], "namn": namn, "namnSakerhet": sakerhetsord(sak),
-                       "alder": v["alder"], "kon": v["kon"], "uppgift": None, "ort": None, "vald": True,
-                       "kfErsattare": None, "platsSaknasPaLista": True}
-                rad.update(uppdrag_rad(uppdrag_pl[(kort, v["listplats"])]["uppdrag"]) if (kort, v["listplats"]) in uppdrag_pl
-                           else {"ks": None, "ksau": None, "ordforande": [], "vice": []})
-                rader.append(rad)
-        rader.sort(key=lambda r: r["plats"])
-        post = {"kod": kort, "namn": PARTIER[kort], "mandat": mandat.get(kort, 0),
-                "styrande": bool(st and kort in st["partier"]), "rader": rader}
-        if kort in utan_plats:
-            post["utanPlats"] = [{"namn": q["namn"], **uppdrag_rad(q["uppdrag"])} for q in utan_plats[kort]]
-        partier.append(post)
-    partier.sort(key=lambda q: (not q["styrande"], -q["mandat"], q["namn"]))
+    valet, vt, ers = las_valet(ar, personer, st)
     return {"ar": ar, "mandatperiod": period, "uppdragStatus": UPPDRAG_STATUS[ar],
-            "styre": ({"partier": st["partier"], "kalla": st["kalla"], "url": st["url"], "styrkt": st["styrkt"]}
-                      if st else None),
+            "styre": ({"partier": st["partier"], "kalla": st["kalla"], "url": st["url"],
+                       "styrkt": st["styrkt"]} if st else None),
             "uppdragKalla": (vt["kalla"] if vt else None),
             "protokollDatum": (protokolldatum(period) if UPPDRAG_STATUS[ar] == "partiell" else None),
-            "ersattareKalla": ({"url": ers["kalla"], "uppgiftPer": ers["uppgift_per"]} if ers else None),
-            "partier": partier}
+            "ersattareKalla": ({"url": ers["kalla"], "uppgiftPer": ers["uppgift_per"]}
+                               if ers else None),
+            "partier": partier(valet)}
 
 
 def main() -> None:
