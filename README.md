@@ -484,7 +484,8 @@ scripts/
   pdftabell.py                  Rutnätsläsningen ur PDF-tabeller, delad
                                 mellan de två extraheringsskripten
   hamta_kolada.py               Hämtar grundskolans nyckeltal ur Koladas
-                                API, i två delar (--del kostnader|resurser)
+                                API, i två delar (--del kostnader|resurser);
+                                nyckeltalen i kolada_nyckeltal.py
   hamta_kostnader.py            Hämtar Skolverkets kostnadsstatistik för
                                 Kungsbacka (rapport 32), som kontrollkälla
   hamta_kpi.py                  Hämtar SCB:s fastställda KPI-årsmedeltal

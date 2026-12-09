@@ -96,126 +96,25 @@ API:t (v3; v2 är avvecklat):
 
 Resultatet sparas till data/kolada/<del>_grundskola.json, med nyckeltalens
 egna definitioner så att sidorna kan visa vad varje serie faktiskt mäter.
+Nyckeltalen och delarna står i `kolada_nyckeltal.py`.
 
 Körs:  python3 scripts/hamta_kolada.py                  (båda delarna)
        python3 scripts/hamta_kolada.py --del resurser   (en av dem)
 """
 
 import argparse
-import json
 from datetime import date
 from pathlib import Path
 
+from filer import skriv_json
 from hamtning import hamta_json
+from kolada_nyckeltal import DELAR, OMRADEN
 
 ROT = Path(__file__).resolve().parent.parent
 
 API = "https://api.kolada.se/v3"
 # Mänsklig ingång till samma siffror, för källförteckningen på hemsidan.
 KOLADA_URL = "https://www.kolada.se/"
-
-OMRADEN = [
-    {"kod": "1384", "namn": "Kungsbacka"},
-    {"kod": "0000", "namn": "Riket"},
-]
-
-# De två sätten att räkna kostnaden per elev.
-MATT = [
-    {"nyckel": "hemkommun", "kolada": "N15006",
-     "etikett": "Elever som bor i kommunen",
-     "kort": "hemkommun"},
-    {"nyckel": "kommunal", "kolada": "N15008",
-     "etikett": "Kommunens egna skolor",
-     "kort": "kommunal huvudman"},
-]
-
-# Kostnadsslagen inom "kommunens egna skolor". De summerar till N15008.
-KOSTNADSSLAG = [
-    {"nyckel": "undervisning", "kolada": "N15011", "etikett": "Undervisning"},
-    {"nyckel": "lokaler", "kolada": "N15009", "etikett": "Lokaler och inventarier"},
-    {"nyckel": "ovrigt", "kolada": "N15010", "etikett": "Övrigt"},
-    {"nyckel": "maltider", "kolada": "N15013", "etikett": "Måltider"},
-    {"nyckel": "larverktyg", "kolada": "N15012", "etikett": "Lärverktyg och skolbibliotek"},
-    {"nyckel": "elevhalsa", "kolada": "N15014", "etikett": "Elevhälsa"},
-]
-
-# Skolskjutsen ingår i hemkommunmåttet men inte i skolornas kostnad, och
-# redovisas därför för sig.
-OVRIGA = [
-    {"nyckel": "skolskjuts", "kolada": "U15015",
-     "etikett": "Skolskjuts, reseersättning och inackordering"},
-]
-
-KOSTNADER = MATT + KOSTNADSSLAG + OVRIGA
-
-# ---------------------------------------------------------------------------
-# Resursdelen: vad kommunen valt att lägga, jämfört med vad strukturen
-# motiverar. Inget av de här måtten behöver prisomräknas – varje tal är en
-# jämförelse inom samma år, så inflationen finns i både täljare och nämnare
-# och tar ut sig själv. Det är hela skälet till att de är robustare än
-# kronor per elev när frågan gäller vad politiken beslutat.
-RESURSER = [
-    {"nyckel": "avvikelseProcent", "kolada": "N15001",
-     "etikett": "Avvikelse från referenskostnaden",
-     "enhet": "procent",
-     "tecken": "Negativt tal = kommunen lägger mindre än strukturen motiverar"},
-    {"nyckel": "avvikelseMkr", "kolada": "N15045",
-     "etikett": "Avvikelse från referenskostnaden, i pengar",
-     "enhet": "miljoner kronor",
-     "tecken": "Negativt tal = kommunen lägger mindre än strukturen motiverar"},
-    {"nyckel": "faktisk", "kolada": "U15011",
-     "etikett": "Kommunens nettokostnad per elev",
-     "enhet": "kronor per elev"},
-    {"nyckel": "referens", "kolada": "N15058",
-     "etikett": "Referenskostnad per elev",
-     "enhet": "kronor per elev"},
-    {"nyckel": "andelDrift", "kolada": "N10103",
-     "etikett": "Grundskolans andel av kommunens driftkostnad",
-     "enhet": "procent"},
-    # Rikets kostnad per invånare. Behövs för att se om måttstocken
-    # själv rört sig: referenskostnaden räknas fram ur vad kommunerna
-    # lägger, så sjunker alla samtidigt sjunker referensen med dem.
-    # Ställd mot BNP syns den nationella nivån.
-    {"nyckel": "perInvanare", "kolada": "N15025",
-     "etikett": "Grundskolans kostnad per invånare",
-     "enhet": "kronor per invånare"},
-]
-
-# Feriejobbsdelen: årskullarna som kunde söka sommarjobb året efter.
-# Kolada återger SCB:s folkmängd den 31 december per ettårsklass.
-INVANARE = [
-    {"nyckel": "femton", "kolada": "N01832",
-     "etikett": "Invånare 15 år den 31 december", "enhet": "personer"},
-    {"nyckel": "sexton", "kolada": "N01833",
-     "etikett": "Invånare 16 år den 31 december", "enhet": "personer"},
-]
-
-KALLA_RAKENSKAPER = ("Kolada (Rådet för främjande av kommunala analyser, RKA), "
-                     "nyckeltal ur kommunernas räkenskapssammandrag")
-
-# Vilken fil varje del skrivs till, och vad filen säger sig innehålla.
-DELAR = {
-    "kostnader": {
-        "nyckeltal": KOSTNADER,
-        "fil": "kostnader_grundskola.json",
-        "matt": "Kostnad för grundskolan per elev, kalenderår, löpande priser",
-        "kalla": KALLA_RAKENSKAPER,
-    },
-    "resurser": {
-        "nyckeltal": RESURSER,
-        "fil": "resurser_grundskola.json",
-        "matt": "Grundskolans resurser jämförda med referenskostnad och "
-                "med kommunens övriga verksamhet, kalenderår",
-        "kalla": KALLA_RAKENSKAPER,
-    },
-    "invanare": {
-        "nyckeltal": INVANARE,
-        "fil": "invanare_15_16.json",
-        "matt": "Antal invånare i en ettårsklass den 31 december",
-        "kalla": "Kolada (Rådet för främjande av kommunala analyser, RKA), "
-                 "nyckeltal ur SCB:s befolkningsstatistik",
-    },
-}
 
 
 def hamta_definitioner(nyckeltal: list) -> dict:
@@ -228,65 +127,78 @@ def hamta_definitioner(nyckeltal: list) -> dict:
             for k in svar.get("values", [])}
 
 
+def varden(rad: dict):
+    """Postens värden för hela befolkningen; poster utan värde (status
+    "Missing") hoppas över i stället för att bli nollor."""
+    for v in rad.get("values", []):
+        if v.get("gender") in (None, "T") and v.get("value") is not None:
+            yield v["value"]
+
+
+def lagg_till_sidan(ut: dict, svar: dict) -> None:
+    for rad in svar.get("values", []):
+        for varde in varden(rad):
+            (ut.setdefault(rad["kpi"], {})
+               .setdefault(rad["municipality"], {})[str(rad["period"])]) = varde
+
+
 def hamta_serier(nyckeltal: list, omraden: list) -> dict:
     """{nyckeltal: {kommunkod: {år: värde}}}, oavrundat.
 
     Kolada svarar med en post per nyckeltal, område och år, och sidbryter
     svaret (högst 5000 poster åt gången) – nästa sida pekas ut av
-    `next_url`, som följs tills den tar slut. Poster utan värde (status
-    "Missing") hoppas över i stället för att bli nollor."""
+    `next_url`, som följs tills den tar slut. Serierna är inte
+    könsuppdelade."""
     url = (f"{API}/data/kpi/{','.join(nyckeltal)}"
            f"/municipality/{','.join(omraden)}?per_page=5000")
     ut = {}
     while url:
         svar = hamta_json(url)
-        for rad in svar.get("values", []):
-            for v in rad.get("values", []):
-                if v.get("gender") not in (None, "T"):
-                    continue      # serierna är inte könsuppdelade
-                if v.get("value") is None:
-                    continue
-                (ut.setdefault(rad["kpi"], {})
-                   .setdefault(rad["municipality"], {})[str(rad["period"])]) = v["value"]
+        lagg_till_sidan(ut, svar)
         url = svar.get("next_url") if svar.get("values") else None
     return ut
+
+
+def nyckeltalspost(m: dict, definition: dict, serie: dict, koder: list) -> dict:
+    """Måttet med Koladas titel och definition och en serie per område."""
+    return {**m, "definition": definition.get("definition"), "koladaTitel": definition.get("titel"),
+            "omraden": {kod: dict(sorted(serie.get(kod, {}).items())) for kod in koder}}
 
 
 def bygg_del(del_: dict) -> tuple:
     """Hämtar en del och returnerar (utdata, sökväg)."""
     nyckeltal = [m["kolada"] for m in del_["nyckeltal"]]
     koder = [o["kod"] for o in OMRADEN]
-
     definitioner = hamta_definitioner(nyckeltal)
     serier = hamta_serier(nyckeltal, koder)
-
     saknade = [n for n in nyckeltal if n not in serier]
     if saknade:
         raise SystemExit(f"Kolada svarade utan data för {', '.join(saknade)} – "
                          "nyckeltalen kan ha bytt beteckning.")
+    poster = [nyckeltalspost(m, definitioner.get(m["kolada"], {}), serier[m["kolada"]], koder)
+              for m in del_["nyckeltal"]]
+    return {"omraden": OMRADEN, "matt": del_["matt"], "kalla": del_["kalla"], "kallaUrl": KOLADA_URL,
+            "apiUrl": f"{API}/data/kpi/{','.join(nyckeltal)}/municipality/{','.join(koder)}",
+            "hamtad": date.today().isoformat(), "nyckeltal": poster}, ROT / "data" / "kolada" / del_["fil"]
 
-    poster = []
-    for m in del_["nyckeltal"]:
-        rad = dict(m)
-        rad["definition"] = definitioner.get(m["kolada"], {}).get("definition")
-        rad["koladaTitel"] = definitioner.get(m["kolada"], {}).get("titel")
-        rad["omraden"] = {
-            kod: dict(sorted(serier[m["kolada"]].get(kod, {}).items()))
-            for kod in koder
-        }
-        poster.append(rad)
 
-    ut = {
-        "omraden": OMRADEN,
-        "matt": del_["matt"],
-        "kalla": del_["kalla"],
-        "kallaUrl": KOLADA_URL,
-        "apiUrl": f"{API}/data/kpi/{','.join(nyckeltal)}"
-                  f"/municipality/{','.join(koder)}",
-        "hamtad": date.today().isoformat(),
-        "nyckeltal": poster,
-    }
-    return ut, ROT / "data" / "kolada" / del_["fil"]
+def seriens_rad(rad: dict, kod: str, varden: dict) -> str:
+    """En rad per serie. Saknad riketserie är riktigt för avvikelsemåtten:
+    rikets avvikelse är noll per konstruktion."""
+    if not varden:
+        return f"  {rad['kolada']} {rad['nyckel']:17s} {kod}: inga år"
+    ar = sorted(varden)
+    return (f"  {rad['kolada']} {rad['nyckel']:17s} {kod}: "
+            f"{ar[0]}–{ar[-1]} ({len(ar)} år), senast {varden[ar[-1]]:.1f}")
+
+
+def skriv_del(ut: dict, utfil: Path) -> None:
+    utfil.parent.mkdir(parents=True, exist_ok=True)
+    skriv_json(utfil, ut)
+    print(f"Skrev {len(ut['nyckeltal'])} nyckeltal till {utfil}")
+    for rad in ut["nyckeltal"]:
+        for kod, serie in rad["omraden"].items():
+            print(seriens_rad(rad, kod, serie))
 
 
 def main() -> None:
@@ -294,26 +206,8 @@ def main() -> None:
     p.add_argument("--del", dest="delen", choices=sorted(DELAR),
                    help="hämta bara den här delen (standard: alla)")
     args = p.parse_args()
-
-    valda = [args.delen] if args.delen else sorted(DELAR)
-    for namn in valda:
-        ut, utfil = bygg_del(DELAR[namn])
-        utfil.parent.mkdir(parents=True, exist_ok=True)
-        utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n",
-                         encoding="utf-8")
-
-        print(f"Skrev {len(ut['nyckeltal'])} nyckeltal till {utfil}")
-        for rad in ut["nyckeltal"]:
-            for kod, varden in rad["omraden"].items():
-                if not varden:
-                    # Saknad riketserie är riktigt för avvikelsemåtten:
-                    # rikets avvikelse är noll per konstruktion.
-                    print(f"  {rad['kolada']} {rad['nyckel']:17s} {kod}: inga år")
-                    continue
-                ar = sorted(varden)
-                print(f"  {rad['kolada']} {rad['nyckel']:17s} {kod}: "
-                      f"{ar[0]}–{ar[-1]} ({len(ar)} år), "
-                      f"senast {varden[ar[-1]]:.1f}")
+    for namn in [args.delen] if args.delen else sorted(DELAR):
+        skriv_del(*bygg_del(DELAR[namn]))
 
 
 if __name__ == "__main__":
