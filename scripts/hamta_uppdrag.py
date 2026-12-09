@@ -35,19 +35,21 @@ Kontroller som avbryter hellre än sparar något som inte stämmer:
 antalet rader i tabellen är det sidan själv anger ("(30 st)"), varje rad
 har ett person-id, och kolumnrubrikerna är de vi väntar oss.
 
+HTML-tolken ligger i `uppdrag_sida.py`.
+
 Körs: python3 scripts/hamta_uppdrag.py
 """
 
-import json
 import re
 import sys
 import time
 from datetime import date
 from html import unescape
-from html.parser import HTMLParser
 from pathlib import Path
 
+from filer import skriv_json
 from hamtning import hamta_text
+from uppdrag_sida import tolka
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "uppdrag"
@@ -60,71 +62,12 @@ HAMTA_TYPER = {"Nämnder", "Utskott", "Övrigt"}
 ORG_KOLUMNER = ["Efternamn", "Förnamn", "Parti", "Uppdrag", "Ordningsnummer"]
 
 
-class Sida(HTMLParser):
-    """Plockar rubriker, brödsmulor och tabeller (med länkarna i cellerna)."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.rubriker = []          # (nivå, text)
-        self.tabeller = []          # {"rubrik", "id", "rader": [[(text, href)]]}
-        self.lankar = []            # (href, text)
-        self._rub = None
-        self._senaste_rubrik = ""
-        self._tabell = None
-        self._rad = None
-        self._cell = None
-        self._lank = None
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag in ("h1", "h2", "h3"):
-            self._rub = [tag, ""]
-        elif tag == "table":
-            self._tabell = {"rubrik": self._senaste_rubrik, "id": a.get("id"),
-                            "rader": []}
-        elif tag == "tr" and self._tabell is not None:
-            self._rad = []
-        elif tag in ("td", "th") and self._rad is not None:
-            self._cell = {"text": "", "href": None}
-        elif tag == "a":
-            self._lank = [a.get("href"), ""]
-            if self._cell is not None and self._cell["href"] is None:
-                self._cell["href"] = a.get("href")
-
-    def handle_endtag(self, tag):
-        if tag in ("h1", "h2", "h3") and self._rub:
-            text = " ".join(self._rub[1].split())
-            self.rubriker.append((self._rub[0], text))
-            self._senaste_rubrik = text
-            self._rub = None
-        elif tag in ("td", "th") and self._cell is not None:
-            self._rad.append((" ".join(self._cell["text"].split()),
-                              self._cell["href"]))
-            self._cell = None
-        elif tag == "tr" and self._rad is not None:
-            if self._rad:
-                self._tabell["rader"].append(self._rad)
-            self._rad = None
-        elif tag == "table" and self._tabell is not None:
-            self.tabeller.append(self._tabell)
-            self._tabell = None
-        elif tag == "a" and self._lank is not None:
-            self.lankar.append((self._lank[0], " ".join(self._lank[1].split())))
-            self._lank = None
-
-    def handle_data(self, data):
-        if self._rub is not None:
-            self._rub[1] += data
-        if self._cell is not None:
-            self._cell["text"] += data
-        if self._lank is not None:
-            self._lank[1] += data
-
-
-def tolka(html: str) -> Sida:
-    s = Sida()
-    s.feed(html)
-    return s
+PERSONTABELLER = {
+    ("Organisation", "Uppdrag", "Start", "Slut"):
+        ("uppdrag", ["organisation", "uppdrag", "start", "slut"]),
+    ("Organisation", "Uppdrag", "Parti", "Start", "Slut"):
+        ("uppdragshistorik", ["organisation", "uppdrag", "parti", "start", "slut"]),
+}
 
 
 def id_ur(href: str, prefix: str) -> str:
@@ -137,75 +80,69 @@ def id_ur(href: str, prefix: str) -> str:
 def organisationer_pa_startsidan(html: str) -> list:
     """[(typ, namn, id)] i den ordning startsidan visar dem. En typ är en
     länk till /organisationstyp/…, följd av organisationerna under den."""
-    s = tolka(html)
     ut, typ = [], None
-    for href, text in s.lankar:
-        if not href:
-            continue
-        if href.startswith("/organisationstyp/"):
+    for href, text in tolka(html).lankar:
+        if (href or "").startswith("/organisationstyp/"):
             typ = text
-        elif href.startswith("/organisation/") and typ:
+        elif (href or "").startswith("/organisation/") and typ:
             ut.append((typ, text, id_ur(href, "organisation")))
     return ut
 
 
+def uppdragsrad(rad: list) -> dict:
+    efternamn, fornamn, parti, uppdrag, ordning = rad
+    return {
+        "person_id": id_ur(efternamn[1], "person"),
+        "efternamn": efternamn[0],
+        "fornamn": fornamn[0],
+        "parti": parti[0] or None,
+        "parti_id": id_ur(parti[1], "parti") if parti[1] else None,
+        "uppdrag": uppdrag[0],
+        "ordningsnummer": int(ordning[0]) if ordning[0].isdigit() else None,
+    }
+
+
+def uppdragsrader(tabell: dict, antal) -> list:
+    """Tabellens rader; stannar om kolumnerna eller antalet inte stämmer."""
+    rubrik = [t for t, _ in tabell["rader"][0]]
+    if rubrik != ORG_KOLUMNER:
+        sys.exit(f"Oväntade kolumner i organisationstabellen: {rubrik}")
+    rader = [uppdragsrad(rad) for rad in tabell["rader"][1:]]
+    if not antal or int(antal.group(1)) != len(rader):
+        sys.exit(f"Sidan anger {antal.group(1) if antal else '?'} uppdrag "
+                 f"men tabellen har {len(rader)} rader")
+    return rader
+
+
 def organisationssida(html: str) -> dict:
-    s = tolka(html)
     perioder = re.findall(r"Mandatperiod:\s*</strong>\s*(\d{4}-\d\d-\d\d)\s*-\s*"
                           r"(\d{4}-\d\d-\d\d)?", html)
-    tabell = next((t for t in s.tabeller if t["id"] == "engagementTable"), None)
+    tabell = next((t for t in tolka(html).tabeller if t["id"] == "engagementTable"), None)
     antal = re.search(r"Uppdrag\s*<small>\((\d+) st\)", html)
     if tabell is None:
         return {"mandatperiod": perioder[0] if perioder else None,
                 "antal_enligt_sidan": int(antal.group(1)) if antal else 0,
                 "uppdrag": []}
-    rubrik = [t for t, _ in tabell["rader"][0]]
-    if rubrik != ORG_KOLUMNER:
-        sys.exit(f"Oväntade kolumner i organisationstabellen: {rubrik}")
-    rader = []
-    for rad in tabell["rader"][1:]:
-        efternamn, fornamn, parti, uppdrag, ordning = rad
-        rader.append({
-            "person_id": id_ur(efternamn[1], "person"),
-            "efternamn": efternamn[0],
-            "fornamn": fornamn[0],
-            "parti": parti[0] or None,
-            "parti_id": id_ur(parti[1], "parti") if parti[1] else None,
-            "uppdrag": uppdrag[0],
-            "ordningsnummer": int(ordning[0]) if ordning[0].isdigit() else None,
-        })
-    if not antal or int(antal.group(1)) != len(rader):
-        sys.exit(f"Sidan anger {antal.group(1) if antal else '?'} uppdrag "
-                 f"men tabellen har {len(rader)} rader")
+    rader = uppdragsrader(tabell, antal)
     return {"mandatperiod": list(perioder[0]) if perioder else None,
             "antal_enligt_sidan": int(antal.group(1)), "uppdrag": rader}
 
 
 def personsida(html: str) -> dict:
     s = tolka(html)
-    namn = next((t for n, t in s.rubriker if n == "h1"), None)
-    ut = {"namn": namn, "uppdrag": [], "uppdragshistorik": []}
+    ut = {"namn": next((t for n, t in s.rubriker if n == "h1"), None),
+          "uppdrag": [], "uppdragshistorik": []}
     for t in s.tabeller:
         rader = [[c for c, _ in r] for r in t["rader"]]
-        if not rader:
-            continue
-        hdr, kropp = rader[0], rader[1:]
-        if hdr == ["Organisation", "Uppdrag", "Start", "Slut"]:
-            ut["uppdrag"] = [dict(zip(["organisation", "uppdrag", "start", "slut"], r))
-                             for r in kropp]
-        elif hdr == ["Organisation", "Uppdrag", "Parti", "Start", "Slut"]:
-            ut["uppdragshistorik"] = [
-                dict(zip(["organisation", "uppdrag", "parti", "start", "slut"], r))
-                for r in kropp]
+        falt = PERSONTABELLER.get(tuple(rader[0])) if rader else None
+        if falt:
+            ut[falt[0]] = [dict(zip(falt[1], r)) for r in rader[1:]]
     return ut
 
 
-def main() -> None:
-    start = hamta_text(BAS + "/")
-    alla = organisationer_pa_startsidan(start)
-    if not alla:
-        sys.exit("Hittade inga organisationer på startsidan – ändrad layout?")
-    organisationer, utelamnade, personer = [], [], {}
+def hamta_organisationer(alla: list) -> tuple:
+    """(organisationer, utelämnade) ur startsidans lista."""
+    organisationer, utelamnade = [], []
     for typ, namn, oid in alla:
         if typ not in HAMTA_TYPER and namn != "Kommunfullmäktige":
             utelamnade.append({"typ": typ, "namn": namn, "id": oid})
@@ -213,24 +150,43 @@ def main() -> None:
         sida = organisationssida(hamta_text(f"{BAS}/organisation/{oid}"))
         time.sleep(PAUS)
         organisationer.append({"id": oid, "typ": typ, "namn": namn, **sida})
-        for r in sida["uppdrag"]:
-            personer.setdefault(r["person_id"], None)
         print(f"{namn}: {len(sida['uppdrag'])} uppdrag, period {sida['mandatperiod']}")
-    for pid in personer:
+    return organisationer, utelamnade
+
+
+def hamta_personer(organisationer: list) -> dict:
+    """Personsidorna för alla med uppdrag, i den ordning de först förekommer."""
+    personer = {}
+    for pid in dict.fromkeys(r["person_id"] for o in organisationer for r in o["uppdrag"]):
         personer[pid] = personsida(hamta_text(f"{BAS}/person/{pid}"))
         time.sleep(PAUS)
+    return personer
+
+
+def uppdaterad(start: str):
+    m = re.search(r"Senast uppdaterad:\s*([\d-]+ [\d:]+)", unescape(start))
+    return m.group(1) if m else None
+
+
+def main() -> None:
+    start = hamta_text(BAS + "/")
+    alla = organisationer_pa_startsidan(start)
+    if not alla:
+        sys.exit("Hittade inga organisationer på startsidan – ändrad layout?")
+    organisationer, utelamnade = hamta_organisationer(alla)
+    personer = hamta_personer(organisationer)
     print(f"{len(personer)} personer, {len(utelamnade)} organisationer utelämnade")
     ut = {
         "kalla": BAS + "/",
         "hamtad": date.today().isoformat(),
-        "uppdaterad_enligt_kallan": (re.search(r"Senast uppdaterad:\s*([\d-]+ [\d:]+)", unescape(start)) or [None, None])[1],
+        "uppdaterad_enligt_kallan": uppdaterad(start),
         "organisationer": organisationer,
         "personer": personer,
         "utelamnade": utelamnade,
     }
     UT.mkdir(parents=True, exist_ok=True)
     fil = UT / f"troman_{ut['hamtad']}.json"
-    fil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(fil, ut)
     print("Skrev", fil.relative_to(ROT))
 
 

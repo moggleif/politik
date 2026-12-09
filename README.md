@@ -644,7 +644,7 @@ scripts/
                                 2014 och 2022 till data/uppdrag/kf_val_*.json
   hamta_uppdrag.py              Hämtar uppdrag och personer ur Troman till
                                 data/uppdrag/ och kontrollerar radantalet mot
-                                sidans eget
+                                sidans eget (HTML-tolken i uppdrag_sida.py)
   build_valresultat.py          Bygger docs/data-kommunval.json och de två
                                 andra valens filer: rösterna per distrikt,
                                 parti och val, med jämförbarheten mellan
