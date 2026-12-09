@@ -8,6 +8,11 @@ from unittest import mock
 from stod import ladda
 
 matchning = ladda("bygg_matchning")
+grund = ladda("matchning_grund")
+lasning = ladda("matchning_las")
+lankar = ladda("matchning_lankar")
+valdamodul = ladda("matchning_valda")
+loggmodul = ladda("matchning_logg")
 
 
 def kand(val, plats, alder, **falt):
@@ -15,17 +20,18 @@ def kand(val, plats, alder, **falt):
     uppgift = falt.get("uppgift")
     return {"val": val, "parti": falt.get("parti", "M"), "plats": plats,
             "namn": falt.get("namn"), "alder": alder, "kon": falt.get("kon"),
-            "ord": matchning.ord_ur({"uppgift": uppgift}), "uppgift": uppgift}
+            "ord": grund.ord_ur({"uppgift": uppgift}), "uppgift": uppgift}
 
 
 class PahittadData:
-    """Byter bygg_matchning.DATA mot en tillfällig katalog med de filer testet skriver."""
+    """Byter DATA i matchning_las.py, där matchningens filer läses, mot en
+    tillfällig katalog med de filer testet skriver."""
 
     def setUp(self):
         self._katalog = tempfile.TemporaryDirectory()
         self.data = Path(self._katalog.name)
-        for patch in (mock.patch.object(matchning, "DATA", self.data),
-                      mock.patch.dict(matchning.LOGGORDNING_KONTROLL)):
+        for patch in (mock.patch.object(lasning, "DATA", self.data),
+                      mock.patch.dict(loggmodul.LOGGORDNING_KONTROLL)):
             patch.start()
             self.addCleanup(patch.stop)
         self.addCleanup(self._katalog.cleanup)
