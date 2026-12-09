@@ -739,7 +739,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 datafil och ordval via data-attribut på <body>
   kohort.js                     Kohortframskrivningens sektioner; läses bara
                                 av 16–19-sidan
-  merit.js                      Driver meritvärdessidan
+  merit.js                      Startar meritvärdessidan; avsnitten ligger i
+                                merit-grund, -utvecklingstext, -utveckling,
+                                -rangordning, -forandring, -konkurrens, -typ
+                                och -kortsagt.js, som läses in i den ordningen
+                                och delar läget genom window.MERITSIDA
   slutbetyg.js                  Startar slutbetygssidan; avsnitten ligger i
                                 slutbetyg-grund, -utvecklingstext,
                                 -utveckling, -rangordning, -forandring,
