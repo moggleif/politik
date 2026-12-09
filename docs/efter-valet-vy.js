@@ -37,11 +37,18 @@
 
   /* Styrelsen och arbetsutskottet: grön bock för ledamot (även ordförande
      och vice), "ersättare" som text. */
-  function nivaCell(niva, vald, harUppdrag, status) {
-    if (status === "ejBeslutat") return vantar();
+  /* Radens läge för cellerna: U har vald (ledamot i fullmäktige),
+     harUppdrag och status (valets uppdragsstatus). En tom cell är "inte
+     aktuell" (kryss) bara när platsen inte blev något alls. */
+  function tomCell(U) {
+    return !U.vald && !U.harUppdrag ? nej() : "";
+  }
+
+  function nivaCell(niva, U) {
+    if (U.status === "ejBeslutat") return vantar();
     if (niva === "ledamot") return ja();
     if (niva === "ersättare") return '<span class="liten" title="Ersättare">ers.</span>';
-    return !vald && !harUppdrag ? nej() : "";
+    return tomCell(U);
   }
 
   function organLista(lista, medOrdning) {
@@ -53,10 +60,10 @@
     }).join("<br>");
   }
 
-  function postCell(lista, medOrdning, vald, harUppdrag, status) {
-    if (status === "ejBeslutat") return vantar();
+  function postCell(lista, medOrdning, U) {
+    if (U.status === "ejBeslutat") return vantar();
     if (lista.length) return organLista(lista, medOrdning);
-    return !vald && !harUppdrag ? nej() : "";
+    return tomCell(U);
   }
 
   /* ---------- Platskartan: ett parti, en rad per lista ---------- */
@@ -68,16 +75,35 @@
      ersättare), romb = arbetsutskottet, triangel uppåt = ordförande, triangel
      nedåt = vice ordförande. Varje form har sin egen färgklass, men formen
      bär informationen. */
-  function platsGlyf(r, x, y, konf) {
-    var l = konf.lage(r);
-    var g = '<g class="pk-plats"><title>' + esc(konf.platsText(r)) + "</title>";
-    if (l.st) g += '<rect class="pk-ks' + (l.st === "ersättare" ? " pk-ers" : "") + '" x="' + (x - 6.5) + '" y="' + (y - 6.5) + '" width="13" height="13"/>';
-    if (l.au) g += '<path class="pk-ksau' + (l.au === "ersättare" ? " pk-ers" : "") + '" d="M' + x + " " + (y - 9) + "L" + (x + 9) + " " + y + "L" + x + " " + (y + 9) + "L" + (x - 9) + " " + y + 'Z"/>';
+  /* Klassen slås upp på platsens slag i organet ("ledamot", "ersättare"
+     eller null), som konf.lage avgör; samma slag ger texten i
+     organText. */
+  var FM_KLASS = { ledamot: "pk-kf", "ersättare": "pk-kf-ers" };
+  var ERS_KLASS = { "ersättare": " pk-ers" };
+
+  function organText(slag, namn) {
+    return slag === "ledamot" ? namn : "ersättare i " + namn;
+  }
+
+  function rutor(l, x, y) {
+    var g = "";
+    if (l.st) g += '<rect class="pk-ks' + (ERS_KLASS[l.st] || "") + '" x="' + (x - 6.5) + '" y="' + (y - 6.5) + '" width="13" height="13"/>';
+    if (l.au) g += '<path class="pk-ksau' + (ERS_KLASS[l.au] || "") + '" d="M' + x + " " + (y - 9) + "L" + (x + 9) + " " + y + "L" + x + " " + (y + 9) + "L" + (x - 9) + " " + y + 'Z"/>';
+    return g;
+  }
+
+  function trianglar(r, x, y) {
+    var g = "";
     if (r.ordforande.length) g += '<path class="pk-ordf" d="M' + x + " " + (y - 16) + "l4.5 7h-9z" + '"/>';
     if (r.vice.length) g += '<path class="pk-vice" d="M' + x + " " + (y + 16) + "l4.5 -7h-9z" + '"/>';
-    var fm = l.fm === "ledamot" ? "pk-kf" : (l.fm === "ersättare" ? "pk-kf-ers" : "pk-tom");
-    g += '<circle class="' + fm + '" cx="' + x + '" cy="' + y + '" r="3.5"/>';
-    return g + "</g>";
+    return g;
+  }
+
+  function platsGlyf(r, x, y, konf) {
+    var l = konf.lage(r);
+    return '<g class="pk-plats"><title>' + esc(konf.platsText(r)) + "</title>" +
+      rutor(l, x, y) + trianglar(r, x, y) +
+      '<circle class="' + (FM_KLASS[l.fm] || "pk-tom") + '" cx="' + x + '" cy="' + y + '" r="3.5"/></g>';
   }
 
   /* rad: { etikett, delvis, rader } – en lista, en rad i kartan. */
@@ -196,7 +222,7 @@
 
   window.EV = {
     ja: ja, nej: nej, vantar: vantar,
-    nivaCell: nivaCell, organLista: organLista, postCell: postCell,
+    nivaCell: nivaCell, organLista: organLista, postCell: postCell, organText: organText,
     platskarta: platskarta, kartforklaring: kartforklaring,
     intervall: intervall, organRad: organRad, posterRad: posterRad,
     fyllValjare: fyllValjare, partiAlternativ: partiAlternativ

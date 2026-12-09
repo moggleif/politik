@@ -720,6 +720,9 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   efter-regionvalet-tabell.js   Tabellen för ett parti på efter-regionvalet.html
   efter-valet-vy.js             Visningen som efter-valet.js och efter-regionvalet.js
                                 delar: cellernas tecken, platskartan, listan i text
+  efter-valet-celler.js         Efter valets egna delar på window.EVSIDA: platsens
+  efter-valet-text.js           slag och text, tabellens celler och rader; status,
+                                teckenförklaring och sidans källtext
   kommunval.html                Sidans gamla adress; skickar vidare till
                                 valresultat.html med frågesträngen i behåll
   metod.html                    Metodsidan: källor, transformationer, viktning

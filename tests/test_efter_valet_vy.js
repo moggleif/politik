@@ -38,9 +38,9 @@ test("intervall slår ihop följder", function () {
 });
 
 test("obeslutade uppdrag är en prick, inte ett nej", function () {
-  assert.match(EV.nivaCell(null, false, false, "ejBeslutat"), /Inte beslutat än/);
-  assert.match(EV.nivaCell(null, false, false, "komplett"), /Nej/);
-  assert.match(EV.nivaCell("ersättare", true, true, "komplett"), /ers\./);
+  assert.match(EV.nivaCell(null, { vald: false, harUppdrag: false, status: "ejBeslutat" }), /Inte beslutat än/);
+  assert.match(EV.nivaCell(null, { vald: false, harUppdrag: false, status: "komplett" }), /Nej/);
+  assert.match(EV.nivaCell("ersättare", { vald: true, harUppdrag: true, status: "komplett" }), /ers\./);
 });
 
 test("organRad säger lägsta plats och platserna ovanför utan uppdraget", function () {
