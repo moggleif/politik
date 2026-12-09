@@ -654,6 +654,8 @@ tests/
   test_gemensam_datum.js        Enhetstestar K.datumSv: varje månad, med
                                 och utan år, förkortad, med veckodag och
                                 utan datum
+  test_slutbetyg.js             Enhetstestar slutbetygssidans urval: filter,
+                                luckor, ordning och programgrupperna
   test_valresultat_kortsagt.js  Enhetstestar varje punkt i valresultatsidans
                                 "Kort sagt" mot en påhittad datafil
   test_valresultat.js           Enhetstestar valresultatsidans uppslagning och
@@ -738,7 +740,12 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   kohort.js                     Kohortframskrivningens sektioner; läses bara
                                 av 16–19-sidan
   merit.js                      Driver meritvärdessidan
-  slutbetyg.js                  Driver slutbetygssidan
+  slutbetyg.js                  Startar slutbetygssidan; avsnitten ligger i
+                                slutbetyg-grund, -utvecklingstext,
+                                -utveckling, -rangordning, -forandring,
+                                -examen, -typ och -kortsagt.js, som läses in
+                                i den ordningen och delar läget genom
+                                window.SLUTBETYGSIDA
   kull.js                       Driver antagning-till-examen-sidan
   amnen.js                      Driver ämnesbetygssidan
   grundskolor.js                Driver skolsidan; måttet och urvalet ligger i
