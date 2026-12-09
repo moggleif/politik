@@ -128,9 +128,10 @@ class TestResurser(unittest.TestCase):
     def test_ingen_kpi_i_bygget(self):
         """Sidans poäng är att inget prisindex behövs. Smyger sig en
         KPI-omräkning in är måtten inte längre samma-år-jämförelser."""
-        kod = (ROT / "scripts" / "build_resurser.py").read_text(encoding="utf-8")
-        self.assertNotIn("kpi.json", kod)
-        self.assertNotIn("prisniva", kod)
+        for namn in ("build_resurser.py", "resurser_serier.py", "resurser_jamforelser.py"):
+            kod = (ROT / "scripts" / namn).read_text(encoding="utf-8")
+            self.assertNotIn("kpi.json", kod, namn)
+            self.assertNotIn("prisniva", kod, namn)
 
     def test_natverket_mellan_serierna_haller(self):
         """Nettokostnad delad med referenskostnad ska ge avvikelsen.
