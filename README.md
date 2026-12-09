@@ -771,8 +771,12 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 window.ENKATSIDA
   kull.js                       Driver antagning-till-examen-sidan
   amnen.js                      Driver ämnesbetygssidan
-  grundskolor.js                Driver skolsidan; måttet och urvalet ligger i
-                                adressen (?matt=, ?visa=)
+  grundskolor.js                Startar skolsidan; måttet och urvalet ligger
+                                i adressen (?matt=, ?visa=). Delarna ligger i
+                                grundskolor-grund, -serier, -skolval, -trend,
+                                -senaste och -kortsagt.js, som läses in i den
+                                ordningen och delar läget genom
+                                window.SKOLSIDA
   kostnader.js                  Startar kostnadssidan; måttet ligger i
                                 adressen (?matt=). Avsnitten ligger i
                                 kostnader-grund, -fast, -riket, -forandring,
