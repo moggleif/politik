@@ -1,11 +1,11 @@
-"""build_enkater.kontrollera_kommunraden: enheternas viktade index och svar
+"""enkater_kontroll.kontrollera_kommunraden: enheternas viktade index och svar
 mot kommunens rad i Skolenkäten."""
 
 import unittest
 
 from stod import ladda
 
-enkater = ladda("build_enkater")
+enkater = ladda("enkater_kontroll")
 
 
 def rad(niva, index, svar, **falt):
