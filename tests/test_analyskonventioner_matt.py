@@ -22,7 +22,7 @@ class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
         Datat delar inte upp den, så varken texten eller kommentarerna får
         peka ut migration som orsaken.
         """
-        # Både kohort.js och prognos-*.js skriver text om framskrivningen –
+        # Både kohort-*.js och prognos-*.js skriver text om framskrivningen –
         # de senare i sidornas "Kort sagt".
         for vag in ("kohort", "prognos"):
             text = " ".join(sidans_skript(vag).split())
@@ -35,7 +35,7 @@ class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
                     re.search(r"\b" + re.escape(forbjudet) + r"\b", text),
                     f"{Path(vag).name}: {forbjudet!r}")
 
-        text = self.las("docs/kohort.js")
+        text = sidans_skript("kohort")
         self.assertIn("nettoförändringen i kohorterna", text)
         # Där de tre räknas upp ska alla tre stå med
         for del_ in ("flyttning", "dödlighet", "folkbokföring"):
