@@ -44,8 +44,8 @@ class TestGenereradeFiler(unittest.TestCase):
             for f in sorted((ROT / "data" / "prognoser").glob("prognos_*.json"))
         ]
         utfall = {int(a): v for a, v in scb["folkmangd"].items()}
-        ombyggd = build_data.bygg(scb, rapporter, utfall, None,
-                                  "Hela befolkningen")
+        ombyggd = build_data.bygg(scb, rapporter, utfall,
+                                  build_data.Serie("Hela befolkningen"))
         self.assertEqual(ombyggd, self.las("data.json"))
 
     def test_data_16_19_ar_reproducerbar(self):
@@ -59,8 +59,8 @@ class TestGenereradeFiler(unittest.TestCase):
         ]
         utfall = {int(a): v
                   for a, v in scb["aldersgrupper"]["16-19"].items()}
-        ombyggd = build_data.bygg(scb, rapporter, utfall, "16-19",
-                                  "16–19 år", (16, 19))
+        ombyggd = build_data.bygg(scb, rapporter, utfall,
+                                  build_data.Serie("16–19 år", "16-19", (16, 19)))
         self.assertEqual(ombyggd, self.las("data-16-19.json"))
 
     def test_data_varberg_ar_reproducerbar(self):
@@ -75,11 +75,12 @@ class TestGenereradeFiler(unittest.TestCase):
         ]
         utfall = {int(a): v for a, v in scb["folkmangd"].items()}
         self.assertEqual(
-            build_data.bygg(scb, rapporter, utfall, None, "Hela befolkningen"),
+            build_data.bygg(scb, rapporter, utfall, build_data.Serie("Hela befolkningen")),
             self.las("data-varberg.json"))
         utfall = {int(a): v for a, v in scb["aldersgrupper"]["16-18"].items()}
         self.assertEqual(
-            build_data.bygg(scb, rapporter, utfall, "16-18", "16–18 år", (16, 18)),
+            build_data.bygg(scb, rapporter, utfall,
+                            build_data.Serie("16–18 år", "16-18", (16, 18))),
             self.las("data-varberg-16-18.json"))
 
     def test_data_varberg_befolkning_ar_reproducerbar(self):

@@ -516,7 +516,9 @@ scripts/
   build_data.py                 Bygger docs/data.json och docs/data-16-19.json,
                                 inklusive kohortframskrivningen för 16–19 år
                                 – och för Varberg docs/data-varberg.json och
-                                docs/data-varberg-16-18.json
+                                docs/data-varberg-16-18.json (måtten i
+                                prognosmatt.py, framskrivningen i
+                                kohortframskrivning.py)
   build_meritvarden.py          Bygger docs/data-meritvarden.json, med en
                                 serie per program i stället för per skola
                                 (stegen i meritvarden_ar.py och

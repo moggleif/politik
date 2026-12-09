@@ -6,6 +6,7 @@ import unittest
 from stod import ladda
 
 build_data = ladda("build_data")
+kohort = ladda("kohortframskrivning")
 build_befolkning = ladda("build_befolkning")
 
 
@@ -40,7 +41,7 @@ class TestPrognosberakningar(unittest.TestCase):
 
     def bygg(self):
         return build_data.bygg(
-            self.scb, self.rapporter, self.utfall, None, "Test")
+            self.scb, self.rapporter, self.utfall, build_data.Serie("Test"))
 
     def test_avvikelser(self):
         ut = self.bygg()
@@ -145,20 +146,20 @@ class TestKohortframskrivning(unittest.TestCase):
     def test_framskrivning_summerar_ratt_aldrar(self):
         """Om ett år är 16–19-åringarna dagens 15–18-åringar."""
         self.assertEqual(
-            build_data.framskriv(self.pa[2025], 1, (16, 19)),
+            kohort.framskriv(self.pa[2025], 1, (16, 19)),
             115 + 116 + 117 + 118)
         self.assertEqual(
-            build_data.framskriv(self.pa[2025], 16, (16, 19)),
+            kohort.framskriv(self.pa[2025], 16, (16, 19)),
             100 + 101 + 102 + 103)
 
     def test_ar_utanfor_underlaget_ger_inget_varde(self):
         """Ett halvt svar vore värre än inget: det skulle rita en tvär
         nedgång som bara beror på att åldrarna tagit slut."""
-        self.assertIsNone(build_data.framskriv(self.pa[2025], 17, (16, 19)))
-        self.assertIsNone(build_data.framskriv(self.pa[2025], 0, (16, 19)))
+        self.assertIsNone(kohort.framskriv(self.pa[2025], 17, (16, 19)))
+        self.assertIsNone(kohort.framskriv(self.pa[2025], 0, (16, 19)))
 
     def test_bygget_gar_sa_langt_underlaget_racker(self):
-        ut = build_data.bygg_kohort(self.scb, [], {2025: 466}, (16, 19))
+        ut = kohort.bygg_kohort(self.scb, [], {2025: 466}, (16, 19))
         self.assertEqual(ut["basAr"], 2025)
         self.assertEqual(ut["sistaAr"], 2041)          # 2025 + 16
         self.assertEqual(len(ut["framskrivning"]), 16)
@@ -168,7 +169,7 @@ class TestKohortframskrivning(unittest.TestCase):
     def test_ingen_kohort_utan_aldersspann(self):
         """Totalsidan har inget åldersspann och ska inte få någon
         framskrivning – bara 16–19-serien."""
-        self.assertIsNone(build_data.bygg_kohort(self.scb, [], {}, None))
+        self.assertIsNone(kohort.bygg_kohort(self.scb, [], {}, None))
 
     def test_argangarna_borjar_dar_prognoserna_borjar(self):
         """En prognos gjord år P hade folkmängden t.o.m. P−1 att utgå
@@ -178,12 +179,12 @@ class TestKohortframskrivning(unittest.TestCase):
               "2025": {str(a): 100 + a for a in range(0, 20)}}
         scb = dict(self.scb, perAlder=pa)
         prognoser = [{"prognosAr": 2025, "prognos": {}}]
-        ut = build_data.bygg_kohort(scb, prognoser, {}, (16, 19))
+        ut = kohort.bygg_kohort(scb, prognoser, {}, (16, 19))
         self.assertEqual(ut["forstaBasAr"], 2024)
         self.assertEqual([a["basAr"] for a in ut["argangar"]], [2024, 2025])
 
     def test_en_argang_per_basar_med_egna_avvikelser(self):
-        rader = build_data.kohortargangar(
+        rader = kohort.kohortargangar(
             self.pa, {2026: 500, 2027: 480}, (16, 19), 2025)
         self.assertEqual(len(rader), 1)
         arg = rader[0]
@@ -198,7 +199,7 @@ class TestKohortframskrivning(unittest.TestCase):
     def test_argang_utan_facit_far_inga_matt(self):
         """Den senaste årgången har inget att jämföras mot ännu – den ska
         finnas i diagrammet men inte räknas in i något medelvärde."""
-        arg = build_data.kohortargangar(self.pa, {}, (16, 19), 2025)[0]
+        arg = kohort.kohortargangar(self.pa, {}, (16, 19), 2025)[0]
         self.assertEqual(arg["antal"], 0)
         self.assertIsNone(arg["medelAbsPct"])
         self.assertIsNone(arg["ettArPct"])
@@ -206,7 +207,7 @@ class TestKohortframskrivning(unittest.TestCase):
 
     def test_traffsakerheten_mater_avvikelsen_mot_utfallet(self):
         # Framskrivet 2026 = 466. Sätt utfallet till 500 -> -6,8 %.
-        rader = build_data.kohortfel(self.pa, {2026: 500}, (16, 19))
+        rader = kohort.kohortfel(self.pa, {2026: 500}, (16, 19))
         self.assertEqual(len(rader), 1)
         self.assertEqual(rader[0]["avstand"], 1)
         self.assertEqual(rader[0]["antal"], 1)
@@ -217,7 +218,7 @@ class TestKohortframskrivning(unittest.TestCase):
         """En prognos gjord 2026 har folkmängden t.o.m. 2025 att utgå
         från, så framskrivningen ska utgå från just 2025 – inte 2026."""
         prognoser = [{"prognosAr": 2026, "prognos": {"2026": 480}}]
-        rader = build_data.kohortjamforelse(
+        rader = kohort.kohortjamforelse(
             self.pa, prognoser, {2026: 500}, (16, 19))
         self.assertEqual(len(rader), 1)
         self.assertEqual(rader[0]["avstand"], 0)
@@ -226,6 +227,6 @@ class TestKohortframskrivning(unittest.TestCase):
 
     def test_jamforelsen_hoppar_over_ar_utan_facit(self):
         prognoser = [{"prognosAr": 2026, "prognos": {"2026": 480, "2027": 470}}]
-        rader = build_data.kohortjamforelse(
+        rader = kohort.kohortjamforelse(
             self.pa, prognoser, {2026: 500}, (16, 19))
         self.assertEqual([r["avstand"] for r in rader], [0])

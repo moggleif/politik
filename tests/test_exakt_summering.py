@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_data = ladda("build_data")
+prognosmatt = ladda("prognosmatt")
 
 
 class TestExaktSummering(unittest.TestCase):
@@ -25,18 +25,19 @@ class TestExaktSummering(unittest.TestCase):
     VARDEN = [-0.06, 1.67, 3.98, 5.14, 6.5, 5.48]
 
     def test_medelabs_ar_permutationsinvariant(self):
-        svar = {build_data.medelabs(list(p))
+        svar = {prognosmatt.medelabs(list(p))
                 for p in itertools.permutations(self.VARDEN)}
         self.assertEqual(svar, {3.8})
 
     def test_medelpct_ar_permutationsinvariant(self):
-        svar = {build_data.medelpct(list(p))
+        svar = {prognosmatt.medelpct(list(p))
                 for p in itertools.permutations(self.VARDEN)}
         self.assertEqual(len(svar), 1, svar)
 
     def test_byggskripten_summerar_floats_exakt(self):
         """Ingen ny round(sum(...)/len(...)) får smyga sig in."""
-        for namn in ("build_data", "build_amnesbetyg", "build_meritvarden",
+        for namn in ("build_data", "prognosmatt", "kohortframskrivning",
+                     "build_amnesbetyg", "build_meritvarden",
                      "meritvarden_ar", "meritvarden_program",
                      "build_slutbetyg", "build_nian_gymnasiet",
                      "build_kostnader"):
