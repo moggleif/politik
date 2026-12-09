@@ -16,6 +16,9 @@ Ett avvikande resultat (A eller B) betyder att förslaget troligen är fel (t.ex
 ersättare). Resultatet skrivs till data/matchning/kontroller.json och skrivs ut per
 säkerhetsgrad.
 
+Kontrollerna A, B och D görs förslag för förslag i `forslagets_utfall`,
+C för hela partiblock i `logg_utfall`.
+
 Körs: python3 scripts/kontrollera_matchning.py
 """
 
@@ -23,7 +26,9 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
+from filer import skriv_json
 from matchning_grund import FuzzyNamn, nyckel
 from matchning_las import protokollnamn
 from hamta_kf_logg import logg as las_logg
@@ -34,42 +39,67 @@ ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
 ARKIV = "https://moggleif.github.io/kungsbackakommun/kungsbacka/kf/{ar}/{d}/protokoll.html"
 VAL = (2010, 2014, 2018, 2022, 2026)
+PERIOD = {2010: "2011–2014", 2014: "2015–2018", 2018: "2019–2022"}
 PARTI_AB = {"Moderaterna": "M", "Moderata Samlingspartiet": "M", "Arbetarepartiet-Socialdemokraterna": "S",
             "Centerpartiet": "C", "Liberalerna (tidigare Folkpartiet)": "L", "Folkpartiet liberalerna": "L",
             "Kristdemokraterna": "KD", "Miljöpartiet de gröna": "MP", "Sverigedemokraterna": "SD",
             "Vänsterpartiet": "V", "Kungsbackaborna": "KB"}
 
 
+class Kallor(NamedTuple):
+    """Det förslagen kontrolleras mot: kända platser, protokollens namn och andra loggen."""
+    kanda: dict
+    protokollnamn: dict
+    logg2: list | None
+
+
 def json_(sokvag):
     return json.loads((DATA / sokvag).read_text(encoding="utf-8"))
+
+
+def listans_alder(uppgift: str | None) -> int | None:
+    """Åldern i listans uppgift: "52 år, lärare" eller "56, lärare"."""
+    m = re.search(r"(\d{2})\s*år", uppgift or "") or re.match(r"\s*(\d{2})\b", uppgift or "")
+    return int(m.group(1)) if m else None
+
+
+def platser_pa_listorna(ar: int):
+    """(parti, namn, val, ålder, kön) för listorna 2022/2026 (kön saknas där)."""
+    for p in json_(f"kandidater/{ar}.json")["partier"]:
+        a = PARTI_AB.get(p["namn"])
+        for k in (p["listor"][0]["kandidater"] if a else []):
+            yield a, k["namn"], ar, listans_alder(k.get("uppgift")), None
+
+
+def valda(ar: int):
+    for r in json_(f"valda/{ar}.json")["ledamoter"]:
+        yield r["parti"], r["namn"], ar, r["alder"], r["kon"]
+
+
+def kopplade(fil: str):
+    """Bekräftade eller bestämda platser, med ålder och kön ur listan."""
+    for b in json_(fil)["platser"]:
+        k = next((k for p in json_(f"kandidater/{b['val']}.json")["partier"] if PARTI_AB.get(p["namn"]) == b["parti"]
+                  for k in p["listor"][0]["kandidater"] if k["plats"] == b["plats"]), None)
+        if k:
+            yield b["parti"], b["namn"], b["val"], k["alder"], k["kon"]
+
+
+def alla_platser():
+    for ar in (2022, 2026):
+        yield from platser_pa_listorna(ar)
+        yield from valda(ar)
+    yield from kopplade("matchning/bekraftade.json")
+    yield from kopplade("kopplingar_platser.json")
 
 
 def kanda_platser():
     """{(parti, namn): [(val, ålder, kön)]} för alla personer vars plats vi känner ur något val:
     namn på listan 2022/2026 (kön saknas där) samt bekräftade/bestämda platser och valda."""
     ut = {}
-
-    def lagg(parti, namn, ar, alder, kon):
+    for parti, namn, ar, alder, kon in alla_platser():
         if alder is not None or kon:
             ut.setdefault((parti, nyckel(namn)), []).append((ar, alder, kon))
-    for ar in (2022, 2026):
-        for p in json_(f"kandidater/{ar}.json")["partier"]:
-            a = PARTI_AB.get(p["namn"])
-            for k in (p["listor"][0]["kandidater"] if a else []):
-                m = re.search(r"(\d{2})\s*år", k.get("uppgift") or "") or re.match(r"\s*(\d{2})\b", k.get("uppgift") or "")
-                lagg(a, k["namn"], ar, int(m.group(1)) if m else None, None)
-        for r in json_(f"valda/{ar}.json")["ledamoter"]:
-            lagg(r["parti"], r["namn"], ar, r["alder"], r["kon"])
-    for b in json_("matchning/bekraftade.json")["platser"]:
-        k = next((k for p in json_(f"kandidater/{b['val']}.json")["partier"] if PARTI_AB.get(p["namn"]) == b["parti"]
-                  for k in p["listor"][0]["kandidater"] if k["plats"] == b["plats"]), None)
-        if k:
-            lagg(b["parti"], b["namn"], b["val"], k["alder"], k["kon"])
-    for b in json_("kopplingar_platser.json")["platser"]:
-        k = next((k for p in json_(f"kandidater/{b['val']}.json")["partier"] if PARTI_AB.get(p["namn"]) == b["parti"]
-                  for k in p["listor"][0]["kandidater"] if k["plats"] == b["plats"]), None)
-        if k:
-            lagg(b["parti"], b["namn"], b["val"], k["alder"], k["kon"])
     return ut
 
 
@@ -82,57 +112,74 @@ def andra_logg_2014_04():
         return []
 
 
-def kontrollera(ar: int, forslag: list, kanda: dict, pn: dict, logg2: list | None) -> dict:
+def utfall_mot_val(r: dict, ar: int, kand: tuple):
+    """A och B mot samma namn i ett annat val: (kontroll, ok, avvikelse)."""
+    val, alder, kon = kand
+    bas = (ar, r["parti"], r["listplats"], r["namn_forslag"])
+    if alder is not None:
+        yield "A_alder", abs((alder - (val - ar)) - r["alder"]) <= 1, ("ålder", *bas, r["alder"], val, alder)
+    if kon:
+        yield "B_kon", kon == r["kon"], ("kön", *bas, r["kon"], val, kon)
+
+
+def i_protokollen(namn: str, namnen: dict) -> bool:
+    return FuzzyNamn(list(namnen)).hitta(namn) is not None or nyckel(namn) in namnen
+
+
+def forslagets_utfall(r: dict, ar: int, kallor: Kallor):
+    """Kontrollerna A, B och D för ett förslag, i den ordning de räknas."""
+    for kand in kallor.kanda.get((r["parti"], nyckel(r["namn_forslag"])), []):
+        if kand[0] != ar:
+            yield from utfall_mot_val(r, ar, kand)
+    namnen = kallor.protokollnamn.get((r["parti"], PERIOD[ar]), {})
+    if namnen:
+        yield "D_protokoll", i_protokollen(r["namn_forslag"], namnen), None
+
+
+def logg_utfall(logg2: list) -> Counter:
+    """C: samma plats i andra loggen (läsbar del). Hela partiblocket jämförs i ordning."""
+    per_parti = {}
+    for r in logg2:
+        per_parti.setdefault(r["parti"], []).append(r["namn"])
+    forsta = json_("uppdrag/kf_logg_2013-10-08.json")["ledamoter"] if per_parti else []
+    utfall = Counter()
+    for parti, namn2 in per_parti.items():
+        namn1 = [x["namn"] for x in forsta if x["parti"] == parti]
+        utfall.update((parti, FuzzyNamn([b]).hitta(a) is not None) for a, b in zip(namn1, namn2))
+    return utfall
+
+
+def kontrollera(ar: int, forslag: list, kallor: Kallor) -> tuple:
     res = {"A_alder": Counter(), "B_kon": Counter(), "C_logg": Counter(), "D_protokoll": Counter()}
     avvik = []
-    period = {2010: "2011–2014", 2014: "2015–2018", 2018: "2019–2022"}[ar]
-    log_per_parti = {}
-    for r in (logg2 or []):
-        log_per_parti.setdefault(r["parti"], []).append(r["namn"])
-    for r in forslag:
-        if not r["namn_forslag"]:
-            continue
-        g = r["sakerhet"] or "-"
-        andra = [x for x in kanda.get((r["parti"], nyckel(r["namn_forslag"])), []) if x[0] != ar]
-        for val, alder, kon in andra:
-            if alder is not None:
-                ok = abs((alder - (val - ar)) - r["alder"]) <= 1
-                res["A_alder"][(g, ok)] += 1
-                if not ok:
-                    avvik.append(("ålder", ar, r["parti"], r["listplats"], r["namn_forslag"], r["alder"], val, alder))
-            if kon:
-                ok = kon == r["kon"]
-                res["B_kon"][(g, ok)] += 1
-                if not ok:
-                    avvik.append(("kön", ar, r["parti"], r["listplats"], r["namn_forslag"], r["kon"], val, kon))
-        sets = pn.get((r["parti"], period), {})
-        if sets:
-            res["D_protokoll"][(g, FuzzyNamn(list(sets)).hitta(r["namn_forslag"]) is not None or nyckel(r["namn_forslag"]) in sets)] += 1
-    if ar == 2010 and log_per_parti:
-        # C: samma plats i andra loggen (läsbar del). Hela partiblocket jämförs i ordning.
-        first = json_("uppdrag/kf_logg_2013-10-08.json")["ledamoter"]
-        for parti, namn2 in log_per_parti.items():
-            namn1 = [x["namn"] for x in first if x["parti"] == parti]
-            for a, b in zip(namn1, namn2):
-                res["C_logg"][(parti, FuzzyNamn([b]).hitta(a) is not None)] += 1
+    for r in (r for r in forslag if r["namn_forslag"]):
+        for kontroll, ok, avvikelse in forslagets_utfall(r, ar, kallor):
+            res[kontroll][(r["sakerhet"] or "-", ok)] += 1
+            if not ok and avvikelse:
+                avvik.append(avvikelse)
+    if ar == 2010:
+        res["C_logg"] = logg_utfall(kallor.logg2 or [])
     return {k: {str(kk): vv for kk, vv in v.items()} for k, v in res.items()}, avvik
+
+
+def skriv_ut(ar: int, res: dict, avvik: list) -> None:
+    print(f"\n=== {ar} ===")
+    for k, v in res.items():
+        print(f"  {k:12}", dict(sorted(v.items())))
+    for a in avvik:
+        print("   AVVIKER:", a)
 
 
 def main() -> None:
     forslag = json_("matchning/forslag.json")
-    kanda = kanda_platser()
-    pn = protokollnamn()
-    logg2 = andra_logg_2014_04()
+    kanda, pn, logg2 = kanda_platser(), protokollnamn(), andra_logg_2014_04()
     ut = {}
     for ar in (2010, 2014, 2018):
-        res, avvik = kontrollera(ar, forslag["valda"][str(ar)], kanda, pn, logg2 if ar == 2010 else None)
+        kallor = Kallor(kanda, pn, logg2 if ar == 2010 else None)
+        res, avvik = kontrollera(ar, forslag["valda"][str(ar)], kallor)
         ut[str(ar)] = {"resultat": res, "avvikelser": avvik}
-        print(f"\n=== {ar} ===")
-        for k, v in res.items():
-            print(f"  {k:12}", dict(sorted(v.items())))
-        for a in avvik:
-            print("   AVVIKER:", a)
-    (DATA / "matchning" / "kontroller.json").write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_ut(ar, res, avvik)
+    skriv_json(DATA / "matchning" / "kontroller.json", ut)
 
 
 if __name__ == "__main__":

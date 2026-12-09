@@ -49,8 +49,8 @@ class TestKontrollera(unittest.TestCase):
     def kontrollera(self, forslagen, kanda, **val):
         """Val: pn (protokollnamnen), logg2 (andra loggen) och ar (2014)."""
         with mock.patch.object(matchning, "json_", side_effect=FILER.__getitem__):
-            return matchning.kontrollera(val.get("ar", 2014), forslagen, kanda,
-                                         val.get("pn", {}), val.get("logg2"))
+            kallor = matchning.Kallor(kanda, val.get("pn", {}), val.get("logg2"))
+            return matchning.kontrollera(val.get("ar", 2014), forslagen, kallor)
 
     def test_alder_och_kon_stammer_inom_ett_ar(self):
         kanda = {("M", "anna ek"): [(2022, 55, "K"), (2014, 99, "M")]}
