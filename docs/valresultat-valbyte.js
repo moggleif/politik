@@ -68,23 +68,15 @@
     el("valj-parti").value = L.data.partier[0].kod;
   }
 
-  /* Allt som hänger på vilken datafil som lästs in. Körs vid start och
-     vid varje byte av val. Ritar inte – den som anropar gör det, så att
-     reglagen hinner ställas in efter adressraden först. */
-  function visaValet(hamtat, tidigareParti) {
-    L.data = hamtat;
-    fyllPartivaljare(tidigareParti);
-
+  /* Övergången står kvar om den finns i det nya valet, annars den senaste. */
+  function fyllOvergangar() {
     var forraJamfor = el("valj-jamfor").value;
     K.fyllValjare(el("valj-jamfor"), L.data.overgangar, visaOvergang);
     el("valj-jamfor").value = L.data.overgangar.indexOf(forraJamfor) >= 0
       ? forraJamfor : L.data.overgangar[L.data.overgangar.length - 1];
+  }
 
-    byggDistriktRutor();
-    byggPartiRutor();
-    laesUrlDistrikt();
-    laesUrlPartier();
-
+  function skrivValetsTexter() {
     el("valj-val").value = L.data.valNyckel;
     el("andel-inledning").textContent =
       "Andel av de giltiga rösterna i " + L.data.valKort + ", val för val.";
@@ -94,13 +86,25 @@
     el("diagram-forandring").setAttribute("aria-label",
       "Diagram: förändring i procentenheter per valdistrikt mellan två " +
       L.data.valKort.replace(/et$/, ""));
-
     /* Röstberättigade i de tre valen, hämtade ur filerna och aldrig
        inskrivna för hand: i kommun- och regionvalet röstar också
        folkbokförda utan svenskt medborgarskap, och det är en del av
        förklaringen till att andelarna skiljer sig åt. */
     el("om-valjarkaren").innerHTML = valjarkarenText();
+  }
 
+  /* Allt som hänger på vilken datafil som lästs in. Körs vid start och
+     vid varje byte av val. Ritar inte – den som anropar gör det, så att
+     reglagen hinner ställas in efter adressraden först. */
+  function visaValet(hamtat, tidigareParti) {
+    L.data = hamtat;
+    fyllPartivaljare(tidigareParti);
+    fyllOvergangar();
+    byggDistriktRutor();
+    byggPartiRutor();
+    laesUrlDistrikt();
+    laesUrlPartier();
+    skrivValetsTexter();
     K.visaMeta({
       kalla: "Valmyndigheten",
       period: L.data.valenKort + " " + ar()[0] + "–" + ar()[ar().length - 1],

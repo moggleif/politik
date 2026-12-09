@@ -42,51 +42,48 @@
   var formateraVarde = S.formateraVarde;
   var brottsNoter = S.brottsNoter;
 
-  function ritaAndel() {
-    var parti = valtParti();
-    var slugar = valdaSlugar();
+  function andelsLinjer(parti, slugar) {
     var kommun = kommunSerie();
-    var datasets = [];
-
-    if (slugar.length) {
-      /* Kommunen som grå referens bakom de markerade distrikten. */
-      datasets.push(linje(kommun, parti,
-        { farg: FARG_KOMMUN, punkt: "rectRot" }, 2));
-      if (slugar.length <= MAX_LINJER) {
-        slugar.forEach(function (s, i) {
-          datasets.push(linje(distriktSerie(distriktFor(s)), parti,
-            distriktStil(i), 2));
-        });
-      }
-      if (slugar.length > 1) {
-        datasets.push(linje(gruppSerie(slugar), parti,
-          { farg: FARG_GRUPP, punkt: "circle" }, 3.5));
-      }
-    } else {
-      /* Utan markering är kommunen inte längre en referens i bakgrunden
-         utan sidans ämne, och ritas då i sajtens blå. */
-      datasets.push(linje(kommun, parti, { farg: FARG.blaMork, punkt: "circle" }, 3));
+    /* Utan markering är kommunen inte längre en referens i bakgrunden
+       utan sidans ämne, och ritas då i sajtens blå. */
+    if (!slugar.length) return [linje(kommun, parti, { farg: FARG.blaMork, punkt: "circle", tjock: 3 })];
+    /* Kommunen som grå referens bakom de markerade distrikten. */
+    var datasets = [linje(kommun, parti, { farg: FARG_KOMMUN, punkt: "rectRot" })];
+    if (slugar.length <= MAX_LINJER) {
+      slugar.forEach(function (s, i) {
+        datasets.push(linje(distriktSerie(distriktFor(s)), parti, distriktStil(i)));
+      });
     }
+    if (slugar.length > 1) {
+      datasets.push(linje(gruppSerie(slugar), parti,
+        { farg: FARG_GRUPP, punkt: "circle", tjock: 3.5 }));
+    }
+    return datasets;
+  }
 
-    var chart = K.rita("diagram-andel", {
-      type: "line",
-      data: { labels: arStr(), datasets: datasets },
-      options: basOptions(yTitel(), formateraVarde)
-    }, HOJD);
-    vaxMedLegend(chart, HOJD);
-    K.aktiveraToning(chart, true);
-
-    el("rubrik-andel").textContent =
-      "Hur har " + partiNamn(parti) + " gått i distrikten?";
-
+  function andelsNoter(slugar) {
     var noter = [];
     if (slugar.length > MAX_LINJER) {
       noter.push("Med " + slugar.length + " markerade distrikt ritas bara " +
         "gruppen och kommunen. Markera högst " + MAX_LINJER +
         " distrikt för att se dem var för sig.");
     }
-    K.sattDataNot("not-andel",
-      noter.concat(brottsNoter(slugar, true)).join(" "));
+    return noter.concat(brottsNoter(slugar, true));
+  }
+
+  function ritaAndel() {
+    var parti = valtParti();
+    var slugar = valdaSlugar();
+    var chart = K.rita("diagram-andel", {
+      type: "line",
+      data: { labels: arStr(), datasets: andelsLinjer(parti, slugar) },
+      options: basOptions(yTitel(), formateraVarde)
+    }, HOJD);
+    vaxMedLegend(chart, HOJD);
+    K.aktiveraToning(chart, true);
+    el("rubrik-andel").textContent =
+      "Hur har " + partiNamn(parti) + " gått i distrikten?";
+    K.sattDataNot("not-andel", andelsNoter(slugar).join(" "));
   }
 
   /* ---------- Diagram 1b: samma parti i de tre valen ----------
@@ -142,67 +139,74 @@
     });
   }
 
+  /* Utan alla tre valen finns ingen jämförelse att rita. Diagrammet
+     plockas då bort i stället för att stå kvar med gamla siffror, och
+     noten säger varför. */
+  function tomtTreVal(parti) {
+    K.taBortDiagram("diagram-tre-val");
+    el("kort-tre-val").hidden = true;
+    var med = valenMedPartiet(parti).map(function (v) {
+      return valKort(v.nyckel);
+    });
+    K.sattDataNot("not-tre-val", parti === "ÖVR"
+      ? "<strong>Övriga partier</strong> går inte att jämföra mellan " +
+        "valen: restposten rymmer olika partier i de tre valen, så de " +
+        "tre talen mäter inte samma sak. Välj ett parti för sig ovanför."
+      : "Jämförelsen gäller de partier som ställer upp i alla tre valen " +
+        "&ndash; i Kungsbacka de åtta riksdagspartierna. " +
+        esc(partiNamn(parti)) + " finns " +
+        (med.length ? "bara i " + esc(rakna_upp(med))
+          : "inte i något av valen") + ".");
+  }
+
+  function treValLinje(v, i, parti) {
+    var kalla = L.filer[v.nyckel];
+    var stil = partiStil(i);
+    var arValt = v.nyckel === L.data.valNyckel;
+    var rad = linje(omradet(kalla), parti,
+      { farg: stil.farg, punkt: stil.punkt, tjock: arValt ? TJOCK_VALT : TUNN_OVRIG }, kalla);
+    rad.label = v.etikett;
+    rad.pointRadius = arValt ? 4 : 2;
+    if (!arValt) rad.borderColor = tonad(stil.farg);
+    return rad;
+  }
+
+  function treValNoter(parti) {
+    var luckor = [];
+    VALEN.forEach(function (v) {
+      var utan = utanValsedel(parti, L.filer[v.nyckel]);
+      if (utan.length) luckor.push(valKort(v.nyckel) + "s valsedel " + utan.join(", "));
+    });
+    var noter = [];
+    if (luckor.length) {
+      noter.push("Avbrott i linjen: " + esc(partiNamn(parti)) +
+        " fanns inte på " + esc(rakna_upp(luckor)) + ".");
+    }
+    return noter.concat(brottsNoter(valdaSlugar(), true));
+  }
+
   function ritaTreVal() {
     var parti = valtParti();
     var serie = omradet();
     el("rubrik-tre-val").textContent = "Röstar " +
       (serie.antalDistrikt ? "det markerade området" : "Kungsbacka") +
       " olika i de tre valen?";
-
-    /* Utan alla tre valen finns ingen jämförelse att rita. Diagrammet
-       plockas då bort i stället för att stå kvar med gamla siffror, och
-       noten säger varför. */
     if (!garAttJamforaMellanValen(parti)) {
-      K.taBortDiagram("diagram-tre-val");
-      el("kort-tre-val").hidden = true;
-      var med = valenMedPartiet(parti).map(function (v) {
-        return valKort(v.nyckel);
-      });
-      K.sattDataNot("not-tre-val", parti === "ÖVR"
-        ? "<strong>Övriga partier</strong> går inte att jämföra mellan " +
-          "valen: restposten rymmer olika partier i de tre valen, så de " +
-          "tre talen mäter inte samma sak. Välj ett parti för sig ovanför."
-        : "Jämförelsen gäller de partier som ställer upp i alla tre valen " +
-          "&ndash; i Kungsbacka de åtta riksdagspartierna. " +
-          esc(partiNamn(parti)) + " finns " +
-          (med.length ? "bara i " + esc(rakna_upp(med))
-            : "inte i något av valen") + ".");
+      tomtTreVal(parti);
       return;
     }
     el("kort-tre-val").hidden = false;
-
-    var datasets = [], luckor = [];
-    VALEN.forEach(function (v, i) {
-      var kalla = L.filer[v.nyckel];
-      var utan = utanValsedel(parti, kalla);
-      if (utan.length) {
-        luckor.push(valKort(v.nyckel) + "s valsedel " + utan.join(", "));
-      }
-      var stil = partiStil(i);
-      var arValt = v.nyckel === L.data.valNyckel;
-      var rad = linje(omradet(kalla), parti, stil,
-                      arValt ? TJOCK_VALT : TUNN_OVRIG, kalla);
-      rad.label = v.etikett;
-      rad.pointRadius = arValt ? 4 : 2;
-      if (!arValt) rad.borderColor = tonad(stil.farg);
-      datasets.push(rad);
-    });
-
     K.rita("diagram-tre-val", {
       type: "line",
-      data: { labels: arStr(), datasets: datasets },
+      data: {
+        labels: arStr(),
+        datasets: VALEN.map(function (v, i) { return treValLinje(v, i, parti); })
+      },
       options: basOptions("Andel av de giltiga rösterna (%)", function (v) {
         return talSv(v, 1) + " %";
       }, "andel")
     }, HOJD);
-
-    var noter = [];
-    if (luckor.length) {
-      noter.push("Avbrott i linjen: " + esc(partiNamn(parti)) +
-        " fanns inte på " + esc(rakna_upp(luckor)) + ".");
-    }
-    noter = noter.concat(brottsNoter(valdaSlugar(), true));
-    K.sattDataNot("not-tre-val", noter.join(" "));
+    K.sattDataNot("not-tre-val", treValNoter(parti).join(" "));
   }
 
   /* ---------- Diagram 3: partierna i samma område ---------- */
@@ -212,7 +216,7 @@
     var koder = L.data.partier.map(function (p) { return p.kod; })
       .filter(function (k) { return L.valdaPartier[k]; });
     var datasets = koder.map(function (kod, i) {
-      var d = linje(serie, kod, partiStil(i), 2);
+      var d = linje(serie, kod, partiStil(i));
       d.label = partiNamn(kod);
       return d;
     });

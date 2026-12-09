@@ -150,7 +150,8 @@
     return koder.map(function (kod, i) {
       var stil = partiStil(i);
       var arHuvud = kod === huvud;
-      var rad = linje(serie, kod, stil, arHuvud ? TJOCK_HUVUD : TUNN_OVRIG);
+      var rad = linje(serie, kod,
+        { farg: stil.farg, punkt: stil.punkt, tjock: arHuvud ? TJOCK_HUVUD : TUNN_OVRIG });
       rad.label = partiNamn(kod);
       rad.pointRadius = arHuvud ? 4 : 2;
       if (!arHuvud) rad.borderColor = tonad(stil.farg);
@@ -164,8 +165,60 @@
       " i " + d.namn + ", " + ar()[0] + " till " + ar()[ar().length - 1];
   }
 
+  function enskildaRubrik(huvud, lista) {
+    el("rubrik-enskilt").textContent = lista.length === 1
+      ? "Hur står " + partiNamn(huvud) + " mot de andra partierna i " +
+        lista[0].namn + "?"
+      : "Hur står " + partiNamn(huvud) +
+        " mot de andra partierna, distrikt för distrikt?";
+  }
+
+  /* Ett diagram per distrikt i `lista`, på samma skala. Ger noterna. */
+  function ritaSmadiagrammen(lista, koder, huvud) {
+    /* Inte lista.map(distriktSerie): map skickar med indexet som
+       andra argument, och det hade blivit distriktSerie(d, 1) för det
+       andra distriktet – alltså "bara egna siffror", och inga
+       indikatorer i något diagram utom det första. */
+    var serier = lista.map(function (d) { return distriktSerie(d); });
+    var skala = gemensamSkala(serier, koder);
+    el("smadiagram-rutnat").innerHTML = lista.map(function (d) {
+      return '<div class="kort smadiagram"><h3>' + esc(d.namn) + "</h3>" +
+        '<div class="diagram-wrap"><canvas id="diagram-enskilt-' +
+        esc(d.slug) + '" aria-label="' + esc(smaEtikett(d)) +
+        '" role="img"></canvas></div></div>';
+    }).join("");
+    lista.forEach(function (d, i) {
+      var id = "diagram-enskilt-" + d.slug;
+      var chart = K.rita(id, {
+        type: "line",
+        data: { labels: arStr(), datasets: smaDatasets(serier[i], koder) },
+        options: smaOptions(skala)
+      }, SMA_HOJD);
+      smadiagram.push(id);
+      K.aktiveraToning(chart, false);
+    });
+    var noter = brottsNoter(lista.map(function (d) { return d.slug; }), false);
+    if (!L.valdaPartier[huvud]) {
+      noter.unshift(esc(partiNamn(huvud)) + " är urkryssat i diagrammet " +
+        "ovanför och ritas därför inte heller här.");
+    }
+    return noter;
+  }
+
+  function utanSmadiagram(slugar) {
+    if (!slugar.length) {
+      el("smadiagram-rutnat").innerHTML = '<p class="forklaring">Inget valdistrikt är ' +
+        "markerat. Kryssa i ett eller flera distrikt ovanför, så får " +
+        "vart och ett av dem ett eget diagram här.</p>";
+      return [];
+    }
+    el("smadiagram-rutnat").innerHTML = "";
+    return ["Med " + slugar.length + " markerade distrikt ritas inga " +
+      "diagram här. Markera högst " + MAX_SMADIAGRAM +
+      " distrikt för att se partifältet i vart och ett av dem."];
+  }
+
   function ritaEnskilda() {
-    var rutnat = el("smadiagram-rutnat");
     var slugar = valdaSlugar();
     var huvud = valtParti();
     var koder = L.data.partier.map(function (p) { return p.kod; })
@@ -177,54 +230,10 @@
     /* Rita om från grunden: diagrammen är lika många som markeringarna. */
     smadiagram.forEach(K.taBortDiagram);
     smadiagram = [];
-
-    el("rubrik-enskilt").textContent = lista.length === 1
-      ? "Hur står " + partiNamn(huvud) + " mot de andra partierna i " +
-        lista[0].namn + "?"
-      : "Hur står " + partiNamn(huvud) +
-        " mot de andra partierna, distrikt för distrikt?";
-
+    enskildaRubrik(huvud, lista);
     ritaTeckenforklaring(koder, lista.length > 0);
-
-    var noter = [];
-    if (!slugar.length) {
-      rutnat.innerHTML = '<p class="forklaring">Inget valdistrikt är ' +
-        "markerat. Kryssa i ett eller flera distrikt ovanför, så får " +
-        "vart och ett av dem ett eget diagram här.</p>";
-    } else if (forManga) {
-      rutnat.innerHTML = "";
-      noter.push("Med " + slugar.length + " markerade distrikt ritas inga " +
-        "diagram här. Markera högst " + MAX_SMADIAGRAM +
-        " distrikt för att se partifältet i vart och ett av dem.");
-    } else {
-      /* Inte lista.map(distriktSerie): map skickar med indexet som
-         andra argument, och det hade blivit distriktSerie(d, 1) för det
-         andra distriktet – alltså "bara egna siffror", och inga
-         indikatorer i något diagram utom det första. */
-      var serier = lista.map(function (d) { return distriktSerie(d); });
-      var skala = gemensamSkala(serier, koder);
-      rutnat.innerHTML = lista.map(function (d) {
-        return '<div class="kort smadiagram"><h3>' + esc(d.namn) + "</h3>" +
-          '<div class="diagram-wrap"><canvas id="diagram-enskilt-' +
-          esc(d.slug) + '" aria-label="' + esc(smaEtikett(d)) +
-          '" role="img"></canvas></div></div>';
-      }).join("");
-      lista.forEach(function (d, i) {
-        var id = "diagram-enskilt-" + d.slug;
-        var chart = K.rita(id, {
-          type: "line",
-          data: { labels: arStr(), datasets: smaDatasets(serier[i], koder) },
-          options: smaOptions(skala)
-        }, SMA_HOJD);
-        smadiagram.push(id);
-        K.aktiveraToning(chart, false);
-      });
-      noter = brottsNoter(lista.map(function (d) { return d.slug; }), false);
-      if (!L.valdaPartier[huvud]) {
-        noter.unshift(esc(partiNamn(huvud)) + " är urkryssat i diagrammet " +
-          "ovanför och ritas därför inte heller här.");
-      }
-    }
+    var noter = (!slugar.length || forManga)
+      ? utanSmadiagram(slugar) : ritaSmadiagrammen(lista, koder, huvud);
     K.sattDataNot("not-enskilt", noter.join(" "));
   }
 
