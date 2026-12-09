@@ -77,3 +77,8 @@ class GrundskolorStod:
     @staticmethod
     def snittrad(antal, merit):
         return {"antal": antal, "meritvarde": merit, "markor": {}}
+
+
+def csvtext(*rader):
+    """Skolverkets CSV-format: semikolon mellan fälten, en rad per lista."""
+    return "\n".join(";".join(str(f) for f in rad) for rad in rader) + "\n"
