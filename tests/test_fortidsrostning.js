@@ -30,7 +30,7 @@ function ladda() {
   };
   sandlada.window = sandlada;
   vm.createContext(sandlada);
-  for (const fil of ["gemensam.js", "fortidsrostning-lage.js"]) {
+  for (const fil of ["gemensam-tal.js", "fortidsrostning-lage.js"]) {
     const kalla = fs.readFileSync(path.join(__dirname, "..", "docs", fil), "utf8");
     vm.runInContext(kalla, sandlada, { filename: fil });
   }

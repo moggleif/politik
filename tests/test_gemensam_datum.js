@@ -1,4 +1,4 @@
-/* Enhetstest av K.datumSv i docs/gemensam.js (#118): datumet i löpande
+/* Enhetstest av K.datumSv i docs/gemensam-tal.js (#118): datumet i löpande
    text, med och utan år, med förkortad månad och veckodag, och ett datum
    som saknas. Facit är skrivet för hand.
 
@@ -20,8 +20,8 @@ function laddaKis() {
   };
   sandlada.window = sandlada;
   vm.createContext(sandlada);
-  const kalla = fs.readFileSync(path.join(__dirname, "..", "docs", "gemensam.js"), "utf8");
-  vm.runInContext(kalla, sandlada, { filename: "gemensam.js" });
+  const kalla = fs.readFileSync(path.join(__dirname, "..", "docs", "gemensam-tal.js"), "utf8");
+  vm.runInContext(kalla, sandlada, { filename: "gemensam-tal.js" });
   return sandlada.KIS;
 }
 

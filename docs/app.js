@@ -7,7 +7,7 @@
   "use strict";
 
   /* Färger, talformat och diagraminställningar delas med de andra
-     sidorna via gemensam.js (window.KIS). */
+     sidorna via gemensam-*.js (window.KIS). */
   var K = window.KIS;
   var FARG = K.FARG;
   var rampFarg = K.rampFarg;

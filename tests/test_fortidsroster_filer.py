@@ -11,7 +11,7 @@ val = ladda("val")
 
 class TestFortidsrosterSlug(unittest.TestCase):
     """Adressen ?omrade=<slug> ska bildas med samma regler som K.slug i
-    docs/gemensam.js, så att länken fungerar åt båda hållen."""
+    docs/gemensam-tal.js, så att länken fungerar åt båda hållen."""
 
     FALL = [
         ("Kungsbacka", "kungsbacka"),
@@ -45,7 +45,7 @@ class TestSlugSammaRegelOverallt(unittest.TestCase):
     """Adressnyckeln bildas på tre ställen och måste bli densamma överallt.
 
     build_fortidsroster.slug ger ?omrade=, val.slug ger ?distrikt= och
-    K.slug i docs/gemensam.js läser tillbaka båda i webbläsaren. Skiljer
+    K.slug i docs/gemensam-tal.js läser tillbaka båda i webbläsaren. Skiljer
     de sig åt hittar sidan inte det område eller distrikt som länken
     pekar ut. Facit nedan är samma lista som i tests/test_gemensam.js,
     som pinnar JavaScript-sidan av samma regel.

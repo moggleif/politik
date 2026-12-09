@@ -32,7 +32,7 @@ function ladda() {
   };
   sandlada.window = sandlada;
   vm.createContext(sandlada);
-  for (const fil of ["gemensam.js", "valresultat-uppslag.js", "valresultat-adress.js"]) {
+  for (const fil of ["gemensam-tal.js", "gemensam-adress.js", "valresultat-uppslag.js", "valresultat-adress.js"]) {
     const kalla = fs.readFileSync(path.join(__dirname, "..", "docs", fil), "utf8");
     vm.runInContext(kalla, sandlada, { filename: fil });
   }

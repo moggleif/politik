@@ -113,7 +113,7 @@
   function procentenheter(n) { return tecken(n, 1) + " pe"; }
 
   /* Omarkerade staplar tonas ned men ska fortfarande gå att se och läsa
-     av; gemensam.js egen blek() är gjord för bakgrundslinjer och för
+     av; gemensam-diagram.js egen blek() är gjord för bakgrundslinjer och för
      svag här. */
   function tonad(farg) {
     if (typeof farg !== "string" || farg.charAt(0) !== "#") return farg;
