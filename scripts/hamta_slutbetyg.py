@@ -88,44 +88,54 @@ def tal(text: str):
     return float(text.replace(",", ".").replace("\xa0", "").replace(" ", "")), None
 
 
-def las(csvtext: str, ar: int) -> dict:
-    rader = skolverket.rader_i(csvtext)
+ANDELAR = (("andelExamen", 9), ("andelStudiebevis", 10),
+           ("andelGrundlBehorighet", 11), ("betygspoang", 13),
+           ("betygspoangExamen", 14))
 
-    rubrik = next((r for r in rader if r and r[0].strip() == "Skola"), None)
-    if rubrik is None:
+
+def rubrikens_rad(rader: list, ar: int) -> int:
+    """Tabellrubrikens radnummer; stannar om den saknas eller ändrats."""
+    i = next((i for i, r in enumerate(rader) if r and r[0].strip() == "Skola"), None)
+    if i is None:
         raise SystemExit(f"{ar}: hittar ingen tabellrubrik i exportfilen")
-    if [k.strip() for k in rubrik[:len(KOLUMNER)]] != KOLUMNER:
+    if [k.strip() for k in rader[i][:len(KOLUMNER)]] != KOLUMNER:
         raise SystemExit(f"{ar}: kolumnerna har ändrats – läs om KOLUMNER i skriptet\n"
-                         f"  fick: {rubrik[:len(KOLUMNER)]}")
+                         f"  fick: {rader[i][:len(KOLUMNER)]}")
+    return i
 
-    # Rapportens egen rubrik, utan parentesen om vilket läsår serien
-    # börjar – den står i varje årgång och säger inget om just den här.
+
+def rapportens_titel(rader: list) -> str:
+    """Rapportens egen rubrik, utan parentesen om vilket läsår serien
+    börjar – den står i varje årgång och säger inget om just den här."""
     titel = next((r[0].strip() for r in rader
                   if r and r[0].strip().startswith("Gymnasieskola")), "")
-    titel = re.sub(r"\s*\(fr\.o\.m\..*?\)", "", titel).replace(" - ", " – ")
+    return re.sub(r"\s*\(fr\.o\.m\..*?\)", "", titel).replace(" - ", " – ")
 
-    ut = []
-    for rad in rader[rader.index(rubrik) + 1:]:
-        # Efter tabellen följer rapportens definitioner som lösa textrader.
-        # Bara rader med en skolenhetskod är data.
-        if len(rad) < len(KOLUMNER) or not rad[1].strip().isdigit():
-            continue
-        antal, antal_dolt = tal(rad[8])
-        post = {
-            "skolenhet": rad[0].strip(),
-            "skolenhetskod": rad[1].strip(),
-            "huvudmanTyp": rad[4].strip(),
-            "huvudman": rad[5].strip(),
-            "program": rad[7].strip(),
-            "antal": int(antal) if antal is not None else None,
-            "dolt": antal_dolt,
-        }
-        for nyckel, kol in (("andelExamen", 9), ("andelStudiebevis", 10),
-                            ("andelGrundlBehorighet", 11), ("betygspoang", 13),
-                            ("betygspoangExamen", 14)):
-            post[nyckel] = tal(rad[kol])[0]
-        ut.append(post)
 
+def enhetspost(rad: list) -> dict:
+    antal, antal_dolt = tal(rad[8])
+    return {
+        "skolenhet": rad[0].strip(),
+        "skolenhetskod": rad[1].strip(),
+        "huvudmanTyp": rad[4].strip(),
+        "huvudman": rad[5].strip(),
+        "program": rad[7].strip(),
+        "antal": int(antal) if antal is not None else None,
+        "dolt": antal_dolt,
+        **{nyckel: tal(rad[kol])[0] for nyckel, kol in ANDELAR},
+    }
+
+
+def ar_data(rad: list) -> bool:
+    """Efter tabellen följer rapportens definitioner som lösa textrader.
+    Bara rader med en skolenhetskod är data."""
+    return len(rad) >= len(KOLUMNER) and rad[1].strip().isdigit()
+
+
+def las(csvtext: str, ar: int) -> dict:
+    rader = skolverket.rader_i(csvtext)
+    i = rubrikens_rad(rader, ar)
+    titel = rapportens_titel(rader)
     return {
         "ar": ar,
         "lasar": lasar(ar),
@@ -137,7 +147,7 @@ def las(csvtext: str, ar: int) -> dict:
         "lokalFil": f"rapporter/slutbetyg-gymnasiet-{ar - 1}-{str(ar)[-2:]}.csv",
         "hamtad": date.today().isoformat(),
         "koder": KODER,
-        "rader": ut,
+        "rader": [enhetspost(rad) for rad in rader[i + 1:] if ar_data(rad)],
     }
 
 
@@ -148,6 +158,12 @@ def spara(argang: dict, csvtext: str) -> None:
     ut = ROT / "data" / "slutbetyg" / f"slutbetyg_{argang['ar']}.json"
     ut.write_text(json.dumps(argang, ensure_ascii=False, indent=1) + "\n",
                   encoding="utf-8")
+
+
+def sammanfattning(argang: dict) -> str:
+    skolor = len({r["skolenhetskod"] for r in argang["rader"]})
+    return (f"{argang['ar']} (läsåret {argang['lasar']}): {len(argang['rader'])} rader, "
+            f"{skolor} skolenheter")
 
 
 def main() -> None:
@@ -168,9 +184,7 @@ def main() -> None:
                 break
             continue
         spara(argang, csvtext)
-        skolor = len({r["skolenhetskod"] for r in argang["rader"]})
-        print(f"{ar} (läsåret {argang['lasar']}): {len(argang['rader'])} rader, "
-              f"{skolor} skolenheter")
+        print(sammanfattning(argang))
 
 
 if __name__ == "__main__":
