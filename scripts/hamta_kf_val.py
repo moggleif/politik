@@ -33,12 +33,12 @@ Körs: python3 scripts/hamta_kf_val.py [organ/protokolldatum …]   (t.ex. kf/20
       (utan argument hämtas de kända decembermötena)
 """
 
-import json
 import re
 import sys
 from html import unescape
 from pathlib import Path
 
+from filer import skriv_json
 from hamtning import hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
@@ -93,6 +93,19 @@ def text_ur_html(html: str) -> str:
     return "\n".join(" ".join(rad.split()) for rad in text.splitlines())
 
 
+ROLLKOLON = re.compile(r"^((?:" + "|".join(re.escape(r) for r, _ in ROLLER) + r")):")
+
+
+def rollrubrik(rad: str):
+    """(rubrik, roll) för den rollrubrik raden inleds med, eller None."""
+    return next(((r, roll) for r, roll in ROLLER if rad == r or rad.startswith(r + " ")), None)
+
+
+def ar_tid(rest: str) -> bool:
+    """En tidsangivelse efter rubriken: "Styrelse, från bolagsstämman 2015 …"."""
+    return bool(re.search(r"\d{4}", rest)) or rest.startswith(",")
+
+
 def roll_pa_rad(rad: str):
     """('ledamot', 'Hans Forsberg M') om raden inleds med en rollrubrik.
 
@@ -101,13 +114,15 @@ def roll_pa_rad(rad: str):
     råkar börja med ordet ("Ordförande Anders Ekström (M) prövar …") är
     ingen rolllista.
     """
-    rad = re.sub(r"^((?:" + "|".join(re.escape(r) for r, _ in ROLLER) + r")):", r"\1", rad)
-    for rubrik, roll in ROLLER:
-        if rad == rubrik or rad.startswith(rubrik + " "):
-            rest = rad[len(rubrik):].strip()
-            if not rest or namn_och_parti(rest) or re.search(r"\d{4}", rest) or rest.startswith(","):
-                return roll, ("" if re.search(r"\d{4}", rest) or rest.startswith(",") else rest)
-            return None, rad
+    rad = ROLLKOLON.sub(r"\1", rad)
+    traff = rollrubrik(rad)
+    if traff is None:
+        return None, rad
+    rest = rad[len(traff[0]):].strip()
+    if ar_tid(rest):
+        return traff[1], ""
+    if not rest or namn_och_parti(rest):
+        return traff[1], rest
     return None, rad
 
 
@@ -124,45 +139,70 @@ def namn_och_parti(rad: str):
     return rad, None
 
 
-def valbeslut(text: str) -> list:
-    """Alla paragrafer som innehåller rollistor. Innehållsförteckningen
-    längst fram (paragrafrader utan ett "Beslut" efter sig) hoppas över."""
+def ar_brus(rad: str) -> bool:
+    return not rad or bool(BRUS.match(rad)) or rad.endswith(" fortsätter")
+
+
+class Rollista:
+    """Läser en paragrafs beslut rad för rad: en rollrubrik börjar en ny
+    lista, en stopprad avslutar den, och varje rad däremellan är en person
+    – eller, om den inte ser ut som en, en rad som inte gick att tolka."""
+
+    def __init__(self):
+        self.roll, self.ordning = None, 0
+        self.poster, self.ejtolkade = [], []
+
+    def las(self, rad: str) -> None:
+        if ar_brus(rad):
+            return
+        ny, rest = roll_pa_rad(rad)
+        if ny:
+            self.roll, self.ordning, rad = ny, 0, rest
+        elif STOPP.match(rad):
+            self.roll = None
+            return
+        if rad and self.roll is not None:
+            self.person(rad)
+
+    def person(self, rad: str) -> None:
+        np_ = namn_och_parti(rad)
+        if np_ is None:
+            self.ejtolkade.append({"roll": self.roll, "rad": rad})
+            return
+        self.ordning += 1
+        self.poster.append({"roll": self.roll, "ordning": self.ordning,
+                            "namn": np_[0], "parti": np_[1]})
+
+
+def paragrafer(text: str):
+    """Paragrafernas rader, från paragrafraden till nästa. Innehålls-
+    förteckningen längst fram (paragrafrader utan ett "Beslut" efter sig)
+    hoppas över."""
     rader = text.splitlines()
     starter = [i for i, r in enumerate(rader) if PARAGRAF.match(r)]
-    ut = []
-    for k, i in enumerate(starter):
-        slut = starter[k + 1] if k + 1 < len(starter) else len(rader)
-        kropp = rader[i:slut]
-        if "Beslut" not in kropp:
-            continue
-        m = PARAGRAF.match(kropp[0])
-        # Rubriken: raderna mellan paragrafraden och "Beslut".
-        rubrik = " ".join(kropp[1:kropp.index("Beslut")]).strip()
-        poster, ejtolkade, roll, n = [], [], None, 0
-        for rad in kropp[kropp.index("Beslut") + 1:]:
-            if not rad or BRUS.match(rad) or rad.endswith(" fortsätter"):
-                continue
-            ny, rest = roll_pa_rad(rad)
-            if ny:
-                roll, n = ny, 0
-                rad = rest
-                if not rad:
-                    continue
-            elif STOPP.match(rad):
-                roll = None
-                continue
-            if roll is None:
-                continue
-            np_ = namn_och_parti(rad)
-            if np_ is None:
-                ejtolkade.append({"roll": roll, "rad": rad})
-                continue
-            n += 1
-            poster.append({"roll": roll, "ordning": n, "namn": np_[0], "parti": np_[1]})
-        if poster and VALRUBRIK.search(rubrik):
-            ut.append({"paragraf": int(m.group(1)), "dnr": m.group(2),
-                       "rubrik": rubrik, "poster": poster, "ej_tolkade": ejtolkade})
-    return ut
+    for i, slut in zip(starter, starter[1:] + [len(rader)]):
+        if "Beslut" in rader[i:slut]:
+            yield rader[i:slut]
+
+
+def beslut_ur(kropp: list):
+    """Paragrafens valbeslut, eller None om den inte är ett."""
+    m = PARAGRAF.match(kropp[0])
+    beslut = kropp.index("Beslut")
+    # Rubriken: raderna mellan paragrafraden och "Beslut".
+    rubrik = " ".join(kropp[1:beslut]).strip()
+    lista = Rollista()
+    for rad in kropp[beslut + 1:]:
+        lista.las(rad)
+    if not (lista.poster and VALRUBRIK.search(rubrik)):
+        return None
+    return {"paragraf": int(m.group(1)), "dnr": m.group(2), "rubrik": rubrik,
+            "poster": lista.poster, "ej_tolkade": lista.ejtolkade}
+
+
+def valbeslut(text: str) -> list:
+    """Alla paragrafer som innehåller rollistor."""
+    return [b for b in map(beslut_ur, paragrafer(text)) if b]
 
 
 def granska(datum: str, beslut: list) -> None:
@@ -197,7 +237,7 @@ def main(argv: list) -> None:
         organ, datum = mote.split("/")
         ut = hamta_protokoll(organ, datum)
         fil = UT / f"{organ}_val_{datum}.json"
-        fil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(fil, ut)
         antal = sum(len(b["poster"]) for b in ut["beslut"])
         ej = sum(len(b["ej_tolkade"]) for b in ut["beslut"])
         print(f"{organ} {datum}: {len(ut['beslut'])} beslut, {antal} poster, {ej} rader ej tolkade")
