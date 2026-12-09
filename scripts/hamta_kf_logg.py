@@ -32,12 +32,10 @@ Körs: python3 scripts/hamta_kf_logg.py
 import json
 import re
 import sys
-import time
-import urllib.error
 from pathlib import Path
 
 from hamta_kf_val import text_ur_html
-from val import hamta
+from hamtning import hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "uppdrag"
@@ -79,17 +77,6 @@ def logg(text: str) -> list:
             if int(r.group(1)) <= 61:
                 ut.append({"namn": r.group(2).strip(), "parti": PARTIBYTE.get(r.group(3), r.group(3))})
     return ut
-
-
-def hamta_text(url: str) -> str:
-    for n in range(4):
-        try:
-            return hamta(url).decode("utf-8")
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
-            if n == 3:
-                raise
-            time.sleep(2 ** (n + 1))
-    return ""
 
 
 def main() -> None:

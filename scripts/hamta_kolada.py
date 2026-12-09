@@ -103,10 +103,10 @@ Körs:  python3 scripts/hamta_kolada.py                  (båda delarna)
 
 import argparse
 import json
-import ssl
-import urllib.request
 from datetime import date
 from pathlib import Path
+
+from hamtning import hamta_json
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -218,17 +218,9 @@ DELAR = {
 }
 
 
-def hamta(url: str) -> dict:
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "kungsbacka-i-siffror/1.0"})
-    with urllib.request.urlopen(req, timeout=90,
-                                context=ssl.create_default_context()) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
 def hamta_definitioner(nyckeltal: list) -> dict:
     """Nyckeltalens titel och definition, som de står i Kolada."""
-    svar = hamta(f"{API}/kpi/{','.join(nyckeltal)}")
+    svar = hamta_json(f"{API}/kpi/{','.join(nyckeltal)}")
     return {k["id"]: {"titel": k["title"],
                       "definition": " ".join(k["description"].split()),
                       "kalla": k.get("auspice"),
@@ -247,7 +239,7 @@ def hamta_serier(nyckeltal: list, omraden: list) -> dict:
            f"/municipality/{','.join(omraden)}?per_page=5000")
     ut = {}
     while url:
-        svar = hamta(url)
+        svar = hamta_json(url)
         for rad in svar.get("values", []):
             for v in rad.get("values", []):
                 if v.get("gender") not in (None, "T"):

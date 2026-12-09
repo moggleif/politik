@@ -42,13 +42,12 @@ import json
 import re
 import sys
 import time
-import urllib.error
 from datetime import date
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-from val import hamta
+from hamtning import hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "uppdrag"
@@ -59,22 +58,6 @@ PAUS = 0.15   # sekunder mellan sidor; registret är kommunens, var snäll
 # hämtas inte (det är ointressanta poster) men listas som utelämnade.
 HAMTA_TYPER = {"Nämnder", "Utskott", "Övrigt"}
 ORG_KOLUMNER = ["Efternamn", "Förnamn", "Parti", "Uppdrag", "Ordningsnummer"]
-
-
-def hamta_sida(url: str, forsok: int = 5) -> str:
-    """Hämtar en sida som text. Utöver val.hamta:s återförsök vid HTTP-fel
-    görs nya försök när anslutningen bryts, vilket händer vid hundratals
-    anrop i rad."""
-    for n in range(forsok):
-        try:
-            return hamta(url).decode("utf-8")
-        except (urllib.error.URLError, ConnectionError, TimeoutError) as fel:
-            if n == forsok - 1:
-                raise
-            paus = 2 ** (n + 1)
-            print(f"  {type(fel).__name__} för {url}, väntar {paus} s …")
-            time.sleep(paus)
-    raise AssertionError("oåtkomlig")
 
 
 class Sida(HTMLParser):
@@ -218,7 +201,7 @@ def personsida(html: str) -> dict:
 
 
 def main() -> None:
-    start = hamta_sida(BAS + "/")
+    start = hamta_text(BAS + "/")
     alla = organisationer_pa_startsidan(start)
     if not alla:
         sys.exit("Hittade inga organisationer på startsidan – ändrad layout?")
@@ -227,14 +210,14 @@ def main() -> None:
         if typ not in HAMTA_TYPER and namn != "Kommunfullmäktige":
             utelamnade.append({"typ": typ, "namn": namn, "id": oid})
             continue
-        sida = organisationssida(hamta_sida(f"{BAS}/organisation/{oid}"))
+        sida = organisationssida(hamta_text(f"{BAS}/organisation/{oid}"))
         time.sleep(PAUS)
         organisationer.append({"id": oid, "typ": typ, "namn": namn, **sida})
         for r in sida["uppdrag"]:
             personer.setdefault(r["person_id"], None)
         print(f"{namn}: {len(sida['uppdrag'])} uppdrag, period {sida['mandatperiod']}")
     for pid in personer:
-        personer[pid] = personsida(hamta_sida(f"{BAS}/person/{pid}"))
+        personer[pid] = personsida(hamta_text(f"{BAS}/person/{pid}"))
         time.sleep(PAUS)
     print(f"{len(personer)} personer, {len(utelamnade)} organisationer utelämnade")
     ut = {

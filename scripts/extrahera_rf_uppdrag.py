@@ -43,7 +43,7 @@ from pathlib import Path
 
 import pdfplumber
 
-from val import hamta
+from hamtning import hamta
 from valforteckning import block_ur, raknade, rena_rader
 
 ROT = Path(__file__).resolve().parent.parent

@@ -50,7 +50,8 @@ from datetime import date
 from io import BytesIO
 from pathlib import Path
 
-from val import KOMMUN, hamta
+from hamtning import hamta
+from val import KOMMUN
 
 ROT = Path(__file__).resolve().parent.parent
 UT_MAPP = ROT / "data" / "valdistrikt"

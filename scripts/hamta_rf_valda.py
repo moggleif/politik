@@ -35,7 +35,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from val import LAN, hamta
+from hamtning import hamta
+from val import LAN
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "regionfullmaktige"

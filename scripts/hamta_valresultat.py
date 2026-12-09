@@ -77,8 +77,9 @@ from datetime import date
 from io import BytesIO
 from pathlib import Path
 
+from hamtning import hamta
 from val import (BLANKA, EJ_ANMALT, KOMMUN, LAN, OGILTIGA, OVRIGA, RIKET,
-                 hamta, kolumn, las_blad, normalisera_parti,
+                 kolumn, las_blad, normalisera_parti,
                  okand_ar_forsumbar, tal)
 
 ROT = Path(__file__).resolve().parent.parent

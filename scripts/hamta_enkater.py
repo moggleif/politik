@@ -31,13 +31,13 @@ import csv
 import hashlib
 import json
 import re
-import ssl
 import sys
-import time
 import urllib.parse
 import urllib.request
 from datetime import date
 from pathlib import Path
+
+from hamtning import hamta
 
 ROT = Path(__file__).resolve().parent.parent
 KATALOG = ROT / "data" / "enkater"
@@ -66,24 +66,6 @@ GR_SIDOR = {
 
 KOMMUNKOD = "1384"
 REGISTER_API = "https://api.skolverket.se/skolenhetsregistret/v2/school-units"
-UA = "kungsbacka-i-siffror/1.0"
-
-
-def hamta_bytes(url: str, rubriker: dict | None = None) -> bytes:
-    """Hämtar med återförsök: kopplingen bryts då och då mitt i ett svar."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA, **(rubriker or {})})
-    sista = None
-    for forsok in range(4):
-        try:
-            with urllib.request.urlopen(
-                    req, timeout=180, context=ssl.create_default_context()) as r:
-                return r.read()
-        except Exception as fel:
-            sista = fel
-            time.sleep(2 ** forsok)
-    raise sista
-
-
 def lankar_i(html: str, andelse: str) -> list:
     """Alla href:ar som slutar på `andelse` (t.ex. ".xlsx"), i sidans ordning
     och utan dubletter."""
@@ -129,7 +111,7 @@ def hamta_fil(url: str, kalla: str, omgang: str, poster: dict) -> bool:
                            "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
                            "hamtad": ""}
         return False
-    data = hamta_bytes(url)
+    data = hamta(url)
     mal.parent.mkdir(parents=True, exist_ok=True)
     mal.write_bytes(data)
     poster[rel] = {"fil": rel, "kalla": kalla, "omgang": omgang, "url": url,
@@ -143,7 +125,7 @@ def hamta_skolenkaten(poster: dict) -> None:
     sidor = [(t, f"{SI_RESULTAT}skolenkaten-{t}/") for t in SI_TERMINER]
     sidor += [(str(a), f"{SI_RESULTAT}resultat-skolenkaten-{a}/") for a in SI_AR]
     for omgang, sida in sidor:
-        html = hamta_bytes(sida).decode("utf-8", "replace")
+        html = hamta(sida).decode("utf-8", "replace")
         excel = [h for h in lankar_i(html, ".xlsx") + lankar_i(html, ".xlsx.xlsx")
                  if "statistik-skolenkaten" in h]
         if not excel:
@@ -155,7 +137,7 @@ def hamta_skolenkaten(poster: dict) -> None:
 
 def hamta_gr(poster: dict) -> None:
     for ar, sida in sorted(GR_SIDOR.items()):
-        html = hamta_bytes(f"{GR}/kunskapsbank/{sida}").decode("utf-8", "replace")
+        html = hamta(f"{GR}/kunskapsbank/{sida}").decode("utf-8", "replace")
         pdf = [h for h in lankar_i(html, ".pdf") if h.startswith("/download/")]
         if not pdf:
             raise SystemExit(f"GR {ar}: inga PDF:er hittades – har sidan ändrats?")
@@ -169,11 +151,11 @@ def hamta_register() -> None:
     över varje gång – det är en ögonblicksbild av registret, med datum – men
     bara när hämtningen lyckats helt."""
     rubr = {"Accept": "application/json"}
-    lista = json.loads(hamta_bytes(f"{REGISTER_API}?municipality_code={KOMMUNKOD}", rubr))
+    lista = json.loads(hamta(f"{REGISTER_API}?municipality_code={KOMMUNKOD}", rubr))
     koder = sorted(x["schoolUnitCode"] for x in lista["data"]["attributes"])
     ut = []
     for kod in koder:
-        d = json.loads(hamta_bytes(f"{REGISTER_API}/{kod}", rubr))
+        d = json.loads(hamta(f"{REGISTER_API}/{kod}", rubr))
         a = d["data"]["attributes"]
         inkl = d.get("included", {})
         hm = inkl.get("attributes", {})

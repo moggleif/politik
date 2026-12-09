@@ -21,13 +21,13 @@ Körs: python3 scripts/kontrollera_matchning.py
 
 import json
 import re
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
 from bygg_matchning import FuzzyNamn, nyckel, protokollnamn
 from hamta_kf_logg import logg as las_logg
 from hamta_kf_val import text_ur_html
+from hamtning import NATFEL, hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
@@ -73,14 +73,12 @@ def kanda_platser():
 
 
 def andra_logg_2014_04():
-    for n in range(4):
-        try:
-            h = urllib.request.urlopen(urllib.request.Request(
-                ARKIV.format(ar=2014, d="2014-04-08"), headers={"User-Agent": "kungsbacka-i-siffror"}), timeout=60).read().decode()
-            return las_logg(text_ur_html(h))
-        except Exception:
-            continue
-    return []
+    """Den andra loggen ur arkivet, eller tom med en rad om varför."""
+    try:
+        return las_logg(text_ur_html(hamta_text(ARKIV.format(ar=2014, d="2014-04-08"))))
+    except NATFEL as fel:
+        print(f"Kunde inte hämta loggen 2014-04-08 ({fel}); kontroll C görs inte.")
+        return []
 
 
 def kontrollera(ar: int, forslag: list, kanda: dict, pn: dict, logg2: list | None) -> dict:

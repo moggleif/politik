@@ -15,12 +15,8 @@ att se vilken fil som avses) men överlever att filen republiceras.
 """
 
 import re
-import ssl
 import sys
-import time
 import unicodedata
-import urllib.error
-import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from io import BytesIO
@@ -33,27 +29,6 @@ NS = {
     "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 }
-
-
-# ---------- Hämtning ----------
-
-def hamta(url: str, forsok: int = 4) -> bytes:
-    """Hämtar en fil. Valmyndigheten stryper hämtningen med 429 när
-    belastningen är hög (det står uttryckligen i deras tekniska
-    beskrivning), så 429 och 5xx får återförsök med växande paus."""
-    req = urllib.request.Request(url, headers={"User-Agent": "kungsbacka-i-siffror"})
-    for n in range(forsok):
-        try:
-            with urllib.request.urlopen(req, timeout=300,
-                                        context=ssl.create_default_context()) as resp:
-                return resp.read()
-        except urllib.error.HTTPError as fel:
-            if fel.code not in (429, 500, 502, 503, 504) or n == forsok - 1:
-                raise
-            paus = 2 ** (n + 1)
-            print(f"  {fel.code} från val.se, väntar {paus} s …")
-            time.sleep(paus)
-    raise AssertionError("oåtkomlig")
 
 
 # ---------- Excel (xlsx) med standardbiblioteket ----------

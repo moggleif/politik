@@ -6,17 +6,16 @@ alla samma tjänst (den bakom "Sök statistik"), bara olika rapporter:
   https://siris.skolverket.se/siris/reports/export_api/runexport/
       ?pFormat=csv&pExportID=<rapport>&pAr=<år>&pKommun=1384&pFlikar=0
 
-Här ligger det som är gemensamt: adresserna, kommunen, hämtningen med
-återförsök och de parsningshjälpare som betyder samma sak i alla
+Här ligger det som är gemensamt: adresserna, kommunen, hämtningen av en
+rapport (genom hamtning.py) och de parsningshjälpare som betyder samma sak i alla
 rapporter. Det som skiljer per rapport – kolumnlayout och hur prickade
 värden ska representeras i utdatan – bor kvar i respektive skript.
 """
 
 import csv
 import io
-import ssl
-import time
-import urllib.request
+
+from hamtning import hamta_text
 
 EXPORT_URL = ("https://siris.skolverket.se/siris/reports/export_api/runexport/"
               "?pFormat=csv&pExportID={export}&pAr={ar}&pKommun={kommun}&pFlikar=0")
@@ -38,20 +37,7 @@ def export_url(export: int, ar: int, kommun: str = KOMMUN) -> str:
 def hamta_csv(export: int, ar: int, kommun: str = KOMMUN) -> str:
     """CSV:en för ett år. Exporttjänsten bryter då och då kopplingen mitt
     i ett svar; det är övergående och ska inte stoppa hela hämtningen."""
-    req = urllib.request.Request(
-        export_url(export, ar, kommun),
-        headers={"User-Agent": "kungsbacka-i-siffror/1.0"})
-    sista = None
-    for forsok in range(4):
-        try:
-            with urllib.request.urlopen(
-                    req, timeout=120,
-                    context=ssl.create_default_context()) as r:
-                return r.read().decode("utf-8-sig")
-        except Exception as fel:          # nätverksfel, avbruten koppling
-            sista = fel
-            time.sleep(2 ** forsok)
-    raise sista
+    return hamta_text(export_url(export, ar, kommun))
 
 
 def rader_i(text: str) -> list:

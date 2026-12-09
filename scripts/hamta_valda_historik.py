@@ -41,7 +41,7 @@ import re
 import sys
 from pathlib import Path
 
-from val import hamta
+from hamtning import hamta
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "valda"

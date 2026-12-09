@@ -36,12 +36,10 @@ Körs: python3 scripts/hamta_kf_val.py [organ/protokolldatum …]   (t.ex. kf/20
 import json
 import re
 import sys
-import time
-import urllib.error
 from html import unescape
 from pathlib import Path
 
-from val import hamta
+from hamtning import hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "uppdrag"
@@ -185,14 +183,7 @@ def kalla_lank(html: str):
 
 def hamta_protokoll(organ: str, datum: str) -> dict:
     url = ARKIV.format(organ=organ, ar=datum[:4], datum=datum)
-    for n in range(4):
-        try:
-            html = hamta(url).decode("utf-8")
-            break
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
-            if n == 3:
-                raise
-            time.sleep(2 ** (n + 1))
+    html = hamta_text(url)
     beslut = valbeslut(text_ur_html(html))
     granska(datum, beslut)
     return {"protokoll": {"organ": organ, "datum": datum, "arkiv": url,

@@ -40,7 +40,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from val import hamta
+from hamtning import hamta
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "kandidater"

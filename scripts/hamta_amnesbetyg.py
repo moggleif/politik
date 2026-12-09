@@ -34,6 +34,7 @@ from datetime import date
 from pathlib import Path
 
 import skolverket
+from hamtning import las_aret
 from skolverket import KOMMUN, KOMMUNNAMN, tal
 
 ROT = Path(__file__).resolve().parent.parent
@@ -106,13 +107,8 @@ def main() -> None:
     ar_lista = [args.ar] if args.ar else range(FORSTA_AR, args.tom + 1)
     skrivna = 0
     for ar in ar_lista:
-        try:
-            data = lasa_ar(ar)
-        except Exception as fel:
-            print(f"  {ar}: kunde inte hämta ({fel})")
-            continue
+        data = las_aret(ar, lasa_ar)
         if data is None:
-            print(f"  {ar}: inga rader – året verkar inte publicerat ännu")
             continue
         fil = ut / f"amnesbetyg_{ar}.json"
         fil.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

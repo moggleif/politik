@@ -34,11 +34,11 @@ Körs:  python3 scripts/hamta_scb.py [--kommun kungsbacka|varberg]
 
 import argparse
 import json
-import ssl
-import urllib.request
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+
+from hamtning import NATFEL, posta
 
 API_URL = "https://api.scb.se/OV0104/v1/doris/sv/ssd/START/BE/BE0101/BE0101A/BefolkningNy"
 # Mänsklig länk till samma tabell i Statistikdatabasen (används som källänk på hemsidan)
@@ -72,16 +72,6 @@ def aldersgrupper(gymnasie: tuple) -> dict:
 # 16–19-åringarna så långt som till dagens nyfödda.
 ENSKILDA_ALDRAR = [str(a) for a in range(0, 20)]
 
-
-def posta(url: str, kropp: dict) -> dict:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(kropp).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90, context=ssl.create_default_context()) as resp:
-        return json.loads(resp.read().decode("utf-8-sig"))
 
 
 def fraga(aldrar=None) -> dict:
@@ -128,7 +118,7 @@ def komplettera_per_alder(serie: dict, aldrar: list) -> dict:
         for alder in aldrar:
             try:
                 rad[alder] = hamta_senare_ar(ar, tabell, [alder])
-            except Exception as fel:
+            except NATFEL as fel:
                 print(f"Varning: kunde inte hämta ålder {alder} år {ar}: {fel}")
         if rad:
             serie[ar] = rad
@@ -156,7 +146,7 @@ def komplettera(serie: dict, aldrar=None) -> dict:
     for ar, tabell in SENARE_TABELLER.items():
         try:
             serie[ar] = hamta_senare_ar(ar, tabell, aldrar)
-        except Exception as fel:  # ett saknat år ska inte stoppa hämtningen
+        except NATFEL as fel:  # ett saknat år ska inte stoppa hämtningen
             print(f"Varning: kunde inte hämta {ar} ur {tabell}: {fel}")
     return dict(sorted(serie.items()))
 

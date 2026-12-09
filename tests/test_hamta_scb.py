@@ -4,6 +4,7 @@ fylls på ur det nya API:t, och åldrarna stäms av mot grupperna."""
 import contextlib
 import io
 import unittest
+import urllib.error
 from unittest import mock
 
 from stod import ladda
@@ -60,13 +61,13 @@ class TestKomplettering(unittest.TestCase):
         self.assertEqual(list(ut.items()), [("2000", 2), ("2024", 1), ("2025", 99)])
 
     def test_ett_saknat_ar_stoppar_inte_hamtningen(self):
-        with mock.patch.object(scb, "hamta_senare_ar", side_effect=OSError("nere")):
+        with mock.patch.object(scb, "hamta_senare_ar", side_effect=urllib.error.URLError("nere")):
             ut, utskrift = tyst(scb.komplettera, {"2024": 1})
         self.assertEqual(ut, {"2024": 1})
         self.assertIn("Varning", utskrift)
 
     def test_per_alder_sorteras_numeriskt(self):
-        with mock.patch.object(scb, "hamta_senare_ar", side_effect=[5, OSError("x"), 7]):
+        with mock.patch.object(scb, "hamta_senare_ar", side_effect=[5, urllib.error.URLError("x"), 7]):
             ut, utskrift = tyst(scb.komplettera_per_alder, {"2024": {"10": 1, "9": 2}},
                                 ["9", "10", "11"])
         self.assertEqual(list(ut["2024"]), ["9", "10"])

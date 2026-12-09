@@ -24,7 +24,7 @@ class TestSerier(unittest.TestCase):
              "next_url": "sida3"},
             {"values": [], "next_url": "aldrig"},
         ]
-        with mock.patch.object(kolada, "hamta", side_effect=svar) as hamta:
+        with mock.patch.object(kolada, "hamta_json", side_effect=svar) as hamta:
             ut = kolada.hamta_serier(["N1"], ["1384", "0000"])
         self.assertEqual(ut, {"N1": {"1384": {"2020": 10.5}, "0000": {"2021": 9.0}}})
         self.assertEqual(hamta.call_count, 3)
@@ -32,7 +32,7 @@ class TestSerier(unittest.TestCase):
     def test_definitionerna_med_hopslagna_blanksteg(self):
         svar = {"values": [{"id": "N1", "title": "Titel", "auspice": "X",
                             "description": "En  lång\n definition"}]}
-        with mock.patch.object(kolada, "hamta", return_value=svar):
+        with mock.patch.object(kolada, "hamta_json", return_value=svar):
             self.assertEqual(kolada.hamta_definitioner(["N1"]), {"N1": {
                 "titel": "Titel", "definition": "En lång definition",
                 "kalla": "X", "publicerad": None}})
