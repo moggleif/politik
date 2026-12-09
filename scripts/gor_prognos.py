@@ -41,11 +41,11 @@ Körs:  python3 scripts/gor_prognos.py [--skriv-om]
 """
 
 import argparse
-import json
 import sys
 from datetime import date
 from pathlib import Path
 
+from filer import skriv_json
 from hamta_fortidsroster import VAL, tolka_csv
 
 ROT = Path(__file__).resolve().parent.parent
@@ -69,24 +69,35 @@ METOD = ("Andelen av slutsumman som var inne vid samma antal dagar kvar "
          "är tidigareläggning, och att det håller i sig hela vägen.")
 
 
+def dagserie(datum: list, egna: list, valdag: date) -> dict:
+    """{dagar kvar: {"antal", "ack"}} för lokalerna i `egna`."""
+    serie, ack = {}, 0
+    for d in datum:
+        antal = sum(r["perDag"].get(d, 0) for r in egna)
+        ack += antal
+        serie[(valdag - date.fromisoformat(d)).days] = {"antal": antal, "ack": ack}
+    return serie
+
+
+def omradets_lokaler(lokaler: list, kod: str) -> list:
+    return lokaler if kod == "00" else [r for r in lokaler if r["LÄNSKOD"] + r["KOMMUNKOD"] == kod]
+
+
+def arets_serier(fil: Path) -> dict:
+    """{kod: serie} för ett års fil."""
+    datum, rader = tolka_csv(fil.read_bytes())
+    valdag = date.fromisoformat(VAL[int(fil.stem.split("_")[1])]["valdag"])
+    lokaler = [r for r in rader if r["LOKALID"]]
+    return {kod: dagserie(datum, omradets_lokaler(lokaler, kod), valdag) for kod in OMRADEN}
+
+
 def las_serier() -> dict:
     """{år: {dagar kvar: {"antal", "ack"}}} för varje område i OMRADEN,
     som {kod: {år: serie}}."""
     ut = {kod: {} for kod in OMRADEN}
     for fil in sorted(IN_MAPP.glob("mottagna_*.csv")):
-        ar = int(fil.stem.split("_")[1])
-        datum, rader = tolka_csv(fil.read_bytes())
-        valdag = date.fromisoformat(VAL[ar]["valdag"])
-        lokaler = [r for r in rader if r["LOKALID"]]
-        for kod in OMRADEN:
-            egna = (lokaler if kod == "00" else
-                    [r for r in lokaler if r["LÄNSKOD"] + r["KOMMUNKOD"] == kod])
-            serie, ack = {}, 0
-            for d in datum:
-                antal = sum(r["perDag"].get(d, 0) for r in egna)
-                ack += antal
-                serie[(valdag - date.fromisoformat(d)).days] = {"antal": antal, "ack": ack}
-            ut[kod][ar] = serie
+        for kod, serie in arets_serier(fil).items():
+            ut[kod][int(fil.stem.split("_")[1])] = serie
     return ut
 
 
@@ -130,49 +141,71 @@ def bana(forra: dict, kvar_brytpunkt: int, ack: int, slut: float) -> list:
             for k in range(kvar_brytpunkt, -1, -1) if k in forra]
 
 
-def stall_prognos(serier: dict, kvar: int) -> dict:
-    aren = sorted(a for a in serier if a != AKTUELLT)
-    forra_ar = aren[-1]
-    nu, forra = serier[AKTUELLT], serier[forra_ar]
-    if kvar not in nu:
-        sys.exit(f"Brytpunkten {BRYTPUNKT} finns inte i {AKTUELLT} års data")
-    ack = nu[kvar]["ack"]
-
-    # Andelarna avrundas bara i utdatan; snittet räknas på de exakta.
-    andelar = []
-    punkter = []
+def tidigare_punkter(serier: dict, aren: list, kvar: int, ack: int) -> tuple:
+    """(exakta andelar, punkter per tidigare val, nyast först). Andelarna
+    avrundas bara i utdatan; snittet räknas på de exakta."""
+    andelar, punkter = [], []
     for a in sorted(aren, reverse=True):
         andel = andel_inne(serier[a], kvar)
         if andel:
             andelar.append(andel)
-            punkter.append({"ar": a, "andel": round(andel, 5),
-                            "slut": round(ack / andel)})
+            punkter.append({"ar": a, "andel": round(andel, 5), "slut": round(ack / andel)})
     if not punkter:
         sys.exit("Inget tidigare val har data vid brytpunkten")
+    return andelar, punkter
 
+
+def banorna(forra: dict, kvar: int, ack: int, slut: dict) -> list:
+    """Kurvorna för lågt, modell och högt, en rad per dag kvar."""
+    banor = {namn: dict(bana(forra, kvar, ack, s)) for namn, s in slut.items()}
+    return [{"kvar": k, **{namn: banor[namn][k] for namn in ("lag", "modell", "hog")}}
+            for k in sorted(banor["modell"], reverse=True)]
+
+
+def stall_prognos(serier: dict, kvar: int) -> dict:
+    aren = sorted(a for a in serier if a != AKTUELLT)
+    nu, forra = serier[AKTUELLT], serier[aren[-1]]
+    if kvar not in nu:
+        sys.exit(f"Brytpunkten {BRYTPUNKT} finns inte i {AKTUELLT} års data")
+    ack = nu[kvar]["ack"]
+    andelar, punkter = tidigare_punkter(serier, aren, kvar, ack)
     snitt = sum(andelar) / len(andelar)
-    modell = ack / snitt
     som_forra = ack + (slutsumma(forra) - forra[kvar]["ack"])
     ytterlagen = [p["slut"] for p in punkter] + [som_forra]
-    lag, hog = min(ytterlagen), max(ytterlagen)
-
-    banor = {namn: dict(bana(forra, kvar, ack, slut))
-             for namn, slut in (("lag", lag), ("modell", modell), ("hog", hog))}
+    slut = {"lag": min(ytterlagen), "modell": ack / snitt, "hog": max(ytterlagen)}
     return {
         "ack": ack,
-        "forraValet": forra_ar,
+        "forraValet": aren[-1],
         "forraValetVid": forra[kvar]["ack"],
         "forraValetSlut": slutsumma(forra),
         "snittAndel": round(snitt, 5),
         "punkter": punkter,
-        "modell": round(modell),
+        "modell": round(slut["modell"]),
         "somForra": som_forra,
-        "lag": round(lag),
-        "hog": round(hog),
+        "lag": round(slut["lag"]),
+        "hog": round(slut["hog"]),
         "prov": traffsakerhet({a: serier[a] for a in aren}, kvar),
-        "bana": [{"kvar": k, "lag": banor["lag"][k],
-                  "modell": banor["modell"][k], "hog": banor["hog"][k]}
-                 for k in sorted(banor["modell"], reverse=True)],
+        "bana": banorna(forra, kvar, ack, slut),
+    }
+
+
+def kallan(serier: dict) -> str:
+    monster = sorted((a for a in serier["00"] if a != AKTUELLT), reverse=True)
+    return (f"Egen framskrivning ur {VAL[AKTUELLT]['kalla']} t.o.m. {BRYTPUNKT}, med "
+            + ", ".join(str(a) for a in monster) + " som mönster.")
+
+
+def prognosen(serier: dict, kvar: int) -> dict:
+    return {
+        "stalld": date.today().isoformat(),
+        "brytpunkt": {"datum": BRYTPUNKT, "kvar": kvar},
+        "val": AKTUELLT,
+        "valdag": VAL[AKTUELLT]["valdag"],
+        "metod": METOD,
+        "kalla": kallan(serier),
+        "skript": "scripts/gor_prognos.py",
+        "omraden": {kod: dict(stall_prognos(serier[kod], kvar), omrade=namn)
+                    for kod, namn in OMRADEN.items()},
     }
 
 
@@ -180,32 +213,13 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--skriv-om", action="store_true",
                    help="skriv över en redan ställd prognos (gör den inte längre statisk)")
-    args = p.parse_args()
-    if UT_FIL.exists() and not args.skriv_om:
+    skriv_om = p.parse_args().skriv_om
+    if UT_FIL.exists() and not skriv_om:
         sys.exit(f"{UT_FIL.relative_to(ROT)} finns redan. Prognosen är ställd och "
                  f"ska stå kvar; kör med --skriv-om bara om den var felaktig.")
-
-    serier = las_serier()
-    valdag = date.fromisoformat(VAL[AKTUELLT]["valdag"])
-    kvar = (valdag - date.fromisoformat(BRYTPUNKT)).days
-
-    ut = {
-        "stalld": date.today().isoformat(),
-        "brytpunkt": {"datum": BRYTPUNKT, "kvar": kvar},
-        "val": AKTUELLT,
-        "valdag": VAL[AKTUELLT]["valdag"],
-        "metod": METOD,
-        "kalla": (f"Egen framskrivning ur {VAL[AKTUELLT]['kalla']} "
-                  f"t.o.m. {BRYTPUNKT}, med "
-                  + ", ".join(str(a) for a in sorted(
-                      (a for a in serier["00"] if a != AKTUELLT), reverse=True))
-                  + " som mönster."),
-        "skript": "scripts/gor_prognos.py",
-        "omraden": {kod: dict(stall_prognos(serier[kod], kvar), omrade=namn)
-                    for kod, namn in OMRADEN.items()},
-    }
-    UT_FIL.write_text(json.dumps(ut, ensure_ascii=False, indent=2) + "\n",
-                      encoding="utf-8")
+    kvar = (date.fromisoformat(VAL[AKTUELLT]["valdag"]) - date.fromisoformat(BRYTPUNKT)).days
+    ut = prognosen(las_serier(), kvar)
+    skriv_json(UT_FIL, ut, indrag=2)
     for kod, namn in OMRADEN.items():
         o = ut["omraden"][kod]
         print(f"{namn}: {o['lag']} – {o['modell']} – {o['hog']} "
