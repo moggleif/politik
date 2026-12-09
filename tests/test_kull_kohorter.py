@@ -1,11 +1,11 @@
-"""build_kull.kohorter_for: varje status en kull kan få på antagnings- och
+"""kull_kohorter.kohorter_for: varje status en kull kan få på antagnings- och
 avgångssidan, och vilka rader som behålls."""
 
 import unittest
 
 from stod import ladda
 
-kull = ladda("build_kull")
+kull = ladda("kull_kohorter")
 
 
 def merit(**varden):
