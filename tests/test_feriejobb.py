@@ -6,6 +6,7 @@ import unittest
 from stod import ROT, ladda
 
 build_feriejobb = ladda("build_feriejobb")
+feriejobb_kontroll = ladda("feriejobb_kontroll")
 
 
 class TestFeriejobb(unittest.TestCase):
@@ -169,11 +170,11 @@ class TestFeriejobb(unittest.TestCase):
         self.assertEqual(ut["noter"]["sokande"], {})
 
     def test_tal_med_bokstaver_star_i_citatet(self):
-        self.assertTrue(build_feriejobb.star_i(4, "tog emot fyra feriearbetare"))
-        self.assertTrue(build_feriejobb.star_i(4, "4 feriearbetare"))
-        self.assertFalse(build_feriejobb.star_i(4, "40 feriearbetare"))
-        self.assertFalse(build_feriejobb.star_i(4, "fyrtio feriearbetare"))
-        self.assertFalse(build_feriejobb.star_i(14, "fjorton"))
+        self.assertTrue(feriejobb_kontroll.star_i(4, "tog emot fyra feriearbetare"))
+        self.assertTrue(feriejobb_kontroll.star_i(4, "4 feriearbetare"))
+        self.assertFalse(feriejobb_kontroll.star_i(4, "40 feriearbetare"))
+        self.assertFalse(feriejobb_kontroll.star_i(4, "fyrtio feriearbetare"))
+        self.assertFalse(feriejobb_kontroll.star_i(14, "fjorton"))
 
     def test_forvaltningarna_flest_forst_och_tomt_ar_null(self):
         f = build_feriejobb.bygg(self.indata())["forvaltningar"]
