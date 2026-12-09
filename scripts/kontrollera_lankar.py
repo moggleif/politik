@@ -21,8 +21,7 @@ from urllib.parse import urlparse
 
 ROT = Path(__file__).resolve().parent.parent
 DOCS = ROT / "docs"
-
-fel = []
+LOKALA = ("lokalPdf", "lokalFil")
 
 
 def ar_intern(url: str) -> bool:
@@ -30,43 +29,58 @@ def ar_intern(url: str) -> bool:
     return not p.scheme and not p.netloc and bool(p.path) and not p.path.startswith("/")
 
 
-for html in sorted(DOCS.glob("*.html")):
-    text = html.read_text(encoding="utf-8")
-    for m in re.finditer(r'\b(?:href|src)="([^"]+)"', text):
+def sidans_fel(html: Path):
+    """1. Relativa href/src som inte pekar på en fil i docs/."""
+    for m in re.finditer(r'\b(?:href|src)="([^"]+)"', html.read_text(encoding="utf-8")):
         url = m.group(1)
-        if not ar_intern(url):
-            continue
-        mal = (DOCS / urlparse(url).path).resolve()
-        if not mal.is_file():
-            fel.append(f"{html.name}: {url}")
+        if ar_intern(url) and not (DOCS / urlparse(url).path).resolve().is_file():
+            yield f"{html.name}: {url}"
 
-for datafil in sorted(list(DOCS.glob("data*.json")) + list(DOCS.glob("data-*/*.json"))):
+
+def json_fel(datafil: Path):
+    """2. En datafil som inte går att läsa som JSON."""
     try:
         json.loads(datafil.read_text(encoding="utf-8"))
     except ValueError as e:
-        fel.append(f"{datafil.name}: ogiltig JSON ({e})")
+        yield f"{datafil.name}: ogiltig JSON ({e})"
 
 
-def leta_lokala(objekt, kalla):
+def barn(objekt):
     if isinstance(objekt, dict):
-        for nyckel, varde in objekt.items():
-            if nyckel in ("lokalPdf", "lokalFil") and isinstance(varde, str):
-                if not (DOCS / varde).is_file():
-                    fel.append(f"{kalla}: {nyckel} -> {varde}")
-            else:
-                leta_lokala(varde, kalla)
-    elif isinstance(objekt, list):
-        for varde in objekt:
-            leta_lokala(varde, kalla)
+        return objekt.items()
+    if isinstance(objekt, list):
+        return ((None, v) for v in objekt)
+    return ()
 
 
-for datafil in sorted((ROT / "data").rglob("*.json")):
-    leta_lokala(json.loads(datafil.read_text(encoding="utf-8")),
-                str(datafil.relative_to(ROT)))
+def leta_lokala(objekt, kalla: str):
+    """3. lokalPdf/lokalFil på alla nivåer som inte pekar på en fil i docs/."""
+    for nyckel, varde in barn(objekt):
+        if nyckel in LOKALA and isinstance(varde, str):
+            if not (DOCS / varde).is_file():
+                yield f"{kalla}: {nyckel} -> {varde}"
+        else:
+            yield from leta_lokala(varde, kalla)
 
-if fel:
-    print(f"{len(fel)} brutna referenser:")
-    for rad in fel:
-        print("  " + rad)
-    sys.exit(1)
-print("Alla interna referenser hittade sina filer.")
+
+def alla_fel() -> list:
+    fel = [f for html in sorted(DOCS.glob("*.html")) for f in sidans_fel(html)]
+    datafiler = sorted(list(DOCS.glob("data*.json")) + list(DOCS.glob("data-*/*.json")))
+    fel += [f for datafil in datafiler for f in json_fel(datafil)]
+    return fel + [f for datafil in sorted((ROT / "data").rglob("*.json"))
+                  for f in leta_lokala(json.loads(datafil.read_text(encoding="utf-8")),
+                                       str(datafil.relative_to(ROT)))]
+
+
+def main() -> None:
+    fel = alla_fel()
+    if fel:
+        print(f"{len(fel)} brutna referenser:")
+        for rad in fel:
+            print("  " + rad)
+        sys.exit(1)
+    print("Alla interna referenser hittade sina filer.")
+
+
+if __name__ == "__main__":
+    main()

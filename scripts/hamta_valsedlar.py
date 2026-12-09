@@ -40,22 +40,25 @@ ADRESS = ("https://data.val.se/assets/valtillfallen/val{ar}/valdata/"
           "partier/kandidatur_KF_{kommun}.json")
 
 
+def granska_sedel(ar: int, parti: dict, sedel: dict) -> None:
+    """Raderna ligger sorterade som text ("1, 10, 11 … 2"); sorteras
+    numeriskt här, och på samma sätt i partier_med_listor()."""
+    sedel["rader"].sort(key=lambda r: int(r["ordning"]))
+    ordning = [int(r["ordning"]) for r in sedel["rader"]]
+    if ordning != list(range(1, len(ordning) + 1)):
+        sys.exit(f"{ar}: {parti['namn']} lista {sedel['listnummer']} "
+                 f"har listplatser som inte är 1..n: {ordning}")
+    if any(not r["namn"].strip() for r in sedel["rader"]):
+        sys.exit(f"{ar}: {parti['namn']} har en kandidat utan namn")
+
+
 def granska(ar: int, data: dict, nyckel: str) -> None:
     """`nyckel` är filens fileKey: "KF_1384" för kommunvalet, "RF_13" för regionvalet."""
     if data.get("fileKey") != nyckel:
         sys.exit(f"{ar}: fileKey {data.get('fileKey')!r}, väntade {nyckel}")
     for parti in data["partier"]:
         for sedel in parti["valsedlar"]:
-            # Raderna ligger sorterade som text ("1, 10, 11 … 2"); sorteras
-            # numeriskt här, och på samma sätt i partier_med_listor().
-            sedel["rader"].sort(key=lambda r: int(r["ordning"]))
-            ordning = [int(r["ordning"]) for r in sedel["rader"]]
-            if ordning != list(range(1, len(ordning) + 1)):
-                sys.exit(f"{ar}: {parti['namn']} lista {sedel['listnummer']} "
-                         f"har listplatser som inte är 1..n: {ordning}")
-            for r in sedel["rader"]:
-                if not r["namn"].strip():
-                    sys.exit(f"{ar}: {parti['namn']} har en kandidat utan namn")
+            granska_sedel(ar, parti, sedel)
 
 
 def partier_med_listor(data: dict) -> list:
