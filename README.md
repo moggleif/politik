@@ -628,6 +628,10 @@ tests/
   stod.py                       Det testfilerna delar: scripts/ på
                                 sökvägen, ladda() och påhittade rader som
                                 flera filer bygger av
+  pdfsida.py                    En PDF-sida som text för testerna av
+                                extrahera_*.py och pdftabell.py; sparar
+                                också en sida ur en rapport till
+                                fixtures/pdf/
   test_gemensam.js              Enhetstestar de rena funktionerna i
                                 docs/gemensam.js – talformat, escapning,
                                 adressnycklar, årsskalor och seriestilar
@@ -640,6 +644,9 @@ tests/
                                 områden ur docs/data-fortidsroster/.
                                 Facit-kontrollen serveras härifrån, aldrig
                                 ur docs/
+  fixtures/pdf/                 Sidor ur rapporterna i docs/rapporter/
+                                som text, ord och linjer – vad
+                                extraheringen läser, utan PDF:en
   facit/*.json                  Facit över varje sidläges renderade utfall,
                                 ett per sida och frågesträng
 docs/                           Själva hemsidan (serveras av GitHub Pages)
