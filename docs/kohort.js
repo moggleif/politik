@@ -1,8 +1,8 @@
 /* Kohortframskrivningen på 16–19-årssidan – läses bara av
-   gymnasiealdern.html, efter gemensam-*.js och före app.js. Registrerar
-   K.kohortInit, som app.js anropar när datat är läst; på sidor utan
+   gymnasiealdern.html, efter gemensam-*.js och före prognos-*.js. Registrerar
+   K.kohortInit, som prognos.js anropar när datat är läst; på sidor utan
    den här filen (totalsidan) finns varken funktionen eller kohortdatat,
-   och app.js hoppar då över den. */
+   och prognos.js hoppar då över den. */
 (function () {
   "use strict";
 
@@ -453,7 +453,7 @@
     el("sektion-kohortfel").hidden = false;
   }
 
-  /* Spagettidiagrammet i app.js ritar in kohortlinjen när den finns */
+  /* Spagettidiagrammet i prognos-spagetti.js ritar in kohortlinjen när den finns */
   K.kohortDataset = kohortDataset;
 
   K.kohortInit = function (data) {

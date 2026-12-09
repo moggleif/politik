@@ -5,7 +5,7 @@ import re
 import unittest
 from pathlib import Path
 
-from stod import ROT
+from stod import ROT, sidans_skript
 
 
 class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
@@ -22,10 +22,10 @@ class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
         Datat delar inte upp den, så varken texten eller kommentarerna får
         peka ut migration som orsaken.
         """
-        # Både kohort.js och app.js skriver text om framskrivningen –
-        # den senare i sidornas "Kort sagt".
-        for vag in ("docs/kohort.js", "docs/app.js"):
-            text = " ".join(self.las(vag).split())
+        # Både kohort.js och prognos-*.js skriver text om framskrivningen –
+        # de senare i sidornas "Kort sagt".
+        for vag in ("kohort", "prognos"):
+            text = " ".join(sidans_skript(vag).split())
             for forbjudet in ("nettoinflyttningen hunnit",
                               "flyttar det in fler barnfamiljer",
                               "vänder flyttnettot",
@@ -80,7 +80,7 @@ class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
             self.assertIn(
                 "Det identifierar inte hur mycket större fel\n      som orsakas "
                 "av en längre prognoshorisont.", text, vag)
-        self.assertIn("de mäter inte vad en längre", self.las("docs/app.js"))
+        self.assertIn("de mäter inte vad en längre", sidans_skript("prognos"))
 
         # Årgångarna bakom varje stapel ska finnas i datat att skriva ut
         for namn in ("data.json", "data-16-19.json"):
