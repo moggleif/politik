@@ -829,7 +829,9 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   flyttad.js                    Skickar den gamla adressen kommunval.html
                                 vidare; GitHub Pages kan inte svara med en
                                 omdirigering
-  index.js                      Driver startsidans sammanfattningar
+  index.js                      Hämtar startsidans filer och skriver
+                                korten; korten räknas fram i index-grund,
+                                -befolkning, -skola, -pengar och -val.js
   data.json, data-16-19.json    Data till prognossidorna (genereras)
   data-meritvarden.json         Data till meritvärdessidan (genereras)
   data-slutbetyg.json           Data till slutbetygssidan (genereras)
