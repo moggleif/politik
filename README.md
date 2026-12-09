@@ -764,6 +764,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 -borjade, -total, -skillnad och -kortsagt.js,
                                 som läses in i den ordningen och delar läget
                                 genom window.PLATSSIDA
+  enkater.js                    Startar elevenkätssidan; delarna ligger i
+                                enkater-grund, -oversikt, -diagram, -skola,
+                                -jamfor och -kortsagt.js, som läses in i den
+                                ordningen och delar läget genom
+                                window.ENKATSIDA
   kull.js                       Driver antagning-till-examen-sidan
   amnen.js                      Driver ämnesbetygssidan
   grundskolor.js                Driver skolsidan; måttet och urvalet ligger i
