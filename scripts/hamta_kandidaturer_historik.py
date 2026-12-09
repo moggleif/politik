@@ -35,11 +35,11 @@ Körs: python3 scripts/hamta_kandidaturer_historik.py
 
 import csv
 import io
-import json
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from filer import skriv_json
 from hamtning import hamta
 
 ROT = Path(__file__).resolve().parent.parent
@@ -87,71 +87,84 @@ def rader_2014(raa: bytes) -> list:
     return ut
 
 
+def kandidat_2010(kr, parti, sedel, k) -> dict:
+    return {"parti": parti.get("BETECKNING"), "kod": parti.get("KOD"),
+            "listnummer": sedel.get("LISTNUMMER"), "valkrets": kr.get("NAMN"),
+            "plats": int(k.get("ORDNING")), "kandidatnummer": None,
+            "namn_i_kallan": k.get("KANDIDATUPPGIFT"), "alder": k.get("ÅLDER"),
+            "kon": {"Man": "M", "Kvinna": "K"}.get(k.get("KÖN"), k.get("KÖN")),
+            "ort": None, "uppgift": None}
+
+
 def rader_2010(raa: bytes) -> list:
     """2010 års XML: LÄN/VALKRETS/PARTI/VALSEDEL/KANDIDAT med ORDNING, KÖN, ÅLDER."""
     rot = ET.fromstring(raa)
     if rot.find("OMRÅDE").get("KOD") != KOMMUN:
         sys.exit("2010: XML-filen gäller inte Kungsbacka (1384)")
-    ut = []
-    for kr in rot.iter("VALKRETS"):
-        for parti in kr.findall("PARTI"):
-            for sedel in parti.findall("VALSEDEL"):
-                for k in sedel.findall("KANDIDAT"):
-                    ut.append({"parti": parti.get("BETECKNING"), "kod": parti.get("KOD"),
-                               "listnummer": sedel.get("LISTNUMMER"), "valkrets": kr.get("NAMN"),
-                               "plats": int(k.get("ORDNING")), "kandidatnummer": None,
-                               "namn_i_kallan": k.get("KANDIDATUPPGIFT"), "alder": k.get("ÅLDER"),
-                               "kon": {"Man": "M", "Kvinna": "K"}.get(k.get("KÖN"), k.get("KÖN")),
-                               "ort": None, "uppgift": None})
+    return [kandidat_2010(kr, parti, sedel, k)
+            for kr in rot.iter("VALKRETS") for parti in kr.findall("PARTI")
+            for sedel in parti.findall("VALSEDEL") for k in sedel.findall("KANDIDAT")]
+
+
+def grupperad(rader: list, nyckel) -> dict:
+    ut = {}
+    for r in rader:
+        ut.setdefault(nyckel(r), []).append(r)
     return ut
 
 
-def bygg(ar: int, rader: list) -> dict:
-    """Grupperar per parti och lista. Identiska valkretslistor slås ihop."""
-    per_parti = {}
-    for r in rader:
-        per_parti.setdefault((r["parti"], r["kod"]), []).append(r)
-    partier = []
-    for (parti, kod), rs in sorted(per_parti.items()):
-        per_krets = {}
-        for r in rs:
-            per_krets.setdefault((r["valkrets"], r["listnummer"]), []).append(r)
-        listor_text = {}
-        for (krets, nr), kand in per_krets.items():
-            kand.sort(key=lambda r: r["plats"])
-            plats = [r["plats"] for r in kand]
-            if plats != list(range(1, len(plats) + 1)):
-                sys.exit(f"{ar} {parti} lista {nr} ({krets}): listplatserna är inte 1..n: {plats}")
-            listor_text[(krets, nr)] = [(r["plats"], r["alder"], r["kon"], r["uppgift"]) for r in kand]
-        olika = {tuple(v) for v in listor_text.values()}
-        if len(olika) > 1:
-            sys.exit(f"{ar} {parti}: valkretsarnas listor skiljer sig åt – tolkas inte, avbryter")
-        (krets0, nr0) = sorted(per_krets)[0]
-        kand = sorted(per_krets[(krets0, nr0)], key=lambda r: r["plats"])
-        partier.append({
-            "kod": kod, "namn": parti,
+def listans_innehall(ar: int, parti: str, lista: tuple, kand: list) -> tuple:
+    """Listan sorterad på plats, som jämförbar tuple; stannar om platserna
+    inte är 1..n."""
+    kand.sort(key=lambda r: r["plats"])
+    plats = [r["plats"] for r in kand]
+    if plats != list(range(1, len(plats) + 1)):
+        sys.exit(f"{ar} {parti} lista {lista[1]} ({lista[0]}): listplatserna är inte 1..n: {plats}")
+    return tuple((r["plats"], r["alder"], r["kon"], r["uppgift"]) for r in kand)
+
+
+def kandidatpost(r: dict) -> dict:
+    return {"plats": r["plats"], "namn": None, "samtycke": None,
+            "alder": int(r["alder"]) if r["alder"].isdigit() else None,
+            "kon": r["kon"], "ort": r["ort"] or None,
+            "uppgift": r["uppgift"], "kandidatnummer": r["kandidatnummer"]}
+
+
+def partipost(ar: int, parti: tuple, rs: list) -> dict:
+    """Partiets lista. Identiska valkretslistor slås ihop."""
+    namn, kod = parti
+    per_krets = grupperad(rs, lambda r: (r["valkrets"], r["listnummer"]))
+    olika = {listans_innehall(ar, namn, lista, kand) for lista, kand in per_krets.items()}
+    if len(olika) > 1:
+        sys.exit(f"{ar} {namn}: valkretsarnas listor skiljer sig åt – tolkas inte, avbryter")
+    forsta = sorted(per_krets)[0]
+    kand = sorted(per_krets[forsta], key=lambda r: r["plats"])
+    return {"kod": kod, "namn": namn,
             "valkretsar_med_samma_lista": sorted({k for k, _ in per_krets}),
-            "listor": [{
-                "listnamn": "Kungsbacka", "listnummer": nr0,
-                "kandidater": [{
-                    "plats": r["plats"], "namn": None, "samtycke": None,
-                    "alder": int(r["alder"]) if r["alder"].isdigit() else None,
-                    "kon": r["kon"], "ort": r["ort"] or None,
-                    "uppgift": r["uppgift"], "kandidatnummer": r["kandidatnummer"]} for r in kand]}]})
+            "listor": [{"listnamn": "Kungsbacka", "listnummer": forsta[1],
+                        "kandidater": [kandidatpost(r) for r in kand]}]}
+
+
+def bygg(ar: int, rader: list) -> dict:
+    """Grupperar per parti och lista."""
+    per_parti = grupperad(rader, lambda r: (r["parti"], r["kod"]))
+    partier = [partipost(ar, parti, rs) for parti, rs in sorted(per_parti.items())]
+    finns = ", plats/ålder/kön finns" if ar == 2010 else ", plats/ålder/kön/ort/yrke finns"
     return {"val": ar, "valtyp": "KF", "kommun": KOMMUN, "kalla": KALLA[ar],
-            "namn_status": "Namnet gallrat av Valmyndigheten – namn saknas" + (", plats/ålder/kön finns" if ar == 2010 else ", plats/ålder/kön/ort/yrke finns"),
+            "namn_status": "Namnet gallrat av Valmyndigheten – namn saknas" + finns,
             "partier": partier}
+
+
+LASARE = {2018: rader_2018, 2014: rader_2014, 2010: rader_2010}
 
 
 def main() -> None:
     for ar, url in KALLA.items():
-        raa = hamta(url)
-        rader = {2018: rader_2018, 2014: rader_2014, 2010: rader_2010}[ar](raa)
+        rader = LASARE[ar](hamta(url))
         if not rader:
             sys.exit(f"{ar}: inga rader för Kungsbacka – ändrad layout?")
         ut = bygg(ar, rader)
-        fil = UT / f"{ar}.json"
-        fil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(UT / f"{ar}.json", ut)
         for p in ut["partier"]:
             print(f"{ar} {p['namn']:36} {sum(len(l['kandidater']) for l in p['listor']):3} platser")
 
