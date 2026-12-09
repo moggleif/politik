@@ -770,7 +770,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 ordningen och delar läget genom
                                 window.ENKATSIDA
   kull.js                       Driver antagning-till-examen-sidan
-  amnen.js                      Driver ämnesbetygssidan
+  amnen.js                      Startar ämnesbetygssidan; avsnitten ligger
+                                i amnen-grund, -rang, -amne, -alla,
+                                -overtid, -kon och -kortsagt.js, som läses in
+                                i den ordningen och delar läget genom
+                                window.AMNESSIDA
   grundskolor.js                Startar skolsidan; måttet och urvalet ligger
                                 i adressen (?matt=, ?visa=). Delarna ligger i
                                 grundskolor-grund, -serier, -skolval, -trend,
