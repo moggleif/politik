@@ -1,12 +1,13 @@
-/* Gemensam testserver för de kontroller som ska köras mot fryst data.
+/* Gemensam testserver för sidkontrollerna.
 
-   Två kontroller behöver samma sak: facit över det renderade utfallet
-   (facit_webbplats.js) och interaktionstesterna (interaktion_webbplats.js).
-   Båda måste se exakt samma siffror varje gång, annars är de brus.
+   Facit över det renderade utfallet (facit_webbplats.js) och
+   interaktionstesterna (interaktion_webbplats.js) går mot fryst data: de
+   måste se exakt samma siffror varje gång, annars är de brus.
 
-   Rök-testet använder medvetet *inte* den här. Det ska ladda sidorna med
-   de riktiga datafilerna, eftersom en av dess uppgifter är att upptäcka
-   ett trasigt databygge. Fryst data där hade dolt just det.
+   Rök-testet och tillgänglighetskontrollen startar samma server med
+   startaServer("docs"), som serverar de riktiga datafilerna. En av
+   rök-testets uppgifter är att upptäcka ett trasigt databygge, och
+   fryst data där hade dolt just det.
 
    Kräver ingenting utöver Node. */
 
@@ -57,21 +58,24 @@ function vandra(rot, prefix, karta) {
    Bara tre av de 313 områdesfilerna är frysta. Därför tas docs-varianterna
    bort ur uppräkningen innan fixturerna läggs in: ett område utan fixtur
    ska svara 404, inte tyst falla tillbaka på levande data. */
-function servbaraFiler() {
+function servbaraFiler(data) {
   const karta = new Map();
   vandra(DOCS, "/", karta);
-  Array.from(karta.keys()).forEach(function (nyckel) {
-    if (/^\/data[^/]*\.json$/.test(nyckel) || nyckel.startsWith("/data-fortidsroster/")) {
-      karta.delete(nyckel);
-    }
-  });
-  vandra(FIXTURER, "/", karta);
+  if (data !== "docs") {
+    Array.from(karta.keys()).forEach(function (nyckel) {
+      if (/^\/data[^/]*\.json$/.test(nyckel) || nyckel.startsWith("/data-fortidsroster/")) {
+        karta.delete(nyckel);
+      }
+    });
+    vandra(FIXTURER, "/", karta);
+  }
   karta.set("/", karta.get("/index.html"));
   return karta;
 }
 
-function startaServer() {
-  const filer = servbaraFiler();
+/* `data` är "fixturer" (det frysta datat, förvalt) eller "docs". */
+function startaServer(data) {
+  const filer = servbaraFiler(data || "fixturer");
   return new Promise(function (klar) {
     const server = http.createServer(function (req, res) {
       const fil = filer.get(decodeURIComponent(req.url.split("?")[0]));
