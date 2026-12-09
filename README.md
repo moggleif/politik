@@ -619,9 +619,15 @@ scripts/
                                 data/fortidsroster/prognos.json. Körs inte
                                 av hämtjobbet och vägrar skriva över filen
 tests/
-  test_berakningar.py           Kontrollräknar beräkningarna och stämmer av
-                                att docs/data*.json går att reproducera ur
-                                data/ (python3 -m unittest discover tests)
+  test_*.py                     Kontrollräknar beräkningarna, en fil per
+                                område, och stämmer av att docs/data*.json
+                                går att reproducera ur data/
+                                (test_genererade_filer.py). Körs med
+                                python3 -m unittest discover tests; en fil
+                                för sig med -p, t.ex. -p test_kull.py
+  stod.py                       Det testfilerna delar: scripts/ på
+                                sökvägen, ladda() och påhittade rader som
+                                flera filer bygger av
   test_gemensam.js              Enhetstestar de rena funktionerna i
                                 docs/gemensam.js – talformat, escapning,
                                 adressnycklar, årsskalor och seriestilar

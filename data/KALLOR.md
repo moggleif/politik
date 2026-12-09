@@ -873,7 +873,7 @@ en som bytt hus, och antagningsstatistiken skiljer inte på fallen.
 I dagens data överlappar samtliga program som funnits på båda skolorna
 (barn- och fritids-, bygg- och anläggnings-, natur-, teknik- och vård- och
 omsorgsprogrammet), så regeln slår inte ihop någonting. Ett test i
-`tests/test_berakningar.py` faller den dag den börjar göra det, så att en
+`tests/test_analyskonventioner_matt.py` faller den dag den börjar göra det, så att en
 sammanslagning inte smyger in osedd.
 
 
@@ -1157,7 +1157,7 @@ oavrundade och serierna längre: Kungsbacka finns från 1998, mot 2002 i
 Skolverkets export.
 
 Skolverkets tal hämtas ändå, som **kontrollkälla**. Ett test i
-`tests/test_berakningar.py` stämmer av att de två källorna säger samma sak
+`tests/test_kostnader.py` stämmer av att de två källorna säger samma sak
 om Kungsbacka, år för år: Koladas oavrundade tal ska bli Skolverkets när
 det avrundas till hundratal kronor. Det gör de för samtliga 23 gemensamma
 år. Skulle någondera räkna om en serie utan att det syns, faller testet.
