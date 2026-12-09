@@ -1,10 +1,10 @@
-"""build_platser.elevtal: elevtalen delade i programserier och summeringsrader."""
+"""platser_elevtal.elevtal: elevtalen delade i programserier och summeringsrader."""
 
 import unittest
 
 from stod import ladda
 
-platser = ladda("build_platser")
+platser = ladda("platser_elevtal")
 
 
 def rad(program, arskurs1, huvudman="Kommunal"):

@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_platser = ladda("build_platser")
+platser_elevtal = ladda("platser_elevtal")
 hamta_gymnasieelever = ladda("hamta_gymnasieelever")
 program_modul = ladda("program")
 
@@ -105,7 +105,7 @@ class TestGymnasieelever(unittest.TestCase):
         """Ett okänt namn betyder att en serie tyst skulle tappa sina år."""
         kanda = (program_modul.HOGSKOLEFORBEREDANDE | program_modul.YRKESPROGRAM
                  | set(program_modul.PROGRAM_BYTT_NAMN)
-                 | set(build_platser.SUMMARADER)
+                 | set(platser_elevtal.SUMMARADER)
                  | {"Introduktionsprogrammen", "Humanistiska programmet"})
         okanda = set()
         for fil in sorted((ROT / "data" / "gymnasieelever")

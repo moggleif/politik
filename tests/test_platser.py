@@ -5,6 +5,7 @@ import unittest
 from stod import ladda, PlatserStod
 
 build_platser = ladda("build_platser")
+platser_namn = ladda("platser_namn")
 
 
 class TestPlatser(PlatserStod, unittest.TestCase):
@@ -13,13 +14,13 @@ class TestPlatser(PlatserStod, unittest.TestCase):
     def test_bindestreck_och_mellanrum_ger_samma_program(self):
         """Handlingarna skriver "Barn och" och "Barn- och" om vartannat."""
         for skrivning in ("Barn och fritidsprogrammet", "Barn- och fritidsprogrammet"):
-            namn, inriktning, okant = build_platser.dela_utbildning(skrivning)
+            namn, inriktning, okant = platser_namn.dela_utbildning(skrivning)
             self.assertEqual(namn, "Barn- och fritidsprogrammet")
             self.assertEqual(inriktning, "")
             self.assertFalse(okant)
 
     def test_inriktning_delas_av_fran_programmet(self):
-        namn, inriktning, okant = build_platser.dela_utbildning(
+        namn, inriktning, okant = platser_namn.dela_utbildning(
             "Estetiska programmet- Bild- och formgivning")
         self.assertEqual(namn, "Estetiska programmet")
         self.assertEqual(inriktning, "Bild- och formgivning")
@@ -32,15 +33,15 @@ class TestPlatser(PlatserStod, unittest.TestCase):
             ("Naturvetenskapsprogrammet + inriktning estet",
              "Naturvetenskapsprogrammet"),
         ):
-            namn, _, okant = build_platser.dela_utbildning(skrivning)
+            namn, _, okant = platser_namn.dela_utbildning(skrivning)
             self.assertEqual(namn, vantat)
             self.assertFalse(okant)
 
     def test_utbildningar_utanfor_programmen_hamnar_utanfor(self):
         for skrivning in ("Individuellt alternativ", "Anpassade gymnasieskolan",
                           "Lärlingsprogrammet"):
-            namn, _, _ = build_platser.dela_utbildning(skrivning)
-            self.assertEqual(build_platser.typ_av(namn), "okant")
+            namn, _, _ = platser_namn.dela_utbildning(skrivning)
+            self.assertEqual(platser_namn.typ_av(namn), "okant")
 
     def test_platserna_summeras_over_skolorna(self):
         """Ett program på båda skolorna blir en serie med summan.
