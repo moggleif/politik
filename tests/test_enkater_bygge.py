@@ -5,6 +5,7 @@ import unittest
 from stod import ladda
 
 build_enkater = ladda("build_enkater")
+enkater_serier = ladda("enkater_serier")
 
 
 class TestEnkaterBygge(unittest.TestCase):
@@ -12,26 +13,26 @@ class TestEnkaterBygge(unittest.TestCase):
 
     def test_enheter_vags_med_antal_svar(self):
         # (8·30 + 6·10) / 40 = 7,5 – ett ovägt medel vore 7,0
-        self.assertEqual(build_enkater.slut_ihop([(8.0, 30), (6.0, 10)]), (7.5, 40))
+        self.assertEqual(enkater_serier.slut_ihop([(8.0, 30), (6.0, 10)]), (7.5, 40))
 
     def test_medelvardet_avrundas_exakt_uppat_pa_halvor(self):
         # (7,70 + 7,75) / 2 = 7,725 exakt -> 7,73; med flyttal gav det 7,72 eller
         # 7,73 beroende på maskin, och CI blev röd mot en lokalt byggd fil.
-        self.assertEqual(build_enkater.slut_ihop([(7.7, 1), (7.75, 1)]), (7.73, 2))
+        self.assertEqual(enkater_serier.slut_ihop([(7.7, 1), (7.75, 1)]), (7.73, 2))
 
     def test_dolt_varde_gor_skolans_varde_dolt(self):
-        self.assertEqual(build_enkater.slut_ihop([(8.0, 30), (None, 10)]), (None, 40))
+        self.assertEqual(enkater_serier.slut_ihop([(8.0, 30), (None, 10)]), (None, 40))
 
     def test_enhet_utan_svar_ar_inte_dolt(self):
-        self.assertEqual(build_enkater.slut_ihop([(8.0, 30), (None, 0)]), (8.0, 30))
-        self.assertEqual(build_enkater.slut_ihop([(None, 0)]), (None, 0))
+        self.assertEqual(enkater_serier.slut_ihop([(8.0, 30), (None, 0)]), (8.0, 30))
+        self.assertEqual(enkater_serier.slut_ihop([(None, 0)]), (None, 0))
 
     @staticmethod
     def pkt(ar, v, sats="a", skala="0-10"):
         return {"ar": ar, "v": v, "n": 10, "sats": sats, "skala": skala}
 
     def test_segment_delas_vid_skala_fragor_glapp_och_dolt(self):
-        d = build_enkater.dela_i_segment
+        d = enkater_serier.dela_i_segment
         # vartannat år är normalt: ett segment
         ut, brott = d([self.pkt(2019, 8), self.pkt(2021, 8), self.pkt(2023, 8)])
         self.assertEqual([p[3] for p in ut], [0, 0, 0])

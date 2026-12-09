@@ -501,6 +501,10 @@ scripts/
                                 enkat_gemensam.py)
   build_enkater.py              Bygger docs/data-enkater.json och
                                 docs/enkater.csv: skolor, serier och brott
+                                (stegen i enkater_insamling.py,
+                                enkater_serier.py, enkater_kontroll.py och
+                                enkater_utdata.py, grupperna i
+                                enkater_grupper.py)
   hamta_gymnasieelever.py       Hämtar antalet gymnasieelever per program
                                 och årskurs (rapport 58) ur samma
                                 exporttjänst, ett läsår per fil. Kolumnen
