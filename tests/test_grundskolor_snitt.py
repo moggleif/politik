@@ -6,6 +6,7 @@ import unittest
 from stod import ROT, ladda, GrundskolorStod
 
 build_grundskolor = ladda("build_grundskolor")
+grundskolor_snitt = ladda("grundskolor_snitt")
 hamta_grundskolor = ladda("hamta_grundskolor")
 skolverket = ladda("skolverket")
 
@@ -28,7 +29,7 @@ class TestGrundskolorSnitt(GrundskolorStod, unittest.TestCase):
             "Samtliga": self.snittrad(40, 235.0),
             "Kommunal": self.snittrad(30, 240.0),
             "Enskild": self.snittrad(10, 220.0)})
-        build_grundskolor.kontrollera_snitt(fil)      # ska inte stoppa
+        grundskolor_snitt.kontrollera_snitt(fil)      # ska inte stoppa
 
     def test_snittet_stoppar_bygget_nar_en_enhet_saknas(self):
         e1 = self.enhet("1", "A", 30, 240.0)
@@ -37,7 +38,7 @@ class TestGrundskolorSnitt(GrundskolorStod, unittest.TestCase):
             "Kommunal": self.snittrad(40, 235.0),
             "Enskild": self.snittrad(0, 0.0)})
         with self.assertRaises(SystemExit):
-            build_grundskolor.kontrollera_snitt(fil)
+            grundskolor_snitt.kontrollera_snitt(fil)
 
     def test_snittet_stoppar_vid_for_stor_meritavvikelse(self):
         e1 = self.enhet("1", "A", 40, 240.0)
@@ -46,7 +47,7 @@ class TestGrundskolorSnitt(GrundskolorStod, unittest.TestCase):
             "Kommunal": self.snittrad(40, 241.0),
             "Enskild": self.snittrad(0, 0.0)})
         with self.assertRaises(SystemExit):
-            build_grundskolor.kontrollera_snitt(fil)
+            grundskolor_snitt.kontrollera_snitt(fil)
 
     def test_snitten_for_kungsbacka_2026(self):
         """Skolverkets kommunrad för läsåret 2025/26: 239,5 / 234,5 / 263,3."""
@@ -64,7 +65,7 @@ class TestGrundskolorSnitt(GrundskolorStod, unittest.TestCase):
 
     def test_alla_arsfiler_har_ett_snitt_som_stammer_med_enheterna(self):
         for f in sorted((ROT / "data" / "grundskolor").glob("grundskolor_*.json")):
-            build_grundskolor.kontrollera_snitt(
+            grundskolor_snitt.kontrollera_snitt(
                 json.loads(f.read_text(encoding="utf-8")))
 
 
