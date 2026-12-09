@@ -61,52 +61,64 @@
 
      Chart.js-plugin utan externt beroende: ritas under datat, så att
      linjer och staplar ligger ovanpå. */
+  /* Pixeln för markeringen vid året `vid`, eller NaN när året inte
+     finns på axeln.
+
+     getPixelForValue, inte getPixelForTick: tickarna gallras av autoskip
+     vid smal skärm medan etiketterna står kvar, så ett etikettindex som
+     skickas till getPixelForTick pekar då på fel tick – eller utanför
+     listan, vilket ger pixel 0 och en markering klistrad mot
+     vänsterkanten.
+
+     Pixeln läggs mitt emellan året före och året själv: markeringen
+     gäller övergången, inte punkten. */
+  function regimPixel(x, vid) {
+    var i = x.getLabels().indexOf(String(vid));
+    if (i < 0) return NaN;
+    return i > 0
+      ? (x.getPixelForValue(i - 1) + x.getPixelForValue(i)) / 2
+      : x.getPixelForValue(i);
+  }
+
+  function ritaRegimlinje(rit, px, ritYta) {
+    rit.beginPath();
+    rit.setLineDash([4, 4]);
+    rit.lineWidth = 1;
+    rit.strokeStyle = FARG.muted;
+    rit.moveTo(px, ritYta.top);
+    rit.lineTo(px, ritYta.bottom);
+    rit.stroke();
+  }
+
+  function ritaRegimtext(rit, text, px, ritYta) {
+    rit.setLineDash([]);
+    rit.font = "12px system-ui, sans-serif";
+    rit.fillStyle = FARG.muted;
+    rit.textBaseline = "top";
+    var bredd = rit.measureText(text).width;
+    /* Håll etiketten innanför ritytan även vid smal skärm */
+    var vanster = Math.min(px + 4, ritYta.right - bredd - 2);
+    rit.fillText(text, Math.max(ritYta.left + 2, vanster), ritYta.top + 2);
+  }
+
   function regimmarkering(markeringar) {
     return {
       id: "regimmarkering",
       beforeDatasetsDraw: function (chart) {
-        var x = chart.scales.x, yAxel = chart.scales.y;
-        if (!x || !yAxel) return;
-        var ritYta = chart.chartArea;
+        var x = chart.scales.x;
+        if (!x || !chart.scales.y) return;
         var rit = chart.ctx;
         /* Positionerna sparas så att de går att kontrollera i test –
            en canvas-ritning går annars inte att komma åt utifrån. */
         chart.$regimmarkeringar = [];
         markeringar.forEach(function (m) {
-          var i = x.getLabels().indexOf(String(m.vid));
-          if (i < 0) return;
-          /* getPixelForValue, inte getPixelForTick: tickarna gallras av
-             autoskip vid smal skärm medan etiketterna står kvar, så ett
-             etikettindex som skickas till getPixelForTick pekar då på fel
-             tick – eller utanför listan, vilket ger pixel 0 och en
-             markering klistrad mot vänsterkanten.
-
-             Pixeln läggs mitt emellan året före och året själv:
-             markeringen gäller övergången, inte punkten. */
-          var px = i > 0
-            ? (x.getPixelForValue(i - 1) + x.getPixelForValue(i)) / 2
-            : x.getPixelForValue(i);
+          var px = regimPixel(x, m.vid);
           /* Hellre ingen markering än en på fel plats */
           if (!isFinite(px)) return;
           chart.$regimmarkeringar.push({ vid: m.vid, px: px });
           rit.save();
-          rit.beginPath();
-          rit.setLineDash([4, 4]);
-          rit.lineWidth = 1;
-          rit.strokeStyle = FARG.muted;
-          rit.moveTo(px, ritYta.top);
-          rit.lineTo(px, ritYta.bottom);
-          rit.stroke();
-          if (m.text) {
-            rit.setLineDash([]);
-            rit.font = "12px system-ui, sans-serif";
-            rit.fillStyle = FARG.muted;
-            rit.textBaseline = "top";
-            var bredd = rit.measureText(m.text).width;
-            /* Håll etiketten innanför ritytan även vid smal skärm */
-            var vanster = Math.min(px + 4, ritYta.right - bredd - 2);
-            rit.fillText(m.text, Math.max(ritYta.left + 2, vanster), ritYta.top + 2);
-          }
+          ritaRegimlinje(rit, px, chart.chartArea);
+          if (m.text) ritaRegimtext(rit, m.text, px, chart.chartArea);
           rit.restore();
         });
       }
@@ -156,52 +168,58 @@
     return "rgba(" + r + "," + g + "," + b + ",0.14)";
   }
 
+  /* Hur serie `i` ritas när `fokus` är vald: som den är när ingen är
+     vald, lite bredare när det är den, och blekt när en annan är det. */
+  function tonadStil(orig, i, fokus) {
+    if (fokus === null || i === fokus) {
+      return { border: orig.border, bg: orig.bg,
+               bredd: fokus === i ? orig.bredd + 1 : orig.bredd };
+    }
+    return { border: blek(orig.border), bg: blek(orig.bg), bredd: orig.bredd };
+  }
+
+  /* Serien pekaren är över, eller null. "nearest" träffar alltid något
+     – kräv att pekaren faktiskt är nära punkten, annars tonas inget. */
+  function pekadSerie(chart, e) {
+    var traffar = chart.getElementsAtEventForMode(e, "nearest", { intersect: false }, true);
+    if (!traffar.length) return null;
+    var t = traffar[0];
+    var dx = (e.x || 0) - t.element.x, dy = (e.y || 0) - t.element.y;
+    return Math.sqrt(dx * dx + dy * dy) < 40 ? t.datasetIndex : null;
+  }
+
+  function kopplaToning(chart, tona, medLegend) {
+    chart.options.onHover = function (e) { tona(pekadSerie(chart, e)); };
+    chart.canvas.addEventListener("mouseleave", function () { tona(null); });
+    if (medLegend === false) return;
+    chart.options.plugins.legend.onHover = function (e, post) {
+      if (post.datasetIndex !== undefined) tona(post.datasetIndex);
+    };
+    chart.options.plugins.legend.onLeave = function () { tona(null); };
+  }
+
   function aktiveraToning(chart, medLegend) {
     var orig = null;
     var fokus = null;
 
-    function sparaOriginal() {
-      orig = chart.data.datasets.map(function (ds) {
-        return { border: ds.borderColor, bg: ds.backgroundColor,
-                 bredd: ds.borderWidth };
-      });
-    }
-
     function tona(nyFokus) {
       if (nyFokus === fokus) return;
-      if (orig === null) sparaOriginal();
+      if (orig === null) {
+        orig = chart.data.datasets.map(function (ds) {
+          return { border: ds.borderColor, bg: ds.backgroundColor, bredd: ds.borderWidth };
+        });
+      }
       fokus = nyFokus;
       chart.data.datasets.forEach(function (ds, i) {
-        if (fokus === null || i === fokus) {
-          ds.borderColor = orig[i].border;
-          ds.backgroundColor = orig[i].bg;
-          ds.borderWidth = (fokus === i) ? orig[i].bredd + 1 : orig[i].bredd;
-        } else {
-          ds.borderColor = blek(orig[i].border);
-          ds.backgroundColor = blek(orig[i].bg);
-          ds.borderWidth = orig[i].bredd;
-        }
+        var stil = tonadStil(orig[i], i, fokus);
+        ds.borderColor = stil.border;
+        ds.backgroundColor = stil.bg;
+        ds.borderWidth = stil.bredd;
       });
       chart.update("none");
     }
 
-    chart.options.onHover = function (e) {
-      var traffar = chart.getElementsAtEventForMode(e, "nearest", { intersect: false }, true);
-      if (!traffar.length) { tona(null); return; }
-      var t = traffar[0];
-      /* "nearest" träffar alltid något — kräv att pekaren faktiskt är
-         nära punkten, annars tonas inget. */
-      var dx = (e.x || 0) - t.element.x, dy = (e.y || 0) - t.element.y;
-      tona(Math.sqrt(dx * dx + dy * dy) < 40 ? t.datasetIndex : null);
-    };
-    chart.canvas.addEventListener("mouseleave", function () { tona(null); });
-
-    if (medLegend !== false) {
-      chart.options.plugins.legend.onHover = function (e, post) {
-        if (post.datasetIndex !== undefined) tona(post.datasetIndex);
-      };
-      chart.options.plugins.legend.onLeave = function () { tona(null); };
-    }
+    kopplaToning(chart, tona, medLegend);
     /* Chart.js läser om plugin-inställningarna först vid en uppdatering */
     chart.update("none");
   }

@@ -130,7 +130,7 @@
      som staplarna växer ut från. Stommen används inte heller: dess
      pekning (`index`, utan träff) gäller tidsserierna, medan en stapel
      här ska träffas för att visa sin tooltip. */
-  function liggandeStaplar(inst) {
+  function stapelAxel(inst) {
     var x = {
       title: { display: true, text: inst.titel, color: FARG.muted },
       grid: { color: FARG.grid },
@@ -139,6 +139,10 @@
     };
     if (inst.franNoll) x.beginAtZero = true;
     if (inst.max !== undefined) x.max = inst.max;
+    return x;
+  }
+
+  function liggandeStaplar(inst) {
     return {
       type: "bar",
       data: {
@@ -160,7 +164,7 @@
           tooltip: { callbacks: { label: inst.etikett } }
         },
         scales: {
-          x: x,
+          x: stapelAxel(inst),
           y: { grid: { display: false }, border: { color: FARG.baseline } }
         }
       }
