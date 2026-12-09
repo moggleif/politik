@@ -773,11 +773,16 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   resurser.js                   Driver resurssidan
   nian.js                       Driver sidan om nian och gymnasiet
   befolkning.js                 Driver sidan om barn och unga 0–15 år
-  fortidsrostning.js            Driver förtidsröstningssidan; ritar också
-                                ut den ställda prognosen, som den läser
-                                färdig ur datafilen
-  fortidsrostning-lage.js       Förtidsröstningens läge mot dagens datum,
-                                nyckeltalen och texterna. Rör inte sidan
+  fortidsrostning.js            Startar förtidsröstningssidan: väljaren och
+                                visningen av ett område. Ritningen ligger i
+                                fortidsrostning-grund, -prognos (den ställda
+                                prognosen, som den läser färdig ur
+                                datafilen), -kurvor och -kallor.js, som delar
+                                hjälparna genom window.FORTIDSSIDA
+  fortidsrostning-lage.js       Förtidsröstningens läge mot dagens datum och
+                                nyckeltalen. Rör inte sidan
+  fortidsrostning-texter.js     "Kort sagt", noten om ångerröster och
+                                varningen för gammalt data. Rör inte sidan
   valresultat.js                Startar sidan om valresultat per valdistrikt;
                                 vilket av de tre valen som visas ligger i
                                 adressen (?val=) och byter datafil utan att
