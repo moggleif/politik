@@ -18,7 +18,7 @@ const FILER = ["gemensam-farger.js", "gemensam-tal.js", "gemensam-diagram.js",
   "platser-program.js", "platser-borjade.js", "platser-total.js",
   "platser-skillnad.js", "platser-kortsagt.js"];
 
-function program(namn, typ, platser, borjade, skillnad = {}) {
+function program(namn, typ, { platser, borjade, skillnad = {} }) {
   const varden = {};
   Object.entries(platser).forEach(([ar, p]) => {
     varden[ar] = { platser: p, skillnad: skillnad[ar] ?? null,
@@ -33,11 +33,11 @@ function data(medElever = true) {
   return {
     ar: [2024, 2025],
     program: [
-      program("Natur", "hogskoleforberedande", { 2024: 60, 2025: 64 },
-        { 2023: 58, 2024: 63 }, { 2024: 3 }),
-      program("Bygg", "yrkesprogram", { 2024: 30, 2025: 24 },
-        { 2023: 28, 2024: 25 }, { 2024: -5 }),
-      program("Lärling", "okant", { 2024: 10 }, {}),
+      program("Natur", "hogskoleforberedande", { platser: { 2024: 60, 2025: 64 },
+        borjade: { 2023: 58, 2024: 63 }, skillnad: { 2024: 3 } }),
+      program("Bygg", "yrkesprogram", { platser: { 2024: 30, 2025: 24 },
+        borjade: { 2023: 28, 2024: 25 }, skillnad: { 2024: -5 } }),
+      program("Lärling", "okant", { platser: { 2024: 10 }, borjade: {} }),
     ],
     sammanfattning: [
       { ar: 2024, platser: 90, antalProgram: 2,

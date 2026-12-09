@@ -1,5 +1,6 @@
 """Feriejobben år för år."""
 
+import copy
 import json
 import unittest
 
@@ -8,65 +9,68 @@ from stod import ROT, ladda
 build_feriejobb = ladda("build_feriejobb")
 feriejobb_kontroll = ladda("feriejobb_kontroll")
 
+STANDARD = {
+    "hamtad": "2026-10-22",
+    "kallor": [
+        {"id": "a", "namnd": "N", "rubrik": "A", "mote": "2025-01-01", "sida": 1,
+         "url": "https://a.se", "original": None},
+        {"id": "b", "namnd": "N", "rubrik": "B", "mote": "2025-02-01", "sida": 2,
+         "url": "https://b.se", "original": "https://b.se/b.pdf#page=2"},
+    ],
+    "uppgifter": [
+        {"ar": 2022, "matt": "sokande", "varde": 300, "kalla": "b",
+         "citat": "300 sökte"},
+        {"ar": 2020, "matt": "sokande", "varde": 210, "kalla": "a",
+         "citat": "totalt 210 sökande"},
+        {"ar": 2022, "matt": "sokande", "varde": 280, "kalla": "a",
+         "citat": "280 ungdomar ansökte"},
+        {"ar": 2022, "matt": "tillsatta", "varde": 224, "delar": [200, 24],
+         "kalla": "b", "citat": "200 samt 24 extra platser"},
+    ],
+    "enkat": {
+        "fragor": [{"id": "positivt", "fraga": "Positivt?"}],
+        "ar": [{"ar": 2022, "kalla": "a", "medel": {"positivt": 4.2}}],
+    },
+    "sommarjobb": {
+        "grupper": [
+            {"id": "unga", "namn": "Unga", "forklaring": "", "alder": "17 år",
+             "alder_kalla": "a", "alder_citat": "17 år"},
+            {"id": "vik", "namn": "Vikarier", "forklaring": "", "alder": "Anges inte",
+             "alder_kalla": None, "alder_citat": None},
+        ],
+        "uppgifter": [
+            {"ar": 2024, "grupp": "vik", "varde": 375, "behov": 380, "kalla": "b",
+             "citat": "beställda 380, tillsatta 375"},
+            {"ar": 2022, "grupp": "unga", "varde": 40, "kalla": "b",
+             "citat": "anställt 40 stycken 17-åringar"},
+        ],
+    },
+    "noter": [
+        {"ar": 2022, "matt": "platser", "text": "Budget för 200.", "kalla": "b",
+         "citat": "budget för 200 platser"},
+    ],
+    "forvaltningar": [
+        {"forvaltning": "Teknik", "ar": 2024, "varde": 4, "kalla": "a",
+         "citat": "tog emot fyra feriearbetare"},
+        {"forvaltning": "Service", "ar": 2022, "varde": 50, "kalla": "b",
+         "citat": "50 feriearbetare"},
+        {"forvaltning": "Service", "ar": 2024, "varde": 58, "ungefar": True, "kalla": "b",
+         "citat": "ett sextiotal, 58"},
+    ],
+}
+
 
 class TestFeriejobb(unittest.TestCase):
     """Feriejobben år för år: påhittade uppgifter där facit går att räkna
     för hand, och de riktiga mot handlingarnas egna tal."""
 
     def indata(self, uppgifter=None, enkat=None, **falt):
-        """Påhittat indata; sommarjobb, noter och forvaltningar som nyckelord."""
-        sommarjobb = falt.get("sommarjobb")
-        noter = falt.get("noter")
-        forvaltningar = falt.get("forvaltningar")
-        return {
-            "hamtad": "2026-10-22",
-            "kallor": [
-                {"id": "a", "namnd": "N", "rubrik": "A", "mote": "2025-01-01", "sida": 1,
-                 "url": "https://a.se", "original": None},
-                {"id": "b", "namnd": "N", "rubrik": "B", "mote": "2025-02-01", "sida": 2,
-                 "url": "https://b.se", "original": "https://b.se/b.pdf#page=2"},
-            ],
-            "uppgifter": uppgifter if uppgifter is not None else [
-                {"ar": 2022, "matt": "sokande", "varde": 300, "kalla": "b",
-                 "citat": "300 sökte"},
-                {"ar": 2020, "matt": "sokande", "varde": 210, "kalla": "a",
-                 "citat": "totalt 210 sökande"},
-                {"ar": 2022, "matt": "sokande", "varde": 280, "kalla": "a",
-                 "citat": "280 ungdomar ansökte"},
-                {"ar": 2022, "matt": "tillsatta", "varde": 224, "delar": [200, 24],
-                 "kalla": "b", "citat": "200 samt 24 extra platser"},
-            ],
-            "enkat": enkat if enkat is not None else {
-                "fragor": [{"id": "positivt", "fraga": "Positivt?"}],
-                "ar": [{"ar": 2022, "kalla": "a", "medel": {"positivt": 4.2}}],
-            },
-            "sommarjobb": sommarjobb if sommarjobb is not None else {
-                "grupper": [
-                    {"id": "unga", "namn": "Unga", "forklaring": "", "alder": "17 år",
-                     "alder_kalla": "a", "alder_citat": "17 år"},
-                    {"id": "vik", "namn": "Vikarier", "forklaring": "", "alder": "Anges inte",
-                     "alder_kalla": None, "alder_citat": None},
-                ],
-                "uppgifter": [
-                    {"ar": 2024, "grupp": "vik", "varde": 375, "behov": 380, "kalla": "b",
-                     "citat": "beställda 380, tillsatta 375"},
-                    {"ar": 2022, "grupp": "unga", "varde": 40, "kalla": "b",
-                     "citat": "anställt 40 stycken 17-åringar"},
-                ],
-            },
-            "noter": noter if noter is not None else [
-                {"ar": 2022, "matt": "platser", "text": "Budget för 200.", "kalla": "b",
-                 "citat": "budget för 200 platser"},
-            ],
-            "forvaltningar": forvaltningar if forvaltningar is not None else [
-                {"forvaltning": "Teknik", "ar": 2024, "varde": 4, "kalla": "a",
-                 "citat": "tog emot fyra feriearbetare"},
-                {"forvaltning": "Service", "ar": 2022, "varde": 50, "kalla": "b",
-                 "citat": "50 feriearbetare"},
-                {"forvaltning": "Service", "ar": 2024, "varde": 58, "ungefar": True, "kalla": "b",
-                 "citat": "ett sextiotal, 58"},
-            ],
-        }
+        """Påhittat indata; sommarjobb, noter och forvaltningar som nyckelord.
+        Det som inte anges är STANDARD."""
+        ut = copy.deepcopy(STANDARD)
+        ut.update((k, v) for k, v in {"uppgifter": uppgifter, "enkat": enkat, **falt}.items()
+                  if v is not None)
+        return ut
 
     def test_ett_ar_utan_uppgift_ar_null_och_inte_noll(self):
         ut = build_feriejobb.bygg(self.indata())

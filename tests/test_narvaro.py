@@ -21,6 +21,19 @@ ordförande
 Eirik Langjord (L)"""
 
 
+
+PARTI_AB = {"Moderaterna": "M", "Moderata Samlingspartiet": "M", "Arbetarepartiet-Socialdemokraterna": "S",
+            "Centerpartiet": "C", "Liberalerna (tidigare Folkpartiet)": "L", "Folkpartiet liberalerna": "L",
+            "Kristdemokraterna": "KD", "Miljöpartiet de gröna": "MP", "Sverigedemokraterna": "SD",
+            "Vänsterpartiet": "V", "Kungsbackaborna": "KB"}
+
+
+def listans_platser(lista: dict) -> dict:
+    """{(parti, plats): (ålder, kön)} för partierna i PARTI_AB."""
+    return {(PARTI_AB[p["namn"]], k["plats"]): (k["alder"], k["kon"])
+            for p in lista["partier"] if p["namn"] in PARTI_AB
+            for k in p["listor"][0]["kandidater"]}
+
 class TestNarvarolista(unittest.TestCase):
     """Närvarolistan i två kolumner: facit räknat för hand."""
 
@@ -111,18 +124,10 @@ class TestHistoriskaKandidaturer(unittest.TestCase):
 
     def test_valda_stammer_med_listorna(self):
         """Varje vald har samma ålder och kön som kandidaten på sin plats på listan."""
-        ab = {"Moderaterna": "M", "Moderata Samlingspartiet": "M", "Arbetarepartiet-Socialdemokraterna": "S",
-              "Centerpartiet": "C", "Liberalerna (tidigare Folkpartiet)": "L", "Folkpartiet liberalerna": "L",
-              "Kristdemokraterna": "KD", "Miljöpartiet de gröna": "MP", "Sverigedemokraterna": "SD",
-              "Vänsterpartiet": "V", "Kungsbackaborna": "KB"}
         for ar in (2010, 2014, 2018):
             lista = json.loads((ROT / "data" / "kandidater" / f"{ar}.json").read_text(encoding="utf-8"))
             valda = json.loads((ROT / "data" / "valda" / f"{ar}.json").read_text(encoding="utf-8"))
-            plats = {}
-            for p in lista["partier"]:
-                if p["namn"] in ab:
-                    for k in p["listor"][0]["kandidater"]:
-                        plats[(ab[p["namn"]], k["plats"])] = (k["alder"], k["kon"])
+            plats = listans_platser(lista)
             avvikande = [(r["parti"], r["listplats"]) for r in valda["ledamoter"]
                          if plats.get((r["parti"], r["listplats"])) != (r["alder"], r["kon"])]
             # Känd avvikelse 2010: SD:s tredje mandat (plats 3) finns inte på XML-filens

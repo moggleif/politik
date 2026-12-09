@@ -48,9 +48,10 @@ def kandidat(plats, namn, uppgift="40 år, Halmstad", samtycke=True):
     return {"plats": plats, "namn": namn, "uppgift": uppgift, "samtycke": samtycke}
 
 
-def ledamot(mandat, namn, inval=None, avgang=None, personvald=False, parti="M"):
-    return {"parti": parti, "mandat": mandat, "namn": namn, "invalsdatum": inval,
-            "avgangsdatum": avgang, "personvald": personvald}
+def ledamot(mandat, namn, **falt):
+    """En ledamot i partiet M; inval, avgang och personvald som nyckelord."""
+    return {"parti": "M", "mandat": mandat, "namn": namn, "invalsdatum": falt.get("inval"),
+            "avgangsdatum": falt.get("avgang"), "personvald": falt.get("personvald", False)}
 
 
 class TestValforteckning(unittest.TestCase):

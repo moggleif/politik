@@ -117,7 +117,7 @@ class TestTolkningsregler(unittest.TestCase):
         self.assertEqual(v["antal"], len(delar))
         self.assertAlmostEqual(v["medel"], sum(delar) / len(delar), places=2)
 
-        # Ingen sida får kalla programnivåns tal elevernas genomsnitt.
+    def test_ingen_sida_kallar_programtalet_elevernas_genomsnitt(self):
         for vag, text in (("merit", sidans_skript("merit")),
                           ("docs/meritvarden.html", self.las("docs/meritvarden.html")),
                           ("kull", sidans_skript("kull")),

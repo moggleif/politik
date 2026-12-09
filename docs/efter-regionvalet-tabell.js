@@ -115,16 +115,25 @@
       '<div class="kort">' + listor + okoppladeLista(p) + "</div></section>";
   }
 
-  function platsText(r) {
+  function fullmaktigedelar(r) {
     var delar = [];
     if (r.vald) delar.push("ledamot i regionfullmäktige" + (r.personvald ? " (personvald)" : ""));
     if (r.intradde) delar.push("ledamot i regionfullmäktige från " + r.intradde.datum);
     if (r.avgick) delar.push("avgick " + r.avgick.datum);
-    r.ersattare.forEach(function (e) { delar.push("ersättare " + e.ordning + " i grupp " + e.grupp); });
+    return delar;
+  }
+
+  function uppdragsdelar(r) {
+    var delar = r.ersattare.map(function (e) { return "ersättare " + e.ordning + " i grupp " + e.grupp; });
     if (r.au) delar.push(r.au === "ledamot" ? "AU" : "ersättare i AU");
     if (r.styrelse) delar.push(r.styrelse === "ledamot" ? "RS" : "ersättare i RS");
     r.ordforande.forEach(function (u) { delar.push("ordförande " + u.organ); });
     r.vice.forEach(function (u) { delar.push((u.ordning ? u.ordning + " " : "") + "vice ordförande " + u.organ); });
+    return delar;
+  }
+
+  function platsText(r) {
+    var delar = fullmaktigedelar(r).concat(uppdragsdelar(r));
     return "Plats " + r.plats + (r.namn ? ", " + r.namn : "") + ": " + (delar.join(", ") || "inget av uppdragen");
   }
 

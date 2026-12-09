@@ -9,6 +9,22 @@ from stod import ROT, ladda
 
 build_meritvarden = ladda("build_meritvarden")
 
+IDENTITETSSPRAK = ("är fortfarande samma utbildning", "är samma utbildning",
+                   "är samma program", "samma utbildning som bytt hus")
+
+
+def flytande(vag):
+    """Radbrytningar borträknade – texten bryts mitt i en fras."""
+    return " ".join(Path(vag).read_text(encoding="utf-8").split())
+
+
+def repots_texter() -> list:
+    """Hela repot, inte bara byggkoden: formuleringen satt kvar i
+    källförteckningen sedan den städats ur skripten."""
+    filer = [*(ROT / "scripts").glob("*.py"), *(ROT / "docs").glob("*.js"),
+             *(ROT / "docs").glob("*.html"), *(ROT / "data").glob("*.md"), *ROT.glob("*.md")]
+    return sorted(str(f) for f in filer if f.name != "chart.umd.js")
+
 
 class TestAnalyskonventioner(unittest.TestCase):
     """Skiljer på transformation, normalisering och analyskonvention.
@@ -81,14 +97,15 @@ class TestAnalyskonventioner(unittest.TestCase):
                 any("Vård- och omsorg" in n and "Anställd lärling" in n
                     for n in namn),
                 f"{ar}: Vård- och omsorg står inte som anställd lärling")
-
         self.assertFalse(hasattr(build_meritvarden, "DELALIAS"))
-        # Nycklarna ska skilja formerna åt
+
+    def test_nycklarna_skiljer_anstalld_larling_fran_larling(self):
         self.assertNotEqual(
             build_meritvarden.inriktningsnyckel("Svetsteknik, anställd lärling"),
             build_meritvarden.inriktningsnyckel("Svetsteknik, Lärling"))
 
-        # …och serierna ska därför brytas vid formbytet, inte spänna över det
+    def test_serierna_bryts_vid_formbytet(self):
+        """…och serierna ska därför brytas vid formbytet, inte spänna över det."""
         d = json.loads((ROT / "docs" / "data-meritvarden.json")
                        .read_text(encoding="utf-8"))
         for u in d["utbildningar"]:
@@ -108,35 +125,17 @@ class TestAnalyskonventioner(unittest.TestCase):
         identitetsspråket att hitta där spelar det ingen roll att det är
         borta ur HTML:en.
         """
-        import glob
-
-        def flytande(vag):
-            """Radbrytningar borträknade – texten bryts mitt i en fras."""
-            return " ".join(Path(vag).read_text(encoding="utf-8").split())
-
-        # Hela repot, inte bara byggkoden: formuleringen satt kvar i
-        # källförteckningen sedan den städats ur skripten.
-        filer = (glob.glob(str(ROT / "scripts" / "*.py"))
-                 + glob.glob(str(ROT / "docs" / "*.js"))
-                 + glob.glob(str(ROT / "docs" / "*.html"))
-                 + glob.glob(str(ROT / "data" / "*.md"))
-                 + glob.glob(str(ROT / "*.md")))
-        for vag in sorted(filer):
-            if Path(vag).name == "chart.umd.js":
-                continue
+        for vag in repots_texter():
             text = flytande(vag)
-            for forbjudet in ("är fortfarande samma utbildning",
-                              "är samma utbildning",
-                              "är samma program",
-                              "samma utbildning som bytt hus"):
+            for forbjudet in IDENTITETSSPRAK:
                 # Ordgränser: "när samma program" innehåller "är samma
                 # program" som ren delsträng, och är inget identitetspåstående.
                 self.assertIsNone(
                     re.search(r"\b" + re.escape(forbjudet) + r"\b", text),
                     f"{Path(vag).name}: {forbjudet!r}")
 
+    def test_konventionen_star_i_kallorna_och_byggkoden(self):
         self.assertIn("analyskonvention", flytande(ROT / "data" / "KALLOR.md"))
-
         bygg = flytande(ROT / "scripts" / "build_meritvarden.py")
         self.assertIn("normaliseras till samma serie", bygg)
         self.assertIn("ANALYSKONVENTION", bygg)

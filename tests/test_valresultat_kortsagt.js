@@ -22,13 +22,32 @@ const FILER = ["gemensam-farger.js", "gemensam-tal.js", "gemensam-diagram.js",
 
 /* Tre år, två distrikt och tre partier: S i alla år, L från 2022 och
    ett lokalt parti, KB, som inte ställde upp 2026. */
+const PARTIER = [{ kod: "S", namn: "Socialdemokraterna" }, { kod: "L", namn: "Lokalpartiet" },
+  { kod: "KB", namn: "Kungsbackaborna" }];
+
+const DISTRIKT = [
+  {
+    slug: "gamla", namn: "Gamla",
+    giltiga: { 2018: 200, 2022: 100, 2026: 100 },
+    roster: { S: { 2018: 100, 2022: 50, 2026: 60 }, L: { 2018: null, 2022: 10, 2026: 20 },
+      KB: { 2018: 20, 2022: 30, 2026: null } },
+    jamforbart: { "2018-2022": true, "2022-2026": true },
+  },
+  {
+    slug: "nytt", namn: "Nytt",
+    giltiga: { 2018: 100, 2022: 300, 2026: 400 },
+    roster: { S: { 2018: 50, 2022: 150, 2026: 160 }, L: { 2018: null, 2022: 30, 2026: 80 },
+      KB: { 2018: 10, 2022: 30, 2026: null } },
+    jamforbart: { "2018-2022": true, "2022-2026": true },
+  },
+];
+
 function fil(valNyckel, valKort, skala = 1) {
   return {
     valNyckel, valKort,
     ar: [2018, 2022, 2026],
     overgangar: ["2018-2022", "2022-2026"],
-    partier: [{ kod: "S", namn: "Socialdemokraterna" }, { kod: "L", namn: "Lokalpartiet" },
-      { kod: "KB", namn: "Kungsbackaborna" }],
+    partier: JSON.parse(JSON.stringify(PARTIER)),
     kommunTotalt: {
       giltiga: { 2018: 300, 2022: 400, 2026: 500 },
       roster: {
@@ -37,29 +56,11 @@ function fil(valNyckel, valKort, skala = 1) {
         KB: { 2018: 30, 2022: 60, 2026: null },
       },
     },
-    distrikt: [
-      {
-        slug: "gamla", namn: "Gamla",
-        giltiga: { 2018: 200, 2022: 100, 2026: 100 },
-        roster: { S: { 2018: 100, 2022: 50, 2026: 60 }, L: { 2018: null, 2022: 10, 2026: 20 },
-          KB: { 2018: 20, 2022: 30, 2026: null } },
-        jamforbart: { "2018-2022": true, "2022-2026": true },
-      },
-      {
-        slug: "nytt", namn: "Nytt",
-        giltiga: { 2018: 100, 2022: 300, 2026: 400 },
-        roster: { S: { 2018: 50, 2022: 150, 2026: 160 }, L: { 2018: null, 2022: 30, 2026: 80 },
-          KB: { 2018: 10, 2022: 30, 2026: null } },
-        jamforbart: { "2018-2022": true, "2022-2026": true },
-      },
-    ],
+    distrikt: JSON.parse(JSON.stringify(DISTRIKT)),
   };
 }
 
-function kortSagt({ parti = "S", matt = "andel", jamfor = "2022-2026", valda = {}, andra = {},
-  data = fil("kommun", "kommunvalet") } = {}) {
-  const reglage = { "valj-parti": { value: parti }, "valj-matt": { value: matt },
-    "valj-jamfor": { value: jamfor } };
+function sandladan(reglage) {
   const sandlada = {
     document: { readyState: "complete", getElementById: (id) => reglage[id] || null },
     Chart: { defaults: { font: {}, plugins: { tooltip: {} } } },
@@ -71,6 +72,16 @@ function kortSagt({ parti = "S", matt = "andel", jamfor = "2022-2026", valda = {
     vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "docs", f), "utf8"),
       sandlada, { filename: f });
   }
+  return sandlada;
+}
+
+const STANDARDVAL = { parti: "S", matt: "andel", jamfor: "2022-2026", valda: {}, andra: {} };
+
+function kortSagt(val = {}) {
+  const { parti, matt, jamfor, valda, andra } = { ...STANDARDVAL, ...val };
+  const data = val.data ?? fil("kommun", "kommunvalet");
+  const sandlada = sandladan({ "valj-parti": { value: parti }, "valj-matt": { value: matt },
+    "valj-jamfor": { value: jamfor } });
   let punkter = null;
   sandlada.KIS.visaKortSagt = (p) => { punkter = p; };
   const lage = sandlada.VALSIDA.lage;

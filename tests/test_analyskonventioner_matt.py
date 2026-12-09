@@ -1,11 +1,53 @@
 """Analyskonventionerna för kohortfelet, horisonten och ämnessnittet."""
 
 import json
+import math
 import re
 import unittest
 from pathlib import Path
 
 from stod import ROT, sidans_skript
+
+
+def ovagt(r):
+    return math.fsum(x["betygspoang"] for x in r) / len(r)
+
+
+def elevviktat(r):
+    r = [x for x in r if x.get("antal")]
+    n = math.fsum(x["antal"] for x in r)
+    return math.fsum(x["betygspoang"] * x["antal"] for x in r) / n
+
+
+def median(r):
+    v = sorted(x["betygspoang"] for x in r)
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+
+def serie(rakna, urval, ar):
+    ut = {}
+    for y in ar:
+        rader = [a["varden"][y] for a in urval
+                 if a["varden"].get(y) and a["varden"][y]["betygspoang"] is not None]
+        if rader:
+            ut[y] = rakna(rader)
+    return ut
+
+
+def amnesvarianter() -> tuple:
+    """(åren, ämnessnittet räknat på fyra sätt) ur data-amnesbetyg.json."""
+    d = json.loads((ROT / "docs" / "data-amnesbetyg.json").read_text(encoding="utf-8"))
+    ar = [str(a) for a in d["ar"]]
+    karn = [a for a in d["amnen"] if a["arMedPoang"] == len(ar)]
+    obligatoriska = [a for a in karn
+                     if a["namn"] not in ("Modersmål", "Moderna språk, språkval")]
+    return ar, {
+        "ovagt": serie(ovagt, karn, ar),
+        "obligatoriska": serie(ovagt, obligatoriska, ar),
+        "median": serie(median, karn, ar),
+        "elevviktat": serie(elevviktat, karn, ar),
+    }
 
 
 class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
@@ -101,43 +143,7 @@ class TestAnalyskonventionerOrsakOchMatt(unittest.TestCase):
         ska testet falla, för då är huvudmåttet modellberoende och det
         måste sidan i så fall berätta.
         """
-        import math
-        d = json.loads((ROT / "docs" / "data-amnesbetyg.json")
-                       .read_text(encoding="utf-8"))
-        ar = [str(a) for a in d["ar"]]
-        karn = [a for a in d["amnen"] if a["arMedPoang"] == len(ar)]
-        obligatoriska = [a for a in karn
-                         if a["namn"] not in ("Modersmål", "Moderna språk, språkval")]
-
-        def serie(rakna, urval):
-            ut = {}
-            for y in ar:
-                rader = [a["varden"][y] for a in urval
-                         if a["varden"].get(y)
-                         and a["varden"][y]["betygspoang"] is not None]
-                if rader:
-                    ut[y] = rakna(rader)
-            return ut
-
-        def ovagt(r):
-            return math.fsum(x["betygspoang"] for x in r) / len(r)
-
-        def elevviktat(r):
-            r = [x for x in r if x.get("antal")]
-            n = math.fsum(x["antal"] for x in r)
-            return math.fsum(x["betygspoang"] * x["antal"] for x in r) / n
-
-        def median(r):
-            v = sorted(x["betygspoang"] for x in r)
-            m = len(v) // 2
-            return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
-
-        varianter = {
-            "ovagt": serie(ovagt, karn),
-            "obligatoriska": serie(ovagt, obligatoriska),
-            "median": serie(median, karn),
-            "elevviktat": serie(elevviktat, karn),
-        }
+        ar, varianter = amnesvarianter()
         forandring = {namn: s[ar[-1]] - s[ar[0]] for namn, s in varianter.items()}
 
         # Samma riktning över hela perioden…

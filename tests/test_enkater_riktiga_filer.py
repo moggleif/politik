@@ -36,6 +36,30 @@ STICKPROV_GR = [
 ]
 
 
+
+def alla_serier(ut: dict):
+    """(enhet, grupp, serie) för varje serie i bygget."""
+    for enhet, grupper in ut["serier"].items():
+        for grupp, lista in grupper.items():
+            yield from ((enhet, grupp, s) for s in lista)
+
+
+def par_i_segmenten(punkter: list):
+    """Åren två och två i ordning, inom varje segment."""
+    per_seg = {}
+    for ar, _v, _n, seg in punkter:
+        per_seg.setdefault(seg, []).append(ar)
+    for ar_lista in per_seg.values():
+        yield from zip(ar_lista, ar_lista[1:])
+
+
+def punktens_varde(ut: dict, kalla: str, prov: tuple):
+    """Värdet för (enhet, grupp, serie, år) i källans serie, eller "saknas"."""
+    enhet, grupp, serie, ar = prov
+    return next((p[1] for s in ut["serier"][enhet][grupp]
+                 if s["kalla"] == kalla and s["serie"] == serie
+                 for p in s["punkter"] if p[0] == ar), "saknas")
+
 class TestEnkaterRiktigaFiler(unittest.TestCase):
     """De färdiga filerna ska vara vad skripten ger av data/enkater/."""
 
@@ -117,17 +141,11 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
                                  ("2025", "0-100"), ("2026", "0-100")})
 
     def test_ingen_serie_binder_ihop_olika_skalor_eller_frageuppsattningar(self):
-        for enhet, grupper in self.ut["serier"].items():
-            for grupp, lista in grupper.items():
-                for s in lista:
-                    per_seg = {}
-                    for ar, v, n, seg in s["punkter"]:
-                        per_seg.setdefault(seg, []).append(ar)
-                    for ar_lista in per_seg.values():
-                        for a, b in zip(ar_lista, ar_lista[1:]):
-                            self.assertLessEqual(b - a, 2, (enhet, grupp, s["serie"]))
-                    for ar, orsak in s.get("brott", []):
-                        self.assertIn(orsak, ("skala", "fragor", "glapp"))
+        for enhet, grupp, s in alla_serier(self.ut):
+            for a, b in par_i_segmenten(s["punkter"]):
+                self.assertLessEqual(b - a, 2, (enhet, grupp, s["serie"]))
+            for _ar, orsak in s.get("brott", []):
+                self.assertIn(orsak, ("skala", "fragor", "glapp"))
 
     def test_gr_2023_ar_eget_segment(self):
         # 2022 (0–100), 2023 (0–10) och 2024– (0–100) får aldrig dela segment
@@ -141,11 +159,9 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
                 self.assertNotEqual(seg[2023], seg[2024])
 
     def test_gr_ar_bara_kommun_och_region_aldrig_skola(self):
-        for enhet, grupper in self.ut["serier"].items():
-            for lista in grupper.values():
-                for s in lista:
-                    if s["kalla"] == "GR":
-                        self.assertIn(enhet, ("kungsbacka", "gr"))
+        for enhet, _grupp, s in alla_serier(self.ut):
+            if s["kalla"] == "GR":
+                self.assertIn(enhet, ("kungsbacka", "gr"))
 
     def test_uteslutna_gr_rader_finns_inte_i_serierna(self):
         for g in ("elever-ak5", "elever-ak8"):
@@ -170,13 +186,7 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
         per källa. Värdena är avlästa direkt i Excelfilerna respektive PDF:erna
         och inte hämtade ur bygget."""
         def varde(kalla, prov):
-            enhet, grupp, serie, ar = prov
-            for s in self.ut["serier"][enhet][grupp]:
-                if s["kalla"] == kalla and s["serie"] == serie:
-                    for p in s["punkter"]:
-                        if p[0] == ar:
-                            return p[1]
-            return "saknas"
+            return punktens_varde(self.ut, kalla, prov)
         # Skolenkäten, ur Excel
         for *prov, facit in STICKPROV_SI:
             self.assertEqual(varde("SI", prov), facit, (prov[0], prov[3]))

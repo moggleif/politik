@@ -8,6 +8,19 @@ from stod import ROT, ladda
 build_resurser = ladda("build_resurser")
 
 
+
+def las_data(*delar):
+    return json.loads((ROT / "data").joinpath(*delar).read_text(encoding="utf-8"))
+
+
+def riktiga_serier() -> tuple:
+    """(Kungsbackas serier per nyckel, referensjämförelsen) ur de riktiga filerna."""
+    kolada = las_data("kolada", "resurser_grundskola.json")
+    per = {p["nyckel"]: p["omraden"]["1384"] for p in kolada["nyckeltal"]}
+    scb = las_data("scb", "folkmangd_kungsbacka.json")
+    jf = build_resurser.bygg(kolada, scb, las_data("scb", "bnp.json"))["referensJamforelse"]
+    return per, jf
+
 class TestResurser(unittest.TestCase):
     """build_resurser: skolålderns andel, indexjämförelsen och att
     ingenting prisomräknas."""
@@ -143,16 +156,7 @@ class TestResurser(unittest.TestCase):
         så sidan visade staplar under noll bredvid en linje över
         referensen. Går kvoten isär igen har fel serie hämtats.
         """
-        kolada = json.loads(
-            (ROT / "data" / "kolada" / "resurser_grundskola.json")
-            .read_text(encoding="utf-8"))
-        per = {p["nyckel"]: p["omraden"]["1384"] for p in kolada["nyckeltal"]}
-        scb = json.loads(
-            (ROT / "data" / "scb" / "folkmangd_kungsbacka.json")
-            .read_text(encoding="utf-8"))
-        bnp = json.loads((ROT / "data" / "scb" / "bnp.json")
-                         .read_text(encoding="utf-8"))
-        jf = build_resurser.bygg(kolada, scb, bnp)["referensJamforelse"]
+        per, jf = riktiga_serier()
 
         # De år bygget släpper igenom ska hålla kvoten exakt …
         for ar in jf["ar"]:
@@ -161,8 +165,10 @@ class TestResurser(unittest.TestCase):
                 per["avvikelseProcent"][str(ar)], places=1, msg=str(ar))
         self.assertGreater(len(jf["ar"]), 5, "för få år kunde stämmas av")
 
-        # … och de utelämnade ska verkligen inte hålla den, annars sållar
-        # bygget bort år i onödan.
+    def test_utelamnade_ar_haller_inte_kvoten(self):
+        """De utelämnade åren ska verkligen inte hålla kvoten, annars
+        sållar bygget bort år i onödan."""
+        per, jf = riktiga_serier()
         for ar in jf["utelamnade"]:
             kvot = 100.0 * (per["faktisk"][str(ar)] / per["referens"][str(ar)] - 1)
             self.assertGreater(abs(kvot - per["avvikelseProcent"][str(ar)]),
