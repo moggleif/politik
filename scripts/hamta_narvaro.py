@@ -36,7 +36,6 @@ Körs: python3 scripts/hamta_narvaro.py
 """
 
 import html as htmlmod
-import json
 import re
 import sys
 import time
@@ -45,6 +44,7 @@ from datetime import date
 from pathlib import Path
 
 import hamtning
+from filer import skriv_json
 from hamta_kf_val import text_ur_html
 
 ROT = Path(__file__).resolve().parent.parent
@@ -116,75 +116,106 @@ def narvarobock(text: str):
 TITEL_BRUTEN = re.compile(r"^,\s*(första vice|andra vice|förste vice|andre vice|1:e vice|2:e vice|vice)\b(?!\s*ordförande)", re.I)
 
 
+ERSATTER = re.compile(r"\s*(ersätter|för)\b")
+
+
+def titel_och_rest(rest: str, nasta: str) -> tuple:
+    """Titeln efter namnet och det som står efter den. En titel som bryts
+    över två rader ("…, 1:e vice" följd av en rad som börjar med
+    "ordförande") läses som hela titeln."""
+    t = TITEL.match(rest)
+    if t:
+        return TITELNORM.get(t.group(1).lower(), t.group(1).lower()), rest[t.end():]
+    tb = TITEL_BRUTEN.match(rest)
+    if tb and nasta.lower().startswith("ordförande"):
+        hel = tb.group(1).lower() + " ordförande"
+        return TITELNORM.get(hel, hel), rest[tb.end():]
+    return None, rest
+
+
+def ersattare_i_andra_kolumnen(rest: str, rad: str) -> list:
+    """Andra kolumnen på samma rad: "… ordförande Hampus Jägnert (SD) ersätter Roger"."""
+    return [{"namn": re.sub(r"^(?:\S*ordförande|\S*vice)\s+", "", m.group(1)),
+             "parti": m.group(2), "roll": "tjänstgörande ersättare", "titel": None, "rad": rad}
+            for m in NAMN_PARTI.finditer(rest) if ERSATTER.match(rest[m.end():])]
+
+
+def personer_pa_raden(rader: list, i: int) -> list:
+    """Personen som raden i börjar med, och ersättare i andra kolumnen."""
+    rad = rader[i]
+    m = NAMN_PARTI.match(rad)
+    if not m:
+        return []
+    nasta = next((r for r in rader[i + 1:i + 3] if r), "")
+    titel, rest = titel_och_rest(rad[m.end():], nasta)
+    roll = "tjänstgörande ersättare" if ERSATTER.match(rest) else "ledamot"
+    forsta = {"namn": m.group(1), "parti": m.group(2), "roll": roll, "titel": titel, "rad": rad}
+    return [forsta, *ersattare_i_andra_kolumnen(rest, rad)]
+
+
 def utlasning(block: str) -> list:
-    """Se modulens docstring för reglerna. Titlar som bryts över två rader
-    ("…, 1:e vice" följd av en rad som börjar med "ordförande") läses som hela titeln."""
-    ut = []
+    """Se modulens docstring för reglerna."""
     rader = [r.strip() for r in block.splitlines()]
-    for i, rad in enumerate(rader):
-        m = NAMN_PARTI.match(rad)
-        if not m:
-            continue
-        namn, parti = m.group(1), m.group(2)
-        rest = rad[m.end():]
-        t = TITEL.match(rest)
-        titel = None
-        if t:
-            titel = TITELNORM.get(t.group(1).lower(), t.group(1).lower())
-            rest = rest[t.end():]
-        else:
-            tb = TITEL_BRUTEN.match(rest)
-            nasta = next((r for r in rader[i + 1:i + 3] if r), "")
-            if tb and nasta.lower().startswith("ordförande"):
-                bas = tb.group(1).lower()
-                titel = TITELNORM.get(bas + " ordförande", bas + " ordförande")
-                rest = rest[tb.end():]
-        tjanstg = bool(re.match(r"\s*(ersätter|för)\b", rest))
-        ut.append({"namn": namn, "parti": parti,
-                   "roll": "tjänstgörande ersättare" if tjanstg else "ledamot",
-                   "titel": titel, "rad": rad})
-        # Andra kolumnen på samma rad: "… ordförande Hampus Jägnert (SD) ersätter Roger"
-        for m2 in NAMN_PARTI.finditer(rest):
-            efter = rest[m2.end():]
-            if re.match(r"\s*(ersätter|för)\b", efter):
-                ut.append({"namn": re.sub(r"^(?:\S*ordförande|\S*vice)\s+", "", m2.group(1)),
-                           "parti": m2.group(2), "roll": "tjänstgörande ersättare",
-                           "titel": None, "rad": rad})
-    return ut
+    return [p for i in range(len(rader)) for p in personer_pa_raden(rader, i)]
+
+
+def las_protokoll(slug: str, datum: str) -> tuple:
+    """(adress, datum, protokollets text) ur arkivet."""
+    url = f"{BAS}/{slug}/{datum[:4]}/{datum}/protokoll.html"
+    text = text_ur_html(hamta_text(url))
+    time.sleep(0.1)
+    return url, datum, text
+
+
+def motespost(url: str, datum: str, text: str):
+    """Mötets närvarolista, eller None om protokollet saknar en med text."""
+    block = narvarobock(text)
+    if not (block and len(block) > 40):
+        return None
+    return {"datum": datum, "arkiv": url, "block": block, "utlasning": utlasning(block),
+            "ordforande_underskrift": ordforande_underskrift(text)}
+
+
+def moten_i_perioden(slug: str, kandidater: list, antal: int) -> tuple:
+    """(antal provade protokoll, de första `antal` mötena med närvarolista)."""
+    moten, provade = [], 0
+    for d in kandidater:
+        provade += 1
+        mote = motespost(*las_protokoll(slug, d))
+        if mote:
+            moten.append(mote)
+        if len(moten) >= antal:
+            break
+    return provade, moten
+
+
+def periodens_post(organ: tuple, period: str, datum: list) -> dict:
+    """Organets post för perioden. De sex första protokollen med text i
+    perioder utan valbeslut ger en fullare bild (alla ledamöter är sällan
+    med vid ett enda möte); övriga perioder: bara det första."""
+    slug, namn = organ
+    a, b = PERIODER[period]
+    kand = [d for d in datum if a <= d <= b]
+    provade, moten = moten_i_perioden(slug, kand, FLERA_ANTAL if period in FLERA_PERIODER else 1)
+    post = {"organ": namn, "slug": slug, "period": period,
+            "protokoll_i_fonstret": len(kand), "provade": provade, "datum": None}
+    if moten:
+        post.update({k: moten[0][k] for k in ("datum", "arkiv", "block", "utlasning")})
+    if period in FLERA_PERIODER:
+        post["flera_moten"] = [{k: m[k] for k in ("datum", "arkiv", "utlasning",
+                                                   "ordforande_underskrift")} for m in moten]
+    return post
 
 
 def hamta_alla() -> dict:
-    start = hamta_text(BAS + ".html")
-    organ = organ_ur_startsidan(start)
+    organ = organ_ur_startsidan(hamta_text(BAS + ".html"))
     if not organ:
         sys.exit("Hittade inga organ på arkivets startsida – ändrad layout?")
     ut = {}
     for slug, namn in organ.items():
-        sida = hamta_text(f"{BAS}/{slug}.html")
-        datum = protokolldatum(sida, slug)
-        for period, (a, b) in PERIODER.items():
-            kand = [d for d in datum if a <= d <= b]
-            post = {"organ": namn, "slug": slug, "period": period,
-                    "protokoll_i_fonstret": len(kand), "provade": 0, "datum": None}
-            flera = []
-            for d in kand:
-                post["provade"] += 1
-                url = f"{BAS}/{slug}/{d[:4]}/{d}/protokoll.html"
-                protokolltext = text_ur_html(hamta_text(url))
-                block = narvarobock(protokolltext)
-                time.sleep(0.1)
-                if block and len(block) > 40:
-                    if post["datum"] is None:
-                        post.update({"datum": d, "arkiv": url, "block": block,
-                                     "utlasning": utlasning(block)})
-                    flera.append({"datum": d, "arkiv": url, "utlasning": utlasning(block),
-                                  "ordforande_underskrift": ordforande_underskrift(protokolltext)})
-                    # De sex första protokollen med text i perioder utan valbeslut ger en fullare bild
-                    # (alla ledamöter är sällan med vid ett enda möte); övriga perioder: bara det första.
-                    if period not in FLERA_PERIODER or len(flera) >= FLERA_ANTAL:
-                        break
-            if period in FLERA_PERIODER:
-                post["flera_moten"] = flera
+        datum = protokolldatum(hamta_text(f"{BAS}/{slug}.html"), slug)
+        for period in PERIODER:
+            post = periodens_post((slug, namn), period, datum)
             ut[f"{slug}|{period}"] = post
             print(f"{namn:42} {period}: {post['datum'] or 'inget protokoll med text'} "
                   f"({post['protokoll_i_fonstret']} i fönstret)")
@@ -195,11 +226,11 @@ def main() -> None:
     poster = hamta_alla()
     fil = UT / "narvaro.json"
     UT.mkdir(parents=True, exist_ok=True)
-    fil.write_text(json.dumps({
+    skriv_json(fil, {
         "kalla": BAS + ".html", "hamtad": date.today().isoformat(),
         "kontrollperioder": sorted(KONTROLL),
         "observera": "Närvarolistan visar de närvarande vid ett möte, inte organets fastställda sammansättning.",
-        "poster": list(poster.values())}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        "poster": list(poster.values())})
     print("Skrev", fil.relative_to(ROT))
 
 

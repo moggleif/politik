@@ -81,7 +81,7 @@ def personer_per_plats() -> dict:
     return ut
 
 
-def protokolldatum(period: str) -> dict:
+def forsta_ks_protokollen(period: str) -> dict:
     """{'KS': datum, 'KSAU': datum} för första protokollet med text i perioden, ur narvaro.json."""
     d = las("uppdrag/narvaro.json")
     ut = {}
@@ -136,7 +136,7 @@ def bygg_val(ar: int, personer: dict, styre: dict) -> dict:
             "styre": ({"partier": st["partier"], "kalla": st["kalla"], "url": st["url"],
                        "styrkt": st["styrkt"]} if st else None),
             "uppdragKalla": (vt["kalla"] if vt else None),
-            "protokollDatum": (protokolldatum(period) if UPPDRAG_STATUS[ar] == "partiell" else None),
+            "protokollDatum": (forsta_ks_protokollen(period) if UPPDRAG_STATUS[ar] == "partiell" else None),
             "ersattareKalla": ({"url": ers["kalla"], "uppgiftPer": ers["uppgift_per"]}
                                if ers else None),
             "partier": partier(valet)}
