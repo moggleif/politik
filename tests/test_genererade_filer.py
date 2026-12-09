@@ -21,7 +21,7 @@ build_rodalinjer = ladda("build_rodalinjer")
 build_feriejobb = ladda("build_feriejobb")
 build_valresultat = ladda("build_valresultat")
 Valindata = build_valresultat.Valindata
-hamta_valresultat = ladda("hamta_valresultat")
+valen = ladda("valen")
 val = ladda("val")
 
 
@@ -196,9 +196,9 @@ class TestGenereradeFiler(unittest.TestCase):
         # Tröskeln gäller de tre valen tillsammans, så alla tre läses in
         # även när en enskild fil kontrolleras.
         kallor_per_val = {v: build_valresultat.las_kallor(v)
-                          for v in hamta_valresultat.VALEN}
+                          for v in valen.VALEN}
         stora = build_valresultat.stora_over_valen(kallor_per_val)
-        for valnyckel, val in hamta_valresultat.VALEN.items():
+        for valnyckel, val in valen.VALEN.items():
             with self.subTest(val=valnyckel):
                 self.assertTrue(kallor_per_val[valnyckel],
                                 f"inga källfiler för {valnyckel}")

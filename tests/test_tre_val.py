@@ -7,7 +7,10 @@ import zipfile
 
 from stod import ROT, ladda
 
-hamta_valresultat = ladda("hamta_valresultat")
+valen = ladda("valen")
+kallor = ladda("valhamtning_kallor")
+jamforbarhet = ladda("valhamtning_jamforbarhet")
+hamtning_2026 = ladda("valhamtning_2026")
 val = ladda("val")
 
 
@@ -23,7 +26,7 @@ class TestTreVal(unittest.TestCase):
             valnyckel: json.loads(
                 (ROT / "docs" / f"data-{val['mapp']}.json")
                 .read_text(encoding="utf-8"))
-            for valnyckel, val in hamta_valresultat.VALEN.items()}
+            for valnyckel, val in valen.VALEN.items()}
 
     def test_alla_tre_valen_ar_byggda(self):
         self.assertEqual(sorted(self.filer), ["kommun", "region", "riksdag"])
@@ -51,7 +54,7 @@ class TestTreVal(unittest.TestCase):
         """Sidans texter läser namnet ur filen, så det måste stämma med
         vilket val filen är byggd ur."""
         for valnyckel, data in sorted(self.filer.items()):
-            val = hamta_valresultat.VALEN[valnyckel]
+            val = valen.VALEN[valnyckel]
             self.assertEqual(data["valNyckel"], valnyckel)
             self.assertEqual(data["valEtikett"], val["etikett"])
             self.assertEqual(data["val"], val["namn"])
@@ -103,9 +106,9 @@ class TestTreVal(unittest.TestCase):
             self.assertEqual(len(urler), 3, a)
 
     def test_kallor_finns_for_varje_val_och_ar(self):
-        for valnyckel in hamta_valresultat.VALEN:
-            self.assertEqual(sorted(hamta_valresultat.KALLOR[valnyckel]),
-                             hamta_valresultat.AR, valnyckel)
+        for valnyckel in valen.VALEN:
+            self.assertEqual(sorted(kallor.KALLOR[valnyckel]),
+                             valen.AR, valnyckel)
 
     def test_jamforbarheten_ar_gemensam(self):
         """Den hör till distrikten och inte till valet, och ligger därför
@@ -134,14 +137,14 @@ class TestTreValKontroller(unittest.TestCase):
 
     def test_samma_bedomning_i_alla_val_gar_igenom(self):
         lika = {v: self.bedomning() for v in ("kommun", "region", "riksdag")}
-        self.assertEqual(hamta_valresultat.kontrollera_delad(lika),
+        self.assertEqual(jamforbarhet.kontrollera_delad(lika),
                          self.bedomning())
 
     def test_olika_bedomning_avbryter(self):
         olika = {"kommun": self.bedomning(),
                  "riksdag": self.bedomning(jamforbart=False)}
         with self.assertRaises(SystemExit):
-            hamta_valresultat.kontrollera_delad(olika)
+            jamforbarhet.kontrollera_delad(olika)
 
     def zip_med(self, distrikt):
         """En resultatfil som 2026 års zip ser ut."""
@@ -163,19 +166,19 @@ class TestTreValKontroller(unittest.TestCase):
         den mindre än den preliminära räkningen."""
         raa = self.zip_med([self.distrikt("13840101", False),
                             self.distrikt("01800101", True)])
-        self.assertFalse(hamta_valresultat.raknad(raa))
+        self.assertFalse(hamtning_2026.raknad(raa))
 
     def test_rakning_med_hela_kungsbacka_ar_raknad(self):
         raa = self.zip_med([self.distrikt("13840101", True),
                             self.distrikt("13840102", True),
                             self.distrikt("138400", False, "uppsamlingsdistrikt"),
                             self.distrikt("01800101", False)])
-        self.assertTrue(hamta_valresultat.raknad(raa))
+        self.assertTrue(hamtning_2026.raknad(raa))
 
     def test_halvraknad_kommun_ar_inte_raknad(self):
         raa = self.zip_med([self.distrikt("13840101", True),
                             self.distrikt("13840102", False)])
-        self.assertFalse(hamta_valresultat.raknad(raa))
+        self.assertFalse(hamtning_2026.raknad(raa))
 
     def test_parti_utan_forkortning_laggs_i_ovriga(self):
         """Den slutliga räkningen tar med småpartier som saknar förkortning
@@ -189,7 +192,7 @@ class TestTreValKontroller(unittest.TestCase):
                  "antalRoster": 100},
                 {"partiforkortning": None,
                  "partibeteckning": "Kalle Ankapartiet", "antalRoster": 1}]}
-        distrikt, okanda, _ = hamta_valresultat.las_2026(
+        distrikt, okanda, _ = hamtning_2026.las_2026(
             self.zip_med([d]), {})
         self.assertEqual(distrikt[0]["roster"], {"M": 100, "ÖVR": 1})
         self.assertEqual(okanda, {"Kalle Ankapartiet": 1})

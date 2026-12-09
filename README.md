@@ -556,7 +556,13 @@ scripts/
                                 kommunval/, regionval/ och riksdagsval/.
                                 Kontrollerar varje år mot källans egna
                                 summor och avbryter hellre än att spara
-                                siffror som inte går ihop
+                                siffror som inte går ihop (källorna i
+                                valhamtning_kallor.py, en läsare per format
+                                i valhamtning_bred/_lang/_2026.py,
+                                granskningen i valhamtning_form.py och
+                                jämförbarheten i
+                                valhamtning_jamforbarhet.py; valen och åren
+                                i valen.py)
   hamta_harkomst.py             Räknar ut var 2022 års nya valdistrikt kom
                                 ifrån, ur Valmyndighetens valdistriktskartor
                                 för 2018 och 2022 (båda i SWEREF99 TM): det

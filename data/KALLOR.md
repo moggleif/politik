@@ -221,7 +221,7 @@ inte avbryts hämtningen. Giltiga röster i Kungsbacka:
 valens: `OVR` i stället för `ÖVR` och `BL` i stället för `BLANK` (2010 och
 2014). 2014 års riksdagsfil har dessutom en valkretskolumn som
 landstingsvalets fil saknar, så kolumnerna ligger två steg åt höger. Var
-varje kolumn står ligger i tabellen `KALLOR` i `hamta_valresultat.py`, en
+varje kolumn står ligger i tabellen `KALLOR` i `valhamtning_kallor.py`, en
 post per val och år; läsarna själva är tre, en per format.
 
 **Partierna** skrivs olika: förkortning 2010, 2014 och 2018
