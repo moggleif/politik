@@ -20,6 +20,7 @@ build_fullmaktige = ladda("build_fullmaktige")
 build_rodalinjer = ladda("build_rodalinjer")
 build_feriejobb = ladda("build_feriejobb")
 build_valresultat = ladda("build_valresultat")
+Valindata = build_valresultat.Valindata
 hamta_valresultat = ladda("hamta_valresultat")
 val = ladda("val")
 
@@ -201,9 +202,10 @@ class TestGenereradeFiler(unittest.TestCase):
             with self.subTest(val=valnyckel):
                 self.assertTrue(kallor_per_val[valnyckel],
                                 f"inga källfiler för {valnyckel}")
-                ombyggd = json.loads(json.dumps(build_valresultat.bygg(
-                    kallor_per_val[valnyckel], jamforbarhet, harkomst,
-                    valnyckel, stora)))
+                indata = Valindata(kallor_per_val[valnyckel], jamforbarhet,
+                                   harkomst=harkomst, valnyckel=valnyckel,
+                                   stora=stora)
+                ombyggd = json.loads(json.dumps(build_valresultat.bygg(indata)))
                 self.assertEqual(ombyggd,
                                  self.las(f"data-{val['mapp']}.json"))
 

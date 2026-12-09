@@ -605,6 +605,10 @@ scripts/
                                 parti och val, med jämförbarheten mellan
                                 valen och en indikator bakåt för de val ett
                                 distrikt inte fanns
+                                (stegen i valresultat_troskel.py,
+                                valresultat_distrikt.py,
+                                valresultat_harkomst.py och
+                                valresultat_utdata.py)
   filer.py                      Läsning och skrivning av JSON-filerna,
                                 gemensam för byggskripten
   hamtning.py                   Den gemensamma hämtningen: en User-Agent,

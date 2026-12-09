@@ -6,6 +6,7 @@ import unittest
 from stod import ladda, valdistrikt, valkalla
 
 build_valresultat = ladda("build_valresultat")
+Valindata = build_valresultat.Valindata
 hamta_valresultat = ladda("hamta_valresultat")
 val = ladda("val")
 
@@ -92,7 +93,7 @@ class TestKommunval(unittest.TestCase):
     }
 
     def setUp(self):
-        self.d = build_valresultat.bygg(self.KALLOR, self.JAMFORBARHET)
+        self.d = build_valresultat.bygg(Valindata(self.KALLOR, self.JAMFORBARHET))
         self.rader = {r["namn"]: r for r in self.d["distrikt"]}
 
     def test_raderna_ar_distrikten_i_senaste_valet(self):
@@ -161,7 +162,7 @@ class TestKommunval(unittest.TestCase):
         kallor = json.loads(json.dumps(self.KALLOR))
         kallor = {int(a): v for a, v in kallor.items()}
         kallor[2010]["distrikt"][0]["namn"] = "Norra distriktet"
-        d = build_valresultat.bygg(kallor, self.JAMFORBARHET)
+        d = build_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET))
         rad = [r for r in d["distrikt"] if r["namn"] == "Norr"][0]
         self.assertEqual(rad["tidigareNamn"], {"2010": "Norra distriktet"})
 
