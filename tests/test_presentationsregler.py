@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda, sidans_skript
 
-val = ladda("val")
+xlsx_lasare = ladda("xlsx_lasare")
 
 
 class TestAvskrifter(unittest.TestCase):
@@ -146,7 +146,7 @@ def _xlsx(rader_xml: str) -> bytes:
 
 
 class TestXlsxLasare(unittest.TestCase):
-    """val.las_blad måste placera cellerna efter referensen r="D5", inte
+    """xlsx_lasare.las_blad måste placera cellerna efter referensen r="D5", inte
     efter ordningen mellan <c>-elementen.
 
     Tomma celler skrivs inte ut i xlsx-filens XML. Valmyndighetens
@@ -156,7 +156,7 @@ class TestXlsxLasare(unittest.TestCase):
     resultatet blir tyst fel: siffror på fel parti."""
 
     def test_tom_cell_mitt_i_raden_forskjuter_inte(self):
-        rader = val.las_blad(_xlsx(
+        rader = xlsx_lasare.las_blad(_xlsx(
             '<row r="1">'
             '<c r="A1" t="inlineStr"><is><t>kod</t></is></c>'
             '<c r="B1" t="inlineStr"><is><t>valkrets</t></is></c>'
@@ -173,16 +173,16 @@ class TestXlsxLasare(unittest.TestCase):
     def test_alla_rader_fylls_ut_till_samma_bredd(self):
         """Ett kolumnindex ur rubrikraden ska alltid gå att slå upp, också
         på en rad som slutar tidigt."""
-        rader = val.las_blad(_xlsx(
+        rader = xlsx_lasare.las_blad(_xlsx(
             '<row r="1"><c r="A1"><v>1</v></c><c r="D1"><v>4</v></c></row>'
             '<row r="2"><c r="A2"><v>9</v></c></row>'), "Blad")
         self.assertEqual([len(r) for r in rader], [4, 4])
         self.assertEqual(rader[1], ["9", None, None, None])
 
     def test_kolumnindex_ur_cellreferens(self):
-        self.assertEqual(val.kolumnindex("A1"), 0)
-        self.assertEqual(val.kolumnindex("D5"), 3)
-        self.assertEqual(val.kolumnindex("Z1"), 25)
-        self.assertEqual(val.kolumnindex("AA1"), 26)
-        self.assertEqual(val.kolumnindex("IV99"), 255)
-        self.assertIsNone(val.kolumnindex(None))
+        self.assertEqual(xlsx_lasare.kolumnindex("A1"), 0)
+        self.assertEqual(xlsx_lasare.kolumnindex("D5"), 3)
+        self.assertEqual(xlsx_lasare.kolumnindex("Z1"), 25)
+        self.assertEqual(xlsx_lasare.kolumnindex("AA1"), 26)
+        self.assertEqual(xlsx_lasare.kolumnindex("IV99"), 255)
+        self.assertIsNone(xlsx_lasare.kolumnindex(None))

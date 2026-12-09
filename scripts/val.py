@@ -3,7 +3,7 @@
 hamta_rostberattigade.py och hamta_valresultat.py läser båda Excel-filer
 från val.se med enbart standardbiblioteket (zip + XML), så att inget extra
 beroende behövs. Här ligger det som betyder samma sak i alla filerna:
-hämtningen, xlsx-läsaren, kolumnuppslagningen, valdistriktskoden och
+kolumnuppslagningen (xlsx-läsaren ligger i xlsx_lasare.py), valdistriktskoden och
 partinormaliseringen. Det som skiljer per fil – vilken layout just den
 har – bor kvar i respektive skript.
 
@@ -17,87 +17,10 @@ att se vilken fil som avses) men överlever att filen republiceras.
 import re
 import sys
 import unicodedata
-import xml.etree.ElementTree as ET
-import zipfile
-from io import BytesIO
 
 KOMMUN = "1384"        # Kungsbacka
 LAN = "13"             # Halland
 RIKET = "00"
-
-NS = {
-    "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
-    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
-}
-
-
-# ---------- Excel (xlsx) med standardbiblioteket ----------
-
-def blad_sokvag(z: zipfile.ZipFile, namn: str) -> str:
-    rels = {r.get("Id"): r.get("Target")
-            for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
-    for s in ET.fromstring(z.read("xl/workbook.xml")).find("m:sheets", NS):
-        if s.get("name") == namn:
-            mal = rels[s.get(f"{{{NS['r']}}}id")]
-            return mal.lstrip("/") if mal.startswith("/") else "xl/" + mal
-    sys.exit(f"Bladet {namn!r} finns inte i filen")
-
-
-def kolumnindex(referens: str):
-    """Cellreferensen "D5" -> kolumnindex 3. None om referensen saknas."""
-    if not referens:
-        return None
-    n = 0
-    for tecken in referens:
-        if not tecken.isalpha():
-            break
-        n = n * 26 + (ord(tecken.upper()) - 64)
-    return n - 1 if n else None
-
-
-def las_blad(raa: bytes, namn: str):
-    """Raderna i ett blad som listor av strängar (None för tom cell).
-
-    Tomma celler skrivs inte ut i xlsx-filens XML. Cellens plats måste
-    därför läsas ur attributet r ("D5"), inte ur ordningen mellan
-    <c>-elementen – annars glider kolumnerna åt vänster så fort en cell
-    mitt i raden är tom. Det händer på riktigt: i Valmyndighetens fil
-    2018_K_per_valdistrikt.xlsx saknar kommuner med en enda valkrets
-    både VALKRETSKOD och VALKRETSNAMN, och varje partikolumn hamnar då
-    två steg fel.
-
-    Alla rader fylls ut till den längsta radens längd, så att ett
-    kolumnindex från rubrikraden alltid går att slå upp.
-    """
-    z = zipfile.ZipFile(BytesIO(raa))
-    strangar = []
-    if "xl/sharedStrings.xml" in z.namelist():
-        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
-            strangar.append("".join(t.text or "" for t in si.iter(f"{{{NS['m']}}}t")))
-    rader = []
-    bredd = 0
-    for _, elem in ET.iterparse(z.open(blad_sokvag(z, namn))):
-        if elem.tag != f"{{{NS['m']}}}row":
-            continue
-        celler = {}
-        for i, c in enumerate(elem.findall("m:c", NS)):
-            plats = kolumnindex(c.get("r"))
-            if plats is None:
-                plats = i
-            v = c.find("m:v", NS)
-            if v is not None:
-                celler[plats] = strangar[int(v.text)] if c.get("t") == "s" else v.text
-            elif c.get("t") == "inlineStr":
-                celler[plats] = "".join(t.text or ""
-                                        for t in c.iter(f"{{{NS['m']}}}t"))
-        rad = [celler.get(i) for i in range(max(celler) + 1)] if celler else []
-        bredd = max(bredd, len(rad))
-        rader.append(rad)
-        elem.clear()
-    for rad in rader:
-        rad.extend([None] * (bredd - len(rad)))
-    return rader
-
 
 def kolumn(rubriker, namn):
     rensade = [(r or "").strip() for r in rubriker]

@@ -3,7 +3,8 @@
 Del av scripts/hamta_valresultat.py.
 """
 
-from val import kolumn, las_blad, tal
+from val import kolumn, tal
+from xlsx_lasare import las_blad
 from valhamtning_form import lagg_till, nytt_distrikt, tolka_parti
 
 RUBRIKER = {"kod": "Valdistriktskod", "namn": "Valdistriktnamn",

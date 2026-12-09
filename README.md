@@ -666,8 +666,10 @@ scripts/
                                 exporttjänst: adresserna, prickningen,
                                 kolumner på rubrik och åren att hämta
   val.py                        Gemensamt för de skript som läser
-                                Valmyndighetens filer: xlsx-läsaren,
-                                valdistriktskoden och partinormaliseringen
+                                Valmyndighetens filer: valdistriktskoden och
+                                partinormaliseringen
+  xlsx_lasare.py                Läser ett blad ur en xlsx-fil med enbart
+                                standardbiblioteket
   testserver.js                 Serverar docs/ till alla sidkontroller:
                                 med fryst fixturdata till facit och
                                 interaktion, med de riktiga datafilerna
