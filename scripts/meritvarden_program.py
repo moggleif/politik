@@ -1,7 +1,33 @@
 """Meritvärdenas programserier: en serie per program, inte per skola.
 
-Del av scripts/build_meritvarden.py; flyttregeln står i
-normalisera_program().
+Del av scripts/build_meritvarden.py. Flyttregeln i normalisera_program():
+
+Kungsbacka flyttar program mellan sina två gymnasieskolor, och en serie
+per skola skulle då brytas mitt i av en organisationsförändring i stället
+för av att utbildningen ändrats. Serien följer därför programmet, inte
+skolan. Regeln är:
+
+  utan samtidighet  Har programmet legat på flera skolor utan att något
+                    år finnas på båda, förs åren ihop till en
+                    normaliserad serie, med den skola som har
+                    programmet i dag som hemvist.
+
+                    Att raderna aldrig sammanfaller i tid är ett mönster
+                    i datat, inte ett belägg för att programmet bytt
+                    hus: en nedlagd utbildning som senare startas på den
+                    andra skolan ser likadan ut. Regeln är alltså en
+                    analyskonvention. I dagens data slår den inte ihop
+                    någonting, och ett test i
+                    tests/test_analyskonventioner_matt.py faller den dag
+                    den börjar göra det.
+  dubblett          Fanns programmet på båda skolorna samma år är det
+                    två utbildningar som konkurrerar om samma sökande.
+                    Då hålls skolorna isär, en serie var, och skolans
+                    namn skrivs ut i etiketten.
+
+Inom en och samma skola och år kan programmet ha flera inriktningar. De
+vägs ihop ovägt, av samma skäl som tidigare: rapporterna säger inte hur
+många som antogs, så varje annan vikt vore påhittad.
 """
 
 from meritvarden_ar import KORT, medel, satt_statistik
@@ -138,35 +164,8 @@ def programserier(namn: str, rader: list) -> list:
 
 
 def normalisera_program(utbildningar: list) -> list:
-    """Programserier, där ett program som flyttat mellan skolorna kan bli en.
-
-    Kungsbacka flyttar program mellan sina två gymnasieskolor, och en serie
-    per skola skulle då brytas mitt i av en organisationsförändring i stället
-    för av att utbildningen ändrats. Serien följer därför programmet, inte
-    skolan. Regeln är:
-
-      utan samtidighet  Har programmet legat på flera skolor utan att något
-                        år finnas på båda, förs åren ihop till en
-                        normaliserad serie, med den skola som har
-                        programmet i dag som hemvist.
-
-                        Att raderna aldrig sammanfaller i tid är ett mönster
-                        i datat, inte ett belägg för att programmet bytt
-                        hus: en nedlagd utbildning som senare startas på den
-                        andra skolan ser likadan ut. Regeln är alltså en
-                        analyskonvention. I dagens data slår den inte ihop
-                        någonting, och ett test i
-                        tests/test_analyskonventioner_matt.py faller den dag
-                        den börjar göra det.
-      dubblett          Fanns programmet på båda skolorna samma år är det
-                        två utbildningar som konkurrerar om samma sökande.
-                        Då hålls skolorna isär, en serie var, och skolans
-                        namn skrivs ut i etiketten.
-
-    Inom en och samma skola och år kan programmet ha flera inriktningar. De
-    vägs ihop ovägt, av samma skäl som tidigare: rapporterna säger inte hur
-    många som antogs, så varje annan vikt vore påhittad.
-    """
+    """Programserier, där ett program som flyttat mellan skolorna kan bli en
+    (flyttregeln står i modulens docstring)."""
     per_program = {}
     for u in utbildningar:
         if u["typ"] != "introduktion":

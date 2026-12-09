@@ -38,7 +38,7 @@ from pathlib import Path
 
 from filer import lasa_json, skriv_json
 from rf_matchning import koppla, personnyckel
-from rf_uppdrag import satt_uppdrag
+from rf_uppdrag import partiets_poster, satt_en
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data" / "regionfullmaktige"
@@ -123,7 +123,7 @@ def bygg_parti(p: dict, kalla: dict) -> dict:
     okopplade += koppla_alla(ers, alla, index,
                              lambda rad, e: rad["ersattare"].append({"grupp": e["grupp"], "ordning": e["ordning"]}))
     if kalla["uppdrag"]:
-        okopplade += satt_uppdrag(kalla["uppdrag"], kod, alla, index, koppla_alla)
+        okopplade += koppla_alla(partiets_poster(kalla["uppdrag"], kod), alla, index, satt_en)
     ocksa_pa(p["listor"], index)
     return {"kod": kod, "namn": namn, "mandat": sum(1 for r in led if not r["invalsdatum"]),
             "grupper": len({e["grupp"] for e in ers}), "okopplade": okopplade,
