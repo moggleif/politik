@@ -545,7 +545,9 @@ scripts/
                                 amnesbetyg_serier.py)
   build_grundskolor.py          Bygger docs/data-grundskolor.json: skolenheterna
                                 förda ihop till skolor (program.GRUNDSKOLOR),
-                                en serie per skola
+                                en serie per skola (stegen i
+                                grundskolor_skolor.py, grundskolor_matt.py och
+                                grundskolor_snitt.py)
   build_befolkning.py           Bygger docs/data-befolkning.json och
                                 docs/data-varberg-befolkning.json: folkmängden
                                 efter ålder, enbart faktiskt utfall
