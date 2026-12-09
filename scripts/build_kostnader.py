@@ -41,6 +41,9 @@ sitt basår mäter inte samma sak, och att jämföra dem vore fel. År före
 basåret får också ett indextal, räknat mot samma bas, så att kommunens
 längre historia inte tappas bort.
 
+Omräkningen och indextalen räknas i kostnader_omrade.py, en serie per
+område.
+
 Körs:  python3 scripts/build_kostnader.py
 """
 
@@ -49,12 +52,14 @@ import math
 from pathlib import Path
 
 from filer import lasa_json, skriv_json
+from kostnader_omrade import Priser, bygg_omrade
 
 ROT = Path(__file__).resolve().parent.parent
 
 KUNGSBACKA = "1384"
 RIKET = "0000"
-
+MATT = ("hemkommun", "kommunal")
+OVRIGA = ("skolskjuts",)
 
 
 def prisnivaar(kolada: dict, kpi: dict) -> int | None:
@@ -65,15 +70,6 @@ def prisnivaar(kolada: dict, kpi: dict) -> int | None:
                   for a in varden}
     gemensamma = kostnadsar & {int(a) for a in kpi}
     return max(gemensamma) if gemensamma else None
-
-
-def fast_pris(nominell: float, ar: int, kpi: dict, prisniva: int):
-    """Nominellt tal omräknat till prisnivåårets prisnivå."""
-    indexAr = kpi.get(str(ar))
-    indexNiva = kpi.get(str(prisniva))
-    if indexAr is None or indexNiva is None or indexAr == 0:
-        return None
-    return nominell * indexNiva / indexAr
 
 
 def basar(post: dict) -> int | None:
@@ -88,84 +84,37 @@ def basar(post: dict) -> int | None:
     return min(int(a) for a in gemensamma) if gemensamma else None
 
 
-def bygg_omrade(varden: dict, kpi: dict, prisniva: int, riket: dict | None,
-                bas: int | None = None) -> dict:
-    """En serie för ett område: nominellt, fast pris, real förändring,
-    jämförelsen mot riket och indextalet – allt avrundat först på vägen ut.
-
-    `bas` är indexets gemensamma basår; utan ett fast pris det året går
-    inget index att räkna, och då utelämnas det."""
-    ar = sorted(int(a) for a in varden)
-    basvarde = None
-    if bas is not None and str(bas) in varden:
-        basvarde = fast_pris(varden[str(bas)], bas, kpi, prisniva)
-    rader = {}
-    forra = None
-    for a in ar:
-        nominell = varden[str(a)]
-        fast = fast_pris(nominell, a, kpi, prisniva)
-        forandring = None
-        if fast is not None and forra is not None and forra != 0:
-            forandring = round(100.0 * (fast / forra - 1), 1)
-        motRiket = None
-        if riket is not None and str(a) in riket and riket[str(a)]:
-            motRiket = round(100.0 * (nominell / riket[str(a)] - 1), 1)
-        index = None
-        if fast is not None and basvarde:
-            index = round(100.0 * fast / basvarde, 1)
-        rader[a] = {
-            "nominell": round(nominell),
-            "fast": None if fast is None else round(fast),
-            "forandring": forandring,
-            "motRiket": motRiket,
-            "index": index,
-        }
-        if fast is not None:
-            forra = fast
-
-    fasta = {a: r["fast"] for a, r in rader.items() if r["fast"] is not None}
-    ut = {
-        "varden": rader,
-        "forstaAr": ar[0] if ar else None,
-        "sistaAr": ar[-1] if ar else None,
-        "forsta": rader[ar[0]]["nominell"] if ar else None,
-        "sista": rader[ar[-1]]["nominell"] if ar else None,
-    }
-    if fasta:
-        ut.update({
-            "forstaFast": fasta[min(fasta)],
-            "sistaFast": fasta[max(fasta)],
-            "hogsta": max(fasta.values()),
-            "hogstaAr": max(fasta, key=lambda a: fasta[a]),
-            "lagsta": min(fasta.values()),
-            "lagstaAr": min(fasta, key=lambda a: fasta[a]),
-            # Real förändring över hela serien, i procent
-            "realTotal": round(100.0 * (fasta[max(fasta)] / fasta[min(fasta)] - 1), 1)
-            if fasta[min(fasta)] else None,
-        })
-    return ut
-
-
 def bygg_post(post: dict, kpi: dict, prisniva: int) -> dict:
     riket = post["omraden"].get(RIKET) or None
-    bas = basar(post)
+    priser = Priser(kpi, prisniva, basar(post))
     rad = {
         "nyckel": post["nyckel"],
         "etikett": post["etikett"],
         "kolada": post["kolada"],
         "koladaTitel": post.get("koladaTitel"),
         "definition": post.get("definition"),
-        "indexBasAr": bas,
+        "indexBasAr": priser.bas,
         "omraden": {},
     }
     if "kort" in post:
         rad["kort"] = post["kort"]
-    for kod, varden in post["omraden"].items():
-        if not varden:
-            continue
-        rad["omraden"][kod] = bygg_omrade(
-            varden, kpi, prisniva, riket if kod != RIKET else None, bas)
+    rad["omraden"] = {kod: bygg_omrade(varden, priser, riket if kod != RIKET else None)
+                      for kod, varden in post["omraden"].items() if varden}
     return rad
+
+
+def avvikelser(per: dict, kod: str, slag: list) -> list:
+    """Åren där kostnadsslagen inte summerar till totalen för ett område."""
+    ut = []
+    for a, facit in per["kommunal"]["omraden"][kod].items():
+        delar = [per[n]["omraden"].get(kod, {}).get(a) for n in slag]
+        if None in delar:
+            continue
+        summa = math.fsum(delar)
+        if abs(summa - facit) > 1:
+            ut.append(f"{kod} {a}: kostnadsslagen summerar till {summa:.0f} kr, "
+                      f"men totalen säger {facit:.0f} kr")
+    return ut
 
 
 def kontrollera_kostnadsslag(kolada: dict) -> list:
@@ -174,20 +123,38 @@ def kontrollera_kostnadsslag(kolada: dict) -> list:
     Går de isär har något nyckeltal bytt innebörd, och då är den staplade
     bilden fel. Det ska synas vid bygget, inte i diagrammet."""
     per = {p["nyckel"]: p for p in kolada["nyckeltal"]}
-    slag = [n for n in per if n not in ("hemkommun", "kommunal", "skolskjuts")]
-    varningar = []
-    total = per["kommunal"]["omraden"]
-    for kod, varden in total.items():
-        for a, facit in varden.items():
-            delar = [per[n]["omraden"].get(kod, {}).get(a) for n in slag]
-            if any(d is None for d in delar):
-                continue
-            summa = math.fsum(delar)
-            if abs(summa - facit) > 1:
-                varningar.append(
-                    f"{kod} {a}: kostnadsslagen summerar till {summa:.0f} kr, "
-                    f"men totalen säger {facit:.0f} kr")
-    return varningar
+    slag = [n for n in per if n not in MATT + OVRIGA]
+    return [v for kod in per["kommunal"]["omraden"] for v in avvikelser(per, kod, slag)]
+
+
+def delar(kolada: dict, kpi: dict, prisniva: int) -> tuple[list, list, list]:
+    """Kostnaden per elev, kostnadsslagen och övriga nyckeltal."""
+    per_nyckel = {p["nyckel"]: p for p in kolada["nyckeltal"]}
+
+    def poster(nycklar):
+        return [bygg_post(per_nyckel[n], kpi, prisniva) for n in nycklar if n in per_nyckel]
+
+    slag = [p["nyckel"] for p in kolada["nyckeltal"] if p["nyckel"] not in MATT + OVRIGA]
+    return poster(MATT), poster(slag), poster(OVRIGA)
+
+
+def alla_ar(poster: list) -> list:
+    return sorted({a for post in poster
+                   for omrade in post["omraden"].values()
+                   for a in omrade["varden"]})
+
+
+def kalluppgifter(kolada: dict, kpifil: dict) -> dict:
+    return {
+        "kalla": kolada["kalla"],
+        "kallaUrl": kolada["kallaUrl"],
+        "apiUrl": kolada["apiUrl"],
+        "hamtad": kolada["hamtad"],
+        "kpiKalla": kpifil["kalla"],
+        "kpiKallaUrl": kpifil["kallaUrl"],
+        "kpiHamtad": kpifil["hamtad"],
+        "kpiMatt": kpifil["matt"],
+    }
 
 
 def bygg(kolada: dict, kpifil: dict) -> dict:
@@ -198,19 +165,8 @@ def bygg(kolada: dict, kpifil: dict) -> dict:
     if prisniva is None:
         raise SystemExit("Inget år har både kostnadstal och KPI – "
                          "omräkningen till fasta priser går inte att göra.")
-
-    per_nyckel = {p["nyckel"]: p for p in kolada["nyckeltal"]}
-    matt = [bygg_post(per_nyckel[n], kpi, prisniva)
-            for n in ("hemkommun", "kommunal") if n in per_nyckel]
-    slag = [bygg_post(p, kpi, prisniva) for p in kolada["nyckeltal"]
-            if p["nyckel"] not in ("hemkommun", "kommunal", "skolskjuts")]
-    ovriga = [bygg_post(per_nyckel[n], kpi, prisniva)
-              for n in ("skolskjuts",) if n in per_nyckel]
-
-    ar = sorted({a for post in matt + slag + ovriga
-                 for omrade in post["omraden"].values()
-                 for a in omrade["varden"]})
-
+    matt, slag, ovriga = delar(kolada, kpi, prisniva)
+    ar = alla_ar(matt + slag + ovriga)
     return {
         "kommun": "Kungsbacka",
         "kommunkod": KUNGSBACKA,
@@ -218,14 +174,7 @@ def bygg(kolada: dict, kpifil: dict) -> dict:
         "matt": kolada["matt"],
         "prisniva": prisniva,
         "prisnivaText": f"fasta priser, {prisniva} års prisnivå",
-        "kalla": kolada["kalla"],
-        "kallaUrl": kolada["kallaUrl"],
-        "apiUrl": kolada["apiUrl"],
-        "hamtad": kolada["hamtad"],
-        "kpiKalla": kpifil["kalla"],
-        "kpiKallaUrl": kpifil["kallaUrl"],
-        "kpiHamtad": kpifil["hamtad"],
-        "kpiMatt": kpifil["matt"],
+        **kalluppgifter(kolada, kpifil),
         "kpi": {a: kpi[a] for a in sorted(kpi) if int(a) in ar},
         "omraden": kolada["omraden"],
         "ar": ar,
