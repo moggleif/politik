@@ -1674,7 +1674,7 @@
      },
      "tooltip": {
       "callbacks": {
-       "label": "fn:function (it) { var r = rader[it.dataIndex]; var rad = [\"Medelmeritvärde: \" + talSv(r.v.medel, 1)]; if (r.v.namn) rad.push(\"Hette då \" + r.v.namn); if (r.u.inriktningNu && r.u.inriktningNu !== r.u.inriktning) { rad.push(\"Heter i dag \" + r.u.inriktningNu); } if (r.v.poang !== null) { rad.push(\"Sist antagna elev: \" + talSv(r.v.poang, 1)); } if (r.v.kod === \"1\") { rad.push(\"Alla behöriga sökande antogs\"); } else if (r.v.utanPlatser === true) { rad.push(\"Inga lediga platser kvar\"); } else if (r.v.utanPlatser === false) { rad.push(\"Lediga platser fanns kvar\"); } rad.push(r.u.skola); rad.push(r.u.typ === \"hogskoleforberedande\" ? \"Högskoleförberedande program\" : \"Yrkesprogram\"); return rad; }"
+       "label": "fn:function (it) { return pekrutaRader(rader[it.dataIndex]); }"
       }
      }
     },

@@ -18,6 +18,11 @@ class TestTolkningsregler(unittest.TestCase):
     def las(self, vag):
         return (ROT / vag).read_text(encoding="utf-8")
 
+    def las_skript(self, sida):
+        """Sidans skript, också när det är delat i en fil per avsnitt."""
+        return "".join(v.read_text(encoding="utf-8")
+                       for v in sorted((ROT / "docs").glob(f"{sida}*.js")))
+
     def test_forbattring_jamfors_inte_mot_rekordfelet(self):
         """Att ställa senaste årgången mot den sämsta någonsin är inget
         test av förbättring över tid – nästan vilket värde som helst slår
@@ -86,8 +91,8 @@ class TestTolkningsregler(unittest.TestCase):
 
     def test_gapet_pastas_inte_ha_vidgats(self):
         """Gruppsnitten är sammansättningskänsliga: utbudet ändras."""
-        for vag in ("docs/merit.js", "docs/slutbetyg.js"):
-            self.assertNotIn("Gapet har alltså", self.las(vag), vag)
+        for sida in ("merit", "slutbetyg"):
+            self.assertNotIn("Gapet har alltså", self.las_skript(sida), sida)
 
     def test_programsiffran_kallas_inte_elevernas_medelmeritvarde(self):
         """Programmets tal är ett ovägt snitt av inriktningarnas medelvärden.
@@ -115,9 +120,11 @@ class TestTolkningsregler(unittest.TestCase):
         self.assertAlmostEqual(v["medel"], sum(delar) / len(delar), places=2)
 
         # Ingen sida får kalla programnivåns tal elevernas genomsnitt.
-        for vag in ("docs/merit.js", "docs/meritvarden.html", "docs/kull.js",
-                    "docs/antagning-till-examen.html"):
-            text = self.las(vag)
+        for vag, text in (("merit", self.las_skript("merit")),
+                          ("docs/meritvarden.html", self.las("docs/meritvarden.html")),
+                          ("kull", self.las_skript("kull")),
+                          ("docs/antagning-till-examen.html",
+                           self.las("docs/antagning-till-examen.html"))):
             for forbjudet in ("medelmeritvärdet för de antagna eleverna",
                               "Medelmeritvärdet för de antagna eleverna"):
                 self.assertNotIn(forbjudet, text, vag)
@@ -128,7 +135,7 @@ class TestTolkningsregler(unittest.TestCase):
                     "docs/metod.html"):
             self.assertIn("ovägt", self.las(vag).lower(), vag)
         self.assertIn("Ovägt genomsnitt av inriktningarnas medelmeritvärden",
-                      self.las("docs/merit.js"))
+                      self.las_skript("merit"))
 
     def test_antagningspoangen_kallas_inte_alltid_en_intagningsgrans(self):
         """Från 2025 skrivs poängen ut även när alla behöriga kom in.
