@@ -109,7 +109,7 @@ class Tolka(unittest.TestCase):
 class Filer(unittest.TestCase):
     def test_vendrad_kod_mats_inte(self):
         alla = sum(ren_kod.filer(ROT).values(), [])
-        self.assertIn("docs/gemensam.js", alla)
+        self.assertIn("docs/gemensam-tal.js", alla)
         self.assertNotIn("docs/chart.umd.js", alla)
 
 

@@ -75,7 +75,7 @@
 
   /* Sidans egen axel är dagarna kvar till valdagen, inte årtal: den
      räknar nedåt mot noll och delas av alla valår i samma bild. Stommen,
-     rutnätet och färgerna kommer ur gemensam.js. */
+     rutnätet och färgerna kommer ur gemensam-*.js. */
   function basOptions(ytitel, L, nu, da, etikett, ytick) {
     var opt = K.diagramStomme({
       legend: {

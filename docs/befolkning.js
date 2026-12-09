@@ -58,7 +58,7 @@
 
   /* Gemensamma axel- och rutinställningar, så att de fyra diagrammen ser
      ut som ett system – och samma system som kostnads- och
-     resurssidorna; de bor i gemensam.js. Sidan ritar en serie i taget och
+     resurssidorna; de bor i gemensam-*.js. Sidan ritar en serie i taget och
      behöver därför ingen teckenförklaring. */
   /* ---------- 1. Utvecklingen i antal ---------- */
 

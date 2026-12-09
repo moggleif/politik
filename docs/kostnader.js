@@ -61,7 +61,7 @@
 
   /* ---------- Gemensamma diagraminställningar ----------
      Axlar, rutor och linjer delas med resurs- och befolkningssidorna;
-     de bor i gemensam.js, så att de tre sidorna inte kan glida isär. */
+     de bor i gemensam-*.js, så att de tre sidorna inte kan glida isär. */
 
   /* ---------- 1. Löpande mot fasta priser ---------- */
 

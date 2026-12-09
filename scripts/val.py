@@ -256,7 +256,7 @@ def slug(text: str) -> str:
     """Namn -> adressvänlig nyckel: gemener, å/ä/ö -> a/a/o, allt annat
     till bindestreck.
 
-    Exakt samma regel som K.slug i docs/gemensam.js, och den enda
+    Exakt samma regel som K.slug i docs/gemensam-tal.js, och den enda
     implementationen på Python-sidan: både ?distrikt= på valresultatsidan
     och ?omrade= på förtidsröstningssidan bildas här, och sidorna läser
     tillbaka nyckeln med K.slug. Går de isär hittar sidan inte det område

@@ -6,7 +6,7 @@
    bara översättningen mellan adressradens text och sidans urval, åt båda
    hållen; att läsa och skriva själva adressraden, och att spegla urvalet
    i kryssrutorna, gör valresultat.js med K.urlLas och K.urlSatt. Filen
-   laddas efter gemensam.js och valresultat-uppslag.js. Ett
+   laddas efter gemensam-*.js och valresultat-uppslag.js. Ett
    urval är ett objekt { nyckel: true }. Testerna ligger i
    tests/test_valresultat.js. */
 (function () {

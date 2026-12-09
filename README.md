@@ -642,9 +642,12 @@ tests/
                                 data/-katalog för testerna av
                                 bygg_matchning.py
   test_gemensam.js              Enhetstestar de rena funktionerna i
-                                docs/gemensam.js – talformat, escapning,
+                                docs/gemensam-*.js – talformat, escapning,
                                 adressnycklar, årsskalor och seriestilar
                                 (node --test tests/*.js)
+  test_gemensam_filer.js        Prövar att varje sida laddar de
+                                gemensam-*.js som dess skript läser ur K,
+                                i rätt ordning
   test_gemensam_datum.js        Enhetstestar K.datumSv: varje månad, med
                                 och utan år, förkortad, med veckodag och
                                 utan datum
@@ -714,10 +717,17 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 valresultat.html med frågesträngen i behåll
   metod.html                    Metodsidan: källor, transformationer, viktning
   style.css                     Delas av alla sidor
-  gemensam.js                   Delade byggstenar: färger, delbara URL:er
-                                (?year=, ?program=, …), sorterbara tabeller
-                                med CSV-nedladdning, "Kort sagt"-rutan,
-                                metadataraden och tonade linjer vid pekning
+  gemensam-farger.js            Delade byggstenar, en fil per ansvar, som
+  gemensam-tal.js               alla lägger till på window.KIS och laddas
+  gemensam-diagram.js           i den här ordningen: färger och tema; tal,
+  gemensam-axlar.js             datum, esc och sakerUrl; Chart.js-standarder,
+  gemensam-tabell.js            diagramregister, regimmarkering och tonade
+  gemensam-adress.js            linjer; stomme, axlar och staplar;
+  gemensam-sida.js              sorterbara tabeller med CSV-nedladdning;
+                                reglage och delbara URL:er (?year=, …);
+                                uppstarten, "Kort sagt"-rutan, källistan
+                                och metadataraden. En sida laddar bara de
+                                filer den behöver
   app.js                        Driver de två prognossidorna; varje sida anger
                                 datafil och ordval via data-attribut på <body>
   kohort.js                     Kohortframskrivningens sektioner; läses bara
@@ -1198,7 +1208,7 @@ poängen är att fånga fel, inte att formatera om koden.
 
 Sidorna bygger tabeller och stycken med `innerHTML`, och regeln är att
 all text ur datat går genom `esc()` och varje adress genom `sakerUrl()`
-i `docs/gemensam.js`. Kontrollen med fientligt data prövar utfallet i
+i `docs/gemensam-tal.js`. Kontrollen med fientligt data prövar utfallet i
 stället för koden: varje sida laddas med fixturdata där varje text med
 mellanslag fått en bit markup påhängd och varje https-adress bytts mot en
 `javascript:`-adress, och en gång till med fientliga värden i
@@ -1268,7 +1278,7 @@ branch `main`, mapp `/docs`.
 ## Gemensamma byggstenar på sidorna
 
 Alla sidor delar samma ram, och analyssidorna dessutom samma
-komponenter (docs/gemensam.js):
+komponenter (docs/gemensam-*.js):
 
 - **Samma sidhuvud och samma sidfot på varje sida.** Högst upp ligger
   sajtraden till projektets andra sajter,
@@ -1297,8 +1307,8 @@ komponenter (docs/gemensam.js):
   temat innan sidan ritas
   ([beslut 0015](https://github.com/moggleif/giffa/blob/main/beslut/0015-morkt-tema-i-sajtraden.md)).
   Sidans färger står med ett ljust och ett mörkt värde i `docs/style.css`,
-  diagrammens i `FARG`, `PALETT` och ramperna i `docs/gemensam.js`, och
-  sidan laddas om när temat byts, så att diagrammen ritas med de nya
+  diagrammens i `FARG`, `PALETT` och ramperna i `docs/gemensam-farger.js`, och
+  en sida med diagram laddas om när temat byts, så att diagrammen ritas med de nya
   färgerna. I en webbläsare som spärrat lagringen kan valet därför inte
   följa med omladdningen, och sidan behåller läsarens inställning.
 - **"Kort sagt"** överst: de viktigaste observationerna, beräknade ur
@@ -1336,7 +1346,7 @@ komponenter (docs/gemensam.js):
   inte &rdquo;för högt&rdquo; eller &rdquo;upp&rdquo;.
 - **Samma diagram på syskonsidorna.** Meritvärdes- och slutbetygssidan
   ritar de bilder de har gemensamt &ndash; rangordningen, förändringen och
-  programgrupperna &ndash; med samma byggstenar i docs/gemensam.js, så att
+  programgrupperna &ndash; med samma byggstenar i docs/gemensam-axlar.js, så att
   de två sidorna inte kan glida isär i hur samma bild ser ut.
 - **Besöksstatistik**: sidvisningarna räknas med
   [GoatCounter](https://www.goatcounter.com/) &ndash; öppen källkod,

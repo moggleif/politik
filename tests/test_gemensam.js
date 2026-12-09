@@ -1,4 +1,4 @@
-/* Enhetstest av de delade byggstenarna i docs/gemensam.js.
+/* Enhetstest av de delade byggstenarna i docs/gemensam-*.js.
 
    Testerna är ett regressionsnät: de låser fast vad KIS-funktionerna
    svarar i dag, så att omskrivningar av sidskripten kan göras utan att
@@ -22,13 +22,19 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-/* gemensam.js är skrivet för webbläsaren och sätter window.KIS när det
-   körs. Här körs det i en sandlåda med precis så mycket DOM som filen rör
-   vid när den läses in: readyState (så att uppstarten inte väntar på
-   DOMContentLoaded). Ingen webbläsare behövs. */
-function laddaKis(extra = {}, rot = undefined) {
-  const kalla = fs.readFileSync(
-    path.join(__dirname, "..", "docs", "gemensam.js"), "utf8");
+/* gemensam-*.js är skrivna för webbläsaren och lägger till på window.KIS
+   när de körs. Här körs de i en sandlåda med precis så mycket DOM som
+   filerna rör vid när de läses in: readyState (så att uppstarten inte
+   väntar på DOMContentLoaded) och de Chart.js-standarder som
+   gemensam-diagram.js sätter. Tabellverktygen rör bara sidan och prövas
+   i webbläsaren. Ingen webbläsare behövs. */
+const ALLA = ["farger", "tal", "diagram", "axlar", "adress", "sida"];
+
+function chartAttrapp() {
+  return { defaults: { font: {}, plugins: { tooltip: {} } } };
+}
+
+function laddaKis(extra = {}, rot = undefined, filer = ALLA) {
   const dokument = {
     documentElement: rot,
     readyState: "complete",
@@ -37,16 +43,20 @@ function laddaKis(extra = {}, rot = undefined) {
     addEventListener() {},
     createElement() { return { value: "", textContent: "" }; },
   };
-  const sandlada = { document: dokument, Intl, Date, console, ...extra };
+  const sandlada = { document: dokument, Chart: chartAttrapp(), Intl, Date, console, ...extra };
   sandlada.window = sandlada;
   vm.createContext(sandlada);
-  vm.runInContext(kalla, sandlada, { filename: "gemensam.js" });
+  for (const del of filer) {
+    const fil = `gemensam-${del}.js`;
+    const kalla = fs.readFileSync(path.join(__dirname, "..", "docs", fil), "utf8");
+    vm.runInContext(kalla, sandlada, { filename: fil });
+  }
   return sandlada.KIS;
 }
 
 const K = laddaKis();
 
-test("gemensam.js exponerar sig som window.KIS", () => {
+test("gemensam-*.js exponerar sig som window.KIS", () => {
   assert.equal(typeof K, "object");
 });
 
@@ -526,11 +536,11 @@ test("typOptions bygger på stommen, med årsaxeln och en y-axel som inte börja
 });
 
 /* Regeln "Noll är noll" i CLAUDE.md: ett eget `? "+" :` på en sida är hur
-   "+0" och "−0,0" kom in förut (#88). Tecknet sätts bara i gemensam.js. */
+   "+0" och "−0,0" kom in förut (#88). Tecknet sätts bara i gemensam-tal.js. */
 test("inget sidskript sätter tecken själv", () => {
   const docs = path.join(__dirname, "..", "docs");
   const syndare = fs.readdirSync(docs)
-    .filter((f) => f.endsWith(".js") && f !== "gemensam.js" && f !== "chart.umd.js")
+    .filter((f) => f.endsWith(".js") && !f.startsWith("gemensam-") && f !== "chart.umd.js")
     .filter((f) => /"\+"/.test(fs.readFileSync(path.join(docs, f), "utf8")));
   assert.deepEqual(syndare, []);
 });
@@ -538,7 +548,7 @@ test("inget sidskript sätter tecken själv", () => {
 /* ---------- Mörkt tema (Giffås beslut 0015) ---------- */
 
 /* En webbläsare med light-dark(), läsarens inställning och en
-   MutationObserver som fångar vad gemensam.js lyssnar på. */
+   MutationObserver som fångar vad gemensam-farger.js lyssnar på. */
 function temaMiljo(tema, morkInstallning) {
   const rot = { dataset: { tema } };
   const lyssnare = [];
@@ -549,7 +559,7 @@ function temaMiljo(tema, morkInstallning) {
     MutationObserver: function (fn) { this.observe = () => lyssnare.push(fn); },
     location: { reload: () => { lage.omladdad += 1; } },
   };
-  return { K: laddaKis(extra, rot), rot, lyssnare, lage };
+  return { K: laddaKis(extra, rot, ["farger"]), rot, lyssnare, lage };
 }
 
 test("ljust tema ger de ljusa färgerna, som utan stöd för light-dark()", () => {

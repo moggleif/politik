@@ -19,7 +19,7 @@ vägledningen i samma ändring. Tydlighet före fyndighet.
 | Vad metoden är, för läsaren                    | `docs/metod.html` och sidans "Om den här sidan" |
 | Var varje rapport hittades                     | `data/KALLOR.md`                          |
 | Programindelning, skolor, betygsskalor         | `scripts/program.py`                      |
-| Färger, talformat, delade komponenter          | `docs/gemensam.js`                        |
+| Färger, talformat, delade komponenter          | `docs/gemensam-*.js`, en fil per ansvar   |
 | Menyn och sidfoten                             | `scripts/bygg_sidmall.py`                 |
 | Menyns form och sajtraden till de andra sajterna | Giffås `docs/sajter.js` och `sajter.css` (beslut 0013 där) |
 | Temaknappen och det valda temat (ljust/mörkt)  | Giffås `docs/sajter.js` och `tema.js` (beslut 0015 där) |
@@ -62,7 +62,7 @@ reproducerbarhetstesterna faller om innehållet inte går att räkna fram ur
   elever, `.` uppgift saknas) skiljs från "fanns inte".
 - **Noll är noll.** Ett tal som avrundas till noll skrivs utan tecken –
   aldrig "+0" eller "−0,0", och ordet bredvid säger då inte "upp" eller
-  "för högt". `talSv`, `K.medTecken` och `K.riktning` i `docs/gemensam.js`
+  "för högt". `talSv`, `K.medTecken` och `K.riktning` i `docs/gemensam-tal.js`
   sköter det; skriv inget eget tecken eller `v > 0 ? "över" : "under"`.
 - **Hellre stanna än spara siffror som inte går ihop.** Hämt- och
   byggskripten kontrollerar kolumnlayout och summor mot källans egna tal och
@@ -82,10 +82,10 @@ reproducerbarhetstesterna faller om innehållet inte går att räkna fram ur
   `package-lock.json`, actions fästa på en commit med versionen i en
   kommentar. Nya versioner kommer genom Dependabot och prövas av CI med
   `pip-audit` och `npm audit`; beskrivet under Säkerhet i `README.md`.
-- **Färger kommer ur `FARG`/`PALETT` i `docs/gemensam.js`** – inga hexvärden
+- **Färger kommer ur `FARG`/`PALETT` i `docs/gemensam-farger.js`** – inga hexvärden
   i sidskripten. Ingen information får bäras av färgen ensam: serier skiljs
   med färg *och* punktform eller streckning. Varje färg har ett ljust och
-  ett mörkt värde: `tema()` i `gemensam.js`, `light-dark()` i `style.css`.
+  ett mörkt värde: `tema()` i `gemensam-farger.js`, `light-dark()` i `style.css`.
 - **All text som byggs ihop till markup går genom `esc()`**, och varje adress
   genom `sakerUrl()`.
 - **Menyn och sidfoten finns bara i `scripts/bygg_sidmall.py`.** Skriv dem
@@ -119,7 +119,7 @@ python3 scripts/mat_ren_kod.py
 
 ## Återanvänd – skriv inte av
 
-Delade byggstenar ligger i `docs/gemensam.js` (`diagramStomme`,
+Delade byggstenar ligger i `docs/gemensam-*.js` (`diagramStomme`,
 `kategoriAxel`, `mattAxel`, `arsOptions`, `linjeSerie`, `kallpost`,
 `kallista`, `datumSv`, `visaKortSagt`, `visaMeta`, tabellverktygen) och i `scripts/program.py`
 (programlistor, skolor, namnbyten, skalor). Behöver en ny sida något som en
@@ -169,5 +169,9 @@ funktion med parametrar, inte två.
 - **Delbara adresser**: reglagens val speglas i frågesträngen
   (`?year=`, `?program=`, `?matt=`, `?omrade=`, …) via `K.kopplaValjare`, och
   bakåt/framåt i webbläsaren ska fungera.
+- **De delade byggstenarna** ligger i sju `docs/gemensam-*.js` som var och
+  en lägger till på `window.KIS`. En sida räknar upp de filer den behöver i
+  sina `<script>`-rader, i ordningen farger, tal, diagram, axlar, tabell,
+  adress, sida; `tests/test_gemensam_filer.js` faller om en fil saknas.
 - **Python klarar sig på standardbiblioteket.** `requirements.txt` behövs
   bara för PDF-extraheringen; hämt- och byggskripten har inga beroenden.

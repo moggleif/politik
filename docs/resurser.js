@@ -68,7 +68,7 @@
 
   /* ---------- Gemensamma diagraminställningar ----------
      Axlar, rutor och linjer delas med kostnads- och befolkningssidorna;
-     de bor i gemensam.js, så att de tre sidorna inte kan glida isär. */
+     de bor i gemensam-*.js, så att de tre sidorna inte kan glida isär. */
 
   /* Staplar kring en nollinje. Medvetet **en** färg: en tvåpolig
      färgskala skulle säga att den ena sidan av noll är bättre än den

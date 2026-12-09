@@ -18,7 +18,7 @@
   "use strict";
 
   /* Färger, kategorisk palett (validerad för färgblindhet), talformat
-     och diagraminställningar delas med de andra sidorna via gemensam.js.
+     och diagraminställningar delas med de andra sidorna via gemensam-*.js.
      Serierna skiljs inte bara med färg utan också med punktform, och
      efter åtta serier med streckning. */
   var K = window.KIS;
@@ -113,7 +113,7 @@
   var rita = K.rita;
 
   /* Årsskalan och de år som saknar rapport delas med meritvärdessidan via
-     gemensam.js; wrapparna skickar in sidans egen årslista. */
+     gemensam-*.js; wrapparna skickar in sidans egen årslista. */
   function arsskala() { return K.arsskala(DATA.ar); }
 
   function saknadeArText() { return K.saknadeArText(DATA.ar); }
@@ -176,7 +176,7 @@
   /* ---------- Avsnitt 1: utvecklingen program för program ---------- */
 
   /* Syskonsidan merit.js har funktioner med samma namn, och det de delar
-     ligger i gemensam.js (#66). Utvecklingen program för program, dess
+     ligger i gemensam-*.js (#66). Utvecklingen program för program, dess
      slutsatstext och dess tabell lämnades medvetet kvar: de ritar olika
      mått på olika skalor, här med sekretessprickning och skolbyten, och
      likheten är formen, inte innehållet. Slå inte ihop dem för likhetens
