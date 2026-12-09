@@ -10,7 +10,8 @@ from datetime import date
 from io import BytesIO
 
 from hamtning import hamta
-from val import KOMMUN, kolumn, las_blad
+from val import KOMMUN, kolumn
+from xlsx_lasare import las_blad
 from valen import VALEN
 from valhamtning_2026 import kungsbackas_distrikt
 from valhamtning_bred import las_skv

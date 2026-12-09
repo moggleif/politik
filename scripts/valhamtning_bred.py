@@ -4,7 +4,8 @@ Del av scripts/hamta_valresultat.py. Var kolumnerna står ligger i KALLOR
 i valhamtning_kallor.py.
 """
 
-from val import KOMMUN, las_blad, tal
+from val import KOMMUN, tal
+from xlsx_lasare import las_blad
 from valhamtning_form import lagg_till, nytt_distrikt, tolka_parti
 
 

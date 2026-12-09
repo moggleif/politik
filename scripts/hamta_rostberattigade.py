@@ -35,7 +35,8 @@ from datetime import date
 from pathlib import Path
 
 from hamtning import hamta
-from val import RIKET, distriktskod, kolumn, las_blad, omraden_for
+from val import RIKET, distriktskod, kolumn, omraden_for
+from xlsx_lasare import las_blad
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "fortidsroster" / "rostberattigade.json"
