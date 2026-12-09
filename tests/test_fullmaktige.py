@@ -6,6 +6,8 @@ import unittest
 from stod import ROT, ladda
 
 build_fullmaktige = ladda("build_fullmaktige")
+fullmaktige_datum = ladda("fullmaktige_datum")
+fullmaktige_inlagg = ladda("fullmaktige_inlagg")
 hamta_fullmaktige = ladda("hamta_fullmaktige")
 
 
@@ -17,7 +19,7 @@ class TestFullmaktige(unittest.TestCase):
     # ---------- Datum, längd och inlägg ----------
 
     def test_datum_ur_titlar_och_youtubes_sandningsrad(self):
-        f = build_fullmaktige.datum_ur_text
+        f = fullmaktige_datum.datum_ur_text
         self.assertEqual(f("Kungsbacka Kommunfullmäktige 7  mars 2023"), "2023-03-07")
         self.assertEqual(f("Kungsbacka Kommunfullmäktige 15 September 2022"), "2022-09-15")
         self.assertEqual(f("Kommunfullmäktige 16 juni 2025 - Budgetdebatt"), "2025-06-16")
@@ -26,21 +28,21 @@ class TestFullmaktige(unittest.TestCase):
 
     def test_okand_manad_stoppar_bygget(self):
         with self.assertRaises(SystemExit):
-            build_fullmaktige.datum_ur_text("Kommunfullmäktige 3 brumaire 2025")
+            fullmaktige_datum.datum_ur_text("Kommunfullmäktige 3 brumaire 2025")
 
     def test_datum_ur_kommunens_lank_tar_aret_ur_rubriken(self):
         self.assertEqual(
-            build_fullmaktige.datum_ur_lank("2024", "13 juni - budetdebatt"), "2024-06-13")
+            fullmaktige_datum.datum_ur_lank("2024", "13 juni - budetdebatt"), "2024-06-13")
         with self.assertRaises(SystemExit):
-            build_fullmaktige.datum_ur_lank("2022-2023", "5 april")
+            fullmaktige_datum.datum_ur_lank("2022-2023", "5 april")
 
     def test_langd_i_sekunder(self):
-        self.assertEqual(build_fullmaktige.sekunder("1:49:50"), 6590)
-        self.assertEqual(build_fullmaktige.sekunder("49:50"), 2990)
-        self.assertEqual(build_fullmaktige.sekunder("8:31:17"), 30677)
+        self.assertEqual(fullmaktige_datum.sekunder("1:49:50"), 6590)
+        self.assertEqual(fullmaktige_datum.sekunder("49:50"), 2990)
+        self.assertEqual(fullmaktige_datum.sekunder("8:31:17"), 30677)
 
     def test_inlaggets_parti_och_slag(self):
-        f = build_fullmaktige.tolka_inlagg
+        f = fullmaktige_inlagg.tolka_inlagg
         self.assertEqual(f("Emanuel Forsell (M)"),
                          {"namn": "Emanuel Forsell", "parti": "M", "typ": "anforanden"})
         self.assertEqual(f("Per Axel Landström (S) - Replik")["typ"], "repliker")
@@ -57,7 +59,7 @@ class TestFullmaktige(unittest.TestCase):
             {"titel": "A (M)", "start": 230.5, "niva": 1},
             {"titel": "B (S) - Replik", "start": 333.4, "niva": 1},
         ]
-        a = build_fullmaktige.arenden(kapitel)
+        a = fullmaktige_inlagg.arenden(kapitel)
         self.assertEqual(a, [
             {"titel": None, "start": 196, "inlagg": 1},
             {"titel": "Ärende 4 - Interpellation", "start": 214, "inlagg": 2},
