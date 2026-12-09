@@ -33,11 +33,11 @@ Körs:  python3 scripts/hamta_scb.py [--kommun kungsbacka|varberg]
 """
 
 import argparse
-import json
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from filer import skriv_json
 from hamtning import NATFEL, posta
 
 API_URL = "https://api.scb.se/OV0104/v1/doris/sv/ssd/START/BE/BE0101/BE0101A/BefolkningNy"
@@ -167,24 +167,21 @@ def kontrollera(per_alder: dict, grupper: dict, grupper_def: dict) -> None:
                       f"men åldersgruppen säger {facit}")
 
 
-def main() -> None:
-    arg = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    arg.add_argument("--kommun", choices=sorted(KOMMUNER), default="kungsbacka")
-    val = arg.parse_args()
-    kommun, region, gymnasie = KOMMUNER[val.kommun]
+def hamta_allt(region: str, gymnasie: tuple) -> tuple:
+    """(folkmängd, åldersgrupper, per enskild ålder), kontrollerade mot varandra."""
     grupper_def = aldersgrupper(gymnasie)
-
     folkmangd = komplettera(region, hamta_serie(region))
-
-    grupper = {}
-    for namn, aldrar in grupper_def.items():
-        grupper[namn] = komplettera(region, hamta_serie(region, aldrar), aldrar)
-
+    grupper = {namn: komplettera(region, hamta_serie(region, aldrar), aldrar)
+               for namn, aldrar in grupper_def.items()}
     per_alder = komplettera_per_alder(region, hamta_per_alder(region, ENSKILDA_ALDRAR),
                                       ENSKILDA_ALDRAR)
     kontrollera(per_alder, grupper, grupper_def)
+    return folkmangd, grupper, per_alder
 
-    ut = {
+
+def utdata(kommun: str, region: str, serier: tuple) -> dict:
+    folkmangd, grupper, per_alder = serier
+    return {
         "kommun": kommun,
         "regionkod": region,
         "matt": "Folkmängd 31 december respektive år",
@@ -199,16 +196,28 @@ def main() -> None:
         "perAlder": per_alder,
     }
 
-    utfil = (Path(__file__).resolve().parent.parent / "data" / "scb"
-             / f"folkmangd_{val.kommun}.json")
-    utfil.parent.mkdir(parents=True, exist_ok=True)
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+def skriv_ut(utfil: Path, serier: tuple) -> None:
+    folkmangd, grupper, per_alder = serier
     print(f"Sparade {len(folkmangd)} år ({min(folkmangd)}–{max(folkmangd)}) till {utfil}")
     for namn, serie in grupper.items():
         print(f"  åldersgrupp {namn}: {len(serie)} år, senast {max(serie)} = {serie[max(serie)]}")
     sista = max(per_alder)
     print(f"  per enskild ålder 0–19: {len(per_alder)} år, "
           f"{len(per_alder[sista])} åldrar senast ({sista})")
+
+
+def main() -> None:
+    arg = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    arg.add_argument("--kommun", choices=sorted(KOMMUNER), default="kungsbacka")
+    val = arg.parse_args()
+    kommun, region, gymnasie = KOMMUNER[val.kommun]
+    serier = hamta_allt(region, gymnasie)
+    utfil = (Path(__file__).resolve().parent.parent / "data" / "scb"
+             / f"folkmangd_{val.kommun}.json")
+    utfil.parent.mkdir(parents=True, exist_ok=True)
+    skriv_json(utfil, utdata(kommun, region, serier), indrag=2)
+    skriv_ut(utfil, serier)
 
 
 if __name__ == "__main__":
