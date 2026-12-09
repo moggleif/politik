@@ -1,5 +1,5 @@
 /* Enhetstest av förtidsröstningens läge och texter:
-   docs/fortidsrostning-lage.js (#115).
+   docs/fortidsrostning-lage.js (#115) och fortidsrostning-texter.js (#130).
 
    Facit körs med en frusen klocka och låser därför sidan i ett enda
    läge. Här ges dagen som argument, så att varje läge går att pröva:
@@ -30,7 +30,7 @@ function ladda() {
   };
   sandlada.window = sandlada;
   vm.createContext(sandlada);
-  for (const fil of ["gemensam-tal.js", "fortidsrostning-lage.js"]) {
+  for (const fil of ["gemensam-tal.js", "fortidsrostning-lage.js", "fortidsrostning-texter.js"]) {
     const kalla = fs.readFileSync(path.join(__dirname, "..", "docs", fil), "utf8");
     vm.runInContext(kalla, sandlada, { filename: fil });
   }
