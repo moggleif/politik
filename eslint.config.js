@@ -145,6 +145,9 @@ module.exports = [
       "scripts/facit_webbplats.js",
       "scripts/facit_plock.js",
       "scripts/interaktion_webbplats.js",
+      "scripts/interaktion_lage.js",
+      "scripts/interaktion_stod.js",
+      "scripts/interaktion_valbyten.js",
       "scripts/fientligt_webbplats.js"
     ],
     languageOptions: { globals: { ...NODE, ...WEBBLASARE } }
