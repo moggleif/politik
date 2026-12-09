@@ -495,7 +495,9 @@ scripts/
                                 samma exporttjänst, ett läsår per fil
   hamta_grundskolor.py          Hämtar årskurs 9 per skolenhet (rapport 139
                                 och 5) och kommunsnitten (138 och 53) ur samma
-                                exporttjänst
+                                exporttjänst (stegen i grundskolor_rubriker.py,
+                                grundskolor_enheter.py och
+                                grundskolor_kommunen.py)
   hamta_enkater.py              Hämtar Skolenkäten (Excel), GR:s elevenkät
                                 (PDF) och skolenhetsregistret; skriver aldrig
                                 över en råfil
