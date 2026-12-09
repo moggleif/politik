@@ -80,6 +80,9 @@ const SIDOR = [
   "enkater.html?skola=kollaskolan&sgrupp=elever-ak9&grupp=elever-ak9&huvudman=kommunal",
   "enkater.html?skola=asaskolan&sgrupp=elever-ak2&jgrupp=elever-gy2&omrade=studiero",
   "enkater.html?skola=gottskar&sgrupp=vh-grundskola&grupp=vh-grundskola&skolform=grundskola",
+  /* Jämförelsens kryssrutor ur adressen, med en skola som inte finns i
+     urvalet och därför ska falla bort. */
+  "enkater.html?jamfor=kollaskolan,kapareskolan,finnsinte",
   "kostnad-per-elev.html",
   /* Ett annat mått ur adressen: det läget visade förvalets siffror med
      det delade måttet i väljaren tills ordningen rättades. */
