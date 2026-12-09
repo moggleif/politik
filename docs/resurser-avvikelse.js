@@ -18,7 +18,7 @@
   var reformer = S.reformer;
   var stapelSerie = S.stapelSerie;
   var nollinje = S.nollinje;
-  var arstabell = S.arstabell;
+  var arstabell = K.arstabell;
 
   /* Avvikelsen som staplar kring nollinjen, med reformåren markerade. */
   function avvikelsestaplar(ar, varden, opt) {

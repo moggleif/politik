@@ -18,8 +18,8 @@
   var omradesnamn = S.omradesnamn;
   var aren = S.aren;
   var cell = S.cell;
-  var arstabell = S.arstabell;
-  var ritaArslinjer = S.ritaArslinjer;
+  var arstabell = K.arstabell;
+  var ritaArslinjer = K.ritaArslinjer;
 
   /* ---------- 4. Skolans andel av driftkostnaden ---------- */
 

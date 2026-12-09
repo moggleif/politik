@@ -11,7 +11,7 @@
   var linjeSerie = K.linjeSerie;
   var S = window.RESURSSIDA;
   var L = S.lage;
-  var arstabell = S.arstabell;
+  var arstabell = K.arstabell;
 
   /* ---------- 6. Rikets nivå: andel av BNP ---------- */
 

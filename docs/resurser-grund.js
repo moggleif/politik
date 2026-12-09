@@ -6,8 +6,6 @@
 
   var K = window.KIS;
   var FARG = K.FARG;
-  var el = K.el;
-  var esc = K.esc;
 
   /* Sidans läge, som alla resurser-filer delar: datafilen när den är
      inläst. */
@@ -95,29 +93,6 @@
     return opt;
   }
 
-  /* Ett linjediagram över år med tonade linjer. D har åren (ar),
-     serierna, inställningarna (opt) och höjden i bildpunkter. */
-  function ritaArslinjer(id, D) {
-    var chart = K.rita(id, {
-      type: "line",
-      data: { labels: D.ar.map(String), datasets: D.serier },
-      options: D.opt
-    }, D.hojd);
-    K.aktiveraToning(chart, true);
-  }
-
-  /* En tabell med ett år per rad: kolumnrubrikerna efter "År" och en
-     funktion som ger radens celler för ett år. */
-  function arstabell(id, rubriker, ar, celler) {
-    el(id).innerHTML = "<thead><tr><th scope=\"col\">År</th>" +
-      rubriker.map(function (r) { return "<th scope=\"col\">" + r + "</th>"; }).join("") +
-      "</tr></thead><tbody>" + ar.map(function (a) {
-        return "<tr><th scope=\"row\">" + esc(a) + "</th>" +
-          celler(a).map(function (c) { return "<td>" + c + "</td>"; }).join("") +
-          "</tr>";
-      }).join("") + "</tbody>";
-  }
-
   S.DATAFIL = DATAFIL;
   S.KUNGSBACKA = KUNGSBACKA;
   S.RIKET = RIKET;
@@ -130,6 +105,4 @@
   S.reformer = reformer;
   S.stapelSerie = stapelSerie;
   S.nollinje = nollinje;
-  S.arstabell = arstabell;
-  S.ritaArslinjer = ritaArslinjer;
 })();

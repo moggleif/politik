@@ -224,6 +224,17 @@
     chart.update("none");
   }
 
+  /* Ett linjediagram över år med tonade linjer. D har åren (ar),
+     serierna, inställningarna (opt) och höjden i bildpunkter. */
+  function ritaArslinjer(id, D) {
+    var chart = rita(id, {
+      type: "line",
+      data: { labels: D.ar.map(String), datasets: D.serier },
+      options: D.opt
+    }, D.hojd);
+    aktiveraToning(chart, true);
+  }
+
   installChartDefaults();
 
   K.rita = rita;
@@ -232,4 +243,5 @@
   K.regimmarkering = regimmarkering;
   K.utfallDataset = utfallDataset;
   K.aktiveraToning = aktiveraToning;
+  K.ritaArslinjer = ritaArslinjer;
 })();

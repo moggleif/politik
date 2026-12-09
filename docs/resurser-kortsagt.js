@@ -7,7 +7,6 @@
   var el = K.el;
   var talSv = K.talSv;
   var esc = K.esc;
-  var sakerUrl = K.sakerUrl;
   var S = window.RESURSSIDA;
   var L = S.lage;
   var KUNGSBACKA = S.KUNGSBACKA;
@@ -86,11 +85,9 @@
     K.visaKortSagt(punkter.filter(function (p) { return p !== null; }));
   }
 
-  /* En källa i listan: länkad när adressen är säker, annars bara namnet. */
+  /* En källa i listan, med vad som hämtats och när. */
   function kallpost(url, namn, resten) {
-    var u = sakerUrl(url);
-    return "<li>" + (u ? '<a href="' + u + '">' + esc(namn) + "</a>" : esc(namn)) +
-      " &ndash; " + resten + "</li>";
+    return "<li>" + K.lankadKalla(url, namn) + " &ndash; " + resten + "</li>";
   }
 
   function visaKallor() {

@@ -17,8 +17,8 @@
   var omrade = S.omrade;
   var cell = S.cell;
   var medTecken = S.medTecken;
-  var arstabell = S.arstabell;
-  var ritaArslinjer = S.ritaArslinjer;
+  var arstabell = K.arstabell;
+  var ritaArslinjer = K.ritaArslinjer;
 
   /* ---------- 3. Faktisk kostnad mot referenskostnad ---------- */
 
