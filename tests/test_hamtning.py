@@ -28,7 +28,7 @@ class Oppnare:
         self.svar = list(svar)
         self.begaran = []
 
-    def __call__(self, req, timeout, context):
+    def __call__(self, req, timeout, **_valen):
         self.begaran.append((req, timeout))
         svar = self.svar.pop(0)
         if isinstance(svar, Exception):
@@ -99,15 +99,15 @@ class TestLasAret(unittest.TestCase):
         self.assertEqual(self.las(lambda ar: {"ar": ar}), ({"ar": 2024}, ""))
 
     def test_natfel_hoppas_over_med_en_rad(self):
-        def las(ar):
+        def las(_ar):
             raise urllib.error.URLError("nere")
         self.assertEqual(self.las(las), (None, "  2024: kunde inte hämta (<urlopen error nere>)\n"))
 
     def test_inga_rader(self):
-        self.assertIn("inte publicerat", self.las(lambda ar: None)[1])
+        self.assertIn("inte publicerat", self.las(lambda _ar: None)[1])
 
     def test_fel_i_tolkningen_stoppar(self):
-        def las(ar):
+        def las(_ar):
             raise KeyError("kolumn")
         with self.assertRaises(KeyError):
             self.las(las)

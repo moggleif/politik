@@ -282,7 +282,7 @@ def nytt_distrikt(kod: str, namn: str) -> dict:
             "roster": {}}
 
 
-def lagg_till(distrikt: dict, parti: str, antal: int, ar: int) -> None:
+def lagg_till(distrikt: dict, parti: str, antal: int) -> None:
     """Lägger en post på rätt plats: partiröster i roster, blanka och
     ogiltiga för sig. Okända partier hamnar i ÖVR, men bara om de är
     försumbara – ett stort parti som slutat gå att tolka ska larma."""
@@ -298,8 +298,7 @@ def lagg_till(distrikt: dict, parti: str, antal: int, ar: int) -> None:
         distrikt["roster"][parti] = distrikt["roster"].get(parti, 0) + antal
 
 
-def tolka_parti(rubrik: str, antal: int, giltiga_i_distriktet: int, ar: int,
-                okanda: dict):
+def tolka_parti(rubrik: str, antal: int, okanda: dict):
     """Källans skrivning -> kod. Otolkat blir ÖVR och antecknas."""
     kod = normalisera_parti(rubrik)
     if kod is None and antal:
@@ -344,7 +343,7 @@ def kod_ur_delar(lan: str, kom: str, dist: str) -> str:
     return f"{int(lan):02d}{int(kom):02d}{int(dist):04d}"
 
 
-def las_bred(raa: bytes, kalla: dict, ar: int):
+def las_bred(raa: bytes, kalla: dict):
     """Filerna som har en kolumn per parti (2010, 2014 och 2018).
 
     Partikolumnerna löper från första datakolumnen till och med den som
@@ -376,15 +375,14 @@ def las_bred(raa: bytes, kalla: dict, ar: int):
                            or namn in ("Uppsamlingsdistrikt", "Onsdagsdistrikt")
                            or (dist_kod.isdigit() and int(dist_kod) == 0))
         for i in range(kalla["etiketter"], slut + 1, kalla["steg"]):
-            lagg_till(d, tolka_parti(rub[i], tal(rad[i]), 0, ar, okanda),
-                      tal(rad[i]), ar)
+            lagg_till(d, tolka_parti(rub[i], tal(rad[i]), okanda), tal(rad[i]))
         for nyckel, rubrik in kalla["falt"].items():
             d[nyckel] = tal(rad[rub.index(rubrik)])
         ut.append(d)
     return ut, okanda, len(rader) - 1
 
 
-def las_lang(raa: bytes, kalla: dict, ar: int):
+def las_lang(raa: bytes, kalla: dict):
     """Lång form: en rad per distrikt och parti, plus summeringsrader."""
     rader = las_blad(raa, kalla["blad"])
     rub = rader[0]
@@ -410,7 +408,7 @@ def las_lang(raa: bytes, kalla: dict, ar: int):
         elif post == "Valdeltagande":
             d["rostande"] = antal
         else:
-            lagg_till(d, tolka_parti(post, antal, 0, ar, okanda), antal, ar)
+            lagg_till(d, tolka_parti(post, antal, okanda), antal)
     return list(per_kod.values()), okanda, len(rader) - 1
 
 
@@ -432,7 +430,7 @@ def kungsbackas_distrikt(data: dict) -> list:
             if str(v.get("kommunkod") or "") == KOMMUN]
 
 
-def las_2026(raa: bytes, kalla: dict, ar: int):
+def las_2026(raa: bytes, _kalla: dict):
     data = rostfordelningen(raa)
     distrikt, okanda = [], {}
     for v in kungsbackas_distrikt(data):
@@ -447,10 +445,9 @@ def las_2026(raa: bytes, kalla: dict, ar: int):
             # Den slutliga räkningen tar med småpartier som saknar
             # förkortning; då får partibeteckningen tala för dem.
             rubrik = p.get("partiforkortning") or p.get("partibeteckning")
-            lagg_till(d, tolka_parti(rubrik, p["antalRoster"], 0, ar, okanda),
-                      p["antalRoster"], ar)
+            lagg_till(d, tolka_parti(rubrik, p["antalRoster"], okanda), p["antalRoster"])
         lagg_till(d, OVRIGA, (pm.get("rosterOvrigaPartier") or {})
-                  .get("antalRoster") or 0, ar)
+                  .get("antalRoster") or 0)
         ej = rf.get("rosterEjPaverkaMandat") or {}
         d["blanka"] = (ej.get("blankaRoster") or {}).get("antalRoster") or 0
         d["ogiltiga"] = (ej.get("ovrigaOgiltiga") or {}).get("antalRoster") or 0
@@ -611,7 +608,7 @@ def hamta_valet(valnyckel: str, ar_att_hamta: list) -> tuple:
             raa_2026 = rostfordelningen(raa)
         else:
             raa = hamta(kalla["url"])
-        distrikt, okanda, rader_i_kallan = LASARE[kalla["las"]](raa, kalla, ar)
+        distrikt, okanda, rader_i_kallan = LASARE[kalla["las"]](raa, kalla)
         granska(ar, distrikt, okanda)
         distrikt.sort(key=lambda d: d["kod"])
         distrikt_per_ar[ar] = distrikt

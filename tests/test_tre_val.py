@@ -190,6 +190,6 @@ class TestTreValKontroller(unittest.TestCase):
                 {"partiforkortning": None,
                  "partibeteckning": "Kalle Ankapartiet", "antalRoster": 1}]}
         distrikt, okanda, _ = hamta_valresultat.las_2026(
-            self.zip_med([d]), {}, 2026)
+            self.zip_med([d]), {})
         self.assertEqual(distrikt[0]["roster"], {"M": 100, "ÖVR": 1})
         self.assertEqual(okanda, {"Kalle Ankapartiet": 1})

@@ -94,7 +94,7 @@ def kopplingar() -> dict:
     return ut
 
 
-def slå_ihop(enheter: list, falt: str, vikt: str) -> dict:
+def sla_ihop(enheter: list, falt: str, vikt: str) -> dict:
     """Ett mått för en skola och ett år ur dess enheter det året.
 
     Returnerar {"v": värde eller None, "mark": None | "dolt" | "ca100" |
@@ -147,7 +147,7 @@ def bygg_snitt(arsfiler: list) -> list:
         for d in arsfiler:
             post = d["snitt"][typ]
             varden[str(d["ar"])] = {"antal": post["antal"], **{
-                m: slå_ihop([post], falt, vikt) for m, falt, vikt in MATT}}
+                m: sla_ihop([post], falt, vikt) for m, falt, vikt in MATT}}
         ut.append({"id": id_, "namn": namn, "huvudman": typ, "varden": varden})
     return ut
 
@@ -184,7 +184,7 @@ def bygg(arsfiler: list) -> dict:
             antal = [e["antal"] for e in rader]
             post["antal"] = sum(antal) if all(x is not None for x in antal) else None
             for ut, falt, vikt in MATT:
-                post[ut] = slå_ihop(rader, falt, vikt)
+                post[ut] = sla_ihop(rader, falt, vikt)
             varden[str(a)] = post
         huvudman = {e["huvudman"] for a in ar_med for e in per_skola[s["id"]][a]}
         if len(huvudman) != 1:

@@ -14,7 +14,7 @@ class TestGrundskolor(GrundskolorStod, unittest.TestCase):
 
     def test_meritvardet_vags_med_elevantal(self):
         # (240·30 + 220·10) / 40 = 235,0 – ett ovägt medel vore 230,0
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 30, 240.0), self.enhet("b", "B", 10, 220.0)],
             "meritvarde", "antal")
         self.assertEqual(ut, {"v": 235.0, "mark": None})
@@ -22,45 +22,45 @@ class TestGrundskolor(GrundskolorStod, unittest.TestCase):
     def test_avrundningen_ar_halva_uppat(self):
         """217,35 är exakt (237,7 + 197,0)/2 och ska bli 217,4 som
         Skolverket skriver – round() ger 217,3."""
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 54, 237.7), self.enhet("b", "B", 54, 197.0)],
             "meritvarde", "antal")
         self.assertEqual(ut["v"], 217.4)
 
     def test_dold_enhet_ger_dolt_varde_inte_ett_delmedel(self):
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 30, 240.0),
              self.enhet("b", "B", None, None, markor={"meritvarde": ".."})],
             "meritvarde", "antal")
         self.assertEqual(ut, {"v": None, "mark": "dolt"})
 
     def test_saknad_vikt_i_flera_enheter_ger_dolt(self):
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 30, 240.0), self.enhet("b", "B", None, 220.0)],
             "meritvarde", "antal")
         self.assertEqual(ut["mark"], "dolt")
 
     def test_ensam_enhet_klarar_sig_utan_vikt(self):
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", None, 240.0)], "meritvarde", "antal")
         self.assertEqual(ut, {"v": 240.0, "mark": None})
 
     def test_cirka_100_ritas_som_99_och_markeras(self):
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 30, None, markor={"behorigYrkes": "~100"})],
             "behorigYrkes", "antalBehorighet")
         self.assertEqual(ut, {"v": 99.0, "mark": "ca100"})
 
     def test_cirka_100_i_en_av_flera_enheter_ar_ungefar(self):
         # (99·50 + 90·50) / 100 = 94,5
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 50, None, markor={"behorigYrkes": "~100"}),
              self.enhet("b", "B", 50, None, yrkes=90.0)],
             "behorigYrkes", "antalBehorighet")
         self.assertEqual(ut, {"v": 94.5, "mark": "ungefar"})
 
     def test_ett_exakt_hundra_ar_inte_cirka(self):
-        ut = build_grundskolor.slå_ihop(
+        ut = build_grundskolor.sla_ihop(
             [self.enhet("a", "A", 30, None, yrkes=100.0)],
             "behorigYrkes", "antalBehorighet")
         self.assertEqual(ut, {"v": 100.0, "mark": None})

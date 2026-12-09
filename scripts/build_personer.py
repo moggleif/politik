@@ -313,7 +313,7 @@ def tillampa_kopplingar(utdata: dict, kopplingar: dict) -> list:
                   if len(v) > 1 and n not in avgjorda)
 
 
-def utan_parti(valbeslut: dict, narvaro: dict | None) -> list:
+def utan_parti(valbeslut: dict) -> list:
     """Poster där protokollet inte anger något parti: de kan inte föras till
     ett parti utan tolkning och samlas här så att de inte försvinner."""
     ut = []
@@ -369,7 +369,7 @@ def main(argv: list) -> None:
     if oavgjorda and not argv:
         print("Samma namn i flera partier utan beslut i data/kopplingar.json:", ", ".join(oavgjorda))
     if not argv:
-        saknar = utan_parti(valbeslut, narvaro)
+        saknar = utan_parti(valbeslut)
         skriv_json(UT / "_utan_parti.json", {
             "forklaring": "Poster i valbesluten där protokollet inte anger något parti.",
             "poster": saknar})

@@ -177,9 +177,9 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
                         if p[0] == ar:
                             return p[1]
             return "saknas"
-        # Skolenkäten (Excel)
+        # Skolenkäten, ur Excel
         for *prov, facit in STICKPROV_SI:
             self.assertEqual(varde("SI", prov), facit, (prov[0], prov[3]))
-        # GR (PDF, "Frågeområde per enhet")
+        # GR, ur PDF:en "Frågeområde per enhet"
         for *prov, facit in STICKPROV_GR:
             self.assertEqual(varde("GR", prov), facit, (prov[0], prov[3]))

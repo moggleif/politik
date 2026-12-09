@@ -284,7 +284,7 @@ def namnge(spar: dict, pn: dict) -> list:
     return ut
 
 
-def SAMMA_PERSON():
+def samma_person():
     """({(parti, namn): kanonisk nyckel}, kanon-funktion) ur data/kopplingar.json:
     personer som uppdragsgivaren avgjort är samma i flera partier delar ålder."""
     samma = {}
@@ -345,7 +345,7 @@ def valda_val(ar: int, spar_namn: list, kand: dict) -> list:
     obestamda = [r["namn"] for r in logg if r["parti"] == "-"]
     # Personer som uppdragsgivaren avgjort är samma i flera partier (data/kopplingar.json) delar
     # ålder; övriga namn i flera partier behandlas som olika personer.
-    samma, kanon = SAMMA_PERSON()
+    samma, kanon = samma_person()
     # Åldrar för namngivna personer ur andra val än det som löses: namnlistorna 2022/2026 och
     # de platser som uppdragsgivaren bekräftat för övriga val. alder_senare[namn] = [(år, ålder)].
     alder_senare = {}
@@ -443,7 +443,7 @@ def valda_val(ar: int, spar_namn: list, kand: dict) -> list:
 
 
 def tillampa_loggplats(ar, ut, valda, logg, villkor, alder_senare, nyckelfn):
-    kanon = SAMMA_PERSON()[1]
+    kanon = samma_person()[1]
     """Senare logg (inte första mötet): inom partiet ligger ledamöterna i listplatsordning,
     så den n:te i loggen sitter på partiets n:te valda listplats. Loggen visar vem som *satt*
     på platsen vid mötet, inte vem som valdes: har en ersättare tagit över stämmer namnets

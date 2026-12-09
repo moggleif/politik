@@ -131,7 +131,7 @@ ORTER = {
 }
 
 
-def ort_ur(k: dict, ar: int):
+def ort_ur(k: dict):
     """Orten ur uppgiftsraden: den del (mellan kommatecken) som är en känd ort, annars
     en del vars sista ord är det ("lärare. Frillesås"). None där ingen ort står
     (2010 saknar uppgiftsrad; enstaka kandidater anger bara ålder och yrke)."""
@@ -224,7 +224,7 @@ def bygg_val(ar: int, personer: dict, styre: dict) -> dict:
                 namn, sak = k["namn"], None
             rad = {"plats": plats, "namn": namn, "namnSakerhet": sakerhetsord(sak),
                    "alder": k.get("alder"), "kon": k.get("kon"), "uppgift": k.get("uppgift"),
-                   "ort": ort_ur(k, ar), "vald": (kort, plats) in vald_set,
+                   "ort": ort_ur(k), "vald": (kort, plats) in vald_set,
                    "kfErsattare": ers_plats.get((kort, plats))}
             if vt:
                 rad.update(uppdrag_rad(uppdrag_pl[(kort, plats)]["uppdrag"]) if (kort, plats) in uppdrag_pl

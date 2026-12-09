@@ -84,7 +84,7 @@ class TestLoggplats(PahittadData, unittest.TestCase):
     def kor(self, ut, logg, alder_senare=None):
         valda = [vald(r["listplats"], 40, parti=r["parti"]) for r in ut]
         logg = [{"parti": p, "namn": n} for p, n in logg]
-        return matchning.tillampa_loggplats(2018, ut, valda, logg, lambda n, r: n != "Cia",
+        return matchning.tillampa_loggplats(2018, ut, valda, logg, lambda n, _r: n != "Cia",
                                             alder_senare or {}, lambda r: r["listplats"])
 
     def test_nte_i_loggen_sitter_pa_nte_platsen(self):
