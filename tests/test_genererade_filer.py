@@ -212,7 +212,7 @@ class TestGenereradeFiler(unittest.TestCase):
 
     def test_data_fortidsroster_ar_reproducerbar(self):
         """Alla områdesfiler, och inga andra, ska vara vad bygget ger."""
-        filer, index = build_fortidsroster.bygg(*build_fortidsroster.las_indata())
+        filer, index = build_fortidsroster.bygg(build_fortidsroster.las_indata())
         mapp = ROT / "docs" / "data-fortidsroster"
         vantade = {f"{kod}.json" for kod in filer} | {"index.json"}
         self.assertEqual({f.name for f in mapp.glob("*.json")}, vantade)

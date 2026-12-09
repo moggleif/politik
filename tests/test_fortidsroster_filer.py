@@ -4,7 +4,7 @@ import unittest
 
 from stod import ladda
 
-build_fortidsroster = ladda("build_fortidsroster")
+fortidsroster_omraden = ladda("fortidsroster_omraden")
 hamta_fortidsroster = ladda("hamta_fortidsroster")
 val = ladda("val")
 
@@ -26,7 +26,7 @@ class TestFortidsrosterSlug(unittest.TestCase):
 
     def test_slug(self):
         for namn, vantat in self.FALL:
-            self.assertEqual(build_fortidsroster.slug(namn), vantat, namn)
+            self.assertEqual(fortidsroster_omraden.slug(namn), vantat, namn)
 
     def test_krock_far_lanet_efter_sig(self):
         """Håbo (Uppsala län) och Habo (Jönköpings län) blir båda "habo"."""
@@ -36,7 +36,7 @@ class TestFortidsrosterSlug(unittest.TestCase):
             "0305": {"kod": "0305", "namn": "Håbo", "typ": "kommun", "lan": "03"},
             "0643": {"kod": "0643", "namn": "Habo", "typ": "kommun", "lan": "06"},
         }
-        build_fortidsroster.satt_slugs(reg)
+        fortidsroster_omraden.satt_slugs(reg)
         self.assertEqual(reg["0305"]["slug"], "habo-uppsala-lan")
         self.assertEqual(reg["0643"]["slug"], "habo-jonkopings-lan")
 
@@ -44,7 +44,7 @@ class TestFortidsrosterSlug(unittest.TestCase):
 class TestSlugSammaRegelOverallt(unittest.TestCase):
     """Adressnyckeln bildas på tre ställen och måste bli densamma överallt.
 
-    build_fortidsroster.slug ger ?omrade=, val.slug ger ?distrikt= och
+    fortidsroster_omraden.slug ger ?omrade=, val.slug ger ?distrikt= och
     K.slug i docs/gemensam-tal.js läser tillbaka båda i webbläsaren. Skiljer
     de sig åt hittar sidan inte det område eller distrikt som länken
     pekar ut. Facit nedan är samma lista som i tests/test_gemensam.js,
@@ -74,15 +74,15 @@ class TestSlugSammaRegelOverallt(unittest.TestCase):
     def test_bada_implementationerna_ger_facit(self):
         for namn, vantat in self.FALL:
             self.assertEqual(val.slug(namn), vantat, f"val.slug({namn!r})")
-            self.assertEqual(build_fortidsroster.slug(namn), vantat,
-                             f"build_fortidsroster.slug({namn!r})")
+            self.assertEqual(fortidsroster_omraden.slug(namn), vantat,
+                             f"fortidsroster_omraden.slug({namn!r})")
 
     def test_sammansatt_form_ger_samma_nyckel(self):
         """"Åre" med kombinerande ring ska ge samma nyckel som med ett
         enda tecken – xlsx-filer från källorna kan bära båda formerna."""
         sammansatt = "Åre"
         self.assertEqual(val.slug(sammansatt), "are")
-        self.assertEqual(build_fortidsroster.slug(sammansatt), "are")
+        self.assertEqual(fortidsroster_omraden.slug(sammansatt), "are")
 
 
 class TestFortidsrosterCsv(unittest.TestCase):

@@ -106,6 +106,35 @@ def avkoda(raa: bytes) -> str:
         return raa.decode("latin-1")
 
 
+def rubrikrad(rad: list) -> list:
+    """Rubrikerna med alias upplösta; stannar om en fast kolumn saknas."""
+    rubriker = [RUBRIKALIAS.get(r.strip().lower(), r.strip()) for r in rad]
+    saknas = [k for k in FASTA_KOLUMNER if k not in rubriker]
+    if saknas:
+        sys.exit(f"Filen saknar kolumnerna {saknas}; layouten har ändrats. "
+                 f"Rubriker: {rubriker}")
+    return rubriker
+
+
+def datumkolumner(rubriker: list) -> list:
+    """[(kolumn, datum)] för "2026-08-26" eller "2022-08-24 00:00:00"."""
+    datum = []
+    for i, rubrik in enumerate(rubriker):
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})", rubrik)
+        if m:
+            datum.append((i, m.group(1)))
+    if not datum:
+        sys.exit("Filen har inga datumkolumner")
+    return datum
+
+
+def radpost(rad: list, index: dict, datum: list) -> dict:
+    post = {k: rad[index[k]].strip() for k in FASTA_KOLUMNER}
+    post["perDag"] = {d: heltal(rad[i]) for i, d in datum}
+    post["TOTAL"] = heltal(post["TOTAL"])
+    return post
+
+
 def tolka_csv(raa: bytes):
     """Läser filen till (datumkolumner, rader). Varje rad är en dict med
     de fasta kolumnerna plus ett värde per datum (som int). SUMMA-raden
@@ -118,31 +147,14 @@ def tolka_csv(raa: bytes):
     rader = [r for r in rader if any(c.strip() for c in r)]
     if not rader:
         sys.exit("Tom fil")
-    rubriker = [RUBRIKALIAS.get(r.strip().lower(), r.strip()) for r in rader[0]]
-
-    saknas = [k for k in FASTA_KOLUMNER if k not in rubriker]
-    if saknas:
-        sys.exit(f"Filen saknar kolumnerna {saknas}; layouten har ändrats. "
-                 f"Rubriker: {rubriker}")
-
-    # Datumkolumner: "2026-08-26" eller "2022-08-24 00:00:00"
-    datum = []
-    for i, rubrik in enumerate(rubriker):
-        m = re.match(r"^(\d{4}-\d{2}-\d{2})", rubrik)
-        if m:
-            datum.append((i, m.group(1)))
-    if not datum:
-        sys.exit("Filen har inga datumkolumner")
-
+    rubriker = rubrikrad(rader[0])
+    datum = datumkolumner(rubriker)
     index = {k: rubriker.index(k) for k in FASTA_KOLUMNER}
     ut = []
     for rad in rader[1:]:
         if len(rad) < len(rubriker):
             sys.exit(f"Rad med för få kolumner: {rad[:6]}")
-        post = {k: rad[index[k]].strip() for k in FASTA_KOLUMNER}
-        post["perDag"] = {d: heltal(rad[i]) for i, d in datum}
-        post["TOTAL"] = heltal(post["TOTAL"])
-        ut.append(post)
+        ut.append(radpost(rad, index, datum))
     return [d for _, d in datum], ut
 
 

@@ -5,6 +5,12 @@ import unittest
 from stod import ladda
 
 build_fortidsroster = ladda("build_fortidsroster")
+fortidsroster_val = ladda("fortidsroster_val")
+
+
+def bygg(*filer):
+    """bygg med indatafilerna i samma ordning som Indata tar dem."""
+    return build_fortidsroster.bygg(build_fortidsroster.Indata(*filer))
 
 
 def fortid_csv(datum, rader):
@@ -59,7 +65,7 @@ class TestFortidsroster(unittest.TestCase):
                              "00": {"riksdag": 5000, "valdistrikt": 7}}}}}
 
     def setUp(self):
-        self.filer, self.index = build_fortidsroster.bygg(
+        self.filer, self.index = bygg(
             {2022: self.DA, 2026: self.NU}, self.HAMTAD, self.RB, {"val": {}})
         self.kb = self.filer["1384"]
         self.nu = self.kb["val"]["2026"]
@@ -104,7 +110,7 @@ class TestFortidsroster(unittest.TestCase):
     def test_hamtningsdag_utan_roster_tas_inte_med(self):
         """Morgonkörningen kl. 06: dagens kolumn är 0 och ska inte synas."""
         hamtad = dict(self.HAMTAD, **{"2026": "2026-09-12T06:40+02:00"})
-        filer, _ = build_fortidsroster.bygg(
+        filer, _ = bygg(
             {2022: self.DA, 2026: self.NU}, hamtad, None)
         self.assertEqual([d["datum"] for d in filer["1384"]["val"]["2026"]["dagar"]],
                          ["2026-09-10", "2026-09-11"])
@@ -122,7 +128,7 @@ class TestFortidsroster(unittest.TestCase):
 
     def test_utan_rostberattigade_utelamnas_namnaren(self):
         """Hellre inget nyckeltal än en gissad nämnare."""
-        filer, _ = build_fortidsroster.bygg({2022: self.DA, 2026: self.NU}, self.HAMTAD, None)
+        filer, _ = bygg({2022: self.DA, 2026: self.NU}, self.HAMTAD, None)
         self.assertIsNone(filer["1384"]["val"]["2026"]["rostberattigade"])
 
     def test_topplistan_raknar_bara_intraffade_dagar(self):
@@ -136,13 +142,13 @@ class TestFortidsroster(unittest.TestCase):
         self.assertEqual(self.nu["antalLokaler"], 2)
 
     def test_lokallistan_kapas_for_lan_och_rike(self):
-        gammalt = build_fortidsroster.LOKALER_VISADE
-        build_fortidsroster.LOKALER_VISADE = 2
+        gammalt = fortidsroster_val.LOKALER_VISADE
+        fortidsroster_val.LOKALER_VISADE = 2
         try:
-            filer, _ = build_fortidsroster.bygg(
+            filer, _ = bygg(
                 {2022: self.DA, 2026: self.NU}, self.HAMTAD, None)
         finally:
-            build_fortidsroster.LOKALER_VISADE = gammalt
+            fortidsroster_val.LOKALER_VISADE = gammalt
         riket = filer["00"]["val"]["2022"]
         self.assertTrue(riket["lokalerKapad"])
         self.assertEqual(riket["antalLokaler"], 4)
@@ -152,7 +158,7 @@ class TestFortidsroster(unittest.TestCase):
         self.assertFalse(filer["1384"]["val"]["2022"]["lokalerKapad"])
 
     def test_ett_enda_val_ger_ingen_jamforelse(self):
-        filer, _ = build_fortidsroster.bygg({2026: self.NU}, self.HAMTAD, None)
+        filer, _ = bygg({2026: self.NU}, self.HAMTAD, None)
         self.assertIsNone(filer["1384"]["forra"])
 
     def test_prognosen_laggs_in_oforandrad_och_bara_dar_den_galler(self):
@@ -166,7 +172,7 @@ class TestFortidsroster(unittest.TestCase):
                                  "bana": [{"kvar": 3, "lag": 120, "modell": 120,
                                            "hog": 120}]}},
         }
-        filer, _ = build_fortidsroster.bygg(
+        filer, _ = bygg(
             {2022: self.DA, 2026: self.NU}, self.HAMTAD, self.RB, {"val": {}}, prognos)
         kb = filer["1384"]["prognos"]
         self.assertEqual(kb["stalld"], "2026-09-11")
