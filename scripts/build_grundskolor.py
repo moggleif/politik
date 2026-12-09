@@ -46,11 +46,11 @@ stannar bygget – då har en enhet fallit bort eller hamnat i fel skola.
 Körs:  python3 scripts/build_grundskolor.py
 """
 
-import json
 import math
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from program import GRUNDSKOLOR, MERIT_MAX
 
 ROT = Path(__file__).resolve().parent.parent
@@ -74,9 +74,6 @@ SNITT = [
     ("Enskild", "kommun-fristaende", "Kungsbacka, fristående skolor"),
 ]
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def avrunda(v: float) -> float:
@@ -242,7 +239,7 @@ def main() -> None:
         raise SystemExit("Inga filer i data/grundskolor/ – kör hamta_grundskolor.py först")
     ut = bygg([lasa_json(f) for f in filer])
     utfil = ROT / "docs" / "data-grundskolor.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(utfil, ut)
     print(f"Skrev {utfil.name}: {len(ut['skolor'])} skolor, {len(ut['ar'])} läsår "
           f"({ut['ar'][0]}–{ut['ar'][-1]})")
     for s in ut["skolor"]:

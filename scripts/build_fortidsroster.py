@@ -39,10 +39,10 @@ vilken dag det är när sidan laddas. Byggskriptet lämnar bara fakta.
 Körs:  python3 scripts/build_fortidsroster.py
 """
 
-import json
 from datetime import date, datetime
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from hamta_fortidsroster import VAL, tolka_csv
 # Adressnyckeln bildas på ett enda ställe, delat med valresultatskripten.
 from val import slug
@@ -60,9 +60,6 @@ LOKALER_VISADE = 30
 
 VECKODAG = ["mån", "tis", "ons", "tor", "fre", "lör", "sön"]
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 # ---------- Områden ----------
@@ -296,11 +293,9 @@ def main() -> None:
     UT_MAPP.mkdir(parents=True, exist_ok=True)
     skrivna = set()
     for kod, inneh in filer.items():
-        (UT_MAPP / f"{kod}.json").write_text(
-            json.dumps(inneh, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(UT_MAPP / f"{kod}.json", inneh)
         skrivna.add(f"{kod}.json")
-    (UT_MAPP / "index.json").write_text(
-        json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(UT_MAPP / "index.json", index)
     skrivna.add("index.json")
     for gammal in UT_MAPP.glob("*.json"):
         if gammal.name not in skrivna:

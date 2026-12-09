@@ -89,9 +89,10 @@ samma år.
 Körs:  python3 scripts/build_feriejobb.py
 """
 
-import json
 import re
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 IN = ROT / "data" / "feriejobb" / "uppgifter.json"
@@ -113,7 +114,7 @@ ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def las_indata():
-    return json.loads(IN.read_text(encoding="utf-8"))
+    return lasa_json(IN)
 
 
 # Handlingarna skriver små tal med bokstäver: "fyra feriearbetare".
@@ -380,7 +381,7 @@ def arskullar(kolada, ar):
 
 
 def las_kolada():
-    return json.loads(KOLADA.read_text(encoding="utf-8"))
+    return lasa_json(KOLADA)
 
 
 def bygg_fil(indata, kolada):
@@ -391,7 +392,7 @@ def bygg_fil(indata, kolada):
 
 def main():
     ut = bygg_fil(las_indata(), las_kolada())
-    UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(UT, ut)
     olika = sum(1 for m in ut["varden"].values() for v in m.values() if v and v["olika"])
     print(f"Skrev {UT.relative_to(ROT)}: {ut['ar'][0]}–{ut['ar'][-1]}, "
           f"{len(ut['kallor'])} källor, {olika} år där källorna anger olika tal")

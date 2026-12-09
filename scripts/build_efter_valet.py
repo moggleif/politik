@@ -46,9 +46,10 @@ antal mandat.
 Körs: python3 scripts/build_efter_valet.py
 """
 
-import json
 from datetime import date
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
@@ -73,7 +74,7 @@ ORDNING = {"1:e vice ordförande": "1:e", "2:e vice ordförande": "2:e", "vice o
 
 
 def las(sokvag: str):
-    return json.loads((DATA / sokvag).read_text(encoding="utf-8"))
+    return lasa_json(DATA / sokvag)
 
 
 def kortnamn_organ(organ: str) -> str:
@@ -263,7 +264,7 @@ def main() -> None:
     personer = personer_per_plats()
     styre = las("styre.json")
     ut = {"byggd": date.today().isoformat(), "val": [bygg_val(ar, personer, styre) for ar in VAL]}
-    UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(UT, ut)
     for v in ut["val"]:
         n = sum(len(p["rader"]) for p in v["partier"])
         namn = sum(1 for p in v["partier"] for r in p["rader"] if r["namn"])

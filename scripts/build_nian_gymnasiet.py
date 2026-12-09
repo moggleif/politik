@@ -28,10 +28,10 @@ kommer ur program.py, så att de bara underhålls på ett ställe.
 Körs:  python3 scripts/build_nian_gymnasiet.py
 """
 
-import json
 from pathlib import Path
 
 import program
+from filer import lasa_json, skriv_json
 from program import FORSKJUTNING, MERIT_MAX, POANG_MAX
 
 ROT = Path(__file__).resolve().parent.parent
@@ -46,9 +46,6 @@ INTRODUKTION = "Introduktionsprogram"
 SUMMARADER = {NATIONELLA, "Yrkesprogram", "Högskoleförberedande program",
               INTRODUKTION}
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def samtliga(d: dict, program: str | None = None):
@@ -342,8 +339,7 @@ def main() -> None:
                       "utpendling + folkbokförda som studerar här")
 
     utfil = ROT / "docs" / "data-nian-gymnasiet.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n",
-                     encoding="utf-8")
+    skriv_json(utfil, ut)
     print(f"Skrev {utfil.name}: {len(ut['kullar'])} årskullar "
           f"({ut['antalKompletta']} med alla tre mätpunkterna), "
           f"{len(ut['program'])} program, {len(ut['pendling'])} pendlingsår")

@@ -25,10 +25,10 @@ men inte går att redovisa.
 Körs:  python3 scripts/build_amnesbetyg.py
 """
 
-import json
 import math
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from program import POANG_MAX
 
 ROT = Path(__file__).resolve().parent.parent
@@ -38,9 +38,6 @@ HUVUDMAN = "Samtliga"
 FALT = ["antal", "antalFlickor", "antalPojkar", "betygspoang", "andelAE",
         "betygspoangFlickor", "andelAEFlickor", "betygspoangPojkar", "andelAEPojkar"]
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def bygg(arsfiler: list) -> dict:
@@ -150,7 +147,7 @@ def main() -> None:
     ut = bygg(arsfiler)
     ar, amnen = ut["ar"], ut["amnen"]
     utfil = ROT / "docs" / "data-amnesbetyg.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(utfil, ut)
 
     redovisade = [a for a in amnen if a["redovisas"]]
     print(f"Skrev {utfil.name}: {len(amnen)} ämnen ({len(redovisade)} med värden), "

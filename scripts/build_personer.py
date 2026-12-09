@@ -38,12 +38,13 @@ Körs: python3 scripts/build_personer.py [partinamn-i-kandidatfilen]
       (utan argument: alla partier i PARTIER)
 """
 
-import json
 import re
 import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
@@ -112,7 +113,7 @@ def organisation(rubrik: str):
 
 
 def las_json(sokvag: Path):
-    return json.loads(sokvag.read_text(encoding="utf-8"))
+    return lasa_json(sokvag)
 
 
 class Personer:
@@ -360,7 +361,7 @@ def main(argv: list) -> None:
     for partinamn in partier:
         ut = utdata[PARTIER[partinamn][0]]
         fil = UT / f"{filnamn(partinamn)}.json"
-        fil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(fil, ut)
         pp = ut["personer"]
         print(f"{partinamn[:36]:36} {len(pp):4} personer, {sum(1 for p in pp if p['kandidaturer']):3} med kandidatur, "
               f"{sum(1 for p in pp if p['uppdrag']):3} med uppdrag, {sum(1 for p in pp if p['troman']['funnen']):3} i Troman, "
@@ -369,9 +370,9 @@ def main(argv: list) -> None:
         print("Samma namn i flera partier utan beslut i data/kopplingar.json:", ", ".join(oavgjorda))
     if not argv:
         saknar = utan_parti(valbeslut, narvaro)
-        (UT / "_utan_parti.json").write_text(json.dumps({
+        skriv_json(UT / "_utan_parti.json", {
             "forklaring": "Poster i valbesluten där protokollet inte anger något parti.",
-            "poster": saknar}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            "poster": saknar})
         print(f"Utan parti i protokollen: {len(saknar)} poster (data/personer/_utan_parti.json)")
 
 

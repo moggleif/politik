@@ -28,9 +28,10 @@ Körs:  python3 scripts/build_data.py [--kommun kungsbacka|varberg]
 """
 
 import argparse
-import json
 import math
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -60,9 +61,6 @@ KOMMUNER = {
 }
 SERIER = KOMMUNER["kungsbacka"]["serier"]
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def serie_ur_rapport(rapport: dict, grupp) -> dict:
@@ -421,7 +419,7 @@ def bygg_kommun(kommun: str) -> None:
 
         ut = bygg(scb, rapporter, utfall, grupp, etikett, aldrar)
         utfil = ROT / "docs" / utnamn
-        utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(utfil, ut)
         n_avv = sum(len(p["avvikelser"]) for p in ut["prognoser"])
         print(
             f"Skrev {utfil.name}: {len(ut['prognoser'])} prognoser, "

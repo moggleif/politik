@@ -27,12 +27,12 @@ normalisering utan en analyskonvention; se INRIKTNING_BYTT_NAMN nedan.
 Körs:  python3 scripts/build_meritvarden.py
 """
 
-import json
 import math
 import re
 import unicodedata
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from program import MERIT_MAX, SKOLOR, PROGRAM_BYTT_NAMN, typ_av  # noqa: F401 – delade listor
 
 ROT = Path(__file__).resolve().parent.parent
@@ -448,14 +448,14 @@ def main() -> None:
     filer = sorted((ROT / "data" / "antagning").glob("antagning_*.json"))
     if not filer:
         raise SystemExit("Hittar inga filer i data/antagning/")
-    argangar = [json.loads(f.read_text(encoding="utf-8")) for f in filer]
+    argangar = [lasa_json(f) for f in filer]
 
     ut, okanda = bygg(argangar)
     for program in sorted(okanda):
         print(f"VARNING: okänt program {program!r} – kontrollera inläsningen")
 
     utfil = ROT / "docs" / "data-meritvarden.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(utfil, ut)
 
     med_serie = sum(1 for u in ut["utbildningar"] if u["antalArMedMedel"] >= 2)
     print(f"Skrev {utfil.name}: {len(ut['ar'])} år ({ut['ar'][0]}–{ut['ar'][-1]}), "
