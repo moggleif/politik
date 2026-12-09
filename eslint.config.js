@@ -2,7 +2,9 @@
 
    Reglerna är valda för att fånga fel, inte för att formatera om koden:
    oanvända variabler, skuggade namn, oavsiktliga globaler och grenar som
-   aldrig nås. `node --check` säger bara om en fil parsar; det här säger om
+   aldrig nås. Storleksgränserna i "Ren kod – strikt" (rader per funktion,
+   komplexitet, parametrar, nästling) står inte här: scripts/ren_kod.py
+   kör ESLint med dem, och CI faller på den hårda gränsen. `node --check` säger bara om en fil parsar; det här säger om
    den håller ihop.
 
    Tre slags filer, tre miljöer:

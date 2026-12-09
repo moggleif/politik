@@ -1,16 +1,21 @@
 """Skriver en rapport över koden mot "Ren kod – strikt" i CLAUDE.md.
 
-Körs:  python3 scripts/mat_ren_kod.py
+Körs:  python3 scripts/mat_ren_kod.py            (bara rapporten)
+       python3 scripts/mat_ren_kod.py --strikt   (felkod vid brott)
 
 Rapporten är Markdown och räknar brotten per del och per fil, mot den
-hårda gränsen och mot målet; hur de mäts står i ren_kod.py. Den fäller
-aldrig bygget: gränserna mäts som rapport tills koden klarar dem (#104).
-CI lägger den i körningens sammanfattning."""
+hårda gränsen och mot målet; hur de mäts står i ren_kod.py. Ett brott mot
+den hårda gränsen räknas inte om det har ett undantag med skäl i koden
+(ren_kod_undantag.py). Med --strikt avslutar skriptet med felkod om något
+brott mot den hårda gränsen är kvar; målet är bara en rapport. CI kör
+--strikt och lägger rapporten i körningens sammanfattning."""
 
+import sys
 from collections import Counter
 from pathlib import Path
 
 import ren_kod
+from ren_kod_undantag import utan_undantag
 
 MATT = {"funktion": "långa", "komplexitet": "komplexa",
         "parametrar": "parametrar", "nastling": "nästling"}
@@ -28,7 +33,7 @@ def matning(rot: Path) -> dict:
     delar = ren_kod.filer(rot)
     texter = {n: (rot / n).read_text(encoding="utf-8") for d in delar.values() for n in d}
     mal = ren_kod.mat(rot, texter, ren_kod.MAL)
-    grans = ren_kod.mat(rot, texter, ren_kod.GRANS)
+    grans = utan_undantag(ren_kod.mat(rot, texter, ren_kod.GRANS), texter)
     return {
         "delar": delar, "texter": texter,
         "per_matt": Counter((b.fil, b.matt) for b in grans),
@@ -71,8 +76,8 @@ def rapport(m: dict) -> str:
                    key=lambda n: (-m["brott"][n], n))
     return "\n".join([
         "## Ren kod – strikt", "",
-        'Brotten mot gränserna i "Ren kod – strikt" i CLAUDE.md. '
-        "Rapporten fäller inte bygget.", "",
+        'Brotten mot gränserna i "Ren kod – strikt" i CLAUDE.md. Ett brott mot '
+        "den hårda gränsen utan undantag i koden fäller bygget; målet är en rapport.", "",
         *tabell(["Del", "Filer", "Funktioner", "Funktioner över gräns",
                  "Över målet", "Filer över gräns", *MATT.values()],
                 [delrad(d, m) for d in ren_kod.DELAR]),
@@ -82,5 +87,11 @@ def rapport(m: dict) -> str:
     ])
 
 
+def main(argv: list) -> int:
+    m = matning(ren_kod.ROT)
+    print(rapport(m))
+    return 1 if "--strikt" in argv and sum(m["brott"].values()) else 0
+
+
 if __name__ == "__main__":
-    print(rapport(matning(ren_kod.ROT)))
+    sys.exit(main(sys.argv[1:]))

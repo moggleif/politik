@@ -3,6 +3,9 @@
 # pycodestyle som verkligen är fel (E9, t.ex. syntaxfel och trasig
 # indentering) väljs. Stilregler om radlängd och blankrader är medvetet
 # utelämnade – koden är skriven för hand och läses av människor.
+# Storleksgränserna i "Ren kod – strikt" (komplexitet, parametrar,
+# nästling) väljs inte här: scripts/ren_kod.py kör ruff med dem och sina
+# egna gränser, och CI faller på den hårda gränsen.
 # Dessutom tre regler mot kod som inte gör något: oanvända parametrar
 # (ARG), utkommenterad kod (ERA) och globalt tillstånd som sätts om i en
 # funktion (PLW0603). En parameter som bara finns för att följa ett

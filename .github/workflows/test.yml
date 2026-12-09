@@ -18,9 +18,9 @@
 # det är dess uppgift att upptäcka ett trasigt databygge.
 #
 # Ren kod-jobbet mäter koden mot gränserna i "Ren kod – strikt" i
-# CLAUDE.md och lägger rapporten i körningens sammanfattning. Det fäller
-# aldrig bygget, inte ens om mätningen själv går sönder, förrän koden
-# klarar gränserna.
+# CLAUDE.md och lägger rapporten i körningens sammanfattning. Ett brott mot
+# den hårda gränsen utan undantag i koden fäller bygget, och det gör också
+# en mätning som går sönder; målet är bara en rapport.
 #
 # Verktygen är låsta: Python-verktygen i requirements*.txt med exakta
 # versioner, Node-verktygen i package-lock.json (npm ci). Actions är fästa
@@ -115,7 +115,7 @@ jobs:
         run: npm audit --audit-level=low
 
   ren-kod:
-    name: Ren kod (rapport)
+    name: Ren kod
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,6 +130,7 @@ jobs:
         run: |
           pip install -r requirements-kontroll.txt
           npm ci --ignore-scripts
-      - name: Mät mot gränserna, utan att fälla bygget
-        continue-on-error: true
-        run: python3 scripts/mat_ren_kod.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Mät mot gränserna; den hårda fäller bygget
+        run: |
+          set -o pipefail
+          python3 scripts/mat_ren_kod.py --strikt | tee -a "$GITHUB_STEP_SUMMARY"

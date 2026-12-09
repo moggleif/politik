@@ -8,12 +8,11 @@ ett program som inte står här är ett tecken på att ett namn lästs fel.
 Skripten körs som `python3 scripts/<skript>.py`; Python lägger då
 skriptets katalog först på sökvägen, så `import program` räcker.
 Testerna lägger själva scripts/ på sökvägen.
-
-Undantag: filen är längre än 250 rader, men nästan allt är tabeller
-(skolor, programgrupper, namnbyten, skalor) och de fyra funktionerna håller
-gränserna. Tabellerna läses mot varandra, och de hittas lättast på ett
-ställe; därför delas filen inte.
 """
+
+# undantag: filen är längre än 250 rader, men nästan allt är tabeller
+# (skolor, programgrupper, namnbyten, skalor) och de fyra funktionerna håller
+# gränserna. Tabellerna läses mot varandra och hittas lättast på ett ställe.
 
 # Kungsbackas två kommunala gymnasieskolor, i den ordning de visas.
 SKOLOR = [
