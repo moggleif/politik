@@ -19,61 +19,16 @@
   var EV = window.EV;
   var el = K.el;
   var esc = K.esc;
-  var ja = EV.ja, nej = EV.nej, nivaCell = EV.nivaCell, organLista = EV.organLista, postCell = EV.postCell;
-
-  /* Kommunens benämningar och fält, för den delade visningen. */
-  var KONF = {
-    namn: { fm: "KF", st: "KS", au: "KSAU" },
-    lage: function (r) {
-      return { fm: r.vald ? "ledamot" : (r.kfErsattare ? "ersättare" : null), st: r.ks, au: r.ksau };
-    },
-    platsText: platsText
-  };
+  var S = window.EVSIDA;
+  var KONF = S.KONF;
+  var rad = S.rad;
+  var statusRad = S.statusRad;
+  var merOmVal = S.merOmVal;
+  var teckenforklaring = S.teckenforklaring;
+  var omSidan = S.omSidan;
 
   var DATAFIL = "data-efter-valet.json";
   var data = null;
-
-  var KON = { K: "kvinna", M: "man" };
-
-  /* ---------- Cellerna ---------- */
-
-  /* Namn, orten där Valmyndigheten angav den, och, när namnet gallrats, vad som är känt om platsen. */
-  function namnCell(r) {
-    if (r.namn) {
-      var mark = r.namnSakerhet === "möjlig"
-        ? ' <span class="osaker" title="Namnet är framtaget ur protokollen och är en möjlig, inte en säker, träff">(osäker)</span>'
-        : "";
-      return esc(r.namn) + mark + (r.ort ? '<br><span class="liten">' + esc(r.ort) + "</span>" : "");
-    }
-    var delar = [];
-    if (r.uppgift) delar.push(r.uppgift);
-    else if (r.alder !== null && r.alder !== undefined) delar.push(r.alder + " år");
-    if (r.kon && KON[r.kon]) delar.push(KON[r.kon]);
-    return '<span class="saknas">Namn saknas</span>' +
-      (delar.length ? '<br><span class="liten">' + esc(delar.join(", ")) + "</span>" : "");
-  }
-
-  /* KF: bock för ledamot, "ersättare N" (ersättarordningen) där Valmyndigheten
-     har ersättarna (2022 och 2026), annars kryss. */
-  function kfCell(r) {
-    if (r.vald) return ja();
-    if (r.kfErsattare) return '<span class="liten" title="Ersättare nummer ' + r.kfErsattare + ' i fullmäktige">ers. ' + r.kfErsattare + "</span>";
-    return nej();
-  }
-
-  function rad(r, status) {
-    var harUppdrag = !!(r.ks || r.ksau || r.ordforande.length || r.vice.length);
-    var inteAktuell = !r.vald && !r.kfErsattare && !harUppdrag && status !== "ejBeslutat";
-    var kf = kfCell(r);
-    return "<tr" + (inteAktuell ? ' class="inte-aktuell"' : "") + ">" +
-      '<th scope="row" class="plats">' + r.plats + "</th>" +
-      "<td>" + namnCell(r) + "</td>" +
-      '<td class="mitt">' + kf + "</td>" +
-      '<td class="mitt">' + nivaCell(r.ksau, r.vald, harUppdrag, status) + "</td>" +
-      '<td class="mitt">' + nivaCell(r.ks, r.vald, harUppdrag, status) + "</td>" +
-      "<td>" + postCell(r.ordforande, false, r.vald, harUppdrag, status) + "</td>" +
-      "<td>" + postCell(r.vice, true, r.vald, harUppdrag, status) + "</td></tr>";
-  }
 
   /* ---------- Ett parti ---------- */
 
@@ -83,8 +38,8 @@
       var delar = [];
       if (q.ks) delar.push("KS" + (q.ks === "ersättare" ? " (ersättare)" : ""));
       if (q.ksau) delar.push("KSAU" + (q.ksau === "ersättare" ? " (ersättare)" : ""));
-      if (q.ordforande.length) delar.push("ordförande: " + organLista(q.ordforande, false));
-      if (q.vice.length) delar.push("vice ordförande: " + organLista(q.vice, true));
+      if (q.ordforande.length) delar.push("ordförande: " + EV.organLista(q.ordforande, false));
+      if (q.vice.length) delar.push("vice ordförande: " + EV.organLista(q.vice, true));
       return "<li>" + esc(q.namn) + " – " + (delar.join("; ") || "uppdrag saknas") + "</li>";
     }).join("");
     return '<p class="liten utan-plats-rubrik">Uppdrag för personer vars plats på listan inte är känd ' +
@@ -113,17 +68,6 @@
   }
 
   /* ---------- Platskartan: ett parti, alla val ---------- */
-
-  function platsText(r) {
-    var delar = [];
-    if (r.vald) delar.push("ledamot i fullmäktige");
-    else if (r.kfErsattare) delar.push("ersättare " + r.kfErsattare + " i fullmäktige");
-    if (r.ksau) delar.push(r.ksau === "ledamot" ? "KSAU" : "ersättare i KSAU");
-    if (r.ks) delar.push(r.ks === "ledamot" ? "KS" : "ersättare i KS");
-    r.ordforande.forEach(function (u) { delar.push("ordförande " + u.organ); });
-    r.vice.forEach(function (u) { delar.push((u.ordning ? u.ordning + " " : "") + "vice ordförande " + u.organ); });
-    return "Plats " + r.plats + (r.namn ? ", " + r.namn : "") + ": " + (delar.join(", ") || "inget av uppdragen");
-  }
 
   /* Kartans rader: ett val per rad, med * för delvis kartlagda och † för obeslutade. */
   function platskarta(kod) {
@@ -189,68 +133,6 @@
     return [data.val.filter(function (v) { return String(v.ar) === ar; })[0] || data.val[0]];
   }
 
-  /* Kort statusrad per val: en tagg och en mening. Allt annat om valet
-     (källor, ersättare, styre, protokolldatum) ligger i en utfällbar del. */
-  var STATUS = {
-    komplett: { tagg: "Komplett", text: "Uppdragen kommer ur fullmäktiges beslut." },
-    partiell: { tagg: "Delvis kartlagt", text: "Ur närvarolistor: en tom ruta betyder &quot;inte funnet&quot;, inte &quot;nej&quot;." },
-    ejBeslutat: { tagg: "Inte beslutat", text: "KS, KSAU och nämnder väljs i december 2026." }
-  };
-
-  function statusRad(v, medAr) {
-    var st = STATUS[v.uppdragStatus];
-    return '<p class="ev-status">' + (medAr ? "" : "<strong>Valet " + v.ar + "</strong> · mandatperioden " + esc(v.mandatperiod) + " ") +
-      '<span class="tagg tagg-' + esc(v.uppdragStatus) + '">' + st.tagg + "</span> " + st.text + "</p>";
-  }
-
-  function merOmVal(v) {
-    var punkter = [];
-    if (v.uppdragStatus === "komplett") {
-      punkter.push("KS, KSAU, ordförande och vice ordförande enligt fullmäktiges och kommunstyrelsens valbeslut.");
-    } else if (v.uppdragStatus === "partiell") {
-      var d = v.protokollDatum || {};
-      punkter.push("Fullmäktiges valbeslut saknas i arkivet. KS visar de närvarande vid protokollet " + esc(d.KS || "(saknas)") +
-        (d.KSAU ? ", KSAU vid " + esc(d.KSAU) : ", KSAU saknas") + " – en ögonblicksbild, inte sammansättningen direkt efter valet.");
-      punkter.push("Ersättare i KS och KSAU syns bara om de tjänstgjorde vid något av de lästa mötena.");
-      punkter.push('<span class="senare">*</span> efter en nämnd: syns först vid ett senare möte (ett byte under perioden).');
-    } else {
-      punkter.push("Fullmäktige väljer KS och nämnder 2026-12-08 och KSAU i början av 2027.");
-    }
-    punkter.push(v.ersattareKalla
-      ? "Ersättarna i fullmäktige är Valmyndighetens per " + esc(v.ersattareKalla.uppgiftPer) + ", inte de ursprungligen utsedda."
-      : "Ersättarna i fullmäktige är okända: Valmyndigheten har ingen ersättarfil för valet.");
-    if (v.styre) {
-      var namn = v.styre.partier.map(function (k) {
-        var p = v.partier.filter(function (q) { return q.kod === k; })[0];
-        return p ? p.namn : k;
-      });
-      punkter.push("Styrande: " + esc(namn.join(", ")) + " – visas först. " +
-        (v.styre.styrkt ? "Styrkt av en fristående källa." : "Inte styrkt i en fristående källa (se längst ned)."));
-    } else {
-      punkter.push("Styret är inte bildat än; partierna står efter antal mandat.");
-    }
-    return '<details class="ev-mer"><summary>Mer om valet ' + v.ar + "</summary><ul>" +
-      punkter.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></details>";
-  }
-
-  /* Teckenförklaringen som en kompakt rad med en post per tecken; bara de
-     tecken som kan förekomma i det som visas. */
-  function teckenforklaring(vv) {
-    var status = {};
-    vv.forEach(function (v) { status[v.uppdragStatus] = true; });
-    var poster = [
-      ['<span class="ja">✓</span>', "ledamot"],
-      ['<span class="liten">ers. 3</span>', "ersättare (ordning)"],
-      ['<span class="nej">✗</span>', "inte aktuell"]
-    ];
-    if (status.ejBeslutat) poster.push(['<span class="vantar">·</span>', "inte beslutat än"]);
-    if (status.partiell) poster.push(['<span class="senare">*</span>', "byte under perioden"]);
-    poster.push(['<span class="osaker">(osäker)</span>', "namnet är en möjlig träff"]);
-    return poster.map(function (x) {
-      return '<li><span aria-hidden="true">' + x[0] + "</span> " + x[1] + "</li>";
-    }).join("");
-  }
-
   function ritaOm() {
     var vv = valda();
     var flera = vv.length > 1;
@@ -284,46 +166,13 @@
     EV.fyllValjare(el("parti-valjare"), EV.partiAlternativ(data.val));
   }
 
-  function omSidan() {
-    var styre = data.val.map(function (v) {
-      if (!v.styre) return "<li><strong>" + esc(v.mandatperiod) + ":</strong> styret inte bildat än.</li>";
-      return "<li><strong>" + esc(v.mandatperiod) + ":</strong> " + esc(v.styre.partier.join(", ")) + ". " +
-        esc(v.styre.kalla) + (v.styre.url ? ' <a href="' + K.sakerUrl(v.styre.url) + '">Källa</a>' : "") + "</li>";
-    }).join("");
-    el("om-sidan-innehall").innerHTML =
-      "<h2>Så är sidan gjord</h2>" +
-      "<p><strong>Listorna</strong> (plats och, för 2022 och 2026, namn) kommer från Valmyndighetens valpresentation. " +
-      "För 2010, 2014 och 2018 har Valmyndigheten gallrat namnen; kvar finns plats, ålder, kön och yrke/ort.</p>" +
-      "<p><strong>Vilka som blev ledamöter</strong> kommer ur Valmyndighetens fil över de ursprungligen valda. " +
-      "<strong>Ersättarna i fullmäktige</strong> kommer ur Valmyndighetens fil &quot;ledamöter och ersättare&quot;, som bara finns för 2022 och 2026 " +
-      "och visar de nuvarande ersättarna (datumet står över tabellen), inte de ursprungligen utsedda. För 2010, 2014 och 2018 finns ingen ersättarfil.</p>" +
-      "<p><strong>Orten</strong> under namnet är kandidatens egen uppgift på valsedeln (Valmyndighetens uppgiftsrad), igenkänd mot en lista över orterna som förekommer; " +
-      "2010 angavs ingen ort alls, och enstaka kandidater anger bara ålder och yrke.</p>" +
-      "<p><strong>Namnen för 2010&ndash;2018</strong> är framtagna genom att länka samma person mellan valen (ålder, ort, yrke) och mot " +
-      "fullmäktiges närvarologg. De flesta bygger på att loggen listar ledamöterna i en bestämd ordning " +
-      "(2014: stämmer för alla 38 kända namn; 2018 och 2010: för nästan alla). Ersättare som tagit över en plats syns inte som valda. " +
-      "Där ett namn är en möjlig men inte säker träff står <em>(osäker)</em>. Namn som inte gått att få fram står som &quot;Namn saknas&quot;.</p>" +
-      "<p><strong>Uppdragen</strong> (KS, KSAU, ordförande och vice ordförande) kommer 2014 och 2022 ur fullmäktiges och kommunstyrelsens beslut. " +
-      "För 2010 och 2018 saknas besluten i arkivet, och uppdragen är hämtade ur närvarolistorna i de första protokollen med text per organ " +
-      "(datumet står över tabellen; för KS 2019–2022 är det först 2021-01-19, två år in i perioden). Ersättare i KS och KSAU syns där bara om de " +
-      "tjänstgjorde vid något av de lästa mötena. Övriga poster (revisorer, bolag, nämndledamöter) ingår inte.</p>" +
-      "<p><strong>Platskartan</strong> ritar samma uppgifter per plats, ett val per rad, och listan under den säger var på listan uppdragen hamnade. " +
-      "Den räknar inget och väger inget; den visar bara positionerna.</p>" +
-      "<p><strong>Styrande partier:</strong></p><ul>" + styre + "</ul>" +
-      "<p><strong>Luckor.</strong> 2018 saknar fullmäktiges decembermöte och 2010 flera nämnder, så uppdragsraderna är där ofullständiga. " +
-      "Fyra platser (2018) och fyra (2010) hade en ersättare som tagit över, och namnet på den som valdes är okänt.</p>" +
-      "<p>Allt är öppet: <a href=\"https://github.com/moggleif/politik/blob/main/data/KALLOR.md\">data/KALLOR.md</a> på GitHub beskriver varje källa och " +
-      "varje beslut, och <a href=\"https://github.com/moggleif/politik\">koden och alla data</a> finns där.</p>" +
-      "<p class=\"liten\">Sidan drar inga slutsatser och är fristående från Kungsbacka kommun.</p>";
-  }
-
   function start(d) {
     data = d;
     fyllReglage();
     K.kopplaValjare(el("val-valjare"), "val", ritaOm);
     K.kopplaValjare(el("parti-valjare"), "parti", ritaOm);
     ritaOm();
-    omSidan();
+    omSidan(data);
     el("sektion-reglage").hidden = false;
     el("sektion-partier").hidden = false;
     el("om-sidan").hidden = false;

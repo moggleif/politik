@@ -55,14 +55,15 @@
     var upp = harUppdrag(r);
     var fm = arLedamot(r);
     var inteAktuell = !fm && !r.ersattare.length && !upp && status !== "ejBeslutat";
+    var U = { vald: fm, harUppdrag: upp, status: status };
     return "<tr" + (inteAktuell ? ' class="inte-aktuell"' : "") + ">" +
       '<th scope="row" class="plats">' + r.plats + "</th>" +
       "<td>" + namnCell(r, p) + "</td>" +
       '<td class="mitt">' + rfCell(r, p) + "</td>" +
-      '<td class="mitt">' + EV.nivaCell(r.au, fm, upp, status) + "</td>" +
-      '<td class="mitt">' + EV.nivaCell(r.styrelse, fm, upp, status) + "</td>" +
-      "<td>" + EV.postCell(r.ordforande, false, fm, upp, status) + "</td>" +
-      "<td>" + EV.postCell(r.vice, true, fm, upp, status) + "</td></tr>";
+      '<td class="mitt">' + EV.nivaCell(r.au, U) + "</td>" +
+      '<td class="mitt">' + EV.nivaCell(r.styrelse, U) + "</td>" +
+      "<td>" + EV.postCell(r.ordforande, false, U) + "</td>" +
+      "<td>" + EV.postCell(r.vice, true, U) + "</td></tr>";
   }
 
   /* ---------- Ett parti, en eller flera valsedlar ---------- */
