@@ -613,6 +613,15 @@ scripts/
                                 interaktion, med de riktiga datafilerna
                                 till rök-testet och tillgängligheten, och
                                 Giffås meny ur tests/fixtures/giffa/
+  smoke_webbplats.js            Rök-testet: vilka sidor som granskas och
+                                körningen. Kontrollerna bor i smoke_sida.js
+                                (varje sida, regimmarkeringarna), och för
+                                valresultat.html i smoke_valresultat.js,
+                                smoke_harkomst.js, smoke_valbyte.js och
+                                smoke_treval.js; smoke_stod.js har det de
+                                delar. Varje kontroll läser ut sidans läge
+                                och bedömer det i en ren funktion
+                                (tests/test_smoke.js)
   bygg_sidmall.py               Skriver in samma meny och samma sidfot på
                                 alla sidor i docs/. Menyn finns bara här;
                                 --kontrollera faller om någon sida hamnat
