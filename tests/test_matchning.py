@@ -8,7 +8,7 @@ from stod import ROT, ladda
 
 grund = ladda("matchning_grund")
 lankar = ladda("matchning_lankar")
-bygg_valdes_till = ladda("bygg_valdes_till")
+valdes_till_kallor = ladda("valdes_till_kallor")
 
 
 class TestMatchning(unittest.TestCase):
@@ -127,7 +127,7 @@ class TestValdesTill(unittest.TestCase):
     """Kopplingen vald → uppdrag (KS, KSAU, nämndernas ordförande och vice)."""
 
     def test_organgrupper(self):
-        g = bygg_valdes_till.organgrupp
+        g = valdes_till_kallor.organgrupp
         self.assertEqual(g("Kommunstyrelsen"), ("KS", "Kommunstyrelsen"))
         self.assertEqual(g("Kommunstyrelsens arbetsutskott 2015-2018")[0], "KSAU")
         self.assertEqual(g("Nämnden för Teknik")[0], "nämnd")

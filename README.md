@@ -609,6 +609,7 @@ scripts/
                                 första loggen i arkivet för varje mandatperiod
   bygg_valdes_till.py           Kopplar valsedelsplats → KS/KSAU/nämnders ordförande
                                 och vice ordförande, till data/valdes_till/<val>.json
+                                (beslut och närvarolistor i valdes_till_kallor.py)
   hamta_kf_ersattare.py         Hämtar ersättarna i fullmäktige 2022 och 2026 med
                                 listplats, till data/valda/ersattare_<val>.json
   hamta_rf_valsedlar.py         Hämtar valsedlarna till regionfullmäktige (RF_13)
