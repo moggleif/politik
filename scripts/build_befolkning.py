@@ -27,8 +27,9 @@ Körs:  python3 scripts/build_befolkning.py [--kommun kungsbacka|varberg]
 """
 
 import argparse
-import json
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -52,9 +53,6 @@ def serier_for(scb: dict) -> list:
     ut.append(("total", "Hela folkmängden", None))
     return ut
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def serie_ur_scb(scb: dict, nyckel: str, var) -> dict:
@@ -126,7 +124,7 @@ def bygg_kommun(kommun: str) -> None:
     ut = bygg(scb)
     ar, serier = ut["ar"], ut["serier"]
     utfil = ROT / "docs" / utnamn
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(utfil, ut)
     print(f"Skrev {utfil.name}: {len(serier)} serier, {len(ar)} år ({ar[0]}–{ar[-1]})")
     for s in serier:
         print(f"  {s['etikett']}: {s['forsta']} ({s['forstaAr']}) → {s['sista']} ({s['sistaAr']}), "

@@ -48,10 +48,11 @@ videon ligger uppe, så äldre videor har haft längre tid på sig.
 Körs:  python3 scripts/build_fullmaktige.py
 """
 
-import json
 import re
 from collections import Counter
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data" / "fullmaktige"
@@ -275,7 +276,7 @@ def bygg(kommunsidan: dict, screen9: dict, youtube: dict) -> dict:
 
 
 def las(namn: str) -> dict:
-    return json.loads((DATA / namn).read_text(encoding="utf-8"))
+    return lasa_json(DATA / namn)
 
 
 def las_indata() -> tuple[dict, dict, dict]:
@@ -284,7 +285,7 @@ def las_indata() -> tuple[dict, dict, dict]:
 
 def main():
     ut = bygg(*las_indata())
-    UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(UT, ut)
     inspelade = sum(1 for m in ut["moten"] if m["sekunder"] is not None)
     print(f"Skrev {UT.relative_to(ROT)}: {len(ut['moten'])} möten, {inspelade} inspelade, "
           f"{len(ut['anmarkningar'])} anmärkningar")

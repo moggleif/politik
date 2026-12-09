@@ -41,7 +41,6 @@ meritvärdessidan, så att de två sidorna går att läsa mot varandra.
 Körs:  python3 scripts/build_slutbetyg.py
 """
 
-import json
 import math
 import re
 from pathlib import Path
@@ -49,6 +48,7 @@ from pathlib import Path
 # Skolistan hämtas under eget namn: "program" används i den här filen
 # genomgående för ett programnamn, och en modul med samma namn skulle
 # skuggas i varje sådan funktion.
+from filer import lasa_json, skriv_json
 from program import SKOLOR as PROGRAM_SKOLOR
 from program import POANG_MAX, programnamn, typ_av
 
@@ -340,7 +340,7 @@ def main() -> None:
     if not filer:
         raise SystemExit("Hittar inga filer i data/slutbetyg/ – kör "
                          "scripts/hamta_slutbetyg.py först")
-    argangar = [json.loads(f.read_text(encoding="utf-8")) for f in filer]
+    argangar = [lasa_json(f) for f in filer]
 
     ut, okanda_skolor, okanda_program, bortsorterade = bygg(argangar)
     for skola in sorted(okanda_skolor):
@@ -349,8 +349,7 @@ def main() -> None:
         print(f"VARNING: okänt program {namn!r} – kontrollera inläsningen")
 
     utfil = ROT / "docs" / "data-slutbetyg.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n",
-                     encoding="utf-8")
+    skriv_json(utfil, ut)
 
     med_serie = sum(1 for u in ut["utbildningar"] if u["antalArMedPoang"] >= 2)
     print(f"Skrev {utfil.name}: {len(ut['ar'])} år ({ut['ar'][0]}–{ut['ar'][-1]}), "

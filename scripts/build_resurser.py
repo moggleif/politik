@@ -53,6 +53,8 @@ Körs:  python3 scripts/build_resurser.py
 import json
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
+
 ROT = Path(__file__).resolve().parent.parent
 
 KUNGSBACKA = "1384"
@@ -80,9 +82,6 @@ REFORMER = [
                  "proposition/andringar-i-kostnadsutjamningen-for-kommuner-och_H70311/html/"},
 ]
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def serie(varden: dict, decimaler: int) -> dict:
@@ -288,8 +287,7 @@ def main() -> None:
 
     ut = json.loads(json.dumps(bygg(kolada, scb, bnpfil)))
     utfil = ROT / "docs" / "data-resurser.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n",
-                     encoding="utf-8")
+    skriv_json(utfil, ut)
 
     ar = ut["ar"]
     print(f"Skrev {utfil.name}: {len(ar)} år ({ar[0]}–{ar[-1]})")

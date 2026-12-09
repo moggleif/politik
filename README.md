@@ -600,6 +600,8 @@ scripts/
                                 parti och val, med jämförbarheten mellan
                                 valen och en indikator bakåt för de val ett
                                 distrikt inte fanns
+  filer.py                      Läsning och skrivning av JSON-filerna,
+                                gemensam för byggskripten
   hamtning.py                   Den gemensamma hämtningen: en User-Agent,
                                 en tidsgräns och omförsök med växande paus
                                 vid 429, 5xx och bruten koppling

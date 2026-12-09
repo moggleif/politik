@@ -26,16 +26,13 @@ så att sidan kan visa det i klartext.
 Körs:  python3 scripts/build_kull.py
 """
 
-import json
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from program import FORSKJUTNING, MERIT_MAX, POANG_MAX
 
 ROT = Path(__file__).resolve().parent.parent
 
-
-def lasa_json(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def gemensamma_skolor(slut: dict, merit: dict) -> dict:
@@ -208,8 +205,7 @@ def main() -> None:
     ut = bygg(merit, slut)
 
     utfil = ROT / "docs" / "data-kull.json"
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n",
-                     encoding="utf-8")
+    skriv_json(utfil, ut)
     n_kohorter = sum(p["antalKompletta"] for p in ut["program"])
     print(f"Skrev {utfil.name}: {len(ut['program'])} program, "
           f"{n_kohorter} kompletta kullar")

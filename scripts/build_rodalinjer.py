@@ -40,9 +40,10 @@ men nej på att samarbeta med det (de två svaren motsäger då varandra).
 Körs:  python3 scripts/build_rodalinjer.py
 """
 
-import json
 import re
 from pathlib import Path
+
+from filer import lasa_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 IN = ROT / "data" / "rodalinjer" / "besked.json"
@@ -74,7 +75,7 @@ ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def las_indata():
-    return json.loads(IN.read_text(encoding="utf-8"))
+    return lasa_json(IN)
 
 
 def kontrollera(indata):
@@ -165,7 +166,7 @@ def bygg(indata):
 
 def main():
     ut = bygg(las_indata())
-    UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(UT, ut)
     a = ut["antal"]
     print(f"Skrev {UT.relative_to(ROT)}: " + "; ".join(
         f"{f}: {a[f]['ja']} ja, {a[f]['nej']} nej, {a[f]['oklart']} oklart" for f in a))

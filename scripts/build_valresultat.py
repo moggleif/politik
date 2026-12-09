@@ -63,9 +63,9 @@ Körs:  python3 scripts/build_valresultat.py               (alla tre valen)
 """
 
 import argparse
-import json
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from hamta_valresultat import VALEN
 from val import KOMMUN, OVRIGA, partinamn, slug
 
@@ -186,7 +186,7 @@ def ursprung(kod: str, overgang: str, jamforbarhet: dict,
 def las_kallor(valnyckel: str) -> dict:
     """Ett vals alla år: {år: innehållet i data/<valets mapp>/<år>.json}."""
     mapp = ROT / "data" / VALEN[valnyckel]["mapp"]
-    return {a: json.loads((mapp / f"{a}.json").read_text(encoding="utf-8"))
+    return {a: lasa_json(mapp / f"{a}.json")
             for a in AR if (mapp / f"{a}.json").exists()}
 
 
@@ -416,13 +416,12 @@ def main() -> None:
                    help="bygg bara det här valet")
     args = p.parse_args()
 
-    jamforbarhet = json.loads(
-        (DELAT / "jamforbarhet.json").read_text(encoding="utf-8"))
+    jamforbarhet = lasa_json(DELAT / "jamforbarhet.json")
     # Härkomsten är frivillig: utan den ritas inga indikatorer för de
     # distrikt Valmyndigheten inte anger något ursprung för, och resten
     # av sidan är sig lik.
     harkomstfil = DELAT / "harkomst.json"
-    harkomst = (json.loads(harkomstfil.read_text(encoding="utf-8"))
+    harkomst = (lasa_json(harkomstfil)
                 if harkomstfil.exists() else {})
 
     # Alla tre valen läses även när bara ett ska byggas: tröskeln gäller
@@ -440,8 +439,7 @@ def main() -> None:
         data = bygg(kallor_per_val[valnyckel], jamforbarhet, harkomst,
                     valnyckel, stora)
         ut = ROT / "docs" / f"data-{mapp}.json"
-        ut.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-                      encoding="utf-8")
+        skriv_json(ut, data, 2)
         print(f"Skrev {ut.relative_to(ROT)}: {len(data['distrikt'])} "
               f"valdistrikt, {len(data['partier'])} partier, "
               f"{len(data['ar'])} val")

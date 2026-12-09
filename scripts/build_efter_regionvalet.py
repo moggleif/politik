@@ -33,10 +33,10 @@ Per plats:
 Körs: python3 scripts/build_efter_regionvalet.py
 """
 
-import json
 from datetime import date
 from pathlib import Path
 
+from filer import lasa_json, skriv_json
 from rf_matchning import koppla, personnyckel
 from rf_uppdrag import satt_uppdrag
 
@@ -56,7 +56,7 @@ PARTI = {
 
 def las(namn: str):
     fil = DATA / namn
-    return json.loads(fil.read_text(encoding="utf-8")) if fil.exists() else None
+    return lasa_json(fil) if fil.exists() else None
 
 
 def tom_rad(k: dict) -> dict:
@@ -147,7 +147,7 @@ def bygg_val(ar: int) -> dict:
 
 def main() -> None:
     ut = {"byggd": date.today().isoformat(), "val": [bygg_val(ar) for ar in VAL]}
-    UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    skriv_json(UT, ut)
     for v in ut["val"]:
         okopplade = [(p["kod"], o["namn"], o["som"], o["skal"]) for p in v["partier"] for o in p["okopplade"]]
         print(f"{v['ar']}: {[(p['kod'], p['mandat'], len(p['listor'])) for p in v['partier']]}; okopplade {okopplade}")
