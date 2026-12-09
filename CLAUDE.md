@@ -39,8 +39,9 @@ scripts/    hamta_*.py hämtar, extrahera_*.py läser PDF, build_*.py bygger
 docs/       Själva hemsidan. En .html + dess .js per sida (en stor sida kan
             dela sitt skript i flera filer), plus de genererade
             data-*.json. Serveras som den är – inget byggsteg, ingen bundler.
-tests/      test_berakningar.py (Python), test_*.js (Node),
-            fixtures/ (fruset data) och facit/ (vad sidorna ritar).
+tests/      test_*.py (Python, en fil per område, delat i stod.py),
+            test_*.js (Node), fixtures/ (fruset data) och facit/ (vad
+            sidorna ritar).
 ```
 
 Datat går åt ett håll: `data/` → `build_*.py` → `docs/data-*.json` → sidan.
@@ -131,7 +132,7 @@ funktion med parametrar, inte två.
 1. **Förankra det.** Ändras vad en sida *visar* ska sidans egen "Om den här
    sidan"-text och `README.md` uppdateras i samma ändring. Ändras hur ett tal
    räknas fram ska byggskriptets docstring säga varför.
-2. **Testa först.** Räknelogik testas i `tests/test_berakningar.py` med små
+2. **Testa först.** Räknelogik testas i områdets `tests/test_*.py` med små
    påhittade indata där facit går att räkna för hand, och stäms av mot de
    riktiga filerna. Försvaga eller ta aldrig bort ett befintligt test för att
    få grönt – de kodar verkliga buggar.

@@ -285,7 +285,7 @@ def slug(text: str) -> str:
     implementationen på Python-sidan: både ?distrikt= på valresultatsidan
     och ?omrade= på förtidsröstningssidan bildas här, och sidorna läser
     tillbaka nyckeln med K.slug. Går de isär hittar sidan inte det område
-    länken pekar ut. tests/test_berakningar.py och tests/test_gemensam.js
+    länken pekar ut. tests/test_fortidsroster_filer.py och tests/test_gemensam.js
     pinnar båda sidorna mot samma facit.
 
     Bokstäver med tecken ovanpå tappar tecknet men behålls (ñ -> n), och

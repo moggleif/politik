@@ -95,7 +95,7 @@ test("sakerUrl ger tom sträng för tomt och saknat värde", () => {
    Samma regel måste gälla i byggskripten (scripts/val.py och
    scripts/build_fortidsroster.py), annars matchar inte ?omrade= och
    ?distrikt= det sidan räknar fram. Facit här och i
-   tests/test_berakningar.py är samma lista. */
+   tests/test_fortidsroster_filer.py är samma lista. */
 
 test("slug följer reglerna för adressnycklar", () => {
   const fall = [

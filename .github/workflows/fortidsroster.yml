@@ -50,7 +50,7 @@ jobs:
       - name: Bygg om sidans datafil
         run: python3 scripts/build_fortidsroster.py
       - name: Kontrollräkna
-        run: python3 -m unittest tests.test_berakningar -k Fortidsroster
+        run: python3 -m unittest discover tests -p "test_fortidsroster*.py"
       - name: Finns tokenen som får pusha till main?
         env:
           TOKEN_SATT: ${{ secrets.FORTIDSROSTER_TOKEN != '' }}

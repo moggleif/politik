@@ -241,7 +241,7 @@ def bygg(argangar: list) -> dict:
     #                     senare startas på den andra skolan ser likadan
     #                     ut. Regeln är alltså en analyskonvention. I
     #                     dagens data slår den inte ihop någonting, och ett
-    #                     test i tests/test_berakningar.py faller den dag
+    #                     test i tests/test_analyskonventioner_matt.py faller den dag
     #                     den börjar göra det.
     #   dubblett          Fanns programmet på båda skolorna samma år är det
     #                     två utbildningar som konkurrerar om samma sökande.
