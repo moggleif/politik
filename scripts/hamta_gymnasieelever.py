@@ -94,18 +94,19 @@ def lasar(ar: int) -> str:
     return f"{ar}/{str(ar + 1)[-2:]}"
 
 
-def heltal(text: str, ar: int, program: str, kolumn: str) -> int:
+def heltal(text: str, vad: str) -> int:
     """Ett tal ur en antalskolumn. Punkten är noll, dubbelprick finns inte.
 
     Skulle Skolverket börja dubbelpricka antalen vore noll fel svar, och
     null skulle tyst bryta summakontrollen nedan. Då ska skriptet stanna.
+    `vad` säger vilket år, program och kolumn talet står i.
     """
     text = text.strip()
     if text == ".":
         return 0
     if text == "..":
         raise SystemExit(
-            f"{ar}: {program}, {kolumn} är dubbelprickad. Antalen har aldrig "
+            f"{vad} är dubbelprickad. Antalen har aldrig "
             "prickats förut – läs om hur rapporten redovisar antal innan "
             "punkten fortsätter läsas som noll.")
     return int(text.replace("\xa0", "").replace(" ", ""))
@@ -116,44 +117,52 @@ def andel(text: str):
     return None if text in KODER or not text else float(text.replace(",", "."))
 
 
-def las(csvtext: str, ar: int) -> dict:
-    rader = skolverket.rader_i(csvtext)
+def kolumnerna(rader: list, ar: int) -> tuple:
+    """(rubrikradens nummer, {rubrik: kolumn}); stannar om kolumnerna ändrats."""
     rubrik_i = skolverket.rubrikrad(rader, "Kommun")
     rubrik = [k.strip() for k in rader[rubrik_i]]
     if rubrik[:len(KOLUMNER)] != KOLUMNER:
         raise SystemExit(f"{ar}: kolumnerna har ändrats – läs om KOLUMNER i "
                          f"skriptet\n  fick: {rubrik[:len(KOLUMNER)]}")
-    kol = {namn: i for i, namn in enumerate(rubrik)}
+    return rubrik_i, {namn: i for i, namn in enumerate(rubrik)}
 
+
+def kontrollera_summan(post: dict, ar: int) -> None:
+    delsumma = post["arskurs1"] + post["arskurs2"] + post["arskurs3"]
+    if delsumma != post["antal"]:
+        raise SystemExit(
+            f"{ar}: {post['huvudman']}, {post['program']}: skolår 1–3 summerar till "
+            f"{delsumma} men totalen är {post['antal']}. Antingen betyder "
+            "punkten inte längre noll, eller så räknar rapporten om "
+            "årskurserna – kontrollera innan talen sparas.")
+
+
+def programpost(rad: list, kol: dict, ar: int) -> dict:
+    huvudman = rad[kol["Typ av huvudman"]].strip()
+    program = rad[kol["Program"]].strip()
+    post = {"huvudman": huvudman, "program": program}
+    post |= {falt: heltal(rad[kol[k]], f"{ar}: {program}, {k}") for k, falt in ANTAL.items()}
+    post |= {falt: andel(rad[kol[k]]) for k, falt in ANDELAR.items()}
+    kontrollera_summan(post, ar)
+    return post
+
+
+def programrader(rader: list, kol: dict, ar: int) -> list:
+    """Kommunens rader; efter tabellen följer rapportens egna förklaringar
+    som lösa textrader. Exporten upprepar sina rader; första förekomsten
+    vinner."""
     ut, sedda = [], set()
-    for rad in rader[rubrik_i + 1:]:
-        # Efter tabellen följer rapportens egna förklaringar som lösa
-        # textrader. Bara Kungsbackas rader är data.
-        if (len(rad) <= kol["Antal elever skolår 3"]
-                or rad[0] != skolverket.KOMMUNNAMN or rad[1] != skolverket.KOMMUN):
-            continue
-        huvudman = rad[kol["Typ av huvudman"]].strip()
-        program = rad[kol["Program"]].strip()
-        # Exporten upprepar sina rader; första förekomsten vinner.
-        if (huvudman, program) in sedda:
-            continue
-        sedda.add((huvudman, program))
+    for rad in skolverket.kommunens_rader(rader, kol["Antal elever skolår 3"] + 1):
+        nyckel = (rad[kol["Typ av huvudman"]].strip(), rad[kol["Program"]].strip())
+        if nyckel not in sedda:
+            sedda.add(nyckel)
+            ut.append(programpost(rad, kol, ar))
+    return ut
 
-        post = {"huvudman": huvudman, "program": program}
-        for kolumn, falt in ANTAL.items():
-            post[falt] = heltal(rad[kol[kolumn]], ar, program, kolumn)
-        for kolumn, falt in ANDELAR.items():
-            post[falt] = andel(rad[kol[kolumn]])
 
-        delsumma = post["arskurs1"] + post["arskurs2"] + post["arskurs3"]
-        if delsumma != post["antal"]:
-            raise SystemExit(
-                f"{ar}: {huvudman}, {program}: skolår 1–3 summerar till "
-                f"{delsumma} men totalen är {post['antal']}. Antingen betyder "
-                "punkten inte längre noll, eller så räknar rapporten om "
-                "årskurserna – kontrollera innan talen sparas.")
-        ut.append(post)
-
+def las(csvtext: str, ar: int) -> dict:
+    rader = skolverket.rader_i(csvtext)
+    rubrik_i, kol = kolumnerna(rader, ar)
     return {
         "kommun": skolverket.KOMMUNNAMN,
         "kommunkod": skolverket.KOMMUN,
@@ -167,7 +176,7 @@ def las(csvtext: str, ar: int) -> dict:
         "hamtad": date.today().isoformat(),
         "ar": ar,
         "lasar": skolverket.lasar_ur(rader, "Valt läsår") or lasar(ar),
-        "rader": ut,
+        "rader": programrader(rader[rubrik_i + 1:], kol, ar),
     }
 
 
@@ -178,14 +187,20 @@ def spara(argang: dict) -> None:
                   encoding="utf-8")
 
 
+def sammanfattning(argang: dict) -> str:
+    akt1 = next((r["arskurs1"] for r in argang["rader"]
+                 if r["huvudman"] == "Kommunal"
+                 and r["program"] == "Nationella program"), None)
+    return (f"{argang['ar']} (läsåret {argang['lasar']}): {len(argang['rader'])} rader, "
+            f"{akt1} elever i årskurs 1 på kommunala nationella program")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--ar", type=int,
                    help="hämta ett enskilt läsår (läsårets första år)")
     args = p.parse_args()
-
     ar_lista = [args.ar] if args.ar else range(FORSTA_AR, date.today().year + 1)
-
     for ar in ar_lista:
         argang = las(skolverket.hamta_csv(EXPORT_ID, ar), ar)
         if not argang["rader"]:
@@ -196,11 +211,7 @@ def main() -> None:
                 break
             continue
         spara(argang)
-        akt1 = next((r["arskurs1"] for r in argang["rader"]
-                     if r["huvudman"] == "Kommunal"
-                     and r["program"] == "Nationella program"), None)
-        print(f"{ar} (läsåret {argang['lasar']}): {len(argang['rader'])} rader, "
-              f"{akt1} elever i årskurs 1 på kommunala nationella program")
+        print(sammanfattning(argang))
 
 
 if __name__ == "__main__":
