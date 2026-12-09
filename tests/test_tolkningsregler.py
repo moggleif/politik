@@ -202,7 +202,7 @@ class TestTolkningsregler(unittest.TestCase):
     def test_resurssidan_jamfor_inte_bara_andpunkter(self):
         """Två linjer som råkar mötas på slutet kan ha gått isär hela
         vägen. Sidan räknar därför fram det största avståndet också."""
-        js = self.las("docs/resurser.js")
+        js = sidans_skript("resurser")
         self.assertNotIn("följts åt tämligen nära", js)
         self.assertIn("Vägen dit var inte rak", js)
 

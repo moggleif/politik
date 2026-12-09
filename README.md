@@ -775,7 +775,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 adressen (?matt=, ?visa=)
   kostnader.js                  Driver kostnadssidan; måttet ligger i
                                 adressen (?matt=)
-  resurser.js                   Driver resurssidan
+  resurser.js                   Startar resurssidan; avsnitten ligger i
+                                resurser-grund, -avvikelse, -referens,
+                                -andel, -demografi, -bnp och -kortsagt.js,
+                                som läses in i den ordningen och delar läget
+                                genom window.RESURSSIDA
   nian.js                       Startar sidan om nian och gymnasiet;
                                 avsnitten ligger i nian-grund, -nian,
                                 -gymnasiet, -kedjan, -pendling, -program och
