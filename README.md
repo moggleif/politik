@@ -474,8 +474,13 @@ scripts/
   extrahera_budget.py           Läser prognostabellen ur en kommunbudget
   extrahera_antagning.py        Läser meritvärdena för Kungsbackas
                                 gymnasieskolor ur GR:s antagningsrapport
+                                (tolkningen i antagning_rader.py och
+                                antagning_sammanfoga.py)
   extrahera_utbud.py            Läser platserna per program ur nämndens
                                 utbudsbeslut; klarar handlingens tre former
+                                (tolkningen i utbud_celler.py,
+                                utbud_tabell.py, utbud_bilaga.py och
+                                utbud_lista.py)
   pdftabell.py                  Rutnätsläsningen ur PDF-tabeller, delad
                                 mellan de två extraheringsskripten
   hamta_kolada.py               Hämtar grundskolans nyckeltal ur Koladas

@@ -12,8 +12,10 @@ if importlib.util.find_spec("pdfplumber") is None:
     raise unittest.SkipTest("pdfplumber saknas; se requirements.txt")
 
 antagning = ladda("extrahera_antagning")
-FET = antagning.FET
-ARANAS, ELOF = antagning.SKOLOR
+radtolkning = ladda("antagning_rader")
+sammanfoga = ladda("antagning_sammanfoga")
+FET = radtolkning.FET
+ARANAS, ELOF = radtolkning.SKOLOR
 
 
 def rad(utbildning, poang, medel, skola=ARANAS):
@@ -22,28 +24,28 @@ def rad(utbildning, poang, medel, skola=ARANAS):
 
 class TestCellerna(unittest.TestCase):
     def test_tal_ar_forsta_talet_aven_med_sidfot_efter(self):
-        self.assertEqual(antagning.tal("245,5"), 245.5)
-        self.assertEqual(antagning.tal(" 230.00 Sidan 3 av 9"), 230.0)
-        self.assertEqual(antagning.tal(FET + "212,5"), 212.5)
-        self.assertIsNone(antagning.tal("1)"))
-        self.assertIsNone(antagning.tal(""))
+        self.assertEqual(radtolkning.tal("245,5"), 245.5)
+        self.assertEqual(radtolkning.tal(" 230.00 Sidan 3 av 9"), 230.0)
+        self.assertEqual(radtolkning.tal(FET + "212,5"), 212.5)
+        self.assertIsNone(radtolkning.tal("1)"))
+        self.assertIsNone(radtolkning.tal(""))
 
     def test_koden_ar_fotnotens_siffra(self):
-        self.assertEqual(antagning.kod("1)"), "1")
-        self.assertEqual(antagning.kod(FET + "3) Ingen antagen"), "3")
-        self.assertIsNone(antagning.kod("245,5"))
+        self.assertEqual(radtolkning.kod("1)"), "1")
+        self.assertEqual(radtolkning.kod(FET + "3) Ingen antagen"), "3")
+        self.assertIsNone(radtolkning.kod("245,5"))
 
     def test_namnet_delas_at_i_bada_ordningarna(self):
-        self.assertEqual(antagning.dela_namn(ARANAS + ",Ekonomiprogrammet EK"),
+        self.assertEqual(radtolkning.dela_namn(ARANAS + ",Ekonomiprogrammet EK"),
                          (ARANAS, "Ekonomiprogrammet EK"))
-        self.assertEqual(antagning.dela_namn("Teknikprogrammet TE," + ELOF),
+        self.assertEqual(radtolkning.dela_namn("Teknikprogrammet TE," + ELOF),
                          (ELOF, "Teknikprogrammet TE"))
-        self.assertEqual(antagning.dela_namn("Annan skola,Teknik"), (None, None))
+        self.assertEqual(radtolkning.dela_namn("Annan skola,Teknik"), (None, None))
 
 
 class TestSammanfoga(unittest.TestCase):
     def test_tva_sorteringar_med_samma_tal_blir_en_rad(self):
-        ut, avvikande = antagning.sammanfoga(
+        ut, avvikande = sammanfoga.sammanfoga(
             [rad("EK", "245,5", "260,0"), rad("EK", "245,5", "260,0")], False)
         self.assertEqual(ut, {(ARANAS, "EK"): {
             "antagningspoang": 245.5, "antagningspoangKod": None,
@@ -51,43 +53,43 @@ class TestSammanfoga(unittest.TestCase):
         self.assertEqual(avvikande, [])
 
     def test_tal_som_skiljer_flaggas_och_det_forsta_galler(self):
-        ut, avvikande = antagning.sammanfoga(
+        ut, avvikande = sammanfoga.sammanfoga(
             [rad("EK", "245,5", "260,0"), rad("EK", "245,5", "261,0")], False)
         self.assertEqual(ut[(ARANAS, "EK")]["medelmeritvarde"], 260.0)
         self.assertEqual(avvikande, [(ARANAS, "EK", "medelmeritvarde", 260.0, 261.0)])
 
     def test_ett_saknat_tal_fylls_ur_den_andra_sorteringen(self):
-        ut, _ = antagning.sammanfoga(
+        ut, _ = sammanfoga.sammanfoga(
             [rad("EK", "", "260,0"), rad("EK", "1)", "")], False)
         self.assertEqual((ut[(ARANAS, "EK")]["antagningspoangKod"],
                           ut[(ARANAS, "EK")]["medelmeritvarde"]), ("1", 260.0))
 
     def test_fetstilen_lases_bara_nar_rapporten_har_den(self):
         rader = [rad("EK", FET + "245,5", "260,0"), rad("NA", "250,0", "270,0")]
-        ut, _ = antagning.sammanfoga(rader, True)
+        ut, _ = sammanfoga.sammanfoga(rader, True)
         self.assertTrue(ut[(ARANAS, "EK")]["utanLedigaPlatser"])
         self.assertFalse(ut[(ARANAS, "NA")]["utanLedigaPlatser"])
-        ut, _ = antagning.sammanfoga(rader, False)
+        ut, _ = sammanfoga.sammanfoga(rader, False)
         self.assertIsNone(ut[(ARANAS, "EK")]["utanLedigaPlatser"])
 
     def test_avhugget_namn_utan_tal_tas_bort(self):
-        ut, _ = antagning.sammanfoga([
+        ut, _ = sammanfoga.sammanfoga([
             rad("Industri - Svetsteknik,", "Sidan 3", ""),
             rad("Industri - Svetsteknik, robot", "200,0", "210,0")], False)
         self.assertEqual(list(ut), [(ARANAS, "Industri - Svetsteknik, robot")])
 
     def test_prefix_som_inte_slutar_vid_ordgrans_ar_en_egen_utbildning(self):
-        ut, _ = antagning.sammanfoga([
+        ut, _ = sammanfoga.sammanfoga([
             rad("Bageri", "", ""), rad("Bagerier", "200,0", "210,0")], False)
         self.assertEqual(len(ut), 2)
 
     def test_prefix_med_egna_tal_ar_en_egen_utbildning(self):
-        ut, _ = antagning.sammanfoga([
+        ut, _ = sammanfoga.sammanfoga([
             rad("Hotell", "190,0", ""), rad("Hotell - Turism", "200,0", "210,0")], False)
         self.assertEqual(len(ut), 2)
 
     def test_prefix_pa_en_annan_skola_tar_inte_bort_raden(self):
-        ut, _ = antagning.sammanfoga([
+        ut, _ = sammanfoga.sammanfoga([
             rad("Bageri", "", ""), rad("Bageri - Konditori", "200,0", "210,0", ELOF)],
             False)
         self.assertEqual(len(ut), 2)
@@ -116,7 +118,7 @@ class TestSparadeSidor(unittest.TestCase):
     som står i data/antagning/ för de utbildningar sidan tar upp."""
 
     def stam_av(self, namn, rader, ar):
-        ut, avvikande = antagning.sammanfoga(rader, ar != 2024)
+        ut, avvikande = sammanfoga.sammanfoga(rader, ar != 2024)
         fil = ROT / "data" / "antagning" / f"antagning_{ar}.json"
         data = {(u.pop("skola"), u.pop("utbildning")): u
                 for u in json.loads(fil.read_text(encoding="utf-8"))["utbildningar"]}

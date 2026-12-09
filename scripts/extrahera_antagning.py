@@ -25,6 +25,10 @@ PDF:en avgränsar raderna och kolumnernas x-lägen tas ur tabellhuvudet.
 Att samma tabell trycks två gånger i de äldre rapporterna är en fördel:
 skriptet läser båda och jämför. Skiljer sig talen åt flaggas raden.
 
+Radernas tolkning ligger i antagning_rader.py och sammanfogningen av
+rapportens två sorteringar i antagning_sammanfoga.py; här läses bara
+PDF:en och utkastet skrivs.
+
 Körs:  python3 scripts/extrahera_antagning.py <rapport.pdf> [--ar 2022]
 Utskriften är ett JSON-utkast att spara som data/antagning/antagning_<år>.json
 efter att källänkarna fyllts i.
@@ -41,131 +45,66 @@ try:
 except ImportError:
     sys.exit("Saknar pdfplumber. Installera med:  pip install pdfplumber")
 
-from pdftabell import FET, celler, fet, radlinjer, ren, slaihop
+from antagning_rader import KODER, SKOLOR, grupperad_rad, platt_rad
+from antagning_sammanfoga import sammanfoga
+from pdftabell import celler, radlinjer, slaihop
 
-# Kungsbackas två kommunala gymnasieskolor. GR:s rapport täcker hela
-# regionen; allt annat sorteras bort här.
-SKOLOR = ("Aranäsgymnasiet", "Elof Lindälvs gymnasium")
+PLATTA_RUBRIKER = ("Lägeskommun", "Gymnasieskola", "Program", "Inriktning")
+ARTAL = re.compile(r"(?:[Ss]lutantagning\w*|[Aa]ntagningsår)[^\n]{0,25}?(20\d\d)")
 
-# Fotnoterna i rapporten. Står en av dem i stället för ett tal betyder det
-# att utbildningen inte hade någon antagningsgräns det året – viktigast är
-# 1), som betyder att alla behöriga sökande kom in.
-KODER = {
-    "1": "Alla behöriga sökande antagna",
-    "2": "Enbart test",
-    "3": "Ingen antagen på poäng",
-    "4": "Ingen preliminärantagning görs",
-    "5": "Placering sker manuellt",
-    "6": "Meddelas på annat sätt",
-}
-
-
-def tal(text):
-    """Första talet i en cell. Sidfoten kan ha runnit in efter talet."""
-    m = re.match(r"^(\d+[.,]\d+)", text.strip().replace(FET, ""))
-    return float(m.group(1).replace(",", ".")) if m else None
-
-
-def kod(text):
-    m = re.match(r"^(\d)\)", text.strip().replace(FET, ""))
-    return m.group(1) if m else None
-
-
-
-
-# ---------- grupperad layout (2017–2024) ----------
 
 def kolumner_grupperad(sida):
     """Kolumnerna syns som upprepade vågräta streck – ett per cell och rad."""
-    antal = collections.Counter()
-    for e in sida.edges:
-        if e["orientation"] == "h":
-            antal[(round(e["x0"]), round(e["x1"]))] += 1
+    antal = collections.Counter((round(e["x0"]), round(e["x1"]))
+                                for e in sida.edges if e["orientation"] == "h")
     segment = [k for k, v in antal.items() if v >= 3]
     return slaihop({s[0] for s in segment} | {s[1] for s in segment})
 
 
-def dela_namn(text):
-    """Raden är "Skola,Utbildning" eller "Utbildning,Skola" – båda förekommer."""
-    for skola in SKOLOR:
-        if text.startswith(skola + ","):
-            return skola, text[len(skola) + 1:].strip()
-        if text.endswith("," + skola):
-            return skola, text[: -(len(skola) + 1)].strip()
-    return None, None
+def kolumner_ur_rubriken(ord_, topp):
+    """Kolumngränserna ur rubrikradens ord, när linjerna saknas (2025)."""
+    # Bara rubrikraden – samma ord förekommer även i skolnamn längre ned.
+    xg = slaihop([o["x0"] for o in ord_
+                  if o["text"] in PLATTA_RUBRIKER and abs(o["top"] - topp) < 3])
+    # Talkolumnerna är högerställda, så deras vänsterkant tas ur rubriken.
+    tal_ = slaihop([o["x0"] for o in ord_
+                    if o["text"].startswith(("Antagningspoäng", "Medelmeritvärde"))
+                    and o["top"] < topp + 30 and o["x0"] > xg[-1]], tol=20)
+    return xg + tal_
 
-
-def las_grupperad(pdf):
-    for sida in pdf.pages:
-        text = sida.extract_text() or ""
-        if not any(s in text for s in SKOLOR):
-            continue
-        xg = kolumner_grupperad(sida)
-        if len(xg) < 6:
-            continue
-        for rad in celler(sida, xg, radlinjer(sida)):
-            kolumn = next((i for i, c in enumerate(rad)
-                           if any(s in ren(c) for s in SKOLOR)), None)
-            if kolumn is None:
-                continue
-            # Sidfotens fotnotsförklaring kan ha runnit in i namnet.
-            namncell = re.split(r"\s\d\)[A-ZÅÄÖa-zåäö]", ren(rad[kolumn]))[0].strip()
-            skola, utbildning = dela_namn(namncell)
-            # Långa utbildningsnamn kan brytas mot nästa radlinje. Bara den
-            # rad som bär programkoden ("… BF", "… NA") är hela raden;
-            # fortsättningen är en dubblett av samma tal.
-            if not skola or not re.search(r"\b[A-ZÅÄÖ]{2}\b", utbildning):
-                continue
-            resten = rad[kolumn + 1:]
-            if len(resten) < 4:
-                continue
-            # prel-poäng, prel-medel, slut-poäng, slut-medel
-            yield skola, utbildning, resten[2], resten[3]
-
-
-# ---------- platt layout (2025–) ----------
 
 def kolumner_platt(sida):
     lodrat = slaihop([e["x0"] for e in sida.edges if e["orientation"] == "v"])
     if len(lodrat) >= 6:                      # 2026 har utritade kolumnlinjer
         return [round(x) for x in lodrat] + [10_000]
-
     ord_ = sida.extract_words()
     lage = [o for o in ord_ if o["text"] == "Lägeskommun"]
     if not lage:
         return None
-    topp = lage[0]["top"]
-    rubriker = ("Lägeskommun", "Gymnasieskola", "Program", "Inriktning")
-    # Bara rubrikraden – samma ord förekommer även i skolnamn längre ned.
-    xg = slaihop([o["x0"] for o in ord_
-                  if o["text"] in rubriker and abs(o["top"] - topp) < 3])
-    # Talkolumnerna är högerställda, så deras vänsterkant tas ur rubriken.
-    tal_ = slaihop([o["x0"] for o in ord_
-                    if o["text"].startswith(("Antagningspoäng", "Medelmeritvärde"))
-                    and o["top"] < topp + 30 and o["x0"] > xg[-1]], tol=20)
-    return [round(x) for x in xg + tal_] + [10_000]
+    return [round(x) for x in kolumner_ur_rubriken(ord_, lage[0]["top"])] + [10_000]
+
+
+def sidornas_rader(pdf, kolumner):
+    """Rutnätet på varje sida som nämner skolorna och har kolumner."""
+    for sida in pdf.pages:
+        if not any(s in (sida.extract_text() or "") for s in SKOLOR):
+            continue
+        xg = kolumner(sida)
+        if xg:
+            yield from celler(sida, xg, radlinjer(sida))
+
+
+def las_grupperad(pdf):
+    def kolumner(sida):
+        xg = kolumner_grupperad(sida)
+        return xg if len(xg) >= 6 else None
+    return filter(None, map(grupperad_rad, sidornas_rader(pdf, kolumner)))
 
 
 def las_platt(pdf, i_poang, i_medel):
-    for sida in pdf.pages:
-        text = sida.extract_text() or ""
-        if not any(s in text for s in SKOLOR):
-            continue
-        xg = kolumner_platt(sida)
-        if not xg:
-            continue
-        for rad in celler(sida, xg, radlinjer(sida)):
-            if len(rad) < 5 or not any(s in ren(rad[1]) for s in SKOLOR):
-                continue
-            varden = rad[4:]
-            if len(varden) <= max(i_poang, i_medel):
-                continue
-            skola = next(s for s in SKOLOR if s in ren(rad[1]))
-            utbildning = ren(rad[2]) + (" - " + ren(rad[3]) if rad[3] else "")
-            yield skola, utbildning, varden[i_poang], varden[i_medel]
+    return filter(None, (platt_rad(rad, (i_poang, i_medel))
+                         for rad in sidornas_rader(pdf, kolumner_platt)))
 
-
-# ---------- gemensamt ----------
 
 def las_rapport(sokvag):
     with pdfplumber.open(sokvag) as pdf:
@@ -178,83 +117,12 @@ def las_rapport(sokvag):
         else:
             rader = list(las_grupperad(pdf))
             layout = "grupperad"
-        artal = re.search(r"(?:[Ss]lutantagning\w*|[Aa]ntagningsår)[^\n]{0,25}?(20\d\d)", forsta)
+    artal = ARTAL.search(forsta)
     return rader, layout, int(artal.group(1)) if artal else None
 
 
-def sammanfoga(rader, fetmarkering: bool):
-    """Slår ihop rapportens två sorteringar och flaggar tal som inte stämmer."""
-    sammanslaget = {}
-    avvikande = []
-    for skola, utbildning, poang, medel in rader:
-        nyckel = (skola, utbildning)
-        ny = {
-            "antagningspoang": tal(poang),
-            "antagningspoangKod": kod(poang),
-            "medelmeritvarde": tal(medel),
-            # Fetstilen finns bara i de nyare rapporterna. I de äldre går
-            # samma sak att läsa ur koden 1) (alla behöriga antagna), så
-            # fältet lämnas tomt i stället för att gissa.
-            "utanLedigaPlatser": fet(poang) if fetmarkering else None,
-        }
-        gammal = sammanslaget.get(nyckel)
-        if gammal is None:
-            sammanslaget[nyckel] = ny
-            continue
-        for falt in ny:
-            if gammal[falt] is None:
-                gammal[falt] = ny[falt]
-            elif ny[falt] is not None and ny[falt] != gammal[falt]:
-                avvikande.append((skola, utbildning, falt, gammal[falt], ny[falt]))
-    # Ett namn som bryts mot en radlinje ger en extra rad med avhugget
-    # namn ("… - Svetsteknik," eller "… - Bageri") och sidfotstext i
-    # talkolumnerna. Den fullständiga raden finns i rapportens andra
-    # sortering. Tre kännetecken måste stämma samtidigt, så att en riktig
-    # utbildning vars namn råkar vara ett prefix av en annan inte tas bort:
-    #
-    #   * namnet är ett äkta prefix av ett annat namn på samma skola
-    #   * brottet ligger vid en ordgräns (nästa tecken är blanksteg eller
-    #     komma) – annars är det två skilda namn
-    #   * raden saknar egna mätvärden; det som står i talkolumnerna kommer
-    #     från sidfoten och blir aldrig ett tal
-    def ar_fragment(skola, utbildning):
-        post = sammanslaget[(skola, utbildning)]
-        if post["antagningspoang"] is not None or post["medelmeritvarde"] is not None:
-            return False
-        for s2, u2 in sammanslaget:
-            if s2 != skola or u2 == utbildning or not u2.startswith(utbildning):
-                continue
-            if u2[len(utbildning):len(utbildning) + 1] in (" ", ","):
-                return True
-        return False
-
-    for nyckel in [n for n in sammanslaget if ar_fragment(*n)]:
-        del sammanslaget[nyckel]
-
-    return sammanslaget, avvikande
-
-
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pdf")
-    p.add_argument("--ar", type=int, help="antagningsår, om det inte kan läsas ur filen")
-    args = p.parse_args()
-
-    rader, layout, artal = las_rapport(args.pdf)
-    artal = args.ar or artal
-    if artal is None:
-        sys.exit("Kunde inte läsa antagningsåret ur rapporten – ange det med --ar")
-
-    sammanslaget, avvikande = sammanfoga(rader, layout != "grupperad")
-    for skola, utbildning, falt, a, b in avvikande:
-        print(f"# VARNING: {skola}, {utbildning}: {falt} läses som {a} och {b}",
-              file=sys.stderr)
-
-    utbildningar = [
-        {"skola": skola, "utbildning": utbildning, **varden}
-        for (skola, utbildning), varden in sorted(sammanslaget.items())
-    ]
-    utkast = {
+def utkast(artal: int, layout: str, utbildningar: list) -> dict:
+    return {
         "ar": artal,
         "omgang": "slutantagning",
         "rapportTitel": f"Antagningspoäng och medelvärde, slutantagningen {artal}",
@@ -265,7 +133,28 @@ def main() -> None:
         "koder": KODER,
         "utbildningar": utbildningar,
     }
-    print(json.dumps(utkast, ensure_ascii=False, indent=1))
+
+
+def argument():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("pdf")
+    p.add_argument("--ar", type=int, help="antagningsår, om det inte kan läsas ur filen")
+    return p.parse_args()
+
+
+def main() -> None:
+    args = argument()
+    rader, layout, artal = las_rapport(args.pdf)
+    artal = args.ar or artal
+    if artal is None:
+        sys.exit("Kunde inte läsa antagningsåret ur rapporten – ange det med --ar")
+    sammanslaget, avvikande = sammanfoga(rader, layout != "grupperad")
+    for skola, utbildning, falt, a, b in avvikande:
+        print(f"# VARNING: {skola}, {utbildning}: {falt} läses som {a} och {b}",
+              file=sys.stderr)
+    utbildningar = [{"skola": skola, "utbildning": utbildning, **varden}
+                    for (skola, utbildning), varden in sorted(sammanslaget.items())]
+    print(json.dumps(utkast(artal, layout, utbildningar), ensure_ascii=False, indent=1))
     print(f"\n# {len(utbildningar)} utbildningar lästa ur {args.pdf} ({layout}).",
           file=sys.stderr)
 

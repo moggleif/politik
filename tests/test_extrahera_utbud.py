@@ -12,29 +12,31 @@ if importlib.util.find_spec("pdfplumber") is None:
     raise unittest.SkipTest("pdfplumber saknas; se requirements.txt")
 
 utbud = ladda("extrahera_utbud")
+celler = ladda("utbud_celler")
+bilaga = ladda("utbud_bilaga")
 ARANAS, ELOF = "Aranäsgymnasiet", "Elof Lindälvs gymnasium"
 
 
 class TestCellerna(unittest.TestCase):
     def test_skolan_kanns_igen_pa_sitt_ord_men_inte_i_ett_program(self):
-        self.assertEqual(utbud.skolan("ELOF LINDÄLV GYMNASIUM"), ELOF)
-        self.assertEqual(utbud.skolan("Aranäsgymnasiet 2024"), ARANAS)
-        self.assertIsNone(utbud.skolan("Estetiska programmet, Aranäs"))
-        self.assertIsNone(utbud.skolan("Antal platser"))
+        self.assertEqual(celler.skolan("ELOF LINDÄLV GYMNASIUM"), ELOF)
+        self.assertEqual(celler.skolan("Aranäsgymnasiet 2024"), ARANAS)
+        self.assertIsNone(celler.skolan("Estetiska programmet, Aranäs"))
+        self.assertIsNone(celler.skolan("Antal platser"))
 
     def test_heltal_bara_for_hela_tal(self):
-        self.assertEqual(utbud.heltal(" 32 "), 32)
-        self.assertIsNone(utbud.heltal(""))
-        self.assertIsNone(utbud.heltal("3,5"))
-        self.assertIsNone(utbud.heltal("–"))
+        self.assertEqual(celler.heltal(" 32 "), 32)
+        self.assertIsNone(celler.heltal(""))
+        self.assertIsNone(celler.heltal("3,5"))
+        self.assertIsNone(celler.heltal("–"))
 
     def test_talkolumnerna_ar_de_som_bar_tal_efter_rubriken(self):
         rader = [["Program", "2024", ""], ["EK", "30", ""], ["NA", "", "4"]]
-        self.assertEqual(utbud.talkolumner(rader, 1), [1, 2])
-        self.assertEqual(utbud.talkolumner(rader, 2), [2])
+        self.assertEqual(celler.talkolumner(rader, 1), [1, 2])
+        self.assertEqual(celler.talkolumner(rader, 2), [2])
 
     def test_namnet_ar_cellerna_till_vanster_om_talen(self):
-        self.assertEqual(utbud.namnet(["Bygg- och", "", "anläggning", "30"], 3),
+        self.assertEqual(celler.namnet(["Bygg- och", "", "anläggning", "30"], 3),
                          "Bygg- och anläggning")
 
     def test_lasaret_ur_rubriken(self):
@@ -52,13 +54,13 @@ class TestBilagansRubrik(unittest.TestCase):
     ]
 
     def test_rubrikrader_kanns_igen_pa_sina_ord(self):
-        self.assertTrue(utbud.ar_rubrikrad(["", "IM"]))
-        self.assertTrue(utbud.ar_rubrikrad(["Organisation läsår 24/25"]))
-        self.assertFalse(utbud.ar_rubrikrad(["Ekonomiprogrammet", "30"]))
+        self.assertTrue(bilaga.ar_rubrikrad(["", "IM"]))
+        self.assertTrue(bilaga.ar_rubrikrad(["Organisation läsår 24/25"]))
+        self.assertFalse(bilaga.ar_rubrikrad(["Ekonomiprogrammet", "30"]))
 
     def test_skola_kolumner_och_lasar_ur_blocket(self):
         lasar = {}
-        skola, plats = utbud.tolka_rubrik(self.BLOCK, lasar)
+        skola, plats = bilaga.tolka_rubrik(self.BLOCK, lasar)
         self.assertEqual(skola, ARANAS)
         self.assertEqual(plats, {"innevarande": 1, "elever": 2, "planerad": 3,
                                  "imv": 4, "imy": 5})
@@ -66,8 +68,8 @@ class TestBilagansRubrik(unittest.TestCase):
 
     def test_lopande_text_ar_inget_tabellhuvud(self):
         block = [["Organisationen ändras", "från 23 oktober"]] * 3
-        self.assertEqual(utbud.tolka_rubrik(block, {}), (None, None))
-        self.assertEqual(utbud.tolka_rubrik(self.BLOCK[:2], {}), (None, None))
+        self.assertEqual(bilaga.tolka_rubrik(block, {}), (None, None))
+        self.assertEqual(bilaga.tolka_rubrik(self.BLOCK[:2], {}), (None, None))
 
 
 class TestListan(unittest.TestCase):
@@ -90,12 +92,12 @@ class TestValdKolumn(unittest.TestCase):
            "elever": 28, "varavPrograminriktatVal": 4, "varavYrkesintroduktion": 2}
 
     def test_planerad_tar_im_kolumnerna_men_inte_eleverna(self):
-        self.assertEqual(utbud.vald_kolumn([self.RAD], "planerad"), [{
+        self.assertEqual(bilaga.vald_kolumn([self.RAD], "planerad"), [{
             "skola": ARANAS, "utbildning": "EK", "platser": 32,
             "varavPrograminriktatVal": 4, "varavYrkesintroduktion": 2, "elever": None}])
 
     def test_innevarande_tar_eleverna_men_inte_im_kolumnerna(self):
-        self.assertEqual(utbud.vald_kolumn([self.RAD], "innevarande"), [{
+        self.assertEqual(bilaga.vald_kolumn([self.RAD], "innevarande"), [{
             "skola": ARANAS, "utbildning": "EK", "platser": 30,
             "varavPrograminriktatVal": None, "varavYrkesintroduktion": None, "elever": 28}])
 
@@ -115,8 +117,8 @@ class TestSparadeSidor(unittest.TestCase):
         rader, form, lasar = utbud.las_bilaga_2024(Pdf([las("utbud-bilaga-2024")]))
         self.assertEqual(form, "bilaga-2024")
         self.assertEqual(lasar, {"innevarande": "2024/2025", "planerad": "2025/2026"})
-        self.stam_av(utbud.vald_kolumn(rader, "innevarande"), 2024)
-        self.stam_av(utbud.vald_kolumn(rader, "planerad"), 2025)
+        self.stam_av(bilaga.vald_kolumn(rader, "innevarande"), 2024)
+        self.stam_av(bilaga.vald_kolumn(rader, "planerad"), 2025)
 
     def test_tabell_2025(self):
         rader, form = utbud.las_tabell_2025(Pdf([las("utbud-tabell-2025")]))
