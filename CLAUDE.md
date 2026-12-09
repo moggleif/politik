@@ -77,6 +77,10 @@ reproducerbarhetstesterna faller om innehållet inte går att räkna fram ur
   (`sok.css`, `sokning.js`, `sokruta.js` och de andra sajternas `sok.json`),
   som Giffå och de andra sajterna publicerar på samma adress; kontrollerna
   kör den mot en fryst kopia i `tests/fixtures/giffa/`.
+- **Beroenden låses.** Exakta versioner i `requirements*.txt` och
+  `package-lock.json`, actions fästa på en commit med versionen i en
+  kommentar. Nya versioner kommer genom Dependabot och prövas av CI med
+  `pip-audit` och `npm audit`; beskrivet under Säkerhet i `README.md`.
 - **Färger kommer ur `FARG`/`PALETT` i `docs/gemensam.js`** – inga hexvärden
   i sidskripten. Ingen information får bäras av färgen ensam: serier skiljs
   med färg *och* punktform eller streckning. Varje färg har ett ljust och
@@ -139,7 +143,8 @@ funktion med parametrar, inte två.
    `ruff check && python3 -m unittest discover tests && npx eslint &&
    node --test tests/*.js && node scripts/smoke_webbplats.js &&
    node scripts/facit_webbplats.js && node scripts/interaktion_webbplats.js &&
-   node scripts/tillganglighet.js && python3 scripts/bygg_sidmall.py --kontrollera &&
+   node scripts/tillganglighet.js && node scripts/fientligt_webbplats.js &&
+   python3 scripts/bygg_sidmall.py --kontrollera &&
    python3 scripts/bygg_sokindex.py --kontrollera`
 6. **Att skriva om facit är en avsedd handling, inte en utväg.** Faller
    facit är första frågan om ändringen var menad. Var den det, kör

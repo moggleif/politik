@@ -1027,7 +1027,7 @@ presentationen: startsidan får inte visa det horisontblandade
 samlingsmåttet som ett generellt prognosfel, och kulljämförelsen får
 inte beskrivas som individuppföljning. Vid varje push och pull request
 körs testerna i GitHub Actions (`.github/workflows/test.yml`),
-tillsammans med sex kontroller av den färdiga webbplatsen: interna
+tillsammans med sju kontroller av den färdiga webbplatsen: interna
 länkar och lokala källfiler (`scripts/kontrollera_lankar.py`),
 HTML-validering (html-validate), ett rök-test som laddar varje sida i
 webbläsare och faller på JavaScript-fel, saknade resurser eller sidor
@@ -1038,7 +1038,9 @@ interaktionstest som använder varje reglage
 tillgänglighetskontroll (`scripts/tillganglighet.js`) som kör axe-core
 mot WCAG 2.1 A och AA, tabbar igenom varje sida för att se att alla
 kontroller nås och har synlig fokusmarkering, och kontrollerar att
-sidan inte rullar i sidled på en 360 pixlar bred skärm.
+sidan inte rullar i sidled på en 360 pixlar bred skärm, och en kontroll
+med fientligt data (`scripts/fientligt_webbplats.js`), som beskrivs under
+[Säkerhet](#säkerhet).
 
 Hämtningen är helt automatisk &ndash; både CSV-filerna i `docs/rapporter/`
 och JSON-filerna i `data/slutbetyg/` skrivs om. Skolverket publicerar det
@@ -1148,10 +1150,10 @@ aldrig nås &ndash; sådant som `node --check` inte ser, eftersom den bara
 frågar om filen parsar. Båda kör i CI och fäller bygget vid överträdelse.
 
 ```bash
-npm install --no-save eslint@9        # samma pinning som CI använder
+npm ci --ignore-scripts               # samma låsta versioner som CI
 npx eslint                            # docs/, scripts/ och tests/
 
-pip install "ruff==0.15.*"
+pip install -r requirements-kontroll.txt
 ruff check                            # scripts/ och tests/
 ```
 
@@ -1161,6 +1163,37 @@ JavaScript granskas som **ES5** (`var`, IIFE:er, inga moduler), så en
 `const` som smyger sig in blir ett fel och inte en stilfråga; och ruff
 väljer bara felklasserna `F` och `E9`, inte hela regelkatalogen &ndash;
 poängen är att fånga fel, inte att formatera om koden.
+
+### Säkerhet
+
+Sidorna bygger tabeller och stycken med `innerHTML`, och regeln är att
+all text ur datat går genom `esc()` och varje adress genom `sakerUrl()`
+i `docs/gemensam.js`. Kontrollen med fientligt data prövar utfallet i
+stället för koden: varje sida laddas med fixturdata där varje text med
+mellanslag fått en bit markup påhängd och varje https-adress bytts mot en
+`javascript:`-adress, och en gång till med fientliga värden i
+adressradens parametrar. Blir något av det markup, en länk eller ett
+skript som körs, faller kontrollen. Id:n, koder och datum (text utan
+mellanslag) lämnas orörda, eftersom sidorna slår upp sina serier på dem.
+
+```bash
+node scripts/fientligt_webbplats.js
+```
+
+ESLint förbjuder dessutom de andra vägarna in i DOM:en som tolkar markup
+(`insertAdjacentHTML`, `outerHTML`, `document.write`), `eval` och dess
+släktingar, och `javascript:`-adresser i sidskripten.
+`tests/test_sakerhet.py` håller varje sidas Content Security Policy inom
+det CLAUDE.md tillåter.
+
+Beroendena är låsta: Python-paketen med exakta versioner i
+`requirements.txt` (extraheringen) och `requirements-kontroll.txt` (ruff,
+pip-audit), Node-verktygen i `package-lock.json`, och arbetsflödenas
+actions på en commit. Dependabot föreslår nya versioner av alla tre, och
+CI-jobbet *Kända sårbarheter i beroendena* kör `pip-audit` och
+`npm audit`. Chart.js står i `package.json` bara för att bevakas: CI
+kontrollerar att `docs/chart.umd.js` är byte för byte paketets
+`dist/chart.umd.js`, så en ny version byts genom att filen kopieras dit.
 
 ## Publicering (GitHub Pages)
 

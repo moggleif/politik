@@ -11,7 +11,7 @@
    - tests/*.js     enhetstester, likaså Node
 
    Körs:  npx eslint
-   Kräver eslint (npm install --no-save eslint@9). */
+   Kräver kontrollverktygen i package.json (npm ci). */
 
 "use strict";
 
@@ -75,8 +75,27 @@ const REGLER = {
   "no-shadow": "error",
   /* Kodbasen jämför med === utom mot null, där == fångar båda de tomma
      värdena och används avsiktligt. */
-  eqeqeq: ["error", "always", { null: "ignore" }]
+  eqeqeq: ["error", "always", { null: "ignore" }],
+  /* Kod ur en sträng körs aldrig: inget eval, ingen Function-konstruktor,
+     ingen setTimeout med en sträng. I sidskripten heller inga
+     javascript:-adresser; testerna skriver dem för att pröva sakerUrl(). */
+  "no-eval": "error",
+  "no-implied-eval": "error",
+  "no-new-func": "error"
 };
+
+/* Sidskripten skriver markup på ett enda sätt, med innerHTML och esc() och
+   sakerUrl() runt det som kommer ur datat; att det håller prövar
+   scripts/fientligt_webbplats.js. Övriga vägar in i DOM:en som tolkar
+   markup används inte, och ska inte börja användas utan att kontrollen
+   får veta om dem. */
+const MARKUP_VAGAR = ["insertAdjacentHTML", "outerHTML", "write", "writeln", "createContextualFragment"]
+  .map(function (namn) {
+    return {
+      selector: "MemberExpression[property.name='" + namn + "']",
+      message: namn + " tolkar markup; bygg med innerHTML och esc()/sakerUrl()."
+    };
+  });
 
 module.exports = [
   {
@@ -95,7 +114,7 @@ module.exports = [
       sourceType: "script",
       globals: WEBBLASARE
     },
-    rules: REGLER
+    rules: { ...REGLER, "no-script-url": "error", "no-restricted-syntax": ["error", ...MARKUP_VAGAR] }
   },
 
   {
@@ -119,7 +138,8 @@ module.exports = [
       "scripts/smoke_webbplats.js",
       "scripts/tillganglighet.js",
       "scripts/facit_webbplats.js",
-      "scripts/interaktion_webbplats.js"
+      "scripts/interaktion_webbplats.js",
+      "scripts/fientligt_webbplats.js"
     ],
     languageOptions: { globals: { ...NODE, ...WEBBLASARE } }
   }

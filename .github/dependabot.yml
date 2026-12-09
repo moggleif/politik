@@ -1,7 +1,9 @@
-# Bevakar versionerna på de GitHub-actions arbetsflödena använder. Utan
-# den här filen ligger en major-tagg (t.ex. actions/checkout@v4) still
-# tills någon råkar titta efter; med den kommer en pull request när det
-# finns något nytt att uppdatera till.
+# Bevakar versionerna på allt repot låser: actions i arbetsflödena (fästa
+# på en commit, med versionen i en kommentar), Python-paketen i
+# requirements*.txt och Node-verktygen i package-lock.json. Utan den här
+# filen ligger ett lås still tills någon råkar titta efter; med den kommer
+# en pull request när det finns något nytt, eller en säkerhetsrättning.
+# Varje ekosystem samlas i en pull request i månaden.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -9,3 +11,22 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      node:
+        patterns: ["*"]

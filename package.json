@@ -1,0 +1,14 @@
+{
+  "name": "kungsbacka-i-siffror-kontroller",
+  "private": true,
+  "description": "Kontrollverktygen som CI och den som bidrar kör: ESLint, sidkontrollerna i Playwright, HTML-validering och axe. chart.js står här bara för att npm audit och Dependabot ska bevaka den vendrade docs/chart.umd.js; sidorna själva har inga beroenden.",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "axe-core": "4.14.1",
+    "chart.js": "4.5.1",
+    "eslint": "9.39.5",
+    "html-validate": "11.27.0",
+    "playwright": "1.65.2"
+  }
+}

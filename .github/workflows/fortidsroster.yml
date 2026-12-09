@@ -16,13 +16,18 @@
 # Eftersom pushen görs med en PAT startar testerna och CodeQL på
 # datacommiten som vanligt. Saknas secreten hämtar och bygger jobbet
 # ändå, men varnar och faller på pushen.
+#
+# Tokenen når bara det sista steget. Utcheckningen sparar inga
+# inloggningsuppgifter i git-konfigurationen, och pushen får tokenen som
+# en miljövariabel; hämtningen och bygget, som läser data utifrån, ser
+# den aldrig. Jobbets egen GITHUB_TOKEN behöver därför bara läsa.
 name: Förtidsröster
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: fortidsroster
@@ -33,12 +38,11 @@ jobs:
     name: Hämta och bygg om
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          # Tokenen sparas i git-konfigurationen och används vid pushen
-          token: ${{ secrets.FORTIDSROSTER_TOKEN || github.token }}
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Hämta Valmyndighetens fil
@@ -55,6 +59,8 @@ jobs:
             echo "::warning::Secreten FORTIDSROSTER_TOKEN saknas. Pushen till main stoppas av regeluppsättningen (pull request krävs); se kommentaren överst i arbetsflödet."
           fi
       - name: Committa om något ändrats
+        env:
+          TOKEN: ${{ secrets.FORTIDSROSTER_TOKEN }}
         run: |
           git add -A data/fortidsroster docs/data-fortidsroster
           if git diff --cached --quiet; then
@@ -64,4 +70,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Förtidsröster: $(python3 -c "import json;d=json.load(open('docs/data-fortidsroster/00.json'));v=d['val'][str(d['aktuellt'])];print(f\"{v['total']} röster i riket t.o.m. {v['dagar'][-1]['datum']}\")")"
-          git push origin HEAD:main
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
