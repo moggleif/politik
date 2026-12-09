@@ -30,7 +30,7 @@ from datetime import date
 from pathlib import Path
 
 from hamta_valda_historik import PARTI, listor_per_parti, matcha_listplats
-from val import hamta
+from hamtning import hamta
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "valda"

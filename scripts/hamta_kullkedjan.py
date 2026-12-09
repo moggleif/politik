@@ -42,6 +42,7 @@ from datetime import date
 from pathlib import Path
 
 import skolverket
+from hamtning import las_aret
 from skolverket import KOMMUN, KOMMUNNAMN, hamta_csv, lasar_ur, rader_i, rubrikrad
 
 ROT = Path(__file__).resolve().parent.parent
@@ -387,15 +388,8 @@ def kor(namn: str, ar_lista) -> int:
     for ar in ar_lista if ar_lista else range(forsta, date.today().year + 1):
         if ar < forsta:
             continue
-        try:
-            data = las(ar)
-        except SystemExit:
-            raise
-        except Exception as fel:
-            print(f"  {ar}: kunde inte hämta ({fel})")
-            continue
+        data = las_aret(ar, las)
         if data is None:
-            print(f"  {ar}: inga rader – året verkar inte publicerat ännu")
             continue
         fil = skriv(mapp, f"{prefix}_{ar}.json", data)
         print(f"  {ar}: {fil.name}")

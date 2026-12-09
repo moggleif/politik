@@ -47,7 +47,7 @@ class TestManifest(unittest.TestCase):
             self.assertEqual(list(enkater.las_manifest()), ["a", "b"])
 
     def test_ny_fil_hamtas_och_far_kontrollsumma(self):
-        with tillfallig_katalog(), mock.patch.object(enkater, "hamta_bytes", return_value=b"abc"):
+        with tillfallig_katalog(), mock.patch.object(enkater, "hamta", return_value=b"abc"):
             poster = {}
             self.assertTrue(enkater.hamta_fil("https://x/f.pdf", "gr", "2024", poster))
             post = poster["gr/2024/f.pdf"]
@@ -66,7 +66,7 @@ class TestManifest(unittest.TestCase):
 class TestSidorna(unittest.TestCase):
     def test_skolenkaten_tar_bara_statistikfilerna(self):
         html = b'<a href="/statistik-skolenkaten-a.xlsx"></a><a href="/annat.xlsx"></a>'
-        with mock.patch.object(enkater, "hamta_bytes", return_value=html), \
+        with mock.patch.object(enkater, "hamta", return_value=html), \
              mock.patch.object(enkater, "hamta_fil") as hamta_fil, \
              contextlib.redirect_stdout(io.StringIO()):
             enkater.hamta_skolenkaten({})
@@ -75,14 +75,14 @@ class TestSidorna(unittest.TestCase):
 
     def test_sida_utan_filer_stoppar(self):
         for funktion in (enkater.hamta_skolenkaten, enkater.hamta_gr):
-            with mock.patch.object(enkater, "hamta_bytes", return_value=b"<a href='/x'>"), \
+            with mock.patch.object(enkater, "hamta", return_value=b"<a href='/x'>"), \
                  contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaises(SystemExit):
                     funktion({})
 
     def test_gr_tar_bara_nedladdningarna(self):
         html = b'<a href="/download/r.pdf"></a><a href="/annat.pdf"></a>'
-        with mock.patch.object(enkater, "hamta_bytes", return_value=html), \
+        with mock.patch.object(enkater, "hamta", return_value=html), \
              mock.patch.object(enkater, "hamta_fil") as hamta_fil, \
              contextlib.redirect_stdout(io.StringIO()):
             enkater.hamta_gr({})
@@ -101,7 +101,7 @@ def registersvar(antal):
 class TestRegistret(unittest.TestCase):
     def test_registret_skrivs_med_arskurserna(self):
         with tillfallig_katalog() as rot, \
-             mock.patch.object(enkater, "hamta_bytes", side_effect=registersvar(100)):
+             mock.patch.object(enkater, "hamta", side_effect=registersvar(100)):
             enkater.hamta_register()
             ut = json.loads((rot / "register.json").read_text(encoding="utf-8"))
         self.assertEqual(len(ut), 100)
@@ -110,7 +110,7 @@ class TestRegistret(unittest.TestCase):
 
     def test_for_fa_enheter_stoppar_och_skriver_inget(self):
         with tillfallig_katalog() as rot, \
-             mock.patch.object(enkater, "hamta_bytes", side_effect=registersvar(3)):
+             mock.patch.object(enkater, "hamta", side_effect=registersvar(3)):
             with self.assertRaises(SystemExit):
                 enkater.hamta_register()
             self.assertFalse((rot / "register.json").exists())

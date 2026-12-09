@@ -44,8 +44,8 @@ import urllib.error
 from datetime import date
 from pathlib import Path
 
+import hamtning
 from hamta_kf_val import text_ur_html
-from val import hamta
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "uppdrag"
@@ -70,18 +70,13 @@ TITELNORM = {"första vice ordförande": "1:e vice ordförande", "förste vice o
 
 
 def hamta_text(url: str) -> str:
-    for n in range(4):
-        try:
-            return hamta(url).decode("utf-8")
-        except urllib.error.HTTPError as fel:
-            if fel.code == 404:
-                return ""
-            raise
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
-            if n == 3:
-                raise
-            time.sleep(2 ** (n + 1))
-    return ""
+    """Sidan som text; en sida som inte finns (404) är tom."""
+    try:
+        return hamtning.hamta_text(url)
+    except urllib.error.HTTPError as fel:
+        if fel.code == 404:
+            return ""
+        raise
 
 
 def organ_ur_startsidan(html: str) -> dict:

@@ -22,10 +22,10 @@ Körs:  python3 scripts/hamta_kpi.py
 """
 
 import json
-import ssl
-import urllib.request
 from datetime import date
 from pathlib import Path
+
+from hamtning import posta
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -39,17 +39,6 @@ TABELL_URL = ("https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/"
 FORSTA_AR = 1980
 INNEHALL = "000000KL"     # måttet Index
 
-
-def posta(url: str, kropp: dict) -> dict:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(kropp).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90,
-                                context=ssl.create_default_context()) as resp:
-        return json.loads(resp.read().decode("utf-8-sig"))
 
 
 def hamta() -> dict:

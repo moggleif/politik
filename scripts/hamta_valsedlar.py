@@ -30,7 +30,8 @@ import sys
 import urllib.error
 from pathlib import Path
 
-from val import KOMMUN, hamta
+from hamtning import hamta
+from val import KOMMUN
 
 ROT = Path(__file__).resolve().parent.parent
 UT = ROT / "data" / "kandidater"

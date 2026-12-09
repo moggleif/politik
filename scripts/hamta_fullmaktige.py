@@ -49,11 +49,11 @@ import json
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from hamtning import hamta_text
 
 ROT = Path(__file__).resolve().parent.parent
 UT_MAPP = ROT / "data" / "fullmaktige"
@@ -74,17 +74,9 @@ SCREEN9_LANK = re.compile(
 
 def hamta(url: str, paus: float = 0) -> str:
     """Sidan som text. YouTube svarar 429 på för täta anrop; då väntar
-    skriptet allt längre och försöker igen, i stället för att ge upp."""
-    for forsok in range(5):
-        time.sleep(paus + (2 ** forsok - 1) * 10)
-        try:
-            req = urllib.request.Request(url, headers=HUVUDEN)
-            with urllib.request.urlopen(req, timeout=60) as svar:
-                return svar.read().decode("utf-8")
-        except urllib.error.HTTPError as fel:
-            if fel.code != 429:
-                raise
-    raise SystemExit(f"{url}: för många anrop, försök igen senare")
+    skriptet allt längre (10, 20, 40 s …) och försöker igen."""
+    time.sleep(paus)
+    return hamta_text(url, HUVUDEN, paus=10)
 
 
 def text(markup: str) -> str:

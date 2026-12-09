@@ -30,10 +30,10 @@ Körs:  python3 scripts/hamta_bnp.py
 """
 
 import json
-import ssl
-import urllib.request
 from datetime import date
 from pathlib import Path
+
+from hamtning import posta
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -52,14 +52,6 @@ BNPM = "BNPM"              # BNP till marknadspris
 LOPANDE = "000004BZ"       # Löpande priser, mnkr
 FORSTA_AR = 2000           # längre bak än kostnadsserierna räcker
 
-
-def posta(url: str, kropp: dict) -> dict:
-    req = urllib.request.Request(
-        url, data=json.dumps(kropp).encode("utf-8"),
-        headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(url=req, timeout=90,
-                                context=ssl.create_default_context()) as resp:
-        return json.loads(resp.read().decode("utf-8-sig"))
 
 
 def hamta_bnp() -> dict:

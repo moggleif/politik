@@ -600,10 +600,12 @@ scripts/
                                 parti och val, med jämförbarheten mellan
                                 valen och en indikator bakåt för de val ett
                                 distrikt inte fanns
+  hamtning.py                   Den gemensamma hämtningen: en User-Agent,
+                                en tidsgräns och omförsök med växande paus
+                                vid 429, 5xx och bruten koppling
   val.py                        Gemensamt för de skript som läser
-                                Valmyndighetens filer: hämtningen med
-                                återförsök, xlsx-läsaren, valdistriktskoden
-                                och partinormaliseringen
+                                Valmyndighetens filer: xlsx-läsaren,
+                                valdistriktskoden och partinormaliseringen
   testserver.js                 Serverar docs/ med fryst fixturdata och
                                 Giffås meny ur tests/fixtures/giffa/ till
                                 facit- och interaktionskontrollerna

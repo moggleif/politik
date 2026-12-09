@@ -42,12 +42,12 @@ import argparse
 import csv
 import json
 import re
-import ssl
 import sys
-import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from hamtning import hamta
 
 ROT = Path(__file__).resolve().parent.parent
 UT_MAPP = ROT / "data" / "fortidsroster"
@@ -96,12 +96,6 @@ RUBRIKALIAS = {"lan": "LÄNSKOD", "län": "LÄN", "kom": "KOMMUNKOD", "kommun": 
 def csv_sokvag(ar: int) -> Path:
     return UT_MAPP / f"mottagna_{ar}.csv"
 
-
-def hamta(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "kungsbacka-i-siffror"})
-    with urllib.request.urlopen(req, timeout=120,
-                                context=ssl.create_default_context()) as resp:
-        return resp.read()
 
 
 def avkoda(raa: bytes) -> str:
