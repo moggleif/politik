@@ -554,6 +554,7 @@ scripts/
   build_kostnader.py            Bygger docs/data-kostnader.json: kostnaden
                                 per elev i löpande och fasta priser, med
                                 förändringen år för år och mot riket
+                                (omräkningen i kostnader_omrade.py)
   build_resurser.py             Bygger docs/data-resurser.json: avvikelsen
                                 från referenskostnaden, budgetandelen och
                                 skolålderns andel av befolkningen. Gör
