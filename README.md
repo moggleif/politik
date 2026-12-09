@@ -751,7 +751,7 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 färdig ur datafilen
   fortidsrostning-lage.js       Förtidsröstningens läge mot dagens datum,
                                 nyckeltalen och texterna. Rör inte sidan
-  valresultat.js                Driver sidan om valresultat per valdistrikt;
+  valresultat.js                Startar sidan om valresultat per valdistrikt;
                                 vilket av de tre valen som visas ligger i
                                 adressen (?val=) och byter datafil utan att
                                 sidan laddas om
@@ -759,6 +759,16 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 områden, härkomst, andelar. Rör inte sidan
   valresultat-adress.js         Valresultatsidans urval i adressraden
                                 (?distrikt=, ?partier=), åt båda hållen
+  valresultat-grund.js          Valresultatsidan, en fil per avsnitt som
+  valresultat-omrade.js         läses in i den här ordningen och delar
+  valresultat-diagram.js        läget och hjälparna genom window.VALSIDA:
+  valresultat-andel.js          konstanter och läge; området; det
+  valresultat-forandring.js     diagrammen delar; andelen, de tre valen och
+  valresultat-distrikt.js       partierna; förändringen och tabellen;
+  valresultat-kortsagt.js       distrikten; "Kort sagt"; reglagen; källor
+  valresultat-reglage.js        och metadata; bytet av val. Starten står i
+  valresultat-kallor.js         valresultat.js
+  valresultat-valbyte.js
   flyttad.js                    Skickar den gamla adressen kommunval.html
                                 vidare; GitHub Pages kan inte svara med en
                                 omdirigering

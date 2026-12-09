@@ -37,7 +37,7 @@
       "pointRadius": 3,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -76,7 +76,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -127,7 +127,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -166,7 +166,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -205,7 +205,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -244,7 +244,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -283,7 +283,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -322,7 +322,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -361,7 +361,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -400,7 +400,7 @@
       "pointRadius": 3,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -439,7 +439,7 @@
       "pointRadius": 3,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -490,7 +490,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -780,7 +780,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -831,7 +831,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -882,7 +882,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -1740,7 +1740,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -1791,7 +1791,7 @@
       "pointRadius": 3,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -1842,7 +1842,7 @@
       "pointRadius": 3,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -1893,7 +1893,7 @@
       "pointRadius": 3,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -1944,7 +1944,7 @@
       "pointRadius": 3,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -1995,7 +1995,7 @@
       "pointRadius": 3,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2046,7 +2046,7 @@
       "pointRadius": 3,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2097,7 +2097,7 @@
       "pointRadius": 3,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2148,7 +2148,7 @@
       "pointRadius": 3,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2419,7 +2419,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2458,7 +2458,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2497,7 +2497,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2536,7 +2536,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2575,7 +2575,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2614,7 +2614,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2653,7 +2653,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2692,7 +2692,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -2731,7 +2731,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3019,7 +3019,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3070,7 +3070,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3121,7 +3121,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3172,7 +3172,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3223,7 +3223,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3274,7 +3274,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3325,7 +3325,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3376,7 +3376,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3427,7 +3427,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3703,7 +3703,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3742,7 +3742,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3781,7 +3781,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3820,7 +3820,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3859,7 +3859,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3898,7 +3898,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3937,7 +3937,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -3976,7 +3976,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4015,7 +4015,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4291,7 +4291,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4330,7 +4330,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4369,7 +4369,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4408,7 +4408,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4447,7 +4447,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4486,7 +4486,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4525,7 +4525,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4564,7 +4564,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4603,7 +4603,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4879,7 +4879,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4918,7 +4918,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4957,7 +4957,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -4996,7 +4996,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5035,7 +5035,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5074,7 +5074,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5113,7 +5113,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5152,7 +5152,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5191,7 +5191,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5467,7 +5467,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5506,7 +5506,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5545,7 +5545,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5584,7 +5584,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5623,7 +5623,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5662,7 +5662,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5701,7 +5701,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5740,7 +5740,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -5779,7 +5779,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6055,7 +6055,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6094,7 +6094,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6133,7 +6133,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6172,7 +6172,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6211,7 +6211,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6250,7 +6250,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6289,7 +6289,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6328,7 +6328,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6367,7 +6367,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6643,7 +6643,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6682,7 +6682,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6721,7 +6721,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6760,7 +6760,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6799,7 +6799,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6838,7 +6838,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6877,7 +6877,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6916,7 +6916,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -6955,7 +6955,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7231,7 +7231,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7270,7 +7270,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7309,7 +7309,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7348,7 +7348,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7387,7 +7387,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7426,7 +7426,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7465,7 +7465,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7504,7 +7504,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7543,7 +7543,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7819,7 +7819,7 @@
       "pointRadius": 4,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7858,7 +7858,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7897,7 +7897,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7936,7 +7936,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -7975,7 +7975,7 @@
       "pointRadius": 2,
       "pointStyle": "circle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -8014,7 +8014,7 @@
       "pointRadius": 2,
       "pointStyle": "rect",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -8053,7 +8053,7 @@
       "pointRadius": 2,
       "pointStyle": "triangle",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -8092,7 +8092,7 @@
       "pointRadius": 2,
       "pointStyle": "rectRot",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
@@ -8131,7 +8131,7 @@
       "pointRadius": 2,
       "pointStyle": "star",
       "segment": {
-       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
+       "borderDash": "fn:function (ctx) { var i = ctx.p0DataIndex; if (indikatorer[i] || indikatorer[i + 1]) return STRECK_BROTT; var overgang = L.data.overgangar[i]; return overgang && !serie.jamforbart(overgang) ? STRECK_BROTT : undefined; }"
       },
       "spanGaps": false,
       "tension": 0
