@@ -53,12 +53,11 @@ Körs:  python3 scripts/hamta_grundskolor.py            (alla år)
        python3 scripts/hamta_grundskolor.py --ar 2026  (ett år)
 """
 
-import argparse
-import json
 from datetime import date
 from pathlib import Path
 
 import skolverket
+from filer import skriv_json
 from grundskolor_enheter import BEHORIGHET, BETYG, enheterna, lasa_rapport
 from grundskolor_kommunen import kommunens_snitt
 from hamtning import las_aren
@@ -129,24 +128,14 @@ def lasa_ar(ar: int) -> dict | None:
     return arsfil(ar, lasar, enheterna(betyg, behorighet, ar))
 
 
-def argument():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--ar", type=int, help="hämta bara det här året")
-    p.add_argument("--tom", type=int, default=date.today().year,
-                   help="sista år att försöka med")
-    return p.parse_args()
-
-
 def main() -> None:
-    args = argument()
+    aren = skolverket.arsval(__doc__, FORSTA_AR)
     ut = ROT / "data" / "grundskolor"
     ut.mkdir(parents=True, exist_ok=True)
-    ar_lista = [args.ar] if args.ar else range(FORSTA_AR, args.tom + 1)
     skrivna = 0
-    for ar, data in las_aren(ar_lista, lasa_ar):
+    for ar, data in las_aren(aren, lasa_ar):
         fil = ut / f"grundskolor_{ar}.json"
-        fil.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
-                       encoding="utf-8")
+        skriv_json(fil, data)
         print(f"  {ar} ({data['lasar']}): {len(data['enheter'])} skolenheter "
               f"→ {fil.name}")
         skrivna += 1

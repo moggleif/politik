@@ -41,13 +41,12 @@ Körs:  python3 scripts/hamta_kostnader.py            (alla år)
        python3 scripts/hamta_kostnader.py --ar 2024  (ett år)
 """
 
-import argparse
-import json
 from datetime import date
 from pathlib import Path
 
 import skolverket
-from hamtning import las_aret
+from filer import skriv_json
+from hamtning import las_aren
 from skolverket import KOMMUN, tal
 
 ROT = Path(__file__).resolve().parent.parent
@@ -81,42 +80,28 @@ def kolumnindex(rubriker: list) -> dict:
     Layouten har ändrats förr (Elevvård -> Elevhälsa), och en export som
     fått en ny kolumn ska stoppa hämtningen i stället för att tyst läsa
     fel tal."""
-    plats = {r.strip(): i for i, r in enumerate(rubriker)}
-    index = {}
-    for nyckel, namn in KOLUMNER.items():
-        for n in namn:
-            if n in plats:
-                index[nyckel] = plats[n]
-                break
-        else:
-            raise SystemExit(
-                f"Hittade ingen kolumn {' eller '.join(namn)!r} i exporten – "
-                "layouten verkar ha ändrats.")
-    return index
+    return skolverket.kolumner([r.strip() for r in rubriker], KOLUMNER, EXPORT_ID)
+
+
+def ar_kommunal(rad: list, index: dict) -> bool:
+    """Kommunens rad för kommunala huvudmän; rubrik-, text- och
+    definitionsrader faller bort."""
+    return (len(rad) > max(index.values()) and rad[index["kommunkod"]].strip() == KOMMUN
+            and rad[index["huvudman"]].strip() == "Kommunal")
+
+
+def kostnadspost(rad: list, index: dict) -> dict:
+    return {nyckel: (rad[index[nyckel]].strip().replace("\xa0", " ")
+                     if nyckel in TEXT_FALT else tal(rad[index[nyckel]]))
+            for nyckel in KOLUMNER}
 
 
 def lasa_ar(ar: int) -> dict | None:
-    text = skolverket.hamta_csv(EXPORT_ID, ar)
-    rader = skolverket.rader_i(text)
+    rader = skolverket.rader_i(skolverket.hamta_csv(EXPORT_ID, ar))
     index = kolumnindex(rader[skolverket.rubrikrad(rader, "Kommun")])
-
-    post = None
-    for rad in rader:
-        if len(rad) <= max(index.values()):
-            continue
-        if rad[index["kommunkod"]].strip() != KOMMUN:
-            continue                      # rubrik-, text- och definitionsrader
-        if rad[index["huvudman"]].strip() != "Kommunal":
-            continue
-        post = {}
-        for nyckel in KOLUMNER:
-            varde = rad[index[nyckel]]
-            post[nyckel] = (varde.strip().replace("\xa0", " ")
-                            if nyckel in TEXT_FALT else tal(varde))
-
-    if post is None:
+    kommunala = [rad for rad in rader if ar_kommunal(rad, index)]
+    if not kommunala:
         return None
-
     return {
         "ar": ar,
         "matt": "Kostnader för grundskolan, kalenderåret, löpande priser",
@@ -128,34 +113,22 @@ def lasa_ar(ar: int) -> dict | None:
         "kallaUrl": skolverket.export_url(EXPORT_ID, ar),
         "statistikUrl": skolverket.STATISTIK_URL,
         "hamtad": date.today().isoformat(),
-        "kostnader": post,
+        "kostnader": kostnadspost(kommunala[-1], index),
     }
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--ar", type=int, help="hämta bara det här året")
-    p.add_argument("--tom", type=int, default=date.today().year,
-                   help="sista år att försöka med")
-    args = p.parse_args()
-
+    aren = skolverket.arsval(__doc__, FORSTA_AR)
     ut = ROT / "data" / "kostnader"
     ut.mkdir(parents=True, exist_ok=True)
-
-    ar_lista = [args.ar] if args.ar else range(FORSTA_AR, args.tom + 1)
     skrivna = 0
-    for ar in ar_lista:
-        data = las_aret(ar, lasa_ar)
-        if data is None:
-            continue
+    for ar, data in las_aren(aren, lasa_ar):
         fil = ut / f"kostnader_{ar}.json"
-        fil.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
-                       encoding="utf-8")
+        skriv_json(fil, data)
         k = data["kostnader"]
         print(f"  {ar}: {k['totaltPerElev']} kr/elev, "
               f"{k['elever']} elever → {fil.name}")
         skrivna += 1
-
     print(f"Skrev {skrivna} år till {ut}")
 
 
