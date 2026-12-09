@@ -1,11 +1,11 @@
-"""build_rodalinjer.kontrollera: källorna som stoppar bygget, och att ett
+"""rodalinjer_kontroll.kontrollera: källorna som stoppar bygget, och att ett
 regera-ja går igenom när samarbetet är ja eller saknas."""
 
 import unittest
 
 from stod import ladda
 
-rodalinjer = ladda("build_rodalinjer")
+rodalinjer = ladda("rodalinjer_kontroll")
 
 
 def kalla(id_="a", **falt):

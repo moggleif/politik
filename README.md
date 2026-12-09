@@ -345,7 +345,8 @@ inte vad de gör.
   som ett ja på samarbetsfrågan. Beskeden skrivs för hand i
   `data/rodalinjer/besked.json` och byggs till matrisen av
   [`scripts/build_rodalinjer.py`](scripts/build_rodalinjer.py), som stannar
-  vid ett besked utan källa eller ett som motsäger ett annat. Läget är
+  vid ett besked utan källa eller ett som motsäger ett annat (kontrollerna i
+  [`scripts/rodalinjer_kontroll.py`](scripts/rodalinjer_kontroll.py)). Läget är
   den 2 oktober 2026, mitt i regeringsbildningen efter valet.
 
 Hur allting hämtas, räknas och kan reproduceras beskrivs på
