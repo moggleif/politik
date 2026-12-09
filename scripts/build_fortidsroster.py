@@ -36,16 +36,19 @@ Vilken dag som *pågår* (och därför har en ofullständig siffra – filen
 uppdateras kl. 06 och 14) avgörs inte här utan i webbläsaren, som vet
 vilken dag det är när sidan laddas. Byggskriptet lämnar bara fakta.
 
+Områdena och deras adresser ligger i fortidsroster_omraden.py, ett val i
+ett område i fortidsroster_val.py.
+
 Körs:  python3 scripts/build_fortidsroster.py
 """
 
-from datetime import date, datetime
+from dataclasses import dataclass
 from pathlib import Path
 
 from filer import lasa_json, skriv_json
-from hamta_fortidsroster import VAL, tolka_csv
-# Adressnyckeln bildas på ett enda ställe, delat med valresultatskripten.
-from val import slug
+from fortidsroster_omraden import RIKET, omradesregister, rader_for
+from fortidsroster_val import Uttag, bygg_val
+from hamta_fortidsroster import tolka_csv
 
 ROT = Path(__file__).resolve().parent.parent
 IN_MAPP = ROT / "data" / "fortidsroster"
@@ -53,155 +56,27 @@ UT_MAPP = ROT / "docs" / "data-fortidsroster"
 
 # Området sidan visar när adressraden inte säger något annat
 STANDARD_OMRADE = "1384"   # Kungsbacka
-RIKET = "00"
-
-# Län och rike har tusentals lokaler; sidan visar de största
-LOKALER_VISADE = 30
-
-VECKODAG = ["mån", "tis", "ons", "tor", "fre", "lör", "sön"]
+ORDNING = {"riket": 0, "lan": 1, "kommun": 2}
 
 
+@dataclass(frozen=True)
+class Indata:
+    """Indatafilerna. csvs är {år: (datum, rader)} som tolka_csv ger dem,
+    hamtad {år: tidsstämpel}; de tre sista är None när filen saknas."""
+    csvs: dict
+    hamtad: dict
+    rostberattigade: dict | None = None
+    angerroster: dict | None = None
+    prognos: dict | None = None
 
-# ---------- Områden ----------
-
-def lokalrader(rader: list) -> list:
-    """Bara riktiga lokaler: SUMMA-raden för riket saknar LOKALID."""
-    return [r for r in rader if r["LOKALID"]]
-
-
-def omradesregister(csvs: dict) -> dict:
-    """{kod: {kod, namn, typ, lan, slug}} ur alla årens filer. Kommunnamnen
-    tas ur det senaste år kommunen förekommer. Länen får det fullständiga
-    namnet ("Hallands län") ur den senaste fil som skriver så – 2026 års
-    fil skriver bara "Halland", vilket krockar med kommuner som
-    Stockholm, Uppsala och Kalmar."""
-    kommuner, lan, lan_kort = {}, {}, {}
-    for ar in sorted(csvs):
-        for r in lokalrader(csvs[ar][1]):
-            kommuner[r["LÄNSKOD"] + r["KOMMUNKOD"]] = (r["KOMMUN"], r["LÄNSKOD"])
-            if r["LÄN"].endswith(" län"):
-                lan[r["LÄNSKOD"]] = r["LÄN"]
-            lan_kort[r["LÄNSKOD"]] = r["LÄN"]
-    ut = {RIKET: {"kod": RIKET, "namn": "Hela riket", "typ": "riket", "lan": None}}
-    for kod, namn in lan_kort.items():
-        ut[kod] = {"kod": kod, "namn": lan.get(kod, namn + " län"), "typ": "lan", "lan": None}
-    for kod, (namn, lanskod) in kommuner.items():
-        ut[kod] = {"kod": kod, "namn": namn, "typ": "kommun", "lan": lanskod}
-    satt_slugs(ut)
-    return ut
-
-
-def satt_slugs(register: dict) -> None:
-    """Adressen ?omrade=<slug>. Håbo och Habo blir båda "habo"; en
-    kommun vars slug krockar får länets namn efter sig."""
-    for o in register.values():
-        o["slug"] = slug(o["namn"])
-    antal = {}
-    for o in register.values():
-        antal[o["slug"]] = antal.get(o["slug"], 0) + 1
-    for o in register.values():
-        if antal[o["slug"]] > 1 and o["typ"] == "kommun":
-            o["slug"] = slug(o["namn"] + " " + register[o["lan"]]["namn"])
-    kvar = [s for s in [o["slug"] for o in register.values()]
-            if [o["slug"] for o in register.values()].count(s) > 1]
-    if kvar:
-        raise SystemExit(f"Två områden får samma adress: {sorted(set(kvar))}")
-
-
-def rader_for(omrade: dict, rader: list) -> list:
-    if omrade["typ"] == "riket":
-        return lokalrader(rader)
-    if omrade["typ"] == "lan":
-        return [r for r in lokalrader(rader) if r["LÄNSKOD"] == omrade["kod"]]
-    return [r for r in lokalrader(rader)
-            if r["LÄNSKOD"] + r["KOMMUNKOD"] == omrade["kod"]]
-
-
-# ---------- Ett val i ett område ----------
-
-def dagserie(datum: list, rader: list, valdag: str, hamtad: str) -> list:
-    """Dagarna i ordning, med bara de dagar som inträffat."""
-    valdag = date.fromisoformat(valdag)
-    idag = datetime.fromisoformat(hamtad).date()
-    ut = []
-    ack = 0
-    for d in datum:
-        dag = date.fromisoformat(d)
-        antal = sum(r["perDag"].get(d, 0) for r in rader)
-        if dag > idag:
-            break
-        if dag == idag and antal == 0:
-            break
-        ack += antal
-        ut.append({
-            "datum": d,
-            "veckodag": VECKODAG[dag.weekday()],
-            "kvar": (valdag - dag).days,
-            "antal": antal,
-            "ack": ack,
-        })
-    return ut
-
-
-def lokallista(rader: list, dagar: list, tak) -> tuple:
-    """Lokalerna sorterade efter mottagna röster under de dagar som
-    inträffat. Lokaler helt utan röster tas med, så att listan visar
-    vilka som ännu inte öppnat (särskilda röstmottagningsställen som
-    vård- och omsorgsboenden har ofta en enda dag). Med `tak` kapas
-    listan till de största."""
-    med = [d["datum"] for d in dagar]
-    ut = []
-    for r in rader:
-        varden = [r["perDag"].get(d, 0) for d in med]
-        total = sum(varden)
-        ut.append({
-            "namn": r["LOKAL"],
-            "kommun": r["KOMMUN"],
-            "lokalId": r["LOKALID"],
-            "total": total,
-            "dagarMedRoster": sum(1 for v in varden if v > 0),
-            "storstaDag": (max(varden) if varden else 0),
-        })
-    ut.sort(key=lambda l: (-l["total"], l["namn"], l["lokalId"]))
-    summa = sum(l["total"] for l in ut)
-    for l in ut:
-        l["andel"] = round(100.0 * l["total"] / summa, 1) if summa else None
-    antal = len(ut)
-    if tak is not None and antal > tak:
-        ut = ut[:tak]
-    return ut, antal
-
-
-def bygg_val(ar: int, omrade: dict, datum: list, rader: list, hamtad: str, rb) -> dict:
-    v = VAL[ar]
-    dagar = dagserie(datum, rader, v["valdag"], hamtad)
-    tak = None if omrade["typ"] == "kommun" else LOKALER_VISADE
-    lokaler, antal_lokaler = lokallista(rader, dagar, tak)
-    rostberattigade = None
-    if rb and omrade["kod"] in rb.get("omraden", {}):
-        rostberattigade = dict(rb["omraden"][omrade["kod"]])
-        rostberattigade.update({k: rb.get(k) for k in
-                                ("kvalifikationsdag", "kalla", "kallaUrl", "sidaUrl", "hamtad")})
-    return {
-        "ar": ar,
-        "valdag": v["valdag"],
-        "forstaDag": datum[0],
-        "antalDagar": len(datum),
-        "omrade": omrade["namn"],
-        "typ": omrade["typ"],
-        "kalla": v["kalla"],
-        "kallaUrl": v["url"],
-        "sidaUrl": v["sidaUrl"],
-        "preliminarTom": v["preliminarTom"],
-        "hamtad": hamtad,
-        "klart": len(dagar) == len(datum),
-        "dagar": dagar,
-        "total": dagar[-1]["ack"] if dagar else 0,
-        "rostberattigade": rostberattigade,
-        "lokaler": lokaler,
-        "antalLokaler": antal_lokaler,
-        "lokalerKapad": len(lokaler) < antal_lokaler,
-    }
+    def uttag(self, omrade: dict):
+        """Områdets uttag år för år, bara de år området har lokaler."""
+        rb_val = (self.rostberattigade or {}).get("val", {})
+        for ar in sorted(self.csvs):
+            datum, rader = self.csvs[ar]
+            egna = rader_for(omrade, rader)
+            if egna:
+                yield Uttag(ar, datum, egna, self.hamtad[str(ar)], rb_val.get(str(ar)))
 
 
 def prognos_for(omrade: dict, prognos) -> dict:
@@ -219,16 +94,8 @@ def prognos_for(omrade: dict, prognos) -> dict:
     return ut
 
 
-def bygg_omrade(omrade: dict, csvs: dict, hamtad: dict, rostberattigade, angerroster,
-                prognos=None) -> dict:
-    rb_val = (rostberattigade or {}).get("val", {})
-    val = {}
-    for ar in sorted(csvs):
-        datum, rader = csvs[ar]
-        egna = rader_for(omrade, rader)
-        if not egna:
-            continue
-        val[str(ar)] = bygg_val(ar, omrade, datum, egna, hamtad[str(ar)], rb_val.get(str(ar)))
+def bygg_omrade(omrade: dict, indata: Indata) -> dict:
+    val = {str(u.ar): bygg_val(omrade, u) for u in indata.uttag(omrade)}
     aren = sorted(int(a) for a in val)
     aktuellt = val[str(aren[-1])]
     return {
@@ -243,21 +110,16 @@ def bygg_omrade(omrade: dict, csvs: dict, hamtad: dict, rostberattigade, angerro
         "senastUppdaterad": aktuellt["hamtad"],
         "preliminarTom": aktuellt["preliminarTom"],
         "val": val,
-        "angerroster": angerroster,
-        "prognos": prognos_for(omrade, prognos),
+        "angerroster": indata.angerroster,
+        "prognos": prognos_for(omrade, indata.prognos),
     }
 
 
-def bygg(csvs: dict, hamtad: dict, rostberattigade, angerroster=None,
-         prognos=None) -> tuple:
+def bygg(indata: Indata) -> tuple:
     """Hela utdatan som en ren funktion av indatafilerna, så att den går
-    att kontrollräkna i testerna: ({kod: områdesfil}, index).
-
-    csvs är {år: (datum, rader)} som tolka_csv ger dem."""
-    register = omradesregister(csvs)
-    filer = {kod: bygg_omrade(o, csvs, hamtad, rostberattigade, angerroster, prognos)
-             for kod, o in register.items()}
-    ordning = {"riket": 0, "lan": 1, "kommun": 2}
+    att kontrollräkna i testerna: ({kod: områdesfil}, index)."""
+    register = omradesregister(indata.csvs)
+    filer = {kod: bygg_omrade(o, indata) for kod, o in register.items()}
     index = {
         "standard": STANDARD_OMRADE,
         "senastUppdaterad": filer[RIKET]["senastUppdaterad"],
@@ -265,31 +127,32 @@ def bygg(csvs: dict, hamtad: dict, rostberattigade, angerroster=None,
             {"kod": o["kod"], "namn": o["namn"], "typ": o["typ"], "lan": o["lan"],
              "slug": o["slug"]}
             for o in sorted(register.values(),
-                            key=lambda o: (ordning[o["typ"]], o["namn"]))
+                            key=lambda o: (ORDNING[o["typ"]], o["namn"]))
         ],
     }
     return filer, index
 
 
-def las_indata() -> tuple:
+def las_om_finns(namn: str):
+    fil = IN_MAPP / namn
+    return lasa_json(fil) if fil.exists() else None
+
+
+def las_indata() -> Indata:
     csvs = {}
     for f in sorted(IN_MAPP.glob("mottagna_*.csv")):
         ar = int(f.stem.split("_")[1])
         csvs[ar] = tolka_csv(f.read_bytes())
     if not csvs:
         raise SystemExit("Inga datafiler i data/fortidsroster/")
-    hamtad = lasa_json(IN_MAPP / "hamtad.json")
-    rb_fil = IN_MAPP / "rostberattigade.json"
-    anger_fil = IN_MAPP / "angerroster.json"
-    prognos_fil = IN_MAPP / "prognos.json"
-    return (csvs, hamtad,
-            lasa_json(rb_fil) if rb_fil.exists() else None,
-            lasa_json(anger_fil) if anger_fil.exists() else None,
-            lasa_json(prognos_fil) if prognos_fil.exists() else None)
+    return Indata(csvs, lasa_json(IN_MAPP / "hamtad.json"),
+                  las_om_finns("rostberattigade.json"),
+                  las_om_finns("angerroster.json"),
+                  las_om_finns("prognos.json"))
 
 
-def main() -> None:
-    filer, index = bygg(*las_indata())
+def skriv_filer(filer: dict, index: dict) -> set:
+    """Skriver områdesfilerna och index och tar bort filer som blivit över."""
     UT_MAPP.mkdir(parents=True, exist_ok=True)
     skrivna = set()
     for kod, inneh in filer.items():
@@ -301,6 +164,12 @@ def main() -> None:
         if gammal.name not in skrivna:
             gammal.unlink()
             print(f"Tog bort {gammal.relative_to(ROT)}")
+    return skrivna
+
+
+def main() -> None:
+    filer, index = bygg(las_indata())
+    skrivna = skriv_filer(filer, index)
     r = filer[RIKET]["val"][str(filer[RIKET]["aktuellt"])]
     s = filer[STANDARD_OMRADE]["val"][str(filer[STANDARD_OMRADE]["aktuellt"])]
     print(f"Skrev {len(skrivna)} filer i {UT_MAPP.relative_to(ROT)}/: "

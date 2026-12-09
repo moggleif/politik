@@ -572,7 +572,9 @@ scripts/
                                 på dagar kvar till valdagen, 2026 mot 2022,
                                 samt index.json med områdeslistan. Lägger in
                                 den ställda prognosen oförändrad hos de två
-                                områden den gäller
+                                områden den gäller (stegen i
+                                fortidsroster_omraden.py och
+                                fortidsroster_val.py)
   hamta_valresultat.py          Hämtar kommun-, region- och riksdagsvalets
                                 resultat per valdistrikt i Kungsbacka ur
                                 femton filer i fem format (skv, xlsx i två
