@@ -643,6 +643,9 @@ tests/
                                 adressrad (docs/valresultat-uppslag.js och
                                 docs/valresultat-adress.js) mot en påhittad
                                 datafil
+  test_fortidsrostning.js       Enhetstestar förtidsröstningens läge och
+                                texter (docs/fortidsrostning-lage.js) i
+                                varje läge: före, under och efter perioden
   fixtures/data/                Fryst kopia av docs/data*.json plus tre
                                 områden ur docs/data-fortidsroster/.
                                 Facit-kontrollen serveras härifrån, aldrig
@@ -724,6 +727,8 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   fortidsrostning.js            Driver förtidsröstningssidan; ritar också
                                 ut den ställda prognosen, som den läser
                                 färdig ur datafilen
+  fortidsrostning-lage.js       Förtidsröstningens läge mot dagens datum,
+                                nyckeltalen och texterna. Rör inte sidan
   valresultat.js                Driver sidan om valresultat per valdistrikt;
                                 vilket av de tre valen som visas ligger i
                                 adressen (?val=) och byter datafil utan att
