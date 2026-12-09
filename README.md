@@ -561,6 +561,8 @@ scripts/
                                 inom samma år
   build_nian_gymnasiet.py       Bygger docs/data-nian-gymnasiet.json: nian
                                 år X mot gymnasiet år X…X+3, plus pendlingen
+                                (stegen i nian_serier.py, nian_program.py och
+                                nian_pendling.py, raderna i nian_rader.py)
   build_fortidsroster.py        Bygger docs/data-fortidsroster/<kod>.json, en
                                 fil per kommun, län och rike: förtidsröstningen
                                 på dagar kvar till valdagen, 2026 mot 2022,
