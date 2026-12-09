@@ -456,7 +456,7 @@
      "mode": "nearest"
     },
     "maintainAspectRatio": false,
-    "onHover": "fn:function (e) { var traffar = chart.getElementsAtEventForMode(e, \"nearest\", { intersect: false }, true); if (!traffar.length) { tona(null); return; } var t = traffar[0]; /* \"nearest\" träffar alltid något — kräv att pekaren faktiskt är nära punkten, annars tonas inget. */ var dx = (e.x || 0) - t.element.x, dy = (e.y || 0) - t.element.y; tona(Math.sqrt(dx * dx + dy * dy) < 40 ? t.datasetIndex : null); }",
+    "onHover": "fn:function (e) { tona(pekadSerie(chart, e)); }",
     "plugins": {
      "legend": {
       "display": true,
@@ -1370,7 +1370,7 @@
      "mode": "nearest"
     },
     "maintainAspectRatio": false,
-    "onHover": "fn:function (e) { var traffar = chart.getElementsAtEventForMode(e, \"nearest\", { intersect: false }, true); if (!traffar.length) { tona(null); return; } var t = traffar[0]; /* \"nearest\" träffar alltid något — kräv att pekaren faktiskt är nära punkten, annars tonas inget. */ var dx = (e.x || 0) - t.element.x, dy = (e.y || 0) - t.element.y; tona(Math.sqrt(dx * dx + dy * dy) < 40 ? t.datasetIndex : null); }",
+    "onHover": "fn:function (e) { tona(pekadSerie(chart, e)); }",
     "plugins": {
      "legend": {
       "display": true,

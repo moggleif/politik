@@ -65,28 +65,41 @@
     });
   }
 
+  /* Alternativet i väljaren som `sokt` pekar ut, som värde eller som
+     slug, eller null. */
+  function valdOption(valjare, sokt) {
+    if (sokt === null) return null;
+    for (var i = 0; i < valjare.options.length; i++) {
+      var v = valjare.options[i].value;
+      if (v === sokt || slug(v) === sokt) return v;
+    }
+    return null;
+  }
+
+  /* Värdet väljaren ska ha efter bakåt/framåt: det adressraden nämner,
+     annars sidans förval, och har förvalet hunnit försvinna ur en
+     omfylld väljare får första alternativet duga. */
+  function vardeEfterBakat(valjare, sokt, forval) {
+    var v = valdOption(valjare, sokt);
+    if (v !== null) return v;
+    if (valdOption(valjare, forval) !== null) return forval;
+    return valjare.options.length ? valjare.options[0].value : "";
+  }
+
   /* Koppla ett <select> till en nyckel i adressraden. Vid start väljs
      värdet ur adressraden om det finns bland alternativen (matchat som
      slug); vid ändring uppdateras adressraden och omritningen körs;
-     vid bakåt/framåt ställs reglaget om och omritningen körs. */
+     vid bakåt/framåt ställs reglaget om och omritningen körs.
+
+     Sidans eget förval läses innan adressraden får säga sitt. Det
+     behövs när besökaren går bakåt till en adress som inte nämner
+     reglaget: då är det förvalet som gäller, inte första alternativet.
+     Ämnessidan förvalde Matematik men hade Bild först i listan, så
+     bakåtknappen landade på Bild medan en färsk laddning av samma
+     adress gav Matematik – samma länk, två vyer. */
   function kopplaValjare(valjare, nyckel, ritaOm) {
-    function valdOption(sokt) {
-      if (sokt === null) return null;
-      for (var i = 0; i < valjare.options.length; i++) {
-        var v = valjare.options[i].value;
-        if (v === sokt || slug(v) === sokt) return v;
-      }
-      return null;
-    }
-    /* Sidans eget förval, läst innan adressraden får säga sitt. Det
-       behövs när besökaren går bakåt till en adress som inte nämner
-       reglaget: då är det förvalet som gäller, inte första alternativet.
-       Ämnessidan förvalde Matematik men hade Bild först i listan, så
-       bakåtknappen landade på Bild medan en färsk laddning av samma
-       adress gav Matematik – samma länk, två vyer. Har förvalet hunnit
-       försvinna ur en omfylld väljare får första alternativet duga. */
     var forval = valjare.value;
-    var start = valdOption(urlLas(nyckel));
+    var start = valdOption(valjare, urlLas(nyckel));
     if (start !== null) valjare.value = start;
 
     valjare.addEventListener("change", function () {
@@ -96,15 +109,10 @@
       ritaOm();
     });
     urlLyssna(function (p) {
-      var v = valdOption(p.get(nyckel));
-      var utanVarde = valdOption(forval) !== null
-        ? forval
-        : (valjare.options.length ? valjare.options[0].value : "");
-      var nytt = v !== null ? v : utanVarde;
-      if (valjare.value !== nytt) {
-        valjare.value = nytt;
-        ritaOm();
-      }
+      var nytt = vardeEfterBakat(valjare, p.get(nyckel), forval);
+      if (valjare.value === nytt) return;
+      valjare.value = nytt;
+      ritaOm();
     });
   }
 

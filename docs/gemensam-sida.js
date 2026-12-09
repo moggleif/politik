@@ -31,41 +31,48 @@
          extrafiler: { z: "data-z.json" } // valfria sidofiler; init får dem
        });                                // som { z: … }, null där hämtningen
                                           // inte gick igenom */
-  function starta(datafil, alternativ) {
-    function hamtaJson(fil) {
-      return fetch(fil).then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
+  function hamtaJson(fil) {
+    return fetch(fil).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function hamtaValfri(fil) {
+    return hamtaJson(fil).catch(function () { return null; });
+  }
+
+  /* Sidofilerna hämtas parallellt med sidans egen datafil. En som inte
+     går igenom blir null i stället för att fälla hela sidan: huvudfilen
+     är det sidan står och faller med. */
+  function hamtaAlla(datafil, alternativ) {
+    var extrafiler = alternativ.extrafiler || {};
+    var nycklar = Object.keys(extrafiler);
+    return Promise.all([
+      hamtaJson(datafil),
+      alternativ.jamforfil ? hamtaValfri(alternativ.jamforfil) : Promise.resolve(null)
+    ].concat(nycklar.map(function (nyckel) { return hamtaValfri(extrafiler[nyckel]); })))
+      .then(function (svar) {
+        var extra = {};
+        nycklar.forEach(function (nyckel, i) { extra[nyckel] = svar[i + 2]; });
+        return { data: svar[0], jamfor: svar[1], extra: extra };
       });
+  }
+
+  function korSidan(alternativ, inlast) {
+    if (alternativ.tomt && alternativ.tomt(inlast.data)) {
+      visaStatus("<strong>Datat är inte på plats ännu.</strong> " +
+        alternativ.tomtText + " Titta gärna tillbaka snart.");
+      if (alternativ.vidTomt) alternativ.vidTomt(inlast.data);
+      return;
     }
+    alternativ.init(inlast.data, inlast.jamfor, inlast.extra);
+  }
+
+  function starta(datafil, alternativ) {
     function kor() {
-      /* Sidofilerna hämtas parallellt med sidans egen datafil. En som
-         inte går igenom blir null i stället för att fälla hela sidan:
-         huvudfilen är det sidan står och faller med. */
-      var extranycklar = Object.keys(alternativ.extrafiler || {});
-      Promise.all([
-        hamtaJson(datafil),
-        alternativ.jamforfil
-          ? hamtaJson(alternativ.jamforfil).catch(function () { return null; })
-          : Promise.resolve(null)
-      ].concat(extranycklar.map(function (nyckel) {
-        return hamtaJson(alternativ.extrafiler[nyckel])
-          .catch(function () { return null; });
-      })))
-        .then(function (svar) {
-          var data = svar[0];
-          var extra = {};
-          extranycklar.forEach(function (nyckel, i) {
-            extra[nyckel] = svar[i + 2];
-          });
-          if (alternativ.tomt && alternativ.tomt(data)) {
-            visaStatus("<strong>Datat är inte på plats ännu.</strong> " +
-              alternativ.tomtText + " Titta gärna tillbaka snart.");
-            if (alternativ.vidTomt) alternativ.vidTomt(data);
-            return;
-          }
-          alternativ.init(data, svar[1], extra);
-        })
+      hamtaAlla(datafil, alternativ)
+        .then(function (inlast) { korSidan(alternativ, inlast); })
         .catch(function (fel) {
           visaStatus("<strong>Kunde inte läsa in datat.</strong> Tekniskt fel: " +
             esc(fel.message) + " (" + esc(datafil) + ")");

@@ -645,6 +645,9 @@ tests/
                                 docs/gemensam-*.js – talformat, escapning,
                                 adressnycklar, årsskalor och seriestilar
                                 (node --test tests/*.js)
+  test_gemensam_beteende.js     Enhetstestar regimmarkeringens plats,
+                                tonade linjer, väljaren mot adressraden
+                                och uppstarten med attrapper
   test_gemensam_filer.js        Prövar att varje sida laddar de
                                 gemensam-*.js som dess skript läser ur K,
                                 i rätt ordning
