@@ -4,11 +4,14 @@ import unittest
 
 from stod import ladda
 
-extrahera_enkater = ladda("extrahera_enkater")
+gemensam = ladda("enkat_gemensam")
+layout = ladda("enkat_layout")
+skolenkaten = ladda("enkat_skolenkaten")
+enkat_gr = ladda("enkat_gr")
 
 
 class TestEnkaterExtrahering(unittest.TestCase):
-    """extrahera_enkater: Excelbladen och GR:s tabell tolkas rätt."""
+    """Elevenkäternas läsare: Excelbladen och GR:s tabell tolkas rätt."""
 
     REG = {"47579620": {"kod": "47579620"}, "42568760": {"kod": "42568760"}}
 
@@ -21,7 +24,7 @@ class TestEnkaterExtrahering(unittest.TestCase):
             [None] * 8 + ["Index", "Medelvärde", "Antal", "Andel",
                           "Index", "Medelvärde", "Antal", "Andel"],
         ]
-        lay = extrahera_enkater.Layout(rubrik)
+        lay = layout.las_layout(rubrik)
         self.assertEqual((lay.n, lay.c_svar, lay.c_frek), (5, 6, 7))
         self.assertEqual([(c, n) for c, n, _ in lay.omraden],
                          [(8, "1. Trygghet"), (12, "2. Studiero")])
@@ -41,8 +44,8 @@ class TestEnkaterExtrahering(unittest.TestCase):
         return rubrik + data
 
     def tolka(self, data, titel="Resultat elever åk 5 2021"):
-        return extrahera_enkater.tolka_blad(
-            self.bladrader(data), titel, "2021", self.REG, "skolenkaten/2021/x.xlsx")
+        return skolenkaten.tolka_blad(
+            self.bladrader(data), titel, self.REG, "skolenkaten/2021/x.xlsx")
 
     def test_rader_far_ratt_niva_och_varden(self):
         data = [
@@ -92,13 +95,13 @@ class TestEnkaterExtrahering(unittest.TestCase):
         self.assertEqual(tom["kommentar"], "inga svar")
 
     def test_fragesatsen_foljer_frageorden(self):
-        a = extrahera_enkater.frasatsmarke(["Jag är trygg", "Jag är  rädd"])
-        self.assertEqual(a, extrahera_enkater.frasatsmarke(["jag är trygg", "Jag är rädd"]))
-        self.assertNotEqual(a, extrahera_enkater.frasatsmarke(["Jag är trygg"]))
-        self.assertNotEqual(a, extrahera_enkater.frasatsmarke(["Jag är rädd", "Jag är trygg"]))
+        a = gemensam.frasatsmarke(["Jag är trygg", "Jag är  rädd"])
+        self.assertEqual(a, gemensam.frasatsmarke(["jag är trygg", "Jag är rädd"]))
+        self.assertNotEqual(a, gemensam.frasatsmarke(["Jag är trygg"]))
+        self.assertNotEqual(a, gemensam.frasatsmarke(["Jag är rädd", "Jag är trygg"]))
 
     def test_respondentgrupp_ur_rubrikcellerna(self):
-        r = extrahera_enkater.respondentgrupp
+        r = skolenkaten.respondentgrupp
         self.assertEqual(r("Skolenkäten 2021 - Elever årskurs 9"), ("Elever", "åk 9"))
         self.assertEqual(r("Skolenkäten HT 2015 - Elever år 2 gymnasiet"),
                          ("Elever", "gymnasiet år 2"))
@@ -114,7 +117,7 @@ class TestEnkaterExtrahering(unittest.TestCase):
             r("Något helt annat")
 
     def test_gr_arskurs_ur_ascii_sakrade_filnamn(self):
-        f = extrahera_enkater.gr_arskurs
+        f = enkat_gr.gr_arskurs
         self.assertEqual(f("Regiongemensam_elevenka_t_-_Grundskola_a_k_5_2024.pdf"), "åk 5")
         self.assertEqual(f("Regiongemensam_elevenk_t_rskurs_8_2023.pdf"), "åk 8")
         self.assertEqual(f("Regiongemensam_elevenka_t_gymnasieskolan_a_r_2_2022.pdf"),
@@ -140,7 +143,7 @@ class TestEnkaterExtrahering(unittest.TestCase):
             o("Ale", 60, 75, 150), o("87", 240, 255, 150), o("75", 305, 320, 150),
             o("Kungsbacka", 60, 110, 199), o("84", 240, 255, 199), o("73", 305, 320, 199),
         ]
-        rubr, varden = extrahera_enkater.tolka_enhetssida(ord_)
+        rubr, varden = enkat_gr.tolka_enhetssida(ord_)
         self.assertEqual(rubr, ["Trygghet", "Bemötande - lärare"])
         self.assertEqual(varden, {"GR": [85.0, 72.0], "Kungsbacka": [84.0, 73.0]})
 
@@ -149,7 +152,7 @@ class TestEnkaterExtrahering(unittest.TestCase):
         ord_ = [o("Frågeområde", 50, 200, 30), o("Trygghet", 230, 270, 106),
                 o("Göteborgsregionen", 20, 100, 133), o("86", 240, 255, 133),
                 o("Kungsbacka", 20, 70, 199), o("88", 240, 255, 199)]
-        _, varden = extrahera_enkater.tolka_enhetssida(ord_)
+        _, varden = enkat_gr.tolka_enhetssida(ord_)
         self.assertEqual(varden, {"GR": [86.0], "Kungsbacka": [88.0]})
 
     def test_gr_antal_tal_ska_motsvara_kolumnerna(self):
@@ -158,23 +161,23 @@ class TestEnkaterExtrahering(unittest.TestCase):
                 o("GR", 20, 40, 133), o("86", 240, 255, 133), o("80", 310, 325, 133),
                 o("Kungsbacka", 20, 70, 199), o("88", 240, 255, 199)]
         with self.assertRaises(ValueError):
-            extrahera_enkater.tolka_enhetssida(ord_)
+            enkat_gr.tolka_enhetssida(ord_)
 
     def test_mappning_ar_per_ar_och_stannar_vid_okant(self):
         kart = {("Skolenkäten", "Elever", "trygghet"): [(2015, 2021, "trygghet", ""),
                                                          (2022, 2030, "trygghet", "Trygghet 2")]}
         p = {"källa": "Skolenkäten", "respondentgrupp": "Elever",
              "frågeområde_original": "Trygghet", "år": 2023}
-        self.assertEqual(extrahera_enkater.harmonisera(p, kart), ("trygghet", "Trygghet 2"))
+        self.assertEqual(gemensam.harmonisera(p, kart), ("trygghet", "Trygghet 2"))
         p["år"] = 2014
         with self.assertRaises(KeyError):
-            extrahera_enkater.harmonisera(p, kart)
+            gemensam.harmonisera(p, kart)
 
     def test_skala_100_delas_med_10_men_behaller_originalet(self):
         # 2022 (0–100): 85 -> 8,5; 2023 (0–10) oförändrat.
-        self.assertEqual(extrahera_enkater.SKALOR[2022][0], "0-100")
-        self.assertEqual(extrahera_enkater.SKALOR[2023][0], "0-10")
-        self.assertEqual(extrahera_enkater.SKALOR[2024][0], "0-100")
-        self.assertEqual(extrahera_enkater.fmt(85 / 10.0), "8.5")
-        self.assertEqual(extrahera_enkater.fmt(None), "")
-        self.assertEqual(extrahera_enkater.fmt(0.0), "0")
+        self.assertEqual(enkat_gr.SKALOR[2022][0], "0-100")
+        self.assertEqual(enkat_gr.SKALOR[2023][0], "0-10")
+        self.assertEqual(enkat_gr.SKALOR[2024][0], "0-100")
+        self.assertEqual(gemensam.fmt(85 / 10.0), "8.5")
+        self.assertEqual(gemensam.fmt(None), "")
+        self.assertEqual(gemensam.fmt(0.0), "0")
