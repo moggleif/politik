@@ -59,9 +59,20 @@ const SIDOR = [
   "varberg-befolkningsprognos.html",
   "varberg-gymnasiealdern.html",
   "varberg-barn-och-unga.html",
+  /* Äldsta prognosåret på varje prognossida, och för Varberg året före
+     luckan 2021–2022 då ingen prognos finns. */
+  "befolkningsprognos.html?year=2015",
+  "gymnasiealdern.html?year=2015",
+  "varberg-befolkningsprognos.html?year=2017",
+  "varberg-gymnasiealdern.html?year=2020",
   "amnesbetyg.html",
+  /* Ett ämne med luckor i serien, där Skolverket prickat flera år. */
+  "amnesbetyg.html?amne=modersmal",
   "grundskolor.html",
   "grundskolor.html?matt=meritvarde&visa=alla",
+  /* Varje urval av skolor, med ett annat behörighetsmått. */
+  "grundskolor.html?visa=kommunala",
+  "grundskolor.html?matt=behorighet-naturvetenskap-teknik&visa=fristaende",
   /* Elevenkäterna: förvalet, en skola med årskurs 9 (annan serie än åk 8),
      en grupp där skolorna saknar värden men kommunen har (åk 2 finns bara
      i GR:s enkät) och vårdnadshavare, som är märkta som mindre tillförlitliga. */
@@ -75,13 +86,28 @@ const SIDOR = [
   "kostnad-per-elev.html?matt=hemkommun",
   "resurser-till-skolan.html",
   "nian-till-gymnasiet.html",
+  /* Ett program med färre år och andra skolor än förvalet. */
+  "nian-till-gymnasiet.html?program=international-baccalaureate",
   "platser.html",
   /* Det äldre läsåret i skillnadsdiagrammet: där är de flesta staplarna
      negativa, så både tecknet, färgvalet och summan prövas. */
   "platser.html?year=2024",
+  /* Ett enskilt program i utvecklingsdiagrammet i stället för alla. */
+  "platser.html?program=estetiska-programmet",
   "meritvarden.html",
   "slutbetyg.html",
   "antagning-till-examen.html",
+  /* Ett program som är delat på två skolor, och äldsta året, efter
+     luckan där ett år saknas i rangordningen. */
+  "meritvarden.html?program=naturvetenskapsprogrammet-aranas",
+  "meritvarden.html?year=2017",
+  /* Vart och ett av de tre reglagen: en programgrupp, ett andelsmått i
+     stället för betygspoäng och äldsta året. */
+  "slutbetyg.html?grupp=yrkesprogram",
+  "slutbetyg.html?matt=andelgrundlbehorighet",
+  "slutbetyg.html?year=2014",
+  /* Ett program med få elever, där kullarna är små och glesa. */
+  "antagning-till-examen.html?program=industritekniska-programmet",
 
   /* Förtidsröstningen: kommunen, ett län och riket. Bara de tre områdenas
      datafiler är frysta, medan områdeslistan är hel – väljarens 312
