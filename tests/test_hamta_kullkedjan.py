@@ -7,6 +7,8 @@ from unittest import mock
 from stod import csvtext, ladda
 
 kedjan = ladda("hamta_kullkedjan")
+kolumner = ladda("kullkedjan_kolumner")
+radlasning = ladda("kullkedjan_rader")
 KOMMUN = ["Kungsbacka", "1384"]
 ANNAN = ["Varberg", "1383"]
 SAMTLIGA = "Samtliga elever"
@@ -42,21 +44,21 @@ class TestArskurs9(unittest.TestCase):
     def test_sexton_amnen_lases_ur_rubriken(self):
         rubriker = AK9[:3] + ["Genomsnittligt meritvärde (16 ämnen)"]
         rader = kedjan.rader_i(ak9_csv(rubriker=rubriker))
-        self.assertEqual(kedjan.ak9_kolumner(rader, 2)[2], 16)
+        self.assertEqual(kolumner.ak9_kolumner(rader, 2)[2], 16)
 
     def test_inget_eller_flera_urval_stoppar(self):
         for grupper in ((SAMTLIGA,), (EXKL, "Totalt exklusive nyinvandrade elever")):
             with self.assertRaises(SystemExit):
-                kedjan.ak9_kolumner(kedjan.rader_i(ak9_csv(grupper)), 2)
+                kolumner.ak9_kolumner(kedjan.rader_i(ak9_csv(grupper)), 2)
 
     def test_saknad_kolumn_i_urvalet_stoppar(self):
         rader = kedjan.rader_i(ak9_csv(rubriker=AK9[:3] + ["Annat mått"]))
         with self.assertRaises(SystemExit):
-            kedjan.ak9_kolumner(rader, 2)
+            kolumner.ak9_kolumner(rader, 2)
 
 
 def genom_csv(utan=None):
-    grupper = [g for _, g in kedjan.GENOM_FALT if g != utan]
+    grupper = [g for _, g in kolumner.GENOM_FALT if g != utan]
     grupprad = ["", "", "", "", ""] + [g for g in grupper for _ in range(3)]
     rubrikrad = ["Kommun", "Kommun-kod", "Typ av huvudman", "Program", "Totalt antal"]
     rubrikrad += ["Inom 3 år", "Inom 4 år", "Inom 5 år"] * len(grupper)
@@ -75,15 +77,14 @@ class TestGenomstromning(unittest.TestCase):
 
     def test_saknat_matt_stoppar(self):
         with self.assertRaises(SystemExit):
-            kor(kedjan.las_genomstromning, genom_csv(utan=kedjan.GENOM_FALT[1][1]))
+            kor(kedjan.las_genomstromning, genom_csv(utan=kolumner.GENOM_FALT[1][1]))
 
     def test_programraderna_antecknar_tilde(self):
         kol = {"huvudman": 2, "program": 3, "antal": 4}
-        anteckningar = []
-        rader = [["rubrik"], KOMMUN + ["Kommunal", "NA", "~100"]]
-        self.assertEqual(kedjan.las_programrader(rader, 0, kol, ["antal"], anteckningar),
-                         [{"huvudman": "Kommunal", "program": "NA", "antal": 100.0}])
-        self.assertEqual(anteckningar, ["Kommunal/NA: antal"])
+        rader = [KOMMUN + ["Kommunal", "NA", "~100"]]
+        self.assertEqual(radlasning.programrader(rader, kol, ["antal"]),
+                         ([{"huvudman": "Kommunal", "program": "NA", "antal": 100.0}],
+                          ["Kommunal/NA: antal"]))
 
 
 def avgang_csv(rubriker):
@@ -95,18 +96,18 @@ def avgang_csv(rubriker):
 
 class TestAvgang(unittest.TestCase):
     def test_kolumnerna_pa_sina_rubriker(self):
-        ut = kor(kedjan.las_avgang, avgang_csv(list(kedjan.AVGANG_FALT.values())))
+        ut = kor(kedjan.las_avgang, avgang_csv(list(kolumner.AVGANG_FALT.values())))
         [rad] = ut["rader"]
         self.assertEqual((rad["antal"], rad["andelStudiebevis"], rad["betygspoangExamen"]),
                          (50, None, 14.5))
 
     def test_saknad_kolumn_stoppar(self):
         with self.assertRaises(SystemExit):
-            kor(kedjan.las_avgang, avgang_csv(list(kedjan.AVGANG_FALT.values())[:-1]))
+            kor(kedjan.las_avgang, avgang_csv(list(kolumner.AVGANG_FALT.values())[:-1]))
 
 
 def pendel_csv(varde="120", kommun=KOMMUN):
-    rubriker = list(kedjan.PENDEL_FALT.values())
+    rubriker = list(kolumner.PENDEL_FALT.values())
     return csvtext(["Valt läsår: 2025/26"], ["Kommun", "Kommun-kod"] + rubriker,
                    kommun + [varde] * len(rubriker))
 
