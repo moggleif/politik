@@ -632,6 +632,9 @@ tests/
                                 extrahera_*.py och pdftabell.py; sparar
                                 också en sida ur en rapport till
                                 fixtures/pdf/
+  matchningsstod.py             Påhittade kandidater och en tillfällig
+                                data/-katalog för testerna av
+                                bygg_matchning.py
   test_gemensam.js              Enhetstestar de rena funktionerna i
                                 docs/gemensam.js – talformat, escapning,
                                 adressnycklar, årsskalor och seriestilar
