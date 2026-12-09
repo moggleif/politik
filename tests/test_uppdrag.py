@@ -8,6 +8,7 @@ from stod import ROT, ladda
 hamta_uppdrag = ladda("hamta_uppdrag")
 hamta_kf_val = ladda("hamta_kf_val")
 build_personer = ladda("build_personer")
+personer_grund = ladda("personer_grund")
 
 
 ORG_HTML = """
@@ -151,7 +152,8 @@ class TestPersonfil(unittest.TestCase):
         {"fornamn": "Ermin", "efternamn": "Skoric", "person_id": "id-skoric", "parti": "M"}]}]}
 
     def setUp(self):
-        self.ut = build_personer.bygg("Moderaterna", "M", self.KAND, self.BESLUT, self.TROMAN)
+        self.ut = build_personer.bygg(personer_grund.Parti("Moderaterna", "M"),
+                                      personer_grund.Kallor(self.KAND, self.BESLUT, self.TROMAN))
         self.p = {p["namn"]: p for p in self.ut["personer"]}
 
     def test_stavningsvarianter_ar_en_person(self):
@@ -182,7 +184,7 @@ class TestPersonfil(unittest.TestCase):
         self.assertEqual(per[2026]["valbeslut"], "valbeslut ej fattat")
 
     def test_organisation_ur_rubriker(self):
-        o = build_personer.organisation
+        o = personer_grund.organisation
         self.assertEqual(o("Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Teknik 2023-01-01–2026-12-31"), "Nämnden för Teknik")
         self.assertEqual(o("Kommunstyrelsen 2015-01-01-2018-12-31"), "Kommunstyrelsen")
         self.assertEqual(o("Val av ledamöter, suppleanter och ordförande till Tempohus Kungsbacka AB"), "Tempohus Kungsbacka AB")
