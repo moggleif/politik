@@ -10,6 +10,8 @@ from stod import ROT
 class TestEfterValet(unittest.TestCase):
     def setUp(self):
         self.bev = importlib.import_module("build_efter_valet")
+        self.uppdrag = importlib.import_module("efter_valet_uppdrag")
+        self.kandidat = importlib.import_module("efter_valet_kandidat")
 
     def test_uppdrag_rad_ks_ordforande_och_vice(self):
         u = [
@@ -19,7 +21,7 @@ class TestEfterValet(unittest.TestCase):
             {"organ": "Nämnden för Kultur", "roll": "2:e vice ordförande",
              "kalla": {"typ": "närvarolista", "fran_forsta_motet": False}},
         ]
-        r = self.bev.uppdrag_rad(u)
+        r = self.uppdrag.uppdrag_rad(u)
         self.assertEqual(r["ks"], "ledamot")
         self.assertEqual(r["ksau"], "ersättare")
         self.assertEqual(r["ordforande"], [{"organ": "Kommunstyrelsen", "senare": False},
@@ -27,9 +29,9 @@ class TestEfterValet(unittest.TestCase):
         self.assertEqual(r["vice"], [{"organ": "Kultur", "ordning": "2:e", "senare": True}])
 
     def test_sakerhetsord(self):
-        self.assertIsNone(self.bev.sakerhetsord(None))
-        self.assertEqual(self.bev.sakerhetsord("bestämd (protokoll)"), "bestämd")
-        self.assertEqual(self.bev.sakerhetsord("möjlig"), "möjlig")
+        self.assertIsNone(self.kandidat.sakerhetsord(None))
+        self.assertEqual(self.kandidat.sakerhetsord("bestämd (protokoll)"), "bestämd")
+        self.assertEqual(self.kandidat.sakerhetsord("möjlig"), "möjlig")
 
     def test_filen_ar_reproducerbar_och_listorna_i_ordning(self):
         fil = json.loads((ROT / "docs" / "data-efter-valet.json").read_text(encoding="utf-8"))
@@ -46,27 +48,29 @@ class TestEfterValet(unittest.TestCase):
 class TestEfterValetErsattareOchOrt(unittest.TestCase):
     def setUp(self):
         self.bev = importlib.import_module("build_efter_valet")
+        self.uppdrag = importlib.import_module("efter_valet_uppdrag")
+        self.kandidat = importlib.import_module("efter_valet_kandidat")
 
     def test_ort_ur_uppgiftsraden(self):
         """Ordningen i uppgiftsraden skiljer mellan partier; orten känns igen på namnet."""
-        self.assertEqual(self.bev.ort_ur({"ort": "Kungsbacka", "uppgift": "59, Kolla, Kommunalråd"}), "Kolla")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "undersköterska/omsorgsassistans, Vallda"}), "Vallda")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "kommunalråd, Kullavik, 55 år"}), "Kullavik")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "57 år, trädgårdsmästare, Onsala"}), "Onsala")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "72 år, Frillesås, Pensionär"}), "Frillesås")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "lärare. Frillesås"}), "Frillesås")
-        self.assertIsNone(self.bev.ort_ur({"uppgift": "72 år, Lantbrukare"}))     # ingen ort angiven
-        self.assertIsNone(self.bev.ort_ur({"uppgift": "54 år"}))
-        self.assertIsNone(self.bev.ort_ur({"uppgift": "Systemutvecklare"}))    # bara yrke angivet
-        self.assertEqual(self.bev.ort_ur({"uppgift": "Köpman, 80 år, Kullavik"}), "Kullavik")
-        self.assertIsNone(self.bev.ort_ur({"uppgift": None}))
+        self.assertEqual(self.kandidat.ort_ur({"ort": "Kungsbacka", "uppgift": "59, Kolla, Kommunalråd"}), "Kolla")
+        self.assertEqual(self.kandidat.ort_ur({"uppgift": "undersköterska/omsorgsassistans, Vallda"}), "Vallda")
+        self.assertEqual(self.kandidat.ort_ur({"uppgift": "kommunalråd, Kullavik, 55 år"}), "Kullavik")
+        self.assertEqual(self.kandidat.ort_ur({"uppgift": "57 år, trädgårdsmästare, Onsala"}), "Onsala")
+        self.assertEqual(self.kandidat.ort_ur({"uppgift": "72 år, Frillesås, Pensionär"}), "Frillesås")
+        self.assertEqual(self.kandidat.ort_ur({"uppgift": "lärare. Frillesås"}), "Frillesås")
+        self.assertIsNone(self.kandidat.ort_ur({"uppgift": "72 år, Lantbrukare"}))     # ingen ort angiven
+        self.assertIsNone(self.kandidat.ort_ur({"uppgift": "54 år"}))
+        self.assertIsNone(self.kandidat.ort_ur({"uppgift": "Systemutvecklare"}))    # bara yrke angivet
+        self.assertEqual(self.kandidat.ort_ur({"uppgift": "Köpman, 80 år, Kullavik"}), "Kullavik")
+        self.assertIsNone(self.kandidat.ort_ur({"uppgift": None}))
 
     def test_samma_organ_med_och_utan_ordning_blir_en_rad(self):
         u = [
             {"organ": "Valnämnden", "roll": "vice ordförande", "kalla": {"typ": "närvarolista", "fran_forsta_motet": True}},
             {"organ": "Valnämnden", "roll": "1:e vice ordförande", "kalla": {"typ": "närvarolista", "fran_forsta_motet": False}},
         ]
-        self.assertEqual(self.bev.uppdrag_rad(u)["vice"], [{"organ": "Valnämnden", "ordning": "1:e", "senare": False}])
+        self.assertEqual(self.uppdrag.uppdrag_rad(u)["vice"], [{"organ": "Valnämnden", "ordning": "1:e", "senare": False}])
 
     def test_ersattare_ur_valmyndighetens_fil(self):
         hke = importlib.import_module("hamta_kf_ersattare")
