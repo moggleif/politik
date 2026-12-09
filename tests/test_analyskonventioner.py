@@ -140,5 +140,8 @@ class TestAnalyskonventioner(unittest.TestCase):
         bygg = flytande(ROT / "scripts" / "build_meritvarden.py")
         self.assertIn("normaliseras till samma serie", bygg)
         self.assertIn("ANALYSKONVENTION", bygg)
+        flyttregel = flytande(ROT / "scripts" / "meritvarden_program.py")
+        for ord_ in ("utan samtidighet", "dubblett", "analyskonvention"):
+            self.assertIn(ord_, flyttregel)
         self.assertIn("analyskonvention", flytande(ROT / "scripts" / "program.py").lower()
                       + bygg)

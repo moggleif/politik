@@ -5,6 +5,7 @@ import unittest
 from stod import ladda
 
 build_meritvarden = ladda("build_meritvarden")
+meritvarden_ar = ladda("meritvarden_ar")
 build_slutbetyg = ladda("build_slutbetyg")
 
 
@@ -67,8 +68,8 @@ class TestMeritvarden(unittest.TestCase):
                          "okant")
 
     def test_medel_ar_ovagt_och_avrundat(self):
-        self.assertEqual(build_meritvarden.medel([200.0, 250.5]), 225.25)
-        self.assertIsNone(build_meritvarden.medel([]))
+        self.assertEqual(meritvarden_ar.medel([200.0, 250.5]), 225.25)
+        self.assertIsNone(meritvarden_ar.medel([]))
 
 
 class TestSlutbetyg(unittest.TestCase):

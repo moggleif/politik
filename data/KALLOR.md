@@ -833,7 +833,7 @@ administrationsprogrammet ersattes av Försäljnings- och serviceprogrammet i
 2021 års gymnasiereform, och GR:s rapporter använder det nya namnet från och
 med antagningen 2022. Serierna förs ihop till en, och vilket namn som gällde
 vilket år följer med i utdatan så att sidan kan skriva ut det. Tabellen står
-i `PROGRAM_BYTT_NAMN` i `scripts/build_meritvarden.py`.
+i `PROGRAM_BYTT_NAMN` i `scripts/program.py`.
 
 **Inriktningar som bytt namn förs ihop på samma sätt**, under det namn de
 har i dag. Tabellen står i `INRIKTNING_BYTT_NAMN` i
@@ -856,7 +856,8 @@ medelvärde av dem, och antalet syns i diagrammets ruta.
 **Serien följer programmet, inte skolan.** Kommunen flyttar program mellan
 sina två gymnasieskolor, och en serie per skola skulle då brytas av en
 organisationsförändring i stället för av att utbildningen ändrats.
-`build_meritvarden.py` grupperar därför så här:
+`build_meritvarden.py` grupperar därför så här (regeln står i
+`normalisera_program` i `scripts/meritvarden_program.py`):
 
 - Har ett program legat på flera skolor **utan** att något år finnas på
   båda, förs åren ihop till en normaliserad serie, hemmahörande på den skola
