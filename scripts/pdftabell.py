@@ -34,6 +34,27 @@ def kolumnlinjer(sida, tol=3):
     return slaihop([e["x0"] for e in sida.edges if e["orientation"] == "v"], tol=tol)
 
 
+def kolumnen(xgranser, mitt):
+    """Kolumnen ordets mitt ligger i, eller None utanför rutnätet."""
+    return next((k for k in range(len(xgranser) - 1)
+                 if xgranser[k] <= mitt < xgranser[k + 1]), None)
+
+
+def ordets_text(o):
+    return FET + o["text"] if "Bold" in o.get("fontname", "") else o["text"]
+
+
+def radens_celler(ord_, xgranser, band):
+    """Raden mellan radlinjerna band = (topp, botten)."""
+    topp, botten = band
+    rad = ["" for _ in range(len(xgranser) - 1)]
+    for o in ord_:
+        k = kolumnen(xgranser, (o["x0"] + o["x1"]) / 2)
+        if topp - 1 <= o["top"] < botten - 1 and k is not None:
+            rad[k] = (rad[k] + " " + ordets_text(o)).strip()
+    return rad
+
+
 def celler(sida, xgranser, ygranser):
     """Delar in sidans ord i ett rutnät efter kolumn- och radgränserna.
 
@@ -41,23 +62,9 @@ def celler(sida, xgranser, ygranser):
     stil de utbildningar som inte hade några lediga platser kvar.
     """
     ord_ = sida.extract_words(extra_attrs=["fontname"])
-    rader = []
-    for topp, botten in zip(ygranser, ygranser[1:]):
-        rad = ["" for _ in range(len(xgranser) - 1)]
-        for o in ord_:
-            if not (topp - 1 <= o["top"] < botten - 1):
-                continue
-            mitt = (o["x0"] + o["x1"]) / 2
-            text = o["text"]
-            if "Bold" in o.get("fontname", ""):
-                text = FET + text
-            for k in range(len(xgranser) - 1):
-                if xgranser[k] <= mitt < xgranser[k + 1]:
-                    rad[k] = (rad[k] + " " + text).strip()
-                    break
-        if any(rad):
-            rader.append(rad)
-    return rader
+    rader = (radens_celler(ord_, xgranser, band)
+             for band in zip(ygranser, ygranser[1:]))
+    return [rad for rad in rader if any(rad)]
 
 
 def fet(text):

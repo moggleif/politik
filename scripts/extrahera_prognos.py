@@ -50,28 +50,45 @@ def rader_per_ar(text: str) -> dict:
     return ut
 
 
+def folkmangder(rad: str) -> list:
+    varden = [tal(v) for v in re.findall(r"\d{2,3}(?:[  ]?\d{3})", rad)]
+    return [v for v in varden if MIN_FOLKMANGD <= v <= MAX_FOLKMANGD]
+
+
+def folkmangdsrad(rader: list, i: int):
+    """Raden med folkmängder bland de tre som följer på årsraden i, eller None."""
+    return next((r for r in rader[i + 1:i + 4] if re.search(r"(?i)folkm[aä]ngd", r)), None)
+
+
 def ar_rad_och_vardesrad(text: str) -> dict:
     """Tabell 1: en rad med årtal följd av en rad med folkmängder."""
     ut = {}
     rader = text.splitlines()
     for i, rad in enumerate(rader):
         ar = re.findall(r"\b(20\d\d)\b", rad)
-        if len(ar) < 3:
-            continue
-        for nasta in rader[i + 1:i + 4]:
-            if not re.search(r"(?i)folkm[aä]ngd", nasta):
-                continue
-            varden = [
-                tal(v) for v in re.findall(r"\d{2,3}(?:[  ]?\d{3})", nasta)
-            ]
-            varden = [v for v in varden if MIN_FOLKMANGD <= v <= MAX_FOLKMANGD]
-            if len(varden) == len(ar):
-                ut.update(dict(zip(ar, varden)))
-            break
+        nasta = folkmangdsrad(rader, i) if len(ar) >= 3 else None
+        varden = folkmangder(nasta) if nasta else []
+        if nasta and len(varden) == len(ar):
+            ut.update(dict(zip(ar, varden)))
     return ut
 
 
 GRUPPTAL = re.compile(r"\d{1,2}[  ]?\d{3}|\d{3,5}")
+ARSMONSTER = re.compile(r"(?i)^[ \t]*Ålder[ \t]+((?:20\d\d[ \t]+)+20\d\d)[ \t]*$", re.M)
+
+
+def gruppens_serie(text: str, grupp: str) -> dict:
+    """Gruppens rad ur en sida med tabellen "Antal per åldersgrupp", eller {}."""
+    lag, hog = grupp.split("-")
+    radmonster = re.compile(
+        rf"^[ \t]*{lag}[ \t]*[-–][ \t]*{hog}[ \t]+([\d  ]{{10,}})$", re.M
+    )
+    m_ar, m_rad = ARSMONSTER.search(text), radmonster.search(text)
+    if not (re.search(r"(?i)antal per ålder", text) and m_ar and m_rad):
+        return {}
+    ar = m_ar.group(1).split()
+    varden = [tal(m.group(0)) for m in GRUPPTAL.finditer(m_rad.group(1))]
+    return dict(zip(ar, varden)) if len(ar) == len(varden) else {}
 
 
 def aldersgrupp(lasare, grupp: str) -> dict:
@@ -81,73 +98,49 @@ def aldersgrupp(lasare, grupp: str) -> dict:
     årsrubrik och dess kolumner summerar till totalprognosen. Första året
     är rapportens utfallsår.
     """
-    lag, hog = grupp.split("-")
-    radmonster = re.compile(
-        rf"^[ \t]*{lag}[ \t]*[-–][ \t]*{hog}[ \t]+([\d  ]{{10,}})$", re.M
-    )
-    arsmonster = re.compile(
-        r"(?i)^[ \t]*Ålder[ \t]+((?:20\d\d[ \t]+)+20\d\d)[ \t]*$", re.M
-    )
+    serier = (gruppens_serie(sida.extract_text() or "", grupp) for sida in lasare.pages)
+    return next((s for s in serier if s), {})
 
-    for sida in lasare.pages:
-        t = sida.extract_text() or ""
-        if not re.search(r"(?i)antal per ålder", t):
-            continue
-        m_ar, m_rad = arsmonster.search(t), radmonster.search(t)
-        if not (m_ar and m_rad):
-            continue
-        ar = m_ar.group(1).split()
-        varden = [tal(m.group(0)) for m in GRUPPTAL.finditer(m_rad.group(1))]
-        if len(ar) == len(varden):
-            return dict(zip(ar, varden))
-    return {}
+
+def aldersgrupper(lasare, grupper: list) -> dict:
+    hittade = {}
+    for g in grupper:
+        serie = aldersgrupp(lasare, g)
+        if serie:
+            hittade[g] = serie
+        else:
+            print(
+                f"# Hittade ingen rad för åldersgruppen {g}. Rapporten kan "
+                "använda en annan indelning – kontrollera i PDF:en.",
+                file=sys.stderr,
+            )
+    return hittade
+
+
+def utkast(funna: dict, grupper: dict) -> dict:
+    ut = {falt: None for falt in ("prognosAr", "rapportTitel", "publicerad", "kallaUrl",
+                                  "arkivUrl", "lokalPdf", "sidhanvisning")}
+    ut["prognos"] = dict(sorted(funna.items()))
+    if grupper:
+        ut["aldersgrupper"] = grupper
+    return ut
 
 
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     pdf = sys.argv[1]
-    grupper = sys.argv[2:]  # t.ex. 16-19
-
     lasare = pypdf.PdfReader(pdf)
     text = "\n".join((sida.extract_text() or "") for sida in lasare.pages)
-
     funna = ar_rad_och_vardesrad(text)
     funna.update(rader_per_ar(text))  # förändringstabellen täcker fler år
-
     if not funna:
         sys.exit(
             "Hittade ingen folkmängdstabell. Öppna rapporten och läs av "
             "siffrorna för hand – layouten skiljer sig mellan årgångar."
         )
-
-    utkast = {
-        "prognosAr": None,
-        "rapportTitel": None,
-        "publicerad": None,
-        "kallaUrl": None,
-        "arkivUrl": None,
-        "lokalPdf": None,
-        "sidhanvisning": None,
-        "prognos": dict(sorted(funna.items())),
-    }
-
-    if grupper:
-        hittade = {}
-        for g in grupper:
-            serie = aldersgrupp(lasare, g)
-            if serie:
-                hittade[g] = serie
-            else:
-                print(
-                    f"# Hittade ingen rad för åldersgruppen {g}. Rapporten kan "
-                    "använda en annan indelning – kontrollera i PDF:en.",
-                    file=sys.stderr,
-                )
-        if hittade:
-            utkast["aldersgrupper"] = hittade
-
-    print(json.dumps(utkast, ensure_ascii=False, indent=2))
+    grupper = aldersgrupper(lasare, sys.argv[2:])  # t.ex. 16-19
+    print(json.dumps(utkast(funna, grupper), ensure_ascii=False, indent=2))
     print(
         f"\n# {len(funna)} år funna ({min(funna)}–{max(funna)}) i {pdf}."
         "\n# Fyll i metadatafälten och KONTROLLERA siffrorna mot rapporten."
