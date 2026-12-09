@@ -27,17 +27,16 @@ normalisering utan en analyskonvention; se INRIKTNING_BYTT_NAMN nedan.
 Körs:  python3 scripts/build_meritvarden.py
 """
 
-import math
 import re
 import unicodedata
 from pathlib import Path
 
 from filer import lasa_json, skriv_json
-from program import MERIT_MAX, SKOLOR, PROGRAM_BYTT_NAMN, typ_av  # noqa: F401 – delade listor
+from meritvarden_ar import forandring, per_typ, sammanfattning_per_ar, utdata
+from meritvarden_program import normalisera_program
+from program import PROGRAM_BYTT_NAMN, typ_av  # noqa: F401 – delade listor
 
 ROT = Path(__file__).resolve().parent.parent
-
-KORT = {s["namn"]: s["kort"] for s in SKOLOR}
 
 # Programnamn som behöver städas innan de matchar de delade listorna i
 # program.py.
@@ -159,289 +158,59 @@ def inriktningsnyckel(inriktning: str) -> str:
     return " | ".join(sorted(nyckla(d) for d in inriktning.split(",") if d.strip()))
 
 
-def medel(varden):
-    return round(math.fsum(varden) / len(varden), 2) if varden else None
+def arsvarde(rad: dict, aretsnamn) -> dict:
+    return {
+        # Namnet rapporten använde, när programmet sedan bytt namn
+        "namn": aretsnamn,
+        "medel": rad["medelmeritvarde"],
+        "poang": rad["antagningspoang"],
+        "kod": rad["antagningspoangKod"],
+        "utanPlatser": rad["utanLedigaPlatser"],
+    }
 
 
-def satt_statistik(serie: dict) -> dict:
-    """Första och sista mätåret, och förändringen däremellan."""
-    medelar = {a: v["medel"] for a, v in serie["varden"].items()
-               if v["medel"] is not None}
-    serie["antalArMedMedel"] = len(medelar)
-    if medelar:
-        forsta, sista = min(medelar), max(medelar)
-        serie["forstaAr"], serie["sistaAr"] = int(forsta), int(sista)
-        serie["forsta"], serie["sista"] = medelar[forsta], medelar[sista]
-        # Förändringen är bara meningsfull mellan två skilda år
-        serie["forandring"] = (round(medelar[sista] - medelar[forsta], 2)
-                               if forsta != sista else None)
-    else:
-        serie["forstaAr"] = serie["sistaAr"] = None
-        serie["forandring"] = None
-    return serie
+def las_rad(serier: dict, rad: dict, ar: str) -> str:
+    """Lägger radens år i sin serie och ger programmets namn."""
+    program, inriktning, aretsnamn = dela_utbildning(rad["utbildning"])
+    nyckel = (rad["skola"], program, inriktningsnyckel(inriktning))
+    serie = serier.setdefault(nyckel, {
+        "skola": rad["skola"],
+        "program": program,
+        "inriktning": inriktning,
+        "typ": typ_av(program),
+        "varden": {},
+    })
+    # Senaste årets stavning vinner – den är den som gäller i dag.
+    serie["inriktning"] = inriktning
+    # Namnet inriktningen går under i dag, som serierna grupperas på
+    serie["inriktningNu"] = INRIKTNING_BYTT_NAMN.get(
+        (program, nyckla(inriktning)), inriktning)
+    serie["varden"][ar] = arsvarde(rad, aretsnamn)
+    return program
 
 
-def bygg(argangar: list) -> dict:
-    ar_lista = sorted(a["ar"] for a in argangar)
-
-    # (skola, program, inriktningsnyckel) -> serie
-    serier = {}
-    okanda = set()
-
+def samla_serier(argangar: list) -> tuple:
+    """En serie per (skola, program, inriktningsnyckel), och okända program."""
+    serier, okanda = {}, set()
     for argang in argangar:
-        ar = str(argang["ar"])
         for rad in argang["utbildningar"]:
-            program, inriktning, aretsnamn = dela_utbildning(rad["utbildning"])
+            program = las_rad(serier, rad, str(argang["ar"]))
             if typ_av(program) == "okant":
                 okanda.add(program)
-            nyckel = (rad["skola"], program, inriktningsnyckel(inriktning))
-            serie = serier.setdefault(nyckel, {
-                "skola": rad["skola"],
-                "program": program,
-                "inriktning": inriktning,
-                "typ": typ_av(program),
-                "varden": {},
-            })
-            # Senaste årets stavning vinner – den är den som gäller i dag.
-            serie["inriktning"] = inriktning
-            # Namnet inriktningen går under i dag, som serierna grupperas på
-            serie["inriktningNu"] = INRIKTNING_BYTT_NAMN.get(
-                (program, nyckla(inriktning)), inriktning)
-            serie["varden"][ar] = {
-                # Namnet rapporten använde, när programmet sedan bytt namn
-                "namn": aretsnamn,
-                "medel": rad["medelmeritvarde"],
-                "poang": rad["antagningspoang"],
-                "kod": rad["antagningspoangKod"],
-                "utanPlatser": rad["utanLedigaPlatser"],
-            }
+    return serier, okanda
 
-    utbildningar = []
-    for serie in serier.values():
-        serie["namn"] = serie["program"] + (
-            " – " + serie["inriktning"] if serie["inriktning"] else "")
-        serie["skolaKort"] = KORT[serie["skola"]]
-        utbildningar.append(satt_statistik(serie))
 
-    utbildningar.sort(key=lambda s: (s["skola"], s["program"], s["inriktning"]))
-
-    # Programserier. Kungsbacka flyttar program mellan sina två
-    # gymnasieskolor, och en serie per skola skulle då brytas mitt i av en
-    # organisationsförändring i stället för av att utbildningen ändrats.
-    # Serien följer därför programmet, inte skolan. Regeln är:
-    #
-    #   utan samtidighet  Har programmet legat på flera skolor utan att
-    #                     något år finnas på båda, förs åren ihop till en
-    #                     normaliserad serie, med den skola som har
-    #                     programmet i dag som hemvist.
-    #
-    #                     Att raderna aldrig sammanfaller i tid är ett
-    #                     mönster i datat, inte ett belägg för att
-    #                     programmet bytt hus: en nedlagd utbildning som
-    #                     senare startas på den andra skolan ser likadan
-    #                     ut. Regeln är alltså en analyskonvention. I
-    #                     dagens data slår den inte ihop någonting, och ett
-    #                     test i tests/test_analyskonventioner_matt.py faller den dag
-    #                     den börjar göra det.
-    #   dubblett          Fanns programmet på båda skolorna samma år är det
-    #                     två utbildningar som konkurrerar om samma sökande.
-    #                     Då hålls skolorna isär, en serie var, och skolans
-    #                     namn skrivs ut i etiketten.
-    #
-    # Inom en och samma skola och år kan programmet ha flera inriktningar.
-    # De vägs ihop ovägt, av samma skäl som tidigare: rapporterna säger inte
-    # hur många som antogs, så varje annan vikt vore påhittad.
-    def skolordning(namn):
-        return [x["namn"] for x in SKOLOR].index(namn)
-
-    def ar_med_medel(rader):
-        return {ar_s for u in rader for ar_s, v in u["varden"].items()
-                if v["medel"] is not None}
-
-    def vag_ihop(rader):
-        """Väger ihop rader till en serie med ett ovägt medelvärde per år."""
-        varden = {}
-        for u in rader:
-            for ar_s, v in u["varden"].items():
-                if v["medel"] is None:
-                    continue
-                post = varden.setdefault(
-                    ar_s, {"tal": [], "skolor": set(), "namn": None})
-                post["tal"].append(v["medel"])
-                post["skolor"].add(u["skola"])
-                if v.get("namn"):
-                    post["namn"] = v["namn"]
-        ut = {}
-        for ar_s, post in varden.items():
-            rad = {
-                "medel": medel(post["tal"]),
-                "antal": len(post["tal"]),
-                "skola": " + ".join(KORT[n] for n in
-                                    sorted(post["skolor"], key=skolordning)),
-            }
-            if post["namn"]:
-                rad["namn"] = post["namn"]
-            ut[ar_s] = rad
-        return ut
-
-    def gruppera(per_skola: dict) -> list:
-        """Delar upp skolorna i serier: hopslagna om åren inte överlappar."""
-        kvar = sorted(per_skola,
-                      key=lambda n: (-max(int(a) for a in per_skola[n]), skolordning(n)))
-        grupper = []
-        while kvar:
-            hem = kvar.pop(0)                 # skolan med programmet senast
-            grupp, ar_i_grupp = [hem], set(per_skola[hem])
-            for annan in list(kvar):
-                if not ar_i_grupp & set(per_skola[annan]):
-                    grupp.append(annan)
-                    ar_i_grupp |= set(per_skola[annan])
-                    kvar.remove(annan)
-            grupper.append((hem, grupp))
-        return grupper
-
-    per_program = {}
-    for u in utbildningar:
-        if u["typ"] == "introduktion":
-            continue
-        per_program.setdefault(u["program"], []).append(u)
-
-    program = []
-    for namn in sorted(per_program):
-        rader = per_program[namn]
-        per_skola = {}
-        for u in rader:
-            ar_s = ar_med_medel([u])
-            if ar_s:
-                per_skola.setdefault(u["skola"], set()).update(ar_s)
-        if not per_skola:
-            continue
-        grupper = gruppera(per_skola)
-        for hem, grupp in grupper:
-            i_grupp = [u for u in rader if u["skola"] in grupp]
-            varden = vag_ihop(i_grupp)
-            # Inriktningarna under programmet, grupperade på det namn de går
-            # under i dag. En inriktning som bytt namn blir därmed en obruten
-            # serie, och de år då två inriktningar sedan slagits ihop till en
-            # vägs de ihop precis som flera inriktningar annars vägs ihop.
-            per_inriktning = {}
-            for u in i_grupp:
-                per_inriktning.setdefault(u["inriktningNu"], []).append(u)
-            inriktningar = []
-            for inr in sorted(per_inriktning):
-                varden_i = vag_ihop(per_inriktning[inr])
-                # Vilket namn inriktningen gick under de år den hette något
-                # annat, så att sidan kan skriva ut det vid rätt punkt
-                for u in per_inriktning[inr]:
-                    if u["inriktning"] == inr:
-                        continue
-                    for ar_s, v in u["varden"].items():
-                        if v["medel"] is None:
-                            continue
-                        da = varden_i[ar_s].setdefault("daNamn", [])
-                        if u["inriktning"] not in da:
-                            da.append(u["inriktning"])
-                for rad in varden_i.values():
-                    if "daNamn" in rad:
-                        rad["daNamn"] = sorted(rad["daNamn"])
-                delserie = satt_statistik({
-                    "namn": inr or "Utan särskild inriktning",
-                    "inriktning": inr,
-                    "tidigareNamn": sorted({u["inriktning"] for u in per_inriktning[inr]
-                                            if u["inriktning"] != inr}),
-                    "varden": varden_i,
-                })
-                if delserie["antalArMedMedel"]:
-                    inriktningar.append(delserie)
-            serie = satt_statistik({
-                "namn": namn,
-                "tidigareNamn": sorted({v["namn"] for v in varden.values()
-                                        if v.get("namn")}),
-                # Skolan skrivs bara ut när programmet gått parallellt på
-                # båda skolorna – annars säger den inget läsaren behöver.
-                "etikett": namn + (" (%s)" % KORT[hem] if len(grupper) > 1 else ""),
-                "hem": KORT[hem],
-                "skolor": [KORT[s] for s in sorted(grupp, key=skolordning)],
-                "typ": typ_av(namn),
-                "varden": varden,
-                "inriktningar": inriktningar,
-            })
-            program.append(serie)
-    program.sort(key=lambda p: p["etikett"])
-
-    # Sammanfattning per år för kommunens båda skolor tillsammans.
-    # Medelvärdet är ovägt: varje utbildning räknas lika mycket oavsett hur
-    # många elever som antogs, eftersom rapporten inte redovisar antalet.
-    # Det står också i sidans text.
-    nationella = [u for u in utbildningar if u["typ"] != "introduktion"]
-    sammanfattning = []
-    for ar in ar_lista:
-        poster = [u["varden"][str(ar)] for u in nationella if str(ar) in u["varden"]]
-        varden = [p["medel"] for p in poster if p["medel"] is not None]
-        if not varden:
-            continue
-        # Hur rapporten säger att alla behöriga sökande kom in har bytt
-        # form. Till och med 2024 stod fotnoten 1) i stället för en
-        # antagningspoäng; från 2025 skrivs poängen alltid ut, och de
-        # utbildningar som inte hade några lediga platser kvar markeras i
-        # stället med fet stil. De två markörerna är varandras spegelbild –
-        # utom i gränsfallet där antalet behöriga sökande exakt fyllde
-        # platserna, som räknas åt olika håll. Vilken markör året vilar på
-        # följer med i utdatan.
-        fetstil = any(p["utanPlatser"] is not None for p in poster)
-        if fetstil:
-            med_grans = sum(1 for p in poster if p["utanPlatser"])
-            alla_antagna = sum(1 for p in poster
-                               if p["utanPlatser"] is False and p["poang"] is not None)
-        else:
-            med_grans = sum(1 for p in poster if p["poang"] is not None)
-            alla_antagna = sum(1 for p in poster if p["kod"] == "1")
-        sammanfattning.append({
-            "ar": ar,
-            "antal": len(varden),
-            "medel": medel(varden),
-            "lagsta": min(varden),
-            "hogsta": max(varden),
-            "antalUtbildningar": len(poster),
-            "allaAntagna": alla_antagna,
-            "medGrans": med_grans,
-            "ovrigt": len(poster) - alla_antagna - med_grans,
-            "markor": "fetstil" if fetstil else "fotnot",
-        })
-
-    # Yrkesprogram mot högskoleförberedande, per år, båda skolorna ihop.
-    per_typ = []
-    for typ in ("hogskoleforberedande", "yrkesprogram"):
-        rad = {"typ": typ, "varden": {}}
-        for ar in ar_lista:
-            varden = [u["varden"][str(ar)]["medel"] for u in nationella
-                      if u["typ"] == typ and str(ar) in u["varden"]
-                      and u["varden"][str(ar)]["medel"] is not None]
-            if varden:
-                rad["varden"][str(ar)] = {"medel": medel(varden), "antal": len(varden)}
-        if rad["varden"]:
-            per_typ.append(rad)
-
-    return {
-        "kommun": "Kungsbacka",
-        "serie": "Meritvärden vid antagningen till gymnasiet",
+def bygg(argangar: list) -> tuple:
+    ar_lista = sorted(a["ar"] for a in argangar)
+    serier, okanda = samla_serier(argangar)
+    utbildningar = forandring(serier)
+    return utdata({
         "ar": ar_lista,
-        "meritMax": MERIT_MAX,
-        "skolor": SKOLOR,
-        "program": program,
+        "program": normalisera_program(utbildningar),
         "utbildningar": utbildningar,
-        "sammanfattning": sammanfattning,
-        "perTyp": per_typ,
-        "kallor": [{
-            "ar": a["ar"],
-            "rapportTitel": a["rapportTitel"],
-            "kalla": a["kalla"],
-            "kallaUrl": a["kallaUrl"],
-            "arkivUrl": a["arkivUrl"],
-            "lokalPdf": a["lokalPdf"],
-            "hamtad": a["hamtad"],
-        } for a in sorted(argangar, key=lambda a: a["ar"])],
-    }, okanda
+        "sammanfattning": sammanfattning_per_ar(utbildningar, ar_lista),
+        "perTyp": per_typ(utbildningar, ar_lista),
+    }, argangar), okanda
 
 
 def main() -> None:

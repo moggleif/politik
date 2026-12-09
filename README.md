@@ -516,6 +516,8 @@ scripts/
                                 docs/data-varberg-16-18.json
   build_meritvarden.py          Bygger docs/data-meritvarden.json, med en
                                 serie per program i stället för per skola
+                                (stegen i meritvarden_ar.py och
+                                meritvarden_program.py)
   build_platser.py              Bygger docs/data-platser.json: platser per
                                 program och läsår, summerade över skolorna,
                                 och antalet elever i årskurs 1 på samma
