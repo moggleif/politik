@@ -54,56 +54,63 @@ def serier_for(scb: dict) -> list:
     return ut
 
 
-
 def serie_ur_scb(scb: dict, nyckel: str, var) -> dict:
     """Åren som heltal, så att sortering och differenser blir rätt."""
     rad = scb["folkmangd"] if var is None else scb.get("aldersgrupper", {}).get(nyckel, {})
     return {int(a): int(v) for a, v in rad.items()}
 
 
-def bygg(scb: dict) -> dict:
-    """Hela utdatan som en ren funktion av SCB-filen, så att den går att
-    kontrollräkna i testerna utan att skriva någon fil."""
-    total = serie_ur_scb(scb, "total", None)
-    ar = sorted(total)
+def arsrader(varden: dict, total: dict) -> dict:
+    """Antal, andel av folkmängden, förändring och index för varje år."""
+    forsta = varden[min(varden)]
+    rader = {}
+    forra = None
+    for a in sorted(varden):
+        v = varden[a]
+        rader[a] = {
+            "antal": v,
+            "andel": round(100.0 * v / total[a], 2) if a in total else None,
+            "forandring": (v - forra) if forra is not None else None,
+            "index": round(100.0 * v / forsta, 1),
+        }
+        forra = v
+    return rader
 
+
+def seriepost(nyckel: str, etikett: str, varden: dict, total: dict) -> dict:
+    yngst, aldst = min(varden), max(varden)
+    return {
+        "nyckel": nyckel,
+        "etikett": etikett,
+        "arGrupp": nyckel != "total",
+        "varden": arsrader(varden, total),
+        "forsta": varden[yngst],
+        "sista": varden[aldst],
+        "forstaAr": yngst,
+        "sistaAr": aldst,
+        "hogsta": max(varden.values()),
+        "hogstaAr": max(varden, key=lambda a: varden[a]),
+        "lagsta": min(varden.values()),
+        "lagstaAr": min(varden, key=lambda a: varden[a]),
+    }
+
+
+def alla_serier(scb: dict, total: dict) -> list:
     serier = []
     for nyckel, etikett, var in serier_for(scb):
         varden = serie_ur_scb(scb, nyckel, var)
         if not varden:
             print(f"Hoppar över {nyckel}: saknas i SCB-filen")
             continue
+        serier.append(seriepost(nyckel, etikett, varden, total))
+    return serier
 
-        forsta = varden[min(varden)]
-        rader = {}
-        forra = None
-        for a in sorted(varden):
-            v = varden[a]
-            rader[a] = {
-                "antal": v,
-                "andel": round(100.0 * v / total[a], 2) if a in total else None,
-                "forandring": (v - forra) if forra is not None else None,
-                "index": round(100.0 * v / forsta, 1),
-            }
-            forra = v
 
-        yngst, aldst = min(varden), max(varden)
-        serier.append({
-            "nyckel": nyckel,
-            "etikett": etikett,
-            "arGrupp": nyckel != "total",
-            "varden": rader,
-            "forsta": varden[yngst],
-            "sista": varden[aldst],
-            "forstaAr": yngst,
-            "sistaAr": aldst,
-            "hogsta": max(varden.values()),
-            "hogstaAr": max(varden, key=lambda a: varden[a]),
-            "lagsta": min(varden.values()),
-            "lagstaAr": min(varden, key=lambda a: varden[a]),
-        })
-
-    ut = {
+def bygg(scb: dict) -> dict:
+    """Hela utdatan som en ren funktion av SCB-filen, så att den går att
+    kontrollräkna i testerna utan att skriva någon fil."""
+    total = serie_ur_scb(scb, "total", None)
+    return {
         "kommun": scb.get("kommun", "Kungsbacka"),
         "serie": "Folkmängd efter ålder, faktiskt utfall",
         "matt": scb.get("matt"),
@@ -111,11 +118,9 @@ def bygg(scb: dict) -> dict:
         "kallaUrl": scb.get("kallaUrl"),
         "apiUrl": scb.get("apiUrl"),
         "hamtad": scb.get("hamtad"),
-        "ar": ar,
-        "serier": serier,
+        "ar": sorted(total),
+        "serier": alla_serier(scb, total),
     }
-
-    return ut
 
 
 def bygg_kommun(kommun: str) -> None:
