@@ -37,7 +37,7 @@ function laddaKis(filer) {
   return sandlada.KIS || {};
 }
 
-/* Namn som ett sidskript självt lägger på K, som kohort.js åt app.js. */
+/* Namn som ett sidskript självt lägger på K, som kohort.js åt prognos.js. */
 const SIDORNAS_EGNA = new Set(fs.readdirSync(DOCS)
   .filter((f) => f.endsWith(".js") && !f.startsWith("gemensam-"))
   .flatMap((f) => [...fs.readFileSync(path.join(DOCS, f), "utf8")

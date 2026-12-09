@@ -735,8 +735,13 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 uppstarten, "Kort sagt"-rutan, källistan
                                 och metadataraden. En sida laddar bara de
                                 filer den behöver
-  app.js                        Driver de två prognossidorna; varje sida anger
-                                datafil och ordval via data-attribut på <body>
+  prognos.js                    Startar prognossidorna; varje sida anger
+                                datafil och ordval via data-attribut på <body>.
+                                Sektionerna ligger i prognos-grund, -malar,
+                                -avstand, -skevhet, -spagetti, -utfall,
+                                -kallor och -kortsagt.js, som läses in i den
+                                ordningen och delar läget genom
+                                window.PROGNOSSIDA
   kohort.js                     Kohortframskrivningens sektioner; läses bara
                                 av 16–19-sidan
   merit.js                      Startar meritvärdessidan; avsnitten ligger i

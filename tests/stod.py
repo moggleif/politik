@@ -19,6 +19,12 @@ def ladda(namn: str):
     return importlib.import_module(namn)
 
 
+def sidans_skript(sida: str) -> str:
+    """Sidans skript i docs/, också när det är delat i en fil per avsnitt."""
+    return "".join(v.read_text(encoding="utf-8")
+                   for v in sorted((ROT / "docs").glob(f"{sida}*.js")))
+
+
 def valdistrikt(kod, namn, roster, giltiga, **extra):
     """Ett valdistrikt; uppsamling, rostberattigade och rostande som nyckelord."""
     distrikt = {"kod": kod, "namn": namn, "uppsamling": False,

@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from stod import ROT
+from stod import ROT, sidans_skript
 
 
 class TestTolkningsregler(unittest.TestCase):
@@ -18,26 +18,21 @@ class TestTolkningsregler(unittest.TestCase):
     def las(self, vag):
         return (ROT / vag).read_text(encoding="utf-8")
 
-    def las_skript(self, sida):
-        """Sidans skript, också när det är delat i en fil per avsnitt."""
-        return "".join(v.read_text(encoding="utf-8")
-                       for v in sorted((ROT / "docs").glob(f"{sida}*.js")))
-
     def test_forbattring_jamfors_inte_mot_rekordfelet(self):
         """Att ställa senaste årgången mot den sämsta någonsin är inget
         test av förbättring över tid – nästan vilket värde som helst slår
         ett rekordfel."""
-        js = self.las("docs/app.js")
+        js = sidans_skript("prognos")
         self.assertNotIn("Felet har alltså minskat", js)
         self.assertNotIn("Felet har alltså inte minskat", js)
 
     def test_ingen_mekanismforklaring_av_teckenbyte(self):
         """Ett teckenbyte mellan årgångar visar inte att modellen missar
         vändpunkter."""
-        self.assertNotIn("missar vändpunkter", self.las("docs/app.js"))
+        self.assertNotIn("missar vändpunkter", sidans_skript("prognos"))
 
     def test_skevheten_utges_inte_for_statistiskt_faststalld(self):
-        js = self.las("docs/app.js")
+        js = sidans_skript("prognos")
         self.assertNotIn("kallas systematiskt", js)
         self.assertNotIn("det går att räkna bort", js)
 
@@ -92,7 +87,7 @@ class TestTolkningsregler(unittest.TestCase):
     def test_gapet_pastas_inte_ha_vidgats(self):
         """Gruppsnitten är sammansättningskänsliga: utbudet ändras."""
         for sida in ("merit", "slutbetyg"):
-            self.assertNotIn("Gapet har alltså", self.las_skript(sida), sida)
+            self.assertNotIn("Gapet har alltså", sidans_skript(sida), sida)
 
     def test_programsiffran_kallas_inte_elevernas_medelmeritvarde(self):
         """Programmets tal är ett ovägt snitt av inriktningarnas medelvärden.
@@ -120,9 +115,9 @@ class TestTolkningsregler(unittest.TestCase):
         self.assertAlmostEqual(v["medel"], sum(delar) / len(delar), places=2)
 
         # Ingen sida får kalla programnivåns tal elevernas genomsnitt.
-        for vag, text in (("merit", self.las_skript("merit")),
+        for vag, text in (("merit", sidans_skript("merit")),
                           ("docs/meritvarden.html", self.las("docs/meritvarden.html")),
-                          ("kull", self.las_skript("kull")),
+                          ("kull", sidans_skript("kull")),
                           ("docs/antagning-till-examen.html",
                            self.las("docs/antagning-till-examen.html"))):
             for forbjudet in ("medelmeritvärdet för de antagna eleverna",
@@ -135,7 +130,7 @@ class TestTolkningsregler(unittest.TestCase):
                     "docs/metod.html"):
             self.assertIn("ovägt", self.las(vag).lower(), vag)
         self.assertIn("Ovägt genomsnitt av inriktningarnas medelmeritvärden",
-                      self.las_skript("merit"))
+                      sidans_skript("merit"))
 
     def test_antagningspoangen_kallas_inte_alltid_en_intagningsgrans(self):
         """Från 2025 skrivs poängen ut även när alla behöriga kom in.
@@ -223,8 +218,9 @@ class TestTolkningsregler(unittest.TestCase):
 
     def test_systematiska_fel_pastas_inte_kunna_raknas_bort(self):
         """Ett riktat historiskt fel går inte utan vidare att räkna bort."""
-        for vag in ("docs/befolkningsprognos.html", "docs/gymnasiealdern.html",
-                    "docs/app.js"):
-            text = self.las(vag)
+        for vag, text in (("befolkningsprognos.html",
+                           self.las("docs/befolkningsprognos.html")),
+                          ("gymnasiealdern.html", self.las("docs/gymnasiealdern.html")),
+                          ("prognos", sidans_skript("prognos"))):
             self.assertNotIn("räknas bort i modellen", text, vag)
             self.assertNotIn("kan mätas och räknas bort", text, vag)
