@@ -659,6 +659,9 @@ scripts/
   hamtning.py                   Den gemensamma hämtningen: en User-Agent,
                                 en tidsgräns och omförsök med växande paus
                                 vid 429, 5xx och bruten koppling
+  skolverket.py                 Gemensamt för skripten som läser Skolverkets
+                                exporttjänst: adresserna, prickningen,
+                                kolumner på rubrik och åren att hämta
   val.py                        Gemensamt för de skript som läser
                                 Valmyndighetens filer: xlsx-läsaren,
                                 valdistriktskoden och partinormaliseringen

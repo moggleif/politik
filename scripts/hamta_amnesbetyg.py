@@ -28,13 +28,12 @@ Körs:  python3 scripts/hamta_amnesbetyg.py            (alla år)
        python3 scripts/hamta_amnesbetyg.py --ar 2025  (ett år)
 """
 
-import argparse
-import json
 from datetime import date
 from pathlib import Path
 
 import skolverket
-from hamtning import las_aret
+from filer import skriv_json
+from hamtning import las_aren
 from skolverket import KOMMUN, KOMMUNNAMN, tal
 
 ROT = Path(__file__).resolve().parent.parent
@@ -54,34 +53,31 @@ KOL = {
 TAL_FALT = [k for k in KOL if k not in ("kommun", "kommunkod", "huvudman", "amne")]
 
 
+def ar_kommunens(rad: list) -> bool:
+    return (len(rad) > KOL["andelAEPojkar"] and rad[KOL["kommun"]] == KOMMUNNAMN
+            and rad[KOL["kommunkod"]] == KOMMUN)
+
+
+def amnespost(rad: list) -> dict:
+    betygspoang = rad[KOL["betygspoang"]]
+    return {
+        "amne": rad[KOL["amne"]].strip(),
+        "huvudman": rad[KOL["huvudman"]].strip(),
+        # Behåll originaltecknet, så att '..' (dolt) går att skilja
+        # från '.' (saknas) längre fram i bygget.
+        "markor": betygspoang.strip() if tal(betygspoang) is None else None,
+        **{falt: tal(rad[KOL[falt]]) for falt in TAL_FALT},
+    }
+
+
 def lasa_ar(ar: int) -> dict | None:
-    text = skolverket.hamta_csv(EXPORT_ID, ar)
-    rader = skolverket.rader_i(text)
-    lasar = skolverket.lasar_ur(rader, "Valt läsår")
-
-    amnen = []
-    for rad in rader:
-        if len(rad) <= KOL["andelAEPojkar"]:
-            continue
-        if rad[KOL["kommun"]] != KOMMUNNAMN or rad[KOL["kommunkod"]] != KOMMUN:
-            continue
-        post = {
-            "amne": rad[KOL["amne"]].strip(),
-            "huvudman": rad[KOL["huvudman"]].strip(),
-            # Behåll originaltecknet, så att '..' (dolt) går att skilja
-            # från '.' (saknas) längre fram i bygget.
-            "markor": rad[KOL["betygspoang"]].strip() if tal(rad[KOL["betygspoang"]]) is None else None,
-        }
-        for falt in TAL_FALT:
-            post[falt] = tal(rad[KOL[falt]])
-        amnen.append(post)
-
+    rader = skolverket.rader_i(skolverket.hamta_csv(EXPORT_ID, ar))
+    amnen = [amnespost(rad) for rad in rader if ar_kommunens(rad)]
     if not amnen:
         return None
-
     return {
         "ar": ar,
-        "lasar": lasar,
+        "lasar": skolverket.lasar_ur(rader, "Valt läsår"),
         "kommun": KOMMUNNAMN,
         "kommunkod": KOMMUN,
         "niva": "Skolkommun, samtliga skolor i kommunen",
@@ -95,27 +91,16 @@ def lasa_ar(ar: int) -> dict | None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--ar", type=int, help="hämta bara det här året")
-    p.add_argument("--tom", type=int, default=date.today().year,
-                   help="sista år att försöka med")
-    args = p.parse_args()
-
+    aren = skolverket.arsval(__doc__, FORSTA_AR)
     ut = ROT / "data" / "amnesbetyg"
     ut.mkdir(parents=True, exist_ok=True)
-
-    ar_lista = [args.ar] if args.ar else range(FORSTA_AR, args.tom + 1)
     skrivna = 0
-    for ar in ar_lista:
-        data = las_aret(ar, lasa_ar)
-        if data is None:
-            continue
+    for ar, data in las_aren(aren, lasa_ar):
         fil = ut / f"amnesbetyg_{ar}.json"
-        fil.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(fil, data)
         samtliga = [a for a in data["amnen"] if a["huvudman"] == "Samtliga"]
         print(f"  {ar} ({data['lasar']}): {len(samtliga)} ämnen → {fil.name}")
         skrivna += 1
-
     print(f"Skrev {skrivna} läsår till {ut}")
 
 
