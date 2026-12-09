@@ -1179,7 +1179,7 @@ prickat, aldrig i sidans blå, som betyder uppmätt. Metoden beskrivs på
 Kommunfullmäktiges inspelade möten:
 
 ```bash
-python3 scripts/hamta_fullmaktige.py   # kommunens sida, Screen9 och YouTube
+python3 scripts/hamta_fullmaktige.py   # kommunens sida, Screen9 och YouTube (fullmaktige_youtube.py)
 python3 scripts/build_fullmaktige.py   # bygger om docs/data-fullmaktige.json
 ```
 
