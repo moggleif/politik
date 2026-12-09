@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_personer = ladda("build_personer")
+personer_kopplingar = ladda("personer_kopplingar")
 hamta_narvaro = ladda("hamta_narvaro")
 
 
@@ -70,7 +70,7 @@ class TestKopplingar(unittest.TestCase):
             {"id": "k1", "avgorande": "samma", "poster": [{"parti": "L", "namn": "Eva Ek"}, {"parti": "M", "namn": "Eva Ek"},
                                                          {"parti": "X", "namn": "Eva Ek", "anmarkning": "partiet saknar fil"}]},
             {"id": "k2", "avgorande": "olika", "poster": [{"parti": "L", "namn": "Ola Ås"}, {"parti": "M", "namn": "Ola Ås"}]}]}
-        oavgjorda = build_personer.tillampa_kopplingar(ut, kopp)
+        oavgjorda = personer_kopplingar.tillampa_kopplingar(ut, kopp)
         m1 = ut["M"]["personer"][0]["koppling"]
         self.assertEqual(m1["avgorande"], "samma")
         self.assertEqual(m1["samma_som"], [{"parti": "L", "id": "l-1", "namn": "Eva Ek"}])   # partiet utan fil hoppas över

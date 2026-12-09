@@ -581,6 +581,9 @@ scripts/
   build_personer.py             Bygger data/personer/<parti>.json ur
                                 kandidatlistor och valbeslut; namn jämförs inom
                                 partiet, tvetydiga namn och luckor redovisas
+                                (en funktion per källa i personer_kallor.py,
+                                grunden i personer_grund.py, besluten över
+                                partierna i personer_kopplingar.py)
   bygg_matchning.py             Föreslår namn på platserna 2010-2018 (namnen är
                                 gallrade) via länkar mellan valen, kontrollerade
                                 mot protokollen, till data/matchning/forslag.json

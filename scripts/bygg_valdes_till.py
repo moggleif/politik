@@ -33,7 +33,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from build_personer import nyckel, organisation
+from personer_grund import nyckel, organisation
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
