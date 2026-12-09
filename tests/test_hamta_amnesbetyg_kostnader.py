@@ -19,7 +19,7 @@ class TestAmnesbetyg(unittest.TestCase):
     def lasa(self, *rader):
         text = csvtext(["Valt läsår: 2024/25"], *rader)
         with mock.patch.object(amnesbetyg.skolverket, "hamta_csv", return_value=text):
-            return amnesbetyg.lasa_ar(2025)
+            return amnesbetyg.las_ar(2025)
 
     def test_kommunens_rader_med_talen(self):
         ut = self.lasa(amnesrad("Matematik", "12,6"), amnesrad("Matematik", "13,0", "Varberg"))
@@ -61,7 +61,7 @@ class TestKostnader(unittest.TestCase):
     def lasa(self, *rader):
         text = csvtext(["Grundskola – Kostnader"], RUBRIK, *rader)
         with mock.patch.object(kostnader.skolverket, "hamta_csv", return_value=text):
-            return kostnader.lasa_ar(2024)
+            return kostnader.las_ar(2024)
 
     def test_bara_kommunal_huvudman_las(self):
         ut = self.lasa(kostnadsrad("Enskild", "99 000"), kostnadsrad("Kommunal"))

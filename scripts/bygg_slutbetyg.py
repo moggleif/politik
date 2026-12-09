@@ -44,12 +44,12 @@ slutbetyg_serie.py, valet mellan en och två serier per program i
 slutbetyg_utbildningar.py och sammanfattningen och källorna i
 slutbetyg_utdata.py.
 
-Körs:  python3 scripts/build_slutbetyg.py
+Körs:  python3 scripts/bygg_slutbetyg.py
 """
 
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from program import POANG_MAX
 from slutbetyg_rader import sortera
 from slutbetyg_skolor import skollista
@@ -88,7 +88,7 @@ def main() -> None:
     if not filer:
         raise SystemExit("Hittar inga filer i data/slutbetyg/ – kör "
                          "scripts/hamta_slutbetyg.py först")
-    argangar = [lasa_json(f) for f in filer]
+    argangar = [las_json(f) for f in filer]
 
     ut, avvikelser = bygg(argangar)
     for skola in sorted(avvikelser.okanda_skolor):

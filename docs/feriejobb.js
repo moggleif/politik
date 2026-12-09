@@ -1,7 +1,7 @@
 /* Feriejobb för gymnasieettorna — sökande, tillsatta jobb och anmälda
    platser år för år, feriearbetarnas svar i kommunens enkät och de
    sommarjobb för unga som Vård & Omsorg har utöver feriejobben.
-   Läser docs/data-feriejobb.json, byggd av scripts/build_feriejobb.py
+   Läser docs/data-feriejobb.json, byggd av scripts/bygg_feriejobb.py
    ur data/feriejobb/uppgifter.json.
 
    Sidans delar ligger i feriejobb-grund.js (data och talens text),

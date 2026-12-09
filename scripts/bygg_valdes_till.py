@@ -27,11 +27,11 @@ stod på listan) hamnar ändå med, med `listplats: null`, och räknas i
 Skriver data/valdes_till/<val>.json. Körs: python3 scripts/bygg_valdes_till.py
 """
 
-import json
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from filer import las_json, skriv_json
 from personer_grund import nyckel
 from valdes_till_kallor import beslutsrader, narvarorader
 
@@ -45,10 +45,6 @@ KALLOR = {
     2014: ("2015–2018", ["kf_val_2014-12-09", "ks_val_2015-01-20"]),
     2010: ("2011–2014", []),
 }
-
-
-def las_json(sokvag: Path) -> dict:
-    return json.loads(sokvag.read_text(encoding="utf-8"))
 
 
 def personnycklar(d: dict):
@@ -128,7 +124,7 @@ def main() -> None:
     UT.mkdir(parents=True, exist_ok=True)
     for ar in (2022, 2018, 2014, 2010):
         d = bygg(ar, idx)
-        (UT / f"{ar}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        skriv_json(UT / f"{ar}.json", d)
         p = d["personer"]
         roller = Counter(({"Kommunstyrelsen": "KS", "Kommunstyrelsens arbetsutskott": "KSAU"}.get(u["organ"], "nämnd"), u["roll"])
                          for x in p for u in x["uppdrag"])

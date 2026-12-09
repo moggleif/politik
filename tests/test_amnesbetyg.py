@@ -4,7 +4,7 @@ import unittest
 
 from stod import ladda
 
-build_amnesbetyg = ladda("build_amnesbetyg")
+bygg_amnesbetyg = ladda("bygg_amnesbetyg")
 
 
 class TestAmnesbetyg(unittest.TestCase):
@@ -32,7 +32,7 @@ class TestAmnesbetyg(unittest.TestCase):
     def setUp(self):
         # Matematik finns båda åren, Slöjd bara det första:
         # bara Matematik hör till kärnurvalet.
-        self.ut = build_amnesbetyg.bygg([
+        self.ut = bygg_amnesbetyg.bygg([
             self.arsfil(2024, "2023/24", [
                 self.rad("Matematik", 12.0, ae=90.0, flickor=13.0, pojkar=11.0),
                 self.rad("Slöjd", 16.0, ae=100.0),

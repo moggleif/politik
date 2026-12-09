@@ -26,7 +26,7 @@ Handlingen har haft tre former, och skriptet klarar alla tre:
 
 Talen sitter i kolumner utan avgränsare i texten, så tabellformerna läses
 ur ordens koordinater med rutnätet i pdftabell.py. Namnen skrivs av som
-de står i handlingen; normaliseringen hör hemma i build_platser.py, av
+de står i handlingen; normaliseringen hör hemma i bygg_platser.py, av
 samma skäl som på meritvärdessidan.
 
 Tolkningen av cellerna är rena funktioner i utbud_celler.py,

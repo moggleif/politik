@@ -1,6 +1,6 @@
 """Sammanfattningen per år, programgrupperna och källorna i data-slutbetyg.json.
 
-Hör till build_slutbetyg.py.
+Hör till bygg_slutbetyg.py.
 """
 
 MATTNAMN = {

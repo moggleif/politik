@@ -1,5 +1,5 @@
 /* Efter valet — partiernas listor i nummerordning och vad platserna blev.
-   Läser docs/data-efter-valet.json, byggd av scripts/build_efter_valet.py
+   Läser docs/data-efter-valet.json, byggd av scripts/bygg_efter_valet.py
    ur data/ (Valmyndighetens listor och valda, fullmäktiges och nämndernas
    protokoll).
 

@@ -1,6 +1,6 @@
 """Programmen på skolorna förda till en eller flera serier var.
 
-Hör till build_slutbetyg.py, vars docstring säger skillnaden mellan en
+Hör till bygg_slutbetyg.py, vars docstring säger skillnaden mellan en
 flytt och en parallell utbildning.
 """
 

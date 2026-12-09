@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_resurser = ladda("build_resurser")
+bygg_resurser = ladda("bygg_resurser")
 
 
 
@@ -18,11 +18,11 @@ def riktiga_serier() -> tuple:
     kolada = las_data("kolada", "resurser_grundskola.json")
     per = {p["nyckel"]: p["omraden"]["1384"] for p in kolada["nyckeltal"]}
     scb = las_data("scb", "folkmangd_kungsbacka.json")
-    jf = build_resurser.bygg(kolada, scb, las_data("scb", "bnp.json"))["referensJamforelse"]
+    jf = bygg_resurser.bygg(kolada, scb, las_data("scb", "bnp.json"))["referensJamforelse"]
     return per, jf
 
 class TestResurser(unittest.TestCase):
-    """build_resurser: skolålderns andel, indexjämförelsen och att
+    """bygg_resurser: skolålderns andel, indexjämförelsen och att
     ingenting prisomräknas."""
 
     BNP = {
@@ -72,7 +72,7 @@ class TestResurser(unittest.TestCase):
     def test_skolaldern_ar_6_till_15(self):
         """Åldersgruppen 0–15 i SCB-filen duger inte – den innehåller
         förskolebarnen, och referenskostnaden avser F–9."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         self.assertEqual(ut["befolkning"][2020]["antal"], 100)   # 10 åldrar × 10
         self.assertEqual(ut["befolkning"][2020]["andel"], 10.0)  # av 1000
         self.assertEqual(ut["befolkning"][2021]["antal"], 120)
@@ -80,13 +80,13 @@ class TestResurser(unittest.TestCase):
     def test_ofullstandigt_ar_raknas_inte(self):
         scb = json.loads(json.dumps(self.SCB))
         del scb["perAlder"]["2021"]["9"]
-        ut = build_resurser.bygg(self.kolada(), scb, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), scb, self.BNP)
         self.assertIn(2020, ut["befolkning"])
         self.assertNotIn(2021, ut["befolkning"])
 
     def test_decimaler_foljer_matten(self):
         """Kronor per elev redovisas i hela kronor, procent med en decimal."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         per = {s["nyckel"]: s for s in ut["serier"]}
         self.assertEqual(per["faktisk"]["omraden"]["1384"]["varden"][2020], 100000)
         self.assertEqual(per["avvikelseProcent"]["omraden"]["1384"]["varden"][2020], -5.0)
@@ -94,14 +94,14 @@ class TestResurser(unittest.TestCase):
     def test_tom_riketserie_utelamnas(self):
         """Rikets avvikelse är noll per konstruktion och saknas i Kolada.
         Den ska inte bli en tom serie som sidan försöker rita."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         per = {s["nyckel"]: s for s in ut["serier"]}
         self.assertNotIn("0000", per["avvikelseProcent"]["omraden"])
         self.assertIn("1384", per["avvikelseProcent"]["omraden"])
 
     def test_jamforelsen_har_gemensamt_basar(self):
         """Två index med var sitt basår mäter inte samma period."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         j = ut["jamforelse"]
         self.assertEqual(j["basAr"], 2020)
         self.assertEqual(j["budgetandel"][2020], 100.0)
@@ -111,12 +111,12 @@ class TestResurser(unittest.TestCase):
         self.assertEqual(j["barnandel"][2021], 120.0)
 
     def test_jamforelsen_bara_over_gemensamma_ar(self):
-        ut = build_resurser.bygg(self.kolada(andel={"2021": 22.0}), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(andel={"2021": 22.0}), self.SCB, self.BNP)
         self.assertEqual(ut["jamforelse"]["ar"], [2021])
 
     def test_andel_av_bnp_raknas_pa_riket(self):
         """10 000 kr/inv × 1000 invånare = 10 mnkr, av 1000 mnkr BNP = 1 %."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         b = ut["andelAvBnp"]
         self.assertEqual(b[2020]["totalMnkr"], 10)
         self.assertEqual(b[2020]["andel"], 1.0)
@@ -127,21 +127,21 @@ class TestResurser(unittest.TestCase):
         """En lucka ska förbli en lucka, inte överbryggas."""
         bnp = json.loads(json.dumps(self.BNP))
         del bnp["bnpLopandePriser"]["2021"]
-        b = build_resurser.bygg(self.kolada(), self.SCB, bnp)["andelAvBnp"]
+        b = bygg_resurser.bygg(self.kolada(), self.SCB, bnp)["andelAvBnp"]
         self.assertIn(2020, b)
         self.assertNotIn(2021, b)
 
     def test_andelen_avser_riket_inte_kommunen(self):
         """Måttet finns för att se den nationella nivån. Räknas det på
         Kungsbacka svarar det på fel fråga."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         # Kungsbacka har 9000 kr/inv, riket 10000 – andelen ska följa riket
         self.assertEqual(ut["andelAvBnp"][2020]["perInvanare"], 10000)
 
     def test_ingen_kpi_i_bygget(self):
         """Sidans poäng är att inget prisindex behövs. Smyger sig en
         KPI-omräkning in är måtten inte längre samma-år-jämförelser."""
-        for namn in ("build_resurser.py", "resurser_serier.py", "resurser_jamforelser.py"):
+        for namn in ("bygg_resurser.py", "resurser_serier.py", "resurser_jamforelser.py"):
             kod = (ROT / "scripts" / namn).read_text(encoding="utf-8")
             self.assertNotIn("kpi.json", kod, namn)
             self.assertNotIn("prisniva", kod, namn)
@@ -177,7 +177,7 @@ class TestResurser(unittest.TestCase):
     def test_reformaren_har_kalla(self):
         """Ett utmärkt brott är ett påstående om verkligheten och ska
         kunna slås upp."""
-        ut = build_resurser.bygg(self.kolada(), self.SCB, self.BNP)
+        ut = bygg_resurser.bygg(self.kolada(), self.SCB, self.BNP)
         self.assertTrue(ut["reformer"])
         for r in ut["reformer"]:
             self.assertIn(r["ar"], (2014, 2020))

@@ -1,7 +1,7 @@
 """Det som går över partierna: beslut om samma namn i flera partier, och
 valbeslutens poster utan parti.
 
-Del av scripts/build_personer.py.
+Del av scripts/bygg_personer.py.
 """
 
 from personer_grund import nyckel

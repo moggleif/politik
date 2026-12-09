@@ -1,7 +1,7 @@
 """Ett områdes kostnadsserie: löpande priser, omräkningen till fasta
 priser och indextalet.
 
-Hör till build_kostnader.py, vars docstring förklarar omräkningen till
+Hör till bygg_kostnader.py, vars docstring förklarar omräkningen till
 fasta priser – ett av repots två uttalade undantag från att sidorna inte
 räknar fram egna tal – och det gemensamma indexbasåret.
 """

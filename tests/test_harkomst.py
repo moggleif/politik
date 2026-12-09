@@ -5,8 +5,8 @@ import unittest
 
 from stod import ROT, ladda
 
-build_valresultat = ladda("build_valresultat")
-Valindata = build_valresultat.Valindata
+bygg_valresultat = ladda("bygg_valresultat")
+Valindata = bygg_valresultat.Valindata
 
 
 class TestHarkomst(unittest.TestCase):
@@ -31,7 +31,7 @@ class TestHarkomst(unittest.TestCase):
                 "sidaUrl": None, "hamtad": "2026-01-01"}
 
     def bygg(self, kallor, overgangar, harkomst=None):
-        return build_valresultat.bygg(Valindata(kallor, {"overgangar": overgangar},
+        return bygg_valresultat.bygg(Valindata(kallor, {"overgangar": overgangar},
                                                 harkomst=harkomst or {}))
 
     def test_officiell_vikt_skalar_rosterna(self):

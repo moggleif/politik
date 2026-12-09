@@ -1,6 +1,6 @@
 """Valresultatens kommunsummor, tröskeln och restposten ÖVR.
 
-Del av scripts/build_valresultat.py, som beskriver filerna som byggs.
+Del av scripts/bygg_valresultat.py, som beskriver filerna som byggs.
 """
 
 from val import OVRIGA
@@ -74,7 +74,7 @@ def stora_partier(totalt: dict, ar: list) -> set:
 
 def partier_over_troskeln(distrikt_per_ar: dict, ar: list, stora) -> set:
     """Partierna som redovisas för sig. `stora` är normalt unionen över de
-    tre valen (se stora_over_valen i build_valresultat.py); är den None
+    tre valen (se stora_over_valen i bygg_valresultat.py); är den None
     räknas tröskeln på kommunens siffror i det här valet ensamt."""
     if stora is not None:
         return stora

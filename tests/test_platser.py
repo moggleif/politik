@@ -4,12 +4,12 @@ import unittest
 
 from stod import ladda, PlatserStod
 
-build_platser = ladda("build_platser")
+bygg_platser = ladda("bygg_platser")
 platser_namn = ladda("platser_namn")
 
 
 class TestPlatser(PlatserStod, unittest.TestCase):
-    """build_platser: namntolkning, summering över skolor och årsmärkning."""
+    """bygg_platser: namntolkning, summering över skolor och årsmärkning."""
 
     def test_bindestreck_och_mellanrum_ger_samma_program(self):
         """Handlingarna skriver "Barn och" och "Barn- och" om vartannat."""
@@ -49,7 +49,7 @@ class TestPlatser(PlatserStod, unittest.TestCase):
         Det är avsteget från meritvärdessidan, som i stället håller isär
         skolorna. Platser är additiva; två antagningspoäng är det inte.
         """
-        data, okanda = build_platser.bygg([self.argang(2026, [
+        data, okanda = bygg_platser.bygg([self.argang(2026, [
             self.rad("Aranäsgymnasiet", "Teknikprogrammet", 40),
             self.rad("Elof Lindälvs gymnasium", "Teknikprogrammet", 24),
         ])])
@@ -60,7 +60,7 @@ class TestPlatser(PlatserStod, unittest.TestCase):
         self.assertEqual(serie["varden"]["2026"]["skola"], "Aranäs + Elof Lindälv")
 
     def test_inriktningar_summeras_till_programmet(self):
-        data, _ = build_platser.bygg([self.argang(2026, [
+        data, _ = bygg_platser.bygg([self.argang(2026, [
             self.rad("Aranäsgymnasiet", "Estetiska programmet- Bild", 12),
             self.rad("Aranäsgymnasiet", "Estetiska programmet-Musik", 10),
         ])])
@@ -70,7 +70,7 @@ class TestPlatser(PlatserStod, unittest.TestCase):
 
     def test_hemvisten_ar_skolan_som_har_programmet_senast(self):
         """Ett program som bytt hus behåller sin historik, på dagens skola."""
-        data, _ = build_platser.bygg([
+        data, _ = bygg_platser.bygg([
             self.argang(2025, [self.rad("Aranäsgymnasiet", "Teknikprogrammet", 40)]),
             self.argang(2026, [self.rad("Elof Lindälvs gymnasium",
                                         "Teknikprogrammet", 24)]),
@@ -82,7 +82,7 @@ class TestPlatser(PlatserStod, unittest.TestCase):
 
     def test_ett_saknat_ar_fylls_inte_i(self):
         """Nämner handlingen inte programmet blir året ett hål, inte en nolla."""
-        data, _ = build_platser.bygg([
+        data, _ = bygg_platser.bygg([
             self.argang(2025, [self.rad("Aranäsgymnasiet", "Teknikprogrammet", 40)]),
             self.argang(2026, [self.rad("Aranäsgymnasiet",
                                         "Naturvetenskapsprogrammet", 90)]),
@@ -91,7 +91,7 @@ class TestPlatser(PlatserStod, unittest.TestCase):
         self.assertEqual(sorted(serie["varden"]), ["2025"])
 
     def test_okant_program_flaggas(self):
-        data, okanda = build_platser.bygg([self.argang(2026, [
+        data, okanda = bygg_platser.bygg([self.argang(2026, [
             self.rad("Aranäsgymnasiet", "Rymdprogrammet", 10)])])
         self.assertEqual(okanda, {"Rymdprogrammet"})
         self.assertEqual(data["sammanfattning"][0]["platser"], 0)

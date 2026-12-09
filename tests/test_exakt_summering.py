@@ -36,11 +36,11 @@ class TestExaktSummering(unittest.TestCase):
 
     def test_byggskripten_summerar_floats_exakt(self):
         """Ingen ny round(sum(...)/len(...)) får smyga sig in."""
-        for namn in ("build_data", "prognosmatt", "kohortframskrivning",
-                     "build_amnesbetyg", "build_meritvarden",
+        for namn in ("bygg_data", "prognosmatt", "kohortframskrivning",
+                     "bygg_amnesbetyg", "bygg_meritvarden",
                      "meritvarden_ar", "meritvarden_program",
-                     "build_slutbetyg", "slutbetyg_serie", "slutbetyg_utdata",
-                     "build_nian_gymnasiet", "nian_pendling",
-                     "build_kostnader", "kostnader_omrade"):
+                     "bygg_slutbetyg", "slutbetyg_serie", "slutbetyg_utdata",
+                     "bygg_nian_gymnasiet", "nian_pendling",
+                     "bygg_kostnader", "kostnader_omrade"):
             kod = (ROT / "scripts" / f"{namn}.py").read_text(encoding="utf-8")
             self.assertNotIn("round(sum(", kod, namn)

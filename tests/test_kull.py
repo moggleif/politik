@@ -5,7 +5,7 @@ import unittest
 
 from stod import ladda
 
-build_kull = ladda("build_kull")
+bygg_kull = ladda("bygg_kull")
 kull_par = ladda("kull_par")
 
 
@@ -96,7 +96,7 @@ def slut_stub():
 
 
 class TestKullparning(unittest.TestCase):
-    """build_kull: parningen och kullarnas statusar."""
+    """bygg_kull: parningen och kullarnas statusar."""
 
     def test_parning_kraver_redovisad_skola(self):
         par, merit_utan, slut_utan = kull_par.para_program(
@@ -106,7 +106,7 @@ class TestKullparning(unittest.TestCase):
         self.assertEqual([u["namn"] for u in slut_utan], ["Spökprogrammet"])
 
     def test_kohorter(self):
-        ut = build_kull.bygg(merit_stub(), slut_stub())
+        ut = bygg_kull.bygg(merit_stub(), slut_stub())
         self.assertEqual(len(ut["program"]), 1)
         rader = {r["antagningsar"]: r for r in ut["program"][0]["kohorter"]}
 
@@ -130,7 +130,7 @@ class TestKullparning(unittest.TestCase):
                          ["Spökprogrammet"])
 
     def test_forskjutning_ar_tre_ar(self):
-        ut = build_kull.bygg(merit_stub(), slut_stub())
+        ut = bygg_kull.bygg(merit_stub(), slut_stub())
         for r in ut["program"][0]["kohorter"]:
             self.assertEqual(r["examensar"] - r["antagningsar"],
-                             build_kull.FORSKJUTNING)
+                             bygg_kull.FORSKJUTNING)

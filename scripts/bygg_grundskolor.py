@@ -43,12 +43,12 @@ elevantal ska vara exakt kommunens, och det elevviktade meritvärdet över
 enheterna ska ligga inom avrundningen (0,2) från kommunens. Avviker något
 stannar bygget – då har en enhet fallit bort eller hamnat i fel skola.
 
-Körs:  python3 scripts/build_grundskolor.py
+Körs:  python3 scripts/bygg_grundskolor.py
 """
 
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from grundskolor_skolor import skolor
 from grundskolor_snitt import bygg_snitt, kontrollera_snitt
 from program import MERIT_MAX
@@ -90,7 +90,7 @@ def main() -> None:
     filer = sorted((ROT / "data" / "grundskolor").glob("grundskolor_*.json"))
     if not filer:
         raise SystemExit("Inga filer i data/grundskolor/ – kör hamta_grundskolor.py först")
-    ut = bygg([lasa_json(f) for f in filer])
+    ut = bygg([las_json(f) for f in filer])
     utfil = ROT / "docs" / "data-grundskolor.json"
     skriv_json(utfil, ut)
     print(f"Skrev {utfil.name}: {len(ut['skolor'])} skolor, {len(ut['ar'])} läsår "

@@ -1,6 +1,6 @@
 """Kandidaternas partier, namnens säkerhet och orten ur uppgiftsraden.
 
-Hör till build_efter_valet.py.
+Hör till bygg_efter_valet.py.
 """
 
 PARTIER = {

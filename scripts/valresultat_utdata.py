@@ -1,6 +1,6 @@
 """Valresultatfilens form: valets namn, partilistan och källorna.
 
-Del av scripts/build_valresultat.py, som beskriver filerna som byggs.
+Del av scripts/bygg_valresultat.py, som beskriver filerna som byggs.
 """
 
 from valen import VALEN

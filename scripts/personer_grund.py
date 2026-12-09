@@ -1,6 +1,6 @@
 """Personfilernas grund: perioderna, namnnyckeln och personregistret.
 
-Del av scripts/build_personer.py, som beskriver hur personerna paras ihop.
+Del av scripts/bygg_personer.py, som beskriver hur personerna paras ihop.
 """
 
 import re

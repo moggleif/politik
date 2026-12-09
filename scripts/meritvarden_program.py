@@ -1,6 +1,6 @@
 """Meritvärdenas programserier: en serie per program, inte per skola.
 
-Del av scripts/build_meritvarden.py. Flyttregeln i normalisera_program():
+Del av scripts/bygg_meritvarden.py. Flyttregeln i normalisera_program():
 
 Kungsbacka flyttar program mellan sina två gymnasieskolor, och en serie
 per skola skulle då brytas mitt i av en organisationsförändring i stället

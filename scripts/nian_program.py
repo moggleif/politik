@@ -1,6 +1,6 @@
 """En serie per gymnasieprogram, med starten och examen var för sig.
 
-Hör till build_nian_gymnasiet.py.
+Hör till bygg_nian_gymnasiet.py.
 """
 
 import program

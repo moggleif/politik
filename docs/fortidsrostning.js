@@ -3,7 +3,7 @@
    valfri kommun, valfritt län eller hela riket.
    Läser docs/data-fortidsroster/index.json (områdeslistan) och därefter
    docs/data-fortidsroster/<kod>.json för det valda området, båda byggda
-   av scripts/build_fortidsroster.py ur Valmyndighetens öppna data.
+   av scripts/bygg_fortidsroster.py ur Valmyndighetens öppna data.
 
    Datafilerna innehåller bara fakta. Vilken dag som pågår (och därför
    har en ofullständig siffra) avgörs här, mot dagens datum i svensk tid

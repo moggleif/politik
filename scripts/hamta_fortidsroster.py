@@ -26,7 +26,7 @@ rubrikerna översätts till 2026 års namn, och datumet läses ur början av
 rubriken. Hämtningen tolkar filen bara för att kontrollera att layouten
 inte ändrats; det som sparas är originalet, byte för byte, i
 data/fortidsroster/mottagna_<år>.csv. Filtreringen till kommun, län
-eller rike görs i build_fortidsroster.py.
+eller rike görs i bygg_fortidsroster.py.
 
 Filen skrivs bara om när innehållet faktiskt ändrats, och tidsstämpeln i
 data/fortidsroster/hamtad.json anger därför när datat senast ändrades –

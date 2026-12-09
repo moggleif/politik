@@ -1,6 +1,6 @@
 """Resurssidans nyckeltal, en serie per område.
 
-Hör till build_resurser.py.
+Hör till bygg_resurser.py.
 """
 
 

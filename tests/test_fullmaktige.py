@@ -5,14 +5,14 @@ import unittest
 
 from stod import ROT, ladda
 
-build_fullmaktige = ladda("build_fullmaktige")
+bygg_fullmaktige = ladda("bygg_fullmaktige")
 fullmaktige_datum = ladda("fullmaktige_datum")
 fullmaktige_inlagg = ladda("fullmaktige_inlagg")
 hamta_fullmaktige = ladda("hamta_fullmaktige")
 
 
 class TestFullmaktige(unittest.TestCase):
-    """build_fullmaktige och hamta_fullmaktige: kommunfullmäktiges
+    """bygg_fullmaktige och hamta_fullmaktige: kommunfullmäktiges
     inspelade möten. Små påhittade indata där facit går att räkna för
     hand, och sedan en avstämning mot de riktiga filerna."""
 
@@ -103,7 +103,7 @@ class TestFullmaktige(unittest.TestCase):
         return next(m for m in ut["moten"] if m["datum"] == datum)
 
     def test_lank_till_fel_mote_ger_mote_utan_inspelning_och_en_anmarkning(self):
-        ut = build_fullmaktige.bygg(*self.indata())
+        ut = bygg_fullmaktige.bygg(*self.indata())
         nov = self.mote(ut, "2025-11-04")
         self.assertIsNone(nov["sekunder"])
         self.assertIsNone(nov["screen9"])
@@ -114,29 +114,29 @@ class TestFullmaktige(unittest.TestCase):
         self.assertEqual(self.mote(ut, "2025-10-07")["sekunder"], 3600)
 
     def test_titelns_datum_galler_och_sandningsdatumet_redovisas(self):
-        ut = build_fullmaktige.bygg(*self.indata())
+        ut = bygg_fullmaktige.bygg(*self.indata())
         jan = self.mote(ut, "2022-01-08")
         self.assertEqual(jan["youtube"]["sandningsdatum"], "2022-02-08")
         self.assertIn({"datum": "2022-01-08", "slag": "sandningsdatum",
                        "sandningsdatum": "2022-02-08"}, ut["anmarkningar"])
 
     def test_tva_inspelningar_langden_ar_screen9s(self):
-        juni = self.mote(build_fullmaktige.bygg(*self.indata()), "2024-06-13")
+        juni = self.mote(bygg_fullmaktige.bygg(*self.indata()), "2024-06-13")
         self.assertEqual(juni["sekunder"], 7200)
         self.assertEqual(juni["plattform"], "Screen9")
         self.assertEqual(juni["youtube"]["sekunder"], 7140)
 
     def test_arenden_och_inlagg_rakas_ur_kapitlen(self):
-        okt = self.mote(build_fullmaktige.bygg(*self.indata()), "2025-10-07")["screen9"]
+        okt = self.mote(bygg_fullmaktige.bygg(*self.indata()), "2025-10-07")["screen9"]
         self.assertEqual((okt["antalArenden"], okt["antalInlagg"]), (2, 3))
 
     def test_sandning_utan_kapitel_har_inga_arenden_i_stallet_for_noll(self):
-        juni = self.mote(build_fullmaktige.bygg(*self.indata()), "2024-06-13")["screen9"]
+        juni = self.mote(bygg_fullmaktige.bygg(*self.indata()), "2024-06-13")["screen9"]
         self.assertIsNone(juni["antalArenden"])
         self.assertIsNone(juni["antalInlagg"])
 
     def test_ar_for_ar(self):
-        ut = build_fullmaktige.bygg(*self.indata())
+        ut = bygg_fullmaktige.bygg(*self.indata())
         ar = {a["ar"]: a for a in ut["ar"]}
         self.assertEqual((ar[2025]["moten"], ar[2025]["inspelade"]), (2, 1))
         self.assertEqual(ar[2025]["sekunder"], 3600)
@@ -146,7 +146,7 @@ class TestFullmaktige(unittest.TestCase):
         self.assertEqual(ar[2022]["snittVisningar"], 100)
 
     def test_inlagg_per_parti(self):
-        p = build_fullmaktige.bygg(*self.indata())["partier"]
+        p = bygg_fullmaktige.bygg(*self.indata())["partier"]
         self.assertEqual(p["ar"], [2025])
         s = next(r for r in p["totalt"] if r["parti"] == "S")
         self.assertEqual((s["anforanden"], s["repliker"], s["totalt"]), (1, 1, 2))
@@ -156,14 +156,14 @@ class TestFullmaktige(unittest.TestCase):
         kommunsidan, screen9, youtube = self.indata()
         screen9["sandningar"].append(dict(screen9["sandningar"][0], url="https://qcnl.tv/p/C"))
         with self.assertRaises(SystemExit):
-            build_fullmaktige.bygg(kommunsidan, screen9, youtube)
+            bygg_fullmaktige.bygg(kommunsidan, screen9, youtube)
 
     def test_lank_till_ohamtad_sandning_stoppar_bygget(self):
         kommunsidan, screen9, youtube = self.indata()
         kommunsidan["lankar"].append({"rubrik": "2026", "text": "3 mars",
                                       "url": "https://qcnl.tv/p/Z"})
         with self.assertRaises(SystemExit):
-            build_fullmaktige.bygg(kommunsidan, screen9, youtube)
+            bygg_fullmaktige.bygg(kommunsidan, screen9, youtube)
 
     # ---------- Hämtningens tolkning ----------
 
@@ -218,7 +218,7 @@ class TestFullmaktige(unittest.TestCase):
                                  a["inlagg"], a["ar"])
 
     def test_varje_hamtad_sandning_ar_lankad_fran_kommunen(self):
-        kommunsidan, screen9, youtube = build_fullmaktige.las_indata()
+        kommunsidan, screen9, youtube = bygg_fullmaktige.las_indata()
         lankade = {lank["url"] for lank in kommunsidan["lankar"]}
         self.assertEqual({s["url"] for s in screen9["sandningar"]}, lankade)
         self.assertLessEqual(len(youtube["videor"]), youtube["antalEnligtSpellistan"])

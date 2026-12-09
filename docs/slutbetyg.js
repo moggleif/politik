@@ -7,7 +7,7 @@
    program som flyttat mellan de två skolorna är fortfarande ett program
    och tar sina gamla år med sig. Låg samma program på två skolor
    samtidigt är det däremot två utbildningar, och då står skolan i
-   namnet. Uppdelningen görs i scripts/build_slutbetyg.py.
+   namnet. Uppdelningen görs i scripts/bygg_slutbetyg.py.
 
    Rapporten gäller avgångselever på nationella program, och de
    sammanräknade avsnitten (examen, programgrupper) bygger på rapportens

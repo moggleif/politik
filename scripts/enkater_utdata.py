@@ -1,6 +1,6 @@
 """Skolorna, grupperna, områdena och källorna i data-enkater.json.
 
-Hör till build_enkater.py.
+Hör till bygg_enkater.py.
 """
 
 from enkater_grupper import GRUPPER, OMRADEN, OVRIGT, UTESLUTNA

@@ -6,7 +6,7 @@ import unittest
 
 from stod import ladda
 
-kostnader = ladda("build_kostnader")
+kostnader = ladda("bygg_kostnader")
 omrade = ladda("kostnader_omrade")
 
 KPI = {"2020": 100.0, "2021": 110.0, "2023": 125.0}

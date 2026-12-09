@@ -15,7 +15,7 @@ from pathlib import Path
 ROT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROT / "scripts"))
 
-import build_efter_regionvalet as bygg  # noqa: E402
+import bygg_efter_regionvalet as bygg  # noqa: E402
 import rf_matchning  # noqa: E402
 import valforteckning  # noqa: E402
 

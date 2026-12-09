@@ -1,4 +1,4 @@
-"""Stegen i build_fortidsroster.py och tolka_csv var för sig."""
+"""Stegen i bygg_fortidsroster.py och tolka_csv var för sig."""
 
 import unittest
 
@@ -7,7 +7,7 @@ from stod import ladda
 hamta = ladda("hamta_fortidsroster")
 omraden = ladda("fortidsroster_omraden")
 valet = ladda("fortidsroster_val")
-build = ladda("build_fortidsroster")
+build = ladda("bygg_fortidsroster")
 
 
 def rad(lan, kommun, lokalid, per_dag=None):

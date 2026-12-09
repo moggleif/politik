@@ -4,7 +4,7 @@ import unittest
 
 from stod import ladda
 
-build_meritvarden = ladda("build_meritvarden")
+bygg_meritvarden = ladda("bygg_meritvarden")
 meritvarden_ar = ladda("meritvarden_ar")
 meritvarden_program = ladda("meritvarden_program")
 
@@ -36,7 +36,7 @@ def utbildning(skola, varden, program=NATUR):
 class TestSamlaSerier(unittest.TestCase):
 
     def test_samma_utbildning_olika_ar_blir_en_serie(self):
-        serier, okanda = build_meritvarden.samla_serier([
+        serier, okanda = bygg_meritvarden.samla_serier([
             argang(2020, rad(ELSA, NATUR + " NA", 250.0)),
             argang(2021, rad(ELSA, NATUR, 260.0)),
         ])
@@ -47,7 +47,7 @@ class TestSamlaSerier(unittest.TestCase):
         self.assertEqual(serie["varden"]["2021"]["medel"], 260.0)
 
     def test_okant_program_rapporteras(self):
-        _, okanda = build_meritvarden.samla_serier(
+        _, okanda = bygg_meritvarden.samla_serier(
             [argang(2020, rad(ELSA, "Påhittade programmet", 200.0))])
         self.assertEqual(okanda, {"Påhittade programmet"})
 
@@ -55,7 +55,7 @@ class TestSamlaSerier(unittest.TestCase):
 class TestForandring(unittest.TestCase):
 
     def test_forandring_mellan_forsta_och_sista_aret(self):
-        serier, _ = build_meritvarden.samla_serier([
+        serier, _ = bygg_meritvarden.samla_serier([
             argang(2020, rad(ELSA, NATUR, 250.0)),
             argang(2022, rad(ELSA, NATUR, 262.5)),
         ])
@@ -65,7 +65,7 @@ class TestForandring(unittest.TestCase):
         self.assertEqual(u["skolaKort"], "Elof Lindälv")
 
     def test_ett_enda_ar_har_ingen_forandring(self):
-        serier, _ = build_meritvarden.samla_serier(
+        serier, _ = bygg_meritvarden.samla_serier(
             [argang(2020, rad(ELSA, NATUR, 250.0))])
         [u] = meritvarden_ar.forandring(serier)
         self.assertIsNone(u["forandring"])

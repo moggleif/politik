@@ -49,12 +49,12 @@ Stegen ligger i egna moduler: datumen i fullmaktige_datum.py, mötena
 per källa i fullmaktige_moten.py, årssummorna i fullmaktige_ar.py och
 ärendena och inläggen per parti i fullmaktige_inlagg.py.
 
-Körs:  python3 scripts/build_fullmaktige.py
+Körs:  python3 scripts/bygg_fullmaktige.py
 """
 
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from fullmaktige_ar import ar_for_ar
 from fullmaktige_inlagg import partier
 from fullmaktige_moten import Moten, las_kommunlankar, las_screen9, las_youtube
@@ -101,7 +101,7 @@ def bygg(kommunsidan: dict, screen9: dict, youtube: dict) -> dict:
 
 
 def las(namn: str) -> dict:
-    return lasa_json(DATA / namn)
+    return las_json(DATA / namn)
 
 
 def las_indata() -> tuple[dict, dict, dict]:

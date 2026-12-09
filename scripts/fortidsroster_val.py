@@ -1,4 +1,4 @@
-"""Ett val i ett område i build_fortidsroster.py: dagserien, lokalerna och
+"""Ett val i ett område i bygg_fortidsroster.py: dagserien, lokalerna och
 de röstberättigade, ur ett års uttag av Valmyndighetens fil."""
 
 from datetime import date, datetime

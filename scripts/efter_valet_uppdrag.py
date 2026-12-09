@@ -1,7 +1,7 @@
 """De valdas uppdrag efter valet: kommunstyrelsen, ordförandeposterna och
 vice ordförandeposterna.
 
-Hör till build_efter_valet.py, vars docstring beskriver källorna.
+Hör till bygg_efter_valet.py, vars docstring beskriver källorna.
 """
 
 KS, KSAU = "Kommunstyrelsen", "Kommunstyrelsens arbetsutskott"

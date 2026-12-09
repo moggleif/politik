@@ -7,7 +7,7 @@ from stod import ROT, ladda
 
 program_modul = ladda("program")
 gemensam = ladda("enkat_gemensam")
-build_enkater = ladda("build_enkater")
+bygg_enkater = ladda("bygg_enkater")
 
 
 # Handavlästa stickprov: (enhet, grupp, serie, år, index 0–10). Skolenkäten
@@ -65,7 +65,7 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.rader = build_enkater.las_rader()
+        cls.rader = bygg_enkater.las_rader()
         with open(ROT / "data" / "enkater" / "KALLFILER.csv", encoding="utf-8",
                   newline="") as f:
             import csv as _csv
@@ -73,7 +73,7 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
         cls.ut = json.loads((ROT / "docs" / "data-enkater.json").read_text(encoding="utf-8"))
 
     def test_data_enkater_ar_reproducerbar(self):
-        ombyggd = json.loads(json.dumps(build_enkater.bygg(self.rader, self.kallfiler)))
+        ombyggd = json.loads(json.dumps(bygg_enkater.bygg(self.rader, self.kallfiler)))
         self.assertEqual(ombyggd, self.ut)
 
     def test_csv_for_nedladdning_ar_den_rensade_filen(self):

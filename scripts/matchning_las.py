@@ -33,7 +33,7 @@ def las_kandidater() -> dict:
     return ut
 
 
-def lasa_bestamda(kand: dict) -> list:
+def las_bestamda(kand: dict) -> list:
     """Lägger `bestamt` (namn) på de platser som uppdragsgivaren avgjort i
     data/kopplingar_platser.json. Returnerar listan med besluten."""
     fil = DATA / "kopplingar_platser.json"

@@ -73,7 +73,7 @@ const REGLER = {
      Sidskripten packar sig i IIFE:er just för att slippa det. */
   "no-implicit-globals": "error",
   /* Skuggning är hur `program`-modulen försvann bakom en loopvariabel med
-     samma namn i build_slutbetyg.py. Samma fälla finns i JavaScript. */
+     samma namn i bygg_slutbetyg.py. Samma fälla finns i JavaScript. */
   "no-shadow": "error",
   /* Kodbasen jämför med === utom mot null, där == fångar båda de tomma
      värdena och används avsiktligt. */

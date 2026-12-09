@@ -6,7 +6,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_feriejobb = ladda("build_feriejobb")
+bygg_feriejobb = ladda("bygg_feriejobb")
 feriejobb_kontroll = ladda("feriejobb_kontroll")
 
 STANDARD = {
@@ -73,19 +73,19 @@ class TestFeriejobb(unittest.TestCase):
         return ut
 
     def test_ett_ar_utan_uppgift_ar_null_och_inte_noll(self):
-        ut = build_feriejobb.bygg(self.indata())
+        ut = bygg_feriejobb.bygg(self.indata())
         self.assertEqual(ut["ar"], [2020, 2021, 2022])
         self.assertIsNone(ut["varden"]["sokande"]["2021"])
         self.assertIsNone(ut["varden"]["tillsatta"]["2020"])
         self.assertIsNone(ut["varden"]["platser"]["2022"])
 
     def test_kallor_som_sager_olika_ger_ett_spann_och_inget_valt_tal(self):
-        v = build_feriejobb.bygg(self.indata())["varden"]["sokande"]["2022"]
+        v = bygg_feriejobb.bygg(self.indata())["varden"]["sokande"]["2022"]
         self.assertEqual((v["lag"], v["hog"], v["olika"]), (280, 300, True))
         self.assertEqual([u["varde"] for u in v["uppgifter"]], [280, 300])
 
     def test_samma_tal_ur_flera_kallor_ar_en_uppgift(self):
-        ut = build_feriejobb.bygg(self.indata([
+        ut = bygg_feriejobb.bygg(self.indata([
             {"ar": 2020, "matt": "sokande", "varde": 210, "kalla": "a", "citat": "210"},
             {"ar": 2020, "matt": "sokande", "varde": 210, "kalla": "b", "citat": "210"},
         ], {"fragor": [], "ar": []}))
@@ -94,14 +94,14 @@ class TestFeriejobb(unittest.TestCase):
         self.assertEqual(v["uppgifter"], [{"varde": 210, "kallor": [1, 2]}])
 
     def test_kallorna_numreras_i_den_ordning_de_forst_anvands(self):
-        ut = build_feriejobb.bygg(self.indata())
+        ut = bygg_feriejobb.bygg(self.indata())
         # 2020 använder a först, 2022 b efter
         self.assertEqual([k["rubrik"] for k in ut["kallor"]], ["A", "B"])
         self.assertEqual(ut["varden"]["sokande"]["2022"]["uppgifter"][1]["kallor"], [2])
         self.assertEqual(ut["enkat"]["ar"][0]["kalla"], 1)
 
     def test_summan_av_delar_ar_talet(self):
-        v = build_feriejobb.bygg(self.indata())["varden"]["tillsatta"]["2022"]
+        v = bygg_feriejobb.bygg(self.indata())["varden"]["tillsatta"]["2022"]
         self.assertEqual((v["lag"], v["hog"]), (224, 224))
 
     def test_bygget_stannar_vid_uppgifter_som_inte_haller(self):
@@ -120,7 +120,7 @@ class TestFeriejobb(unittest.TestCase):
                     "citat": "211"}],                # samma källa, två tal
         ]:
             with self.assertRaises(SystemExit, msg=uppgifter):
-                build_feriejobb.bygg(self.indata(uppgifter))
+                bygg_feriejobb.bygg(self.indata(uppgifter))
 
     def test_bygget_stannar_vid_enkat_som_inte_haller(self):
         for ar in [
@@ -129,18 +129,18 @@ class TestFeriejobb(unittest.TestCase):
             [{"ar": 2022, "kalla": "x", "medel": {"positivt": 4}}],     # okänd källa
         ]:
             with self.assertRaises(SystemExit, msg=ar):
-                build_feriejobb.bygg(self.indata(enkat={
+                bygg_feriejobb.bygg(self.indata(enkat={
                     "fragor": [{"id": "positivt", "fraga": "?"}], "ar": ar}))
 
     def test_oanvand_kalla_stoppar_bygget(self):
         sj = self.indata()["sommarjobb"]
         bara_a = {"grupper": sj["grupper"][:1], "uppgifter": [sj["uppgifter"][1] | {"kalla": "a"}]}
         with self.assertRaises(SystemExit):
-            build_feriejobb.bygg(self.indata(self.indata()["uppgifter"][1:2], sommarjobb=bara_a,
+            bygg_feriejobb.bygg(self.indata(self.indata()["uppgifter"][1:2], sommarjobb=bara_a,
                                              noter=[], forvaltningar=self.indata()["forvaltningar"][:1]))
 
     def test_sommarjobben_ar_grupp_for_grupp_och_tomt_ar_null(self):
-        sj = build_feriejobb.bygg(self.indata())["sommarjobb"]
+        sj = bygg_feriejobb.bygg(self.indata())["sommarjobb"]
         self.assertEqual(sj["ar"], [2022, 2023, 2024])
         self.assertIsNone(sj["varden"]["unga"]["2023"])
         self.assertIsNone(sj["varden"]["vik"]["2022"])
@@ -166,10 +166,10 @@ class TestFeriejobb(unittest.TestCase):
              "uppgifter": [bas["uppgifter"][1]]},    # ålderskälla utan citat
         ]:
             with self.assertRaises(SystemExit, msg=sj):
-                build_feriejobb.bygg(self.indata(sommarjobb=sj))
+                bygg_feriejobb.bygg(self.indata(sommarjobb=sj))
 
     def test_noten_hamnar_pa_ar_och_matt_med_sin_kalla(self):
-        ut = build_feriejobb.bygg(self.indata())
+        ut = bygg_feriejobb.bygg(self.indata())
         self.assertEqual(ut["noter"]["platser"], {"2022": [{"text": "Budget för 200.", "kalla": 2}]})
         self.assertEqual(ut["noter"]["sokande"], {})
 
@@ -181,7 +181,7 @@ class TestFeriejobb(unittest.TestCase):
         self.assertFalse(feriejobb_kontroll.star_i(14, "fjorton"))
 
     def test_forvaltningarna_flest_forst_och_tomt_ar_null(self):
-        f = build_feriejobb.bygg(self.indata())["forvaltningar"]
+        f = bygg_feriejobb.bygg(self.indata())["forvaltningar"]
         self.assertEqual(f["ar"], [2022, 2023, 2024])
         self.assertEqual([r["namn"] for r in f["rader"]], ["Service", "Teknik"])
         service, teknik = f["rader"]
@@ -203,14 +203,14 @@ class TestFeriejobb(unittest.TestCase):
             {"forvaltningar": [fv[0] | {"kalla": "c"}]},          # okänd källa
         ]:
             with self.assertRaises(SystemExit, msg=kw):
-                build_feriejobb.bygg(self.indata(**kw))
+                bygg_feriejobb.bygg(self.indata(**kw))
 
     def test_arskullen_ar_aldern_vid_arsskiftet_fore_sommaren(self):
         kolada = {"matt": "M", "kalla": "Kolada", "kallaUrl": "https://kolada.se", "hamtad": "2026-01-01",
                   "nyckeltal": [
                       {"kolada": "N01832", "omraden": {"1384": {"2023": 1200.0, "2024": 1300.0}}},
                       {"kolada": "N01833", "omraden": {"1384": {"2023": 1100.0, "2024": 1250.0}}}]}
-        ut = build_feriejobb.arskullar(kolada, [2024, 2025, 2026])
+        ut = bygg_feriejobb.arskullar(kolada, [2024, 2025, 2026])
         # Sommaren 2025: 15-åringarna och 16-åringarna den 31 december 2024
         self.assertEqual(ut["varden"]["feriejobb"], {"2024": 1200, "2025": 1300, "2026": None})
         self.assertEqual(ut["varden"]["sjuttonaringar"]["2025"], 1250)

@@ -1,6 +1,6 @@
 """Ärendena och inläggen ur Screen9:s kapitelmarkeringar, räknade per parti.
 
-Hör till build_fullmaktige.py, vars docstring beskriver kapitlens form.
+Hör till bygg_fullmaktige.py, vars docstring beskriver kapitlens form.
 """
 
 import re

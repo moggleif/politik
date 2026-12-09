@@ -1,6 +1,6 @@
 """Valresultatens rader: ett distrikt i det senaste valet, år för år.
 
-Del av scripts/build_valresultat.py, som beskriver filerna som byggs.
+Del av scripts/bygg_valresultat.py, som beskriver filerna som byggs.
 """
 
 from dataclasses import dataclass

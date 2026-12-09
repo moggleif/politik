@@ -3,7 +3,7 @@
    varje tal i diagrammen är folkmängd den 31 december ett år som varit.
    Läser den datafil som <body data-datafil="…"> pekar ut (Kungsbacka:
    data-befolkning.json, Varberg: data-varberg-befolkning.json), byggd av
-   scripts/build_befolkning.py. Kommunens namn och jämförelsegruppens
+   scripts/bygg_befolkning.py. Kommunens namn och jämförelsegruppens
    åldrar (16–19 eller 16–18 år) läses ur datafilen.
 
    Sidans delar ligger i befolkning-grund.js (serierna och stommen),

@@ -2,8 +2,8 @@
 """Bygger docs/data-kull.json: antagningen ställd mot examen tre år senare.
 
 Läser de två färdigbyggda datafilerna docs/data-meritvarden.json (från
-build_meritvarden.py) och docs/data-slutbetyg.json (från
-build_slutbetyg.py), så att sammanslagning av namnbyten, skolbyten och
+bygg_meritvarden.py) och docs/data-slutbetyg.json (från
+bygg_slutbetyg.py), så att sammanslagning av namnbyten, skolbyten och
 skolenheter bara görs på ett ställe. Kör därför de två skripten först.
 
 En kull är antagningen år X ställd mot avgångseleverna år X+3 — de som
@@ -25,12 +25,12 @@ så att sidan kan visa det i klartext.
 
 Parningen ligger i kull_par.py och kullarnas statusar i kull_kohorter.py.
 
-Körs:  python3 scripts/build_kull.py
+Körs:  python3 scripts/bygg_kull.py
 """
 
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from kull_kohorter import kohorter_for
 from kull_par import para_program
 from program import FORSKJUTNING, MERIT_MAX, POANG_MAX
@@ -84,8 +84,8 @@ def bygg(merit: dict, slut: dict) -> dict:
 
 
 def main() -> None:
-    merit = lasa_json(ROT / "docs" / "data-meritvarden.json")
-    slut = lasa_json(ROT / "docs" / "data-slutbetyg.json")
+    merit = las_json(ROT / "docs" / "data-meritvarden.json")
+    slut = las_json(ROT / "docs" / "data-slutbetyg.json")
 
     ut = bygg(merit, slut)
 

@@ -1,5 +1,5 @@
 """Lägger Region Hallands valbeslut på platserna på valsedlarna (för
-build_efter_regionvalet.py): regionstyrelsen och arbetsutskottet som
+bygg_efter_regionvalet.py): regionstyrelsen och arbetsutskottet som
 "ledamot" eller "ersättare", och ordförande och vice ordförande i varje
 organ i beslutet. Ordförande och vice räknas som ledamöter i sitt organ.
 """

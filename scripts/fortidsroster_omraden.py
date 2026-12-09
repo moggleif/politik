@@ -1,4 +1,4 @@
-"""Områdena i build_fortidsroster.py: riket, länen och kommunerna ur
+"""Områdena i bygg_fortidsroster.py: riket, länen och kommunerna ur
 Valmyndighetens filer, med adressen ?omrade=<slug> till sidans väljare."""
 
 from collections import Counter

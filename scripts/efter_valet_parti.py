@@ -1,6 +1,6 @@
 """Ett partis rader efter ett val: kandidaterna, de valda och deras uppdrag.
 
-Hör till build_efter_valet.py.
+Hör till bygg_efter_valet.py.
 """
 
 from dataclasses import dataclass, field

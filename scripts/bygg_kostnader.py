@@ -44,14 +44,14 @@ längre historia inte tappas bort.
 Omräkningen och indextalen räknas i kostnader_omrade.py, en serie per
 område.
 
-Körs:  python3 scripts/build_kostnader.py
+Körs:  python3 scripts/bygg_kostnader.py
 """
 
 import json
 import math
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from kostnader_omrade import Priser, bygg_omrade
 
 ROT = Path(__file__).resolve().parent.parent
@@ -185,8 +185,8 @@ def bygg(kolada: dict, kpifil: dict) -> dict:
 
 
 def main() -> None:
-    kolada = lasa_json(ROT / "data" / "kolada" / "kostnader_grundskola.json")
-    kpifil = lasa_json(ROT / "data" / "scb" / "kpi.json")
+    kolada = las_json(ROT / "data" / "kolada" / "kostnader_grundskola.json")
+    kpifil = las_json(ROT / "data" / "scb" / "kpi.json")
 
     for varning in kontrollera_kostnadsslag(kolada):
         print(f"Varning: {varning}")

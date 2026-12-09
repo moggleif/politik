@@ -9,7 +9,7 @@ from stod import ROT
 
 class TestEfterValet(unittest.TestCase):
     def setUp(self):
-        self.bev = importlib.import_module("build_efter_valet")
+        self.bev = importlib.import_module("bygg_efter_valet")
         self.uppdrag = importlib.import_module("efter_valet_uppdrag")
         self.kandidat = importlib.import_module("efter_valet_kandidat")
 
@@ -47,7 +47,7 @@ class TestEfterValet(unittest.TestCase):
 
 class TestEfterValetErsattareOchOrt(unittest.TestCase):
     def setUp(self):
-        self.bev = importlib.import_module("build_efter_valet")
+        self.bev = importlib.import_module("bygg_efter_valet")
         self.uppdrag = importlib.import_module("efter_valet_uppdrag")
         self.kandidat = importlib.import_module("efter_valet_kandidat")
 

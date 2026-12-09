@@ -183,7 +183,7 @@
         Skolenheterna förs ihop till skolor i
         <a href="https://github.com/moggleif/politik/blob/main/scripts/program.py">scripts/program.py</a>
         och
-        <a href="https://github.com/moggleif/politik/blob/main/scripts/build_grundskolor.py">build_grundskolor.py</a>
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_grundskolor.py">bygg_grundskolor.py</a>
         räknar ihop dem, elevviktat, till
         <a href="data-grundskolor.json">data-grundskolor.json</a>.
         Skolverkets egna kommunsnitt (rapport 138 och 53: alla, kommunala
@@ -214,7 +214,7 @@
         läser dem till en rensad tabell,
         <a href="https://github.com/moggleif/politik/blob/main/data/enkater/clean/enkater.csv">data/enkater/clean/enkater.csv</a>,
         och
-        <a href="https://github.com/moggleif/politik/blob/main/scripts/build_enkater.py">build_enkater.py</a>
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_enkater.py">bygg_enkater.py</a>
         bygger <a href="data-enkater.json">data-enkater.json</a>.
         Vilka frågeområden som kopplats ihop står i
         <a href="https://github.com/moggleif/politik/blob/main/data/enkater/mapping_fragomraden.csv">mapping_fragomraden.csv</a>.
@@ -368,7 +368,7 @@
         inlästa för hand ur partiernas egna texter och ur
         nyhetsrapportering, ett besked i taget med länkad källa, i
         <a href="https://github.com/moggleif/politik/blob/main/data/rodalinjer/besked.json">data/rodalinjer/besked.json</a>.
-        <a href="https://github.com/moggleif/politik/blob/main/scripts/build_rodalinjer.py">scripts/build_rodalinjer.py</a>
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_rodalinjer.py">scripts/bygg_rodalinjer.py</a>
         gör matrisen och stannar om något besked saknar källa eller
         motsäger ett annat. Ett ja eller nej finns bara där en källa säger
         det; allt annat är &rdquo;?&rdquo;, och inget härleds ur ett annat
@@ -381,7 +381,7 @@
         kvalitetsberättelser och protokoll. Talen är inlästa för hand,
         vart och ett med meningen där det står, i
         <a href="https://github.com/moggleif/politik/blob/main/data/feriejobb/uppgifter.json">data/feriejobb/uppgifter.json</a>.
-        <a href="https://github.com/moggleif/politik/blob/main/scripts/build_feriejobb.py">scripts/build_feriejobb.py</a>
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_feriejobb.py">scripts/bygg_feriejobb.py</a>
         stannar om ett tal inte står i sin mening. Säger två handlingar
         olika om samma år visas båda talen, och ingenting räknas fram
         mellan dem; linjen i diagrammet går genom spannets mitt bara för
@@ -421,7 +421,7 @@
     </p>
     <dl class="metod-lista">
       <dt>Prognoserna jämförs med utfallet</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_data.py">build_data.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_data.py">bygg_data.py</a>
         räknar för varje prognosvärde och år med känt utfall: skillnaden i
         personer, felet i procent av utfallet, och hur många kalenderår
         som skiljer prognosårgången från målåret. Det avståndet är inte
@@ -445,7 +445,7 @@
         jämförelsepunkter bara för de åren; inga mellanliggande värden
         räknas fram.</dd>
       <dt>Antagningsrapporterna blir tidsserier</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_meritvarden.py">build_meritvarden.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_meritvarden.py">bygg_meritvarden.py</a>
         känner igen samma utbildning mellan åren trots att rapporterna
         skriver namnen olika, och bygger en serie per program.
         Programmets medelmeritvärde är ett <strong>ovägt</strong> snitt av
@@ -459,7 +459,7 @@
         2025 byter dessutom rapporten sätt att markera dem. Skriver
         <a href="data-meritvarden.json">data-meritvarden.json</a>.</dd>
       <dt>Skolenheterna vägs ihop till skolor</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_slutbetyg.py">build_slutbetyg.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_slutbetyg.py">bygg_slutbetyg.py</a>
         slår ihop Skolverkets skolenheter (Aranäsgymnasiet har haft upp
         till sex samtidigt) till skolor, <strong>vägt med antalet
         avgångselever</strong> &ndash; här finns elevantalen, så vägningen
@@ -477,7 +477,7 @@
         slutbetygssidan. Skriver
         <a href="data-slutbetyg.json">data-slutbetyg.json</a>.</dd>
       <dt>Antagning och examen paras till kullar</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_kull.py">build_kull.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_kull.py">bygg_kull.py</a>
         parar antagningen år X med avgångseleverna år X&nbsp;+&nbsp;3 för
         samma program och kommunala skola. Parningen kräver att
         slutbetygsserien faktiskt har redovisade värden på samma skola som
@@ -485,7 +485,7 @@
         redovisas som oparade i utdatan. Skriver
         <a href="data-kull.json">data-kull.json</a>.</dd>
       <dt>Ämnesbetygen räknas över ett fast ämnesurval</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_amnesbetyg.py">build_amnesbetyg.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_amnesbetyg.py">bygg_amnesbetyg.py</a>
         bygger en serie per ämne i årskurs 9. Årssnittet är ett
         <strong>ovägt</strong> medelvärde över de ämnen som redovisas
         <em>samtliga</em> läsår. Skälet är att elevantalet inte går att
@@ -516,7 +516,7 @@
         <a href="https://github.com/moggleif/politik/blob/main/tests/test_analyskonventioner_matt.py">test_analyskonventioner_matt.py</a>
         och faller om varianterna börjar skilja sig åt.</dd>
       <dt>Barnen skrivs fram ett år i taget</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_data.py">build_data.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_data.py">bygg_data.py</a>
         bygger också kohortframskrivningen på
         <a href="gymnasiealdern.html">sidan om 16&ndash;19-åringarna</a>. Den
         som är a år vid ett årsskifte är a&nbsp;+&nbsp;k år k årsskiften
@@ -535,7 +535,7 @@
         första prognos, så att varje prognos har en jämförbar
         framskrivning.</dd>
 <dt>Nian, gymnasiestarten och examen ställs på samma årtal</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_nian_gymnasiet.py">build_nian_gymnasiet.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_nian_gymnasiet.py">bygg_nian_gymnasiet.py</a>
         sätter slutbetyget i årskurs 9 år X bredvid genomströmningen för
         dem som började gymnasiet hösten år X och avgångsbetygen år
         X&nbsp;+&nbsp;3. Grundskolerapporten redovisar flera elevurval,
@@ -549,7 +549,7 @@
         aldrig på färre än tre punkter. Skriver
         <a href="data-nian-gymnasiet.json">data-nian-gymnasiet.json</a>.</dd>
       <dt>Åldersgrupperna summeras ur ettårsklasser</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_befolkning.py">build_befolkning.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_befolkning.py">bygg_befolkning.py</a>
         räknar fram andel av folkmängden, förändring mot föregående år och
         index med första året som 100, för 0&ndash;15 år, gymnasieåldern
         (16&ndash;19 år i Kungsbacka, 16&ndash;18 år i Varberg) och hela
@@ -558,7 +558,7 @@
         <a href="data-befolkning.json">data-befolkning.json</a> och
         <a href="data-varberg-befolkning.json">data-varberg-befolkning.json</a>.</dd>
       <dt>Förtidsröstningen jämförs på dagar kvar till valdagen</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_fortidsroster.py">build_fortidsroster.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_fortidsroster.py">bygg_fortidsroster.py</a>
         summerar lokalerna till ett tal per dag för varje kommun, varje
         län och riket (en datafil per område; Valmyndighetens SUMMA-rad
         sorteras bort), räknar det ackumulerade antalet och ställer 2026
@@ -576,7 +576,7 @@
         vilken kommun som helst. Sidan tolkar ingenting om utfallet: den
         redovisar hur många som röstat, inte vad de röstat på.</dd>
       <dt>Valresultatet summeras före andelen räknas</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_valresultat.py">build_valresultat.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_valresultat.py">bygg_valresultat.py</a>
         skriver <em>antal röster</em> till datafilen, aldrig andelar.
         Andelarna räknas i webbläsaren, och skälet är sidans viktigaste
         reglage: användaren kryssar i en fritt vald grupp valdistrikt, och
@@ -703,7 +703,7 @@
         däremot, och den låg i ett annat valdistrikt. För de valen ritar
         sidan det distriktets siffror som en <em>indikator</em> för
         området, med streckad linje och ihålig punkt, och
-        <a href="https://github.com/moggleif/politik/blob/main/scripts/build_valresultat.py">build_valresultat.py</a>
+        <a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_valresultat.py">bygg_valresultat.py</a>
         lägger dem i ett eget fält som aldrig blandas med distriktets
         egna röster. Kedjan följs ett val i taget bakåt &ndash; Kolla
         Norra kom ur Kolla, som kom ur Västra Villastaden/Kolla &ndash;
@@ -731,7 +731,7 @@
         val eller i &rdquo;Kort sagt&rdquo; &ndash; bara i kurvan, och
         där streckad.</p></dd>
       <dt>Kostnaderna räknas om till fasta priser</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_kostnader.py">build_kostnader.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_kostnader.py">bygg_kostnader.py</a>
         multiplicerar varje års kostnad med kvoten mellan konsument&shy;prisindex
         för prisnivåret och för året självt, så att alla belopp uttrycks i
         samma års pengar. Prisnivåret är det senaste år som har både
@@ -750,7 +750,7 @@
         kommer färdig ur en källa. Skriver
         <a href="data-kostnader.json">data-kostnader.json</a>.</dd>
       <dt>Resurserna ställs mot referenskostnaden &ndash; utan prisomräkning</dt>
-      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/build_resurser.py">build_resurser.py</a>
+      <dd><a href="https://github.com/moggleif/politik/blob/main/scripts/bygg_resurser.py">bygg_resurser.py</a>
         gör medvetet <strong>ingen</strong> omräkning till fasta priser.
         Varje mått på den sidan är en jämförelse inom samma år &ndash; en
         avvikelse mot en referenskostnad för samma år, eller en andel av
@@ -817,7 +817,7 @@
         Namnbytena är förtecknade i byggskripten
         (<code>PROGRAM_BYTT_NAMN</code> i <code>scripts/program.py</code> och
         <code>INRIKTNING_BYTT_NAMN</code> i
-        <code>scripts/build_meritvarden.py</code>).</dd>
+        <code>scripts/bygg_meritvarden.py</code>).</dd>
       <dt>Analyskonvention: platserna summeras över skolorna</dt>
       <dd>På <a href="platser.html">sidan om platser på programmen</a> blir
         seriens värde <strong>summan</strong> av skolornas platser de år ett
@@ -1006,19 +1006,19 @@
     </p>
     <div class="kort"><pre class="kodblock"><code>git clone https://github.com/moggleif/politik
 cd politik
-python3 scripts/build_data.py         # prognossidorna
-python3 scripts/build_meritvarden.py  # meritvärdessidan
-python3 scripts/build_slutbetyg.py    # slutbetygssidan
-python3 scripts/build_kull.py         # antagning till examen
-python3 scripts/build_amnesbetyg.py   # ämnesbetygen i årskurs 9
-python3 scripts/build_grundskolor.py  # årskurs 9 skola för skola
-python3 scripts/build_enkater.py      # elevenkäter (ur data/enkater/clean/)
-python3 scripts/build_befolkning.py   # barn och unga 0–15 år
-python3 scripts/build_nian_gymnasiet.py  # från nian till gymnasiet
-python3 scripts/build_kostnader.py    # kostnaden per elev i grundskolan
-python3 scripts/build_resurser.py     # resurserna mot referenskostnaden
-python3 scripts/build_valresultat.py  # valresultat per valdistrikt
-python3 scripts/build_efter_regionvalet.py  # efter regionvalet
+python3 scripts/bygg_data.py         # prognossidorna
+python3 scripts/bygg_meritvarden.py  # meritvärdessidan
+python3 scripts/bygg_slutbetyg.py    # slutbetygssidan
+python3 scripts/bygg_kull.py         # antagning till examen
+python3 scripts/bygg_amnesbetyg.py   # ämnesbetygen i årskurs 9
+python3 scripts/bygg_grundskolor.py  # årskurs 9 skola för skola
+python3 scripts/bygg_enkater.py      # elevenkäter (ur data/enkater/clean/)
+python3 scripts/bygg_befolkning.py   # barn och unga 0–15 år
+python3 scripts/bygg_nian_gymnasiet.py  # från nian till gymnasiet
+python3 scripts/bygg_kostnader.py    # kostnaden per elev i grundskolan
+python3 scripts/bygg_resurser.py     # resurserna mot referenskostnaden
+python3 scripts/bygg_valresultat.py  # valresultat per valdistrikt
+python3 scripts/bygg_efter_regionvalet.py  # efter regionvalet
 python3 -m unittest discover tests    # kontrollräkna beräkningarna</code></pre></div>
     <p class="forklaring">
       Skripten kräver bara Python 3 (utan paket). Att även hämta om

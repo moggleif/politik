@@ -1,6 +1,6 @@
 """Fullmäktiges möten per datum ur de tre källorna, med avvikelserna mellan dem.
 
-Hör till build_fullmaktige.py, vars docstring säger vilka avvikelser som
+Hör till bygg_fullmaktige.py, vars docstring säger vilka avvikelser som
 redovisas i stället för att rättas.
 """
 

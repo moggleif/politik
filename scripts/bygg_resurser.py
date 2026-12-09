@@ -47,13 +47,13 @@ visar därmed om måttstocken själv rört sig.
 Alla tre talen avser samma år och löpande priser. Fasta priser i täljaren
 eller nämnaren, men inte båda, vore ett räknefel.
 
-Körs:  python3 scripts/build_resurser.py
+Körs:  python3 scripts/bygg_resurser.py
 """
 
 import json
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from resurser_jamforelser import (
     KUNGSBACKA,
     SKOLALDER,
@@ -163,9 +163,9 @@ def skriv_jamforelser(ut: dict) -> None:
 
 
 def main() -> None:
-    kolada = lasa_json(ROT / "data" / "kolada" / "resurser_grundskola.json")
-    scb = lasa_json(ROT / "data" / "scb" / "folkmangd_kungsbacka.json")
-    bnpfil = lasa_json(ROT / "data" / "scb" / "bnp.json")
+    kolada = las_json(ROT / "data" / "kolada" / "resurser_grundskola.json")
+    scb = las_json(ROT / "data" / "scb" / "folkmangd_kungsbacka.json")
+    bnpfil = las_json(ROT / "data" / "scb" / "bnp.json")
 
     ut = json.loads(json.dumps(bygg(kolada, scb, bnpfil)))
     utfil = ROT / "docs" / "data-resurser.json"

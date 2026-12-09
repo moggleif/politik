@@ -72,7 +72,7 @@ test("sakerUrl ger tom sträng för tomt och saknat värde", () => {
 
 /* ---------- slug: nyckeln i adressraden ----------
    Samma regel måste gälla i byggskripten (scripts/val.py och
-   scripts/build_fortidsroster.py), annars matchar inte ?omrade= och
+   scripts/bygg_fortidsroster.py), annars matchar inte ?omrade= och
    ?distrikt= det sidan räknar fram. Facit här och i
    tests/test_fortidsroster_filer.py är samma lista. */
 

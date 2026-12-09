@@ -1,6 +1,6 @@
 """Nian, starten och examen som tidsserier, och kullkedjan mellan dem.
 
-Hör till build_nian_gymnasiet.py, vars docstring beskriver kedjan.
+Hör till bygg_nian_gymnasiet.py, vars docstring beskriver kedjan.
 """
 
 from nian_rader import (

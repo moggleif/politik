@@ -1,7 +1,7 @@
 /* Slutbetyg per ämne i årskurs 9 — hela Kungsbacka kommun.
    Två mått med olika skalor hålls isär: betygspoäng (0–20) och andelen
    med godkänt (0–100 %) visas aldrig i samma diagram.
-   Läser docs/data-amnesbetyg.json, byggd av scripts/build_amnesbetyg.py.
+   Läser docs/data-amnesbetyg.json, byggd av scripts/bygg_amnesbetyg.py.
 
    Skriptet är delat i en fil per avsnitt (#134), från amnen-grund.js till
    amnen-kortsagt.js, som läses in i ordning före den här. Här står bara

@@ -1,6 +1,6 @@
 """Meritvärdenas statistik per utbildning och sammanfattningen per år.
 
-Delar av scripts/build_meritvarden.py; varför serierna ser ut som de gör
+Delar av scripts/bygg_meritvarden.py; varför serierna ser ut som de gör
 står där och i meritvarden_program.py.
 
 Alla medelvärden här är ovägda: varje utbildning räknas lika mycket oavsett

@@ -26,7 +26,7 @@ inte de siffror som skolorna själva möts av.
 **Skolenheter, inte skolor.** Skolverket redovisar per skolenhet, och en
 skola kan bestå av flera enheter (Varlaskolan Nord/Syd/Sydväst) eller byta
 enhetskod när den byter namn eller årskurser. Att föra ihop enheterna till
-skolor är ett arbete för byggskriptet (`build_grundskolor.py`, och
+skolor är ett arbete för byggskriptet (`bygg_grundskolor.py`, och
 `program.py` för själva mappningen) – här sparas enheterna som de kommer.
 
 Prickningen bevaras: `..` = färre än tio elever, `.` = uppgiften saknas,
@@ -58,7 +58,7 @@ from pathlib import Path
 
 import skolverket
 from filer import skriv_json
-from grundskolor_enheter import BEHORIGHET, BETYG, enheterna, lasa_rapport
+from grundskolor_enheter import BEHORIGHET, BETYG, enheterna, las_rapport
 from grundskolor_kommunen import kommunens_snitt
 from hamtning import las_aren
 from skolverket import KOMMUN, KOMMUNNAMN
@@ -83,7 +83,7 @@ def rapportens_rader(rapport: int, ar: int) -> list:
     return skolverket.rader_i(skolverket.hamta_csv(rapport, ar))
 
 
-def lasa_kommun(ar: int, lasar: str) -> dict:
+def las_kommun(ar: int, lasar: str) -> dict:
     """Kungsbacka som helhet, per huvudmannatyp, ur rapport 138 och 53."""
     rapporter = (rapportens_rader(KOMMUN_BETYG_ID, ar),
                  rapportens_rader(KOMMUN_BEHORIGHET_ID, ar))
@@ -107,7 +107,7 @@ def arsfil(ar: int, lasar: str, enheter: list) -> dict:
         "kommunkod": KOMMUN,
         "niva": "Skolenhet, skolkommun Kungsbacka",
         "kallor": kallor(ar),
-        "snitt": lasa_kommun(ar, lasar),
+        "snitt": las_kommun(ar, lasar),
         "kalla": "Skolverket, utbildningsstatistik",
         "statistikUrl": skolverket.STATISTIK_URL,
         "hamtad": date.today().isoformat(),
@@ -115,14 +115,14 @@ def arsfil(ar: int, lasar: str, enheter: list) -> dict:
     }
 
 
-def lasa_ar(ar: int) -> dict | None:
+def las_ar(ar: int) -> dict | None:
     rader_b = rapportens_rader(BETYG.id, ar)
-    betyg = lasa_rapport(rader_b, BETYG)
+    betyg = las_rapport(rader_b, BETYG)
     if not betyg:
         return None
     lasar = skolverket.lasar_ur(rader_b, "Valt läsår")
     rader_h = rapportens_rader(BEHORIGHET.id, ar)
-    behorighet = lasa_rapport(rader_h, BEHORIGHET)
+    behorighet = las_rapport(rader_h, BEHORIGHET)
     if skolverket.lasar_ur(rader_h, "Valt läsår") != lasar:
         raise SystemExit(f"{ar}: rapporterna gäller olika läsår")
     return arsfil(ar, lasar, enheterna(betyg, behorighet, ar))
@@ -133,7 +133,7 @@ def main() -> None:
     ut = ROT / "data" / "grundskolor"
     ut.mkdir(parents=True, exist_ok=True)
     skrivna = 0
-    for ar, data in las_aren(aren, lasa_ar):
+    for ar, data in las_aren(aren, las_ar):
         fil = ut / f"grundskolor_{ar}.json"
         skriv_json(fil, data)
         print(f"  {ar} ({data['lasar']}): {len(data['enheter'])} skolenheter "

@@ -1,7 +1,7 @@
-"""Kontrollerna i build_rodalinjer.py: partierna, frågorna och beskeden som
+"""Kontrollerna i bygg_rodalinjer.py: partierna, frågorna och beskeden som
 får förekomma, och allt som stoppar bygget.
 
-Kontrollerna går i samma ordning som de står i build_rodalinjer.py:s
+Kontrollerna går i samma ordning som de står i bygg_rodalinjer.py:s
 docstring, och det första felet stoppar bygget.
 """
 

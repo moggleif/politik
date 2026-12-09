@@ -1,6 +1,6 @@
 """Datum och längder ur titlarna och länktexterna i fullmäktiges källor.
 
-Hör till build_fullmaktige.py, vars docstring säger att ett möte är ett
+Hör till bygg_fullmaktige.py, vars docstring säger att ett möte är ett
 datum.
 """
 

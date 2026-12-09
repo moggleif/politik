@@ -1,6 +1,6 @@
 """Skolenheterna förda till skolorna i program.GRUNDSKOLOR, en serie per skola.
 
-Hör till build_grundskolor.py.
+Hör till bygg_grundskolor.py.
 """
 
 from grundskolor_matt import matten

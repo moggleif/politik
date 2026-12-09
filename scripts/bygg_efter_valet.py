@@ -46,7 +46,7 @@ antal mandat.
 Uppdragen skrivs i efter_valet_uppdrag.py, partierna och orterna står i
 efter_valet_kandidat.py och ett partis rader byggs i efter_valet_parti.py.
 
-Körs: python3 scripts/build_efter_valet.py
+Körs: python3 scripts/bygg_efter_valet.py
 """
 
 from datetime import date
@@ -54,7 +54,7 @@ from pathlib import Path
 
 from efter_valet_kandidat import PARTI_AB, PARTIER
 from efter_valet_parti import Valet, partipost
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
@@ -64,7 +64,7 @@ VAL = [2026, 2022, 2018, 2014, 2010]
 PERIOD = {2010: "2011–2014", 2014: "2015–2018", 2018: "2019–2022", 2022: "2023–2026", 2026: "2027–2030"}
 UPPDRAG_STATUS = {2022: "komplett", 2014: "komplett", 2018: "partiell", 2010: "partiell", 2026: "ejBeslutat"}
 def las(sokvag: str):
-    return lasa_json(DATA / sokvag)
+    return las_json(DATA / sokvag)
 
 
 def personer_per_plats() -> dict:

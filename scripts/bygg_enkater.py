@@ -50,7 +50,7 @@ sammanslagningen och segmenten i enkater_serier.py, kontrollen av
 kommunraden i enkater_kontroll.py och skolorna och källorna i
 enkater_utdata.py.
 
-Körs:  python3 scripts/build_enkater.py
+Körs:  python3 scripts/bygg_enkater.py
 """
 
 import csv

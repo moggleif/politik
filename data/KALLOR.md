@@ -143,7 +143,7 @@ Hämtas med `python3 scripts/hamta_valresultat.py` till
 `data/kommunval/<år>.json`, `data/regionval/<år>.json` och
 `data/riksdagsval/<år>.json`, och byggs till `docs/data-kommunval.json`,
 `docs/data-regionval.json` och `docs/data-riksdagsval.json` med
-`python3 scripts/build_valresultat.py`. Femton filer i fem format &ndash;
+`python3 scripts/bygg_valresultat.py`. Femton filer i fem format &ndash;
 tre val gånger fem valår:
 
 **Kommunfullmäktige**
@@ -236,7 +236,7 @@ tolka läggs i `ÖVR`, men bara om det är försumbart: går det över 0,5&nbsp;
 av de giltiga rösterna avbryter hämtningen i stället, för då har källan
 bytt skrivsätt på något som spelar roll.
 
-**Tröskel på 3&nbsp;%.** `build_valresultat.py` redovisar ett parti för sig
+**Tröskel på 3&nbsp;%.** `bygg_valresultat.py` redovisar ett parti för sig
 om det någon gång i de fem valen nått över 3&nbsp;% av de giltiga rösterna
 i hela kommunen. **Tröskeln gäller de tre valen tillsammans**, inte ett i
 taget: når ett parti över den i något av valen redovisas det för sig i
@@ -329,7 +329,7 @@ förtidsrösterna och brevrösterna, som räknas på onsdagen efter valdagen,
 är inte med. Antalet röster är därför för lågt och andelarna kan ändras.
 Vilken räkning som ligger i filen står i `rakningstillfalle`, och sidan
 skriver ut det. Bytet till den slutliga räkningen sker inte av sig självt:
-kör om `hamta_valresultat.py` och `build_valresultat.py` när räkningen är
+kör om `hamta_valresultat.py` och `bygg_valresultat.py` när räkningen är
 fastställd.
 
 **Äldre val än 2010** finns, men togs inte med. Per valdistrikt går valen
@@ -649,7 +649,7 @@ sidorna Budget, Befolkningsstatistik och Analys Varberg på varberg.se.
 Ta bara med prognosår – rapporterna inleder ofta tabellen med föregående
 års **utfall**, som inte hör hemma i prognosserien.
 
-4. Kör `python3 scripts/build_data.py` och kontrollera sidan lokalt:
+4. Kör `python3 scripts/bygg_data.py` och kontrollera sidan lokalt:
    `cd docs && python3 -m http.server 8000`
 
 ## Platser på gymnasieprogrammen (nämndens utbudsbeslut)
@@ -660,7 +660,7 @@ läsår. Talen läggs in i antagningssystemet Indra innan ansökan öppnar i
 december.
 
 Handlingarna läses med `scripts/extrahera_utbud.py` och sätts ihop till
-tidsserier med `scripts/build_platser.py`.
+tidsserier med `scripts/bygg_platser.py`.
 
 **Talen står i handlingarna, inte i protokollet.** Protokollet återger
 inte tabellen; det belägger att beslutet fattades. Båda länkas från sidan.
@@ -761,7 +761,7 @@ februari- och slutantagningsrapporter.
    och spara utdatan som `data/utbud/utbud_<antagningsår>.json` med
    källuppgifterna ifyllda. Har handlingen bilagans tabellform ger
    `--kolumn innevarande` respektive `--kolumn planerad` de två läsåren.
-4. Kör `python3 scripts/build_platser.py` och kontrollera sidan lokalt:
+4. Kör `python3 scripts/bygg_platser.py` och kontrollera sidan lokalt:
    `cd docs && python3 -m http.server 8000`
 
 
@@ -774,7 +774,7 @@ juni – eftersom siffrorna skiljer sig åt mellan preliminär-, slut- och
 reservantagning.
 
 Rapporterna läses med `scripts/extrahera_antagning.py` och sätts ihop till
-tidsserier med `scripts/build_meritvarden.py`.
+tidsserier med `scripts/bygg_meritvarden.py`.
 
 | Antagningsår | Status | Hittad var |
 |---|---|---|
@@ -837,7 +837,7 @@ i `PROGRAM_BYTT_NAMN` i `scripts/program.py`.
 
 **Inriktningar som bytt namn förs ihop på samma sätt**, under det namn de
 har i dag. Tabellen står i `INRIKTNING_BYTT_NAMN` i
-`scripts/build_meritvarden.py` och omfattar reformerna 2021 och 2025:
+`scripts/bygg_meritvarden.py` och omfattar reformerna 2021 och 2025:
 Karosseri och lackering blev Fordonsskadeteknik och lackering, Plåtslageri
 blev Byggnadsplåtslageri, Hästhållning fick lärlingsmarkering, barn- och
 fritidsprogrammets Pedagogiskt arbete och Socialt arbete blev en enda
@@ -856,7 +856,7 @@ medelvärde av dem, och antalet syns i diagrammets ruta.
 **Serien följer programmet, inte skolan.** Kommunen flyttar program mellan
 sina två gymnasieskolor, och en serie per skola skulle då brytas av en
 organisationsförändring i stället för av att utbildningen ändrats.
-`build_meritvarden.py` grupperar därför så här (regeln står i
+`bygg_meritvarden.py` grupperar därför så här (regeln står i
 `normalisera_program` i `scripts/meritvarden_program.py`):
 
 - Har ett program legat på flera skolor **utan** att något år finnas på
@@ -886,7 +886,7 @@ per skolenhet och program. Statistiken börjar läsåret 2013/14, när
 Gy 2011-reformens första kull gick ut, och finns till och med 2024/25.
 
 Filerna hämtas med `scripts/hamta_slutbetyg.py` och sätts ihop till
-tidsserier med `scripts/build_slutbetyg.py`.
+tidsserier med `scripts/bygg_slutbetyg.py`.
 
 ### Hämtningen
 
@@ -931,7 +931,7 @@ senare, när den första kullen gått ut.
 
 **Skolenheter, inte skolor.** Skolverket redovisar per skolenhet.
 Aranäsgymnasiet har haft sex enheter samtidigt och Elof Lindälv sex, och
-ett program kan ligga på två enheter samma år. `build_slutbetyg.py` väger
+ett program kan ligga på två enheter samma år. `bygg_slutbetyg.py` väger
 ihop enheterna till skola med antalet avgångselever som vikt. Att antalet
 elever redovisas är en skillnad mot GR:s antagningsrapporter, där
 meritvärdessidan måste nöja sig med ett ovägt snitt.
@@ -964,7 +964,7 @@ avsnitten om examensgrad och programgrupper.
 **Bara Aranäs och Elof Lindälv.** Skolverkets export gäller skolkommun –
 urvalet är skolor som ligger i Kungsbacka, alltså även de fristående och
 Beda Hallbergs gymnasium. Sidan visar samma två skolor som
-meritvärdessidan, så `build_slutbetyg.py` sorterar bort övriga skolors
+meritvärdessidan, så `bygg_slutbetyg.py` sorterar bort övriga skolors
 rader. Det gäller också rapportens summeringsrader, som hör till sin
 skolenhet: annars skulle avsnitten om examensgrad och programgrupper
 räkna på fler elever än programmen. Kungsbackaelever som går i skola i en
@@ -986,7 +986,7 @@ andelen som fick godkänt (A–E), per ämne och läsår. Statistiken börjar
 läsåret 2012/13 och finns till och med 2024/25.
 
 Filerna hämtas med `scripts/hamta_amnesbetyg.py` och sätts ihop till
-tidsserier med `scripts/build_amnesbetyg.py`.
+tidsserier med `scripts/bygg_amnesbetyg.py`.
 
 ### Hämtningen
 
@@ -1047,7 +1047,7 @@ visas aldrig i samma diagram.
 Meritvärde och behörighet till gymnasiet för varje skolenhet i Kungsbacka,
 läsåren 2016/17–2025/26 (utgångsåren 2017–2026). Filerna hämtas med
 `scripts/hamta_grundskolor.py` och sätts ihop till skolor med
-`scripts/build_grundskolor.py`; `scripts/program.py` (`GRUNDSKOLOR`) säger
+`scripts/bygg_grundskolor.py`; `scripts/program.py` (`GRUNDSKOLOR`) säger
 vilka enheter som hör ihop.
 
 ### Hämtningen
@@ -1140,7 +1140,7 @@ Vad grundskolan kostar per elev, år för år, för Kungsbacka och för riket
 
 Hämtas med `scripts/hamta_kolada.py` (kostnaderna), `scripts/hamta_kpi.py`
 (prisomräkningen) och `scripts/hamta_kostnader.py` (kontrollkällan), och
-sätts ihop med `scripts/build_kostnader.py`.
+sätts ihop med `scripts/bygg_kostnader.py`.
 
 ### Varför Kolada och inte Skolverket
 
@@ -1292,7 +1292,7 @@ per elev rör sig när elevantalet ändras, när avtalen höjer lönerna och nä
 priserna stiger, och inget av det är ett beslut.
 
 Hämtas med `scripts/hamta_kolada.py --del resurser` och byggs med
-`scripts/build_resurser.py`.
+`scripts/bygg_resurser.py`.
 
 ### Varför de här måtten
 
@@ -1323,7 +1323,7 @@ sig själv.
 
 Det gör måtten oberoende av valet av prisindex – ett val som på
 kostnadssidan i sig påverkar svaret, och som inte har något självklart
-facit. Ett test vaktar att `build_resurser.py` inte börjar läsa KPI-filen.
+facit. Ett test vaktar att `bygg_resurser.py` inte börjar läsa KPI-filen.
 
 ### Den nationella nivån: andel av BNP
 
@@ -1480,7 +1480,7 @@ kontrollsumma, står i `data/enkater/KALLFILER.csv`.
   <https://goteborgsregionen.se/kunskapsbank/>; Kungsbacka som en rad
   bland GR:s kommuner i tabellen "Frågeområde per enhet". Skolrapporter
   publiceras inte. Skalan: 2022 0–100, 2023 0–10, 2024– 0–100. Kungsbacka-
-  raden för åk 5 och åk 8 2025 är utesluten (se `build_enkater.py`).
+  raden för åk 5 och åk 8 2025 är utesluten (se `bygg_enkater.py`).
 - **Skolenhetsregistret (Skolverket)**:
   <https://api.skolverket.se/skolenhetsregistret/v2/school-units?municipality_code=1384>
   – 135 enheter. Registret har inga efterträdarfält; sammanslagningar förs
@@ -1493,7 +1493,7 @@ kontrollsumma, står i `data/enkater/KALLFILER.csv`.
 
 Inga filer hämtas automatiskt. `data/rodalinjer/besked.json` skrivs för
 hand, och varje ja och nej har en eller flera källor med adress, utgivare
-och datum. `scripts/build_rodalinjer.py` bygger matrisen och stannar om ett
+och datum. `scripts/bygg_rodalinjer.py` bygger matrisen och stannar om ett
 besked saknar källa. Det som inte har något besked i filen visas som ?.
 
 Hur beskeden lästes:
@@ -1536,7 +1536,7 @@ Inga filer hämtas automatiskt. `data/feriejobb/uppgifter.json` skrivs för
 hand ur nämndens handlingar, så som de finns som text i datapoolen
 [kungsbackakommun](https://github.com/moggleif/kungsbackakommun)
 (`data/kungsbacka/ga/`). Varje tal har mötesdatum, sida och meningen där
-det står. `scripts/build_feriejobb.py` stannar om talet inte finns i
+det står. `scripts/bygg_feriejobb.py` stannar om talet inte finns i
 meningen.
 
 Var talen hittades:
@@ -1739,7 +1739,7 @@ kandidatlistorna i ett senare steg.
 
 ### Personfilen (data/personer/<parti>.json)
 
-Byggd med `scripts/build_personer.py` ur kandidatlistorna och valbesluten;
+Byggd med `scripts/bygg_personer.py` ur kandidatlistorna och valbesluten;
 Troman bekräftar. Nyckeln är personen: samma namn i samma parti i flera
 källor är en person (`namnvarianter` visar olika stavningar). Moderaterna:
 137 personer, 65 med kandidatur (2022, 2026), 119 med uppdrag (2015–2018,
@@ -1824,7 +1824,7 @@ ledamot som inte fanns i beslutet, troligen ersatt eller felutläst).
 
 ### Personfiler för alla partier
 
-`python3 scripts/build_personer.py` bygger `data/personer/<parti>.json` för
+`python3 scripts/bygg_personer.py` bygger `data/personer/<parti>.json` för
 de nio partier som suttit i fullmäktige under de fem valen (M, S, C, L, KD, MP, SD, V, KB), samt `_utan_parti.json`. Partier som aldrig fått mandat saknar personfil.
 Liberalerna tar med Folkpartiets förkortning (FP) som äldre namn.
 
@@ -2209,7 +2209,7 @@ Sidan visar `data/valdes_till/` och `data/personer/` per listplats; inget nytt d
   M 2018 har KS på platserna 2, 4, 6, 8, 10, 14 (kontrollerat mot matchningen: plats 8 är "bestämd").
 - **Ort** tas ur Valmyndighetens uppgiftsrad (kandidatens egen uppgift). Raden är fritext och ordningen
   skiljer mellan partier ("59, Kolla, Kommunalråd", "57 år, trädgårdsmästare, Onsala", "kommunalråd,
-  Kullavik, 55 år"), så orten känns igen mot listan `ORTER` i `build_efter_valet.py` (de orter som
+  Kullavik, 55 år"), så orten känns igen mot listan `ORTER` i `bygg_efter_valet.py` (de orter som
   förekommer i raderna), inte på platsen i raden. Valmyndighetens eget ortfält 2018 är
   folkbokföringskommunen ("Kungsbacka" för alla) och används inte – ett första försök tog det, fel.
   2010 saknar uppgiftsrad; övriga år saknar orten bara för enstaka kandidater som angav ålder och yrke.
@@ -2218,7 +2218,7 @@ Sidan visar `data/valdes_till/` och `data/personer/` per listplats; inget nytt d
 ## Efter regionvalet: regionfullmäktige i Region Halland (2026-12-08)
 
 Sidan `docs/efter-regionvalet.html` motsvarar "Efter valet" för regionfullmäktige. Allt rådata ligger
-i `data/regionfullmaktige/` och hämtas av tre skript; `scripts/build_efter_regionvalet.py` bygger
+i `data/regionfullmaktige/` och hämtas av tre skript; `scripts/bygg_efter_regionvalet.py` bygger
 `docs/data-efter-regionvalet.json` ur dem utan att hämta något.
 
 ### Valsedlarna (`kandidater_<år>.json`, `scripts/hamta_rf_valsedlar.py`)
@@ -2311,7 +2311,7 @@ Ingen av dessa är gissad som samma person.
 python3 scripts/hamta_rf_valsedlar.py      # valsedlarna
 python3 scripts/hamta_rf_valda.py          # ledamöter, byten och ersättare (uppgift_per flyttas fram)
 python3 scripts/extrahera_rf_uppdrag.py    # valbesluten i BESLUT (kräver pdfplumber)
-python3 scripts/build_efter_regionvalet.py
+python3 scripts/bygg_efter_regionvalet.py
 cp docs/data-efter-regionvalet.json tests/fixtures/data/
 ```
 

@@ -1,6 +1,6 @@
 """Härkomsten: en indikator bakåt för de val ett distrikt inte fanns.
 
-Del av scripts/build_valresultat.py, vars docstring beskriver varför
+Del av scripts/bygg_valresultat.py, vars docstring beskriver varför
 härkomsten finns och att den aldrig blandas med distriktets egna röster.
 """
 

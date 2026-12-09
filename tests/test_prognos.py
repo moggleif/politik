@@ -5,13 +5,13 @@ import unittest
 
 from stod import ladda
 
-build_data = ladda("build_data")
+bygg_data = ladda("bygg_data")
 kohort = ladda("kohortframskrivning")
-build_befolkning = ladda("build_befolkning")
+bygg_befolkning = ladda("bygg_befolkning")
 
 
 class TestPrognosberakningar(unittest.TestCase):
-    """build_data: avvikelser, träffsäkerhet per horisont och skevhet."""
+    """bygg_data: avvikelser, träffsäkerhet per horisont och skevhet."""
 
     def setUp(self):
         self.scb = {
@@ -40,8 +40,8 @@ class TestPrognosberakningar(unittest.TestCase):
         ]
 
     def bygg(self):
-        return build_data.bygg(
-            self.scb, self.rapporter, self.utfall, build_data.Serie("Test"))
+        return bygg_data.bygg(
+            self.scb, self.rapporter, self.utfall, bygg_data.Serie("Test"))
 
     def test_avvikelser(self):
         ut = self.bygg()
@@ -95,7 +95,7 @@ class TestBefolkningEfterAlder(unittest.TestCase):
     }
 
     def setUp(self):
-        self.ut = build_befolkning.bygg(self.SCB)
+        self.ut = bygg_befolkning.bygg(self.SCB)
         self.serier = {s["nyckel"]: s for s in self.ut["serier"]}
 
     def test_andel_ar_gruppen_delad_med_folkmangden(self):
@@ -127,7 +127,7 @@ class TestBefolkningEfterAlder(unittest.TestCase):
 
 
 class TestKohortframskrivning(unittest.TestCase):
-    """build_data: barnen blir ett år äldre varje år.
+    """bygg_data: barnen blir ett år äldre varje år.
 
     Underlaget är påhittat men gjort så att facit går att räkna för hand:
     varje ålder a år 2025 har exakt 100 + a personer."""

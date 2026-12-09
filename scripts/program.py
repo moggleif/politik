@@ -105,7 +105,7 @@ def typ_av(program: str) -> str:
 # sidan visar. Mappningen görs för hand ur skolenhetskoderna i
 # data/grundskolor/ – koderna är det enda som är stabilt, namnen byts.
 #
-# En enhet hör till exakt en skola. build_grundskolor.py stannar om en
+# En enhet hör till exakt en skola. bygg_grundskolor.py stannar om en
 # enhet i datat saknas här, hellre än att tyst släppa den ur en serie.
 #
 # Skolor som bara bytt namn, årskurser eller delats i flera enheter är
@@ -211,7 +211,7 @@ GRUNDSKOLOR = [
 # enkätsidan förs enheterna ihop till skolor efter namn och historik i
 # Skolverkets register (data/enkater/skolenheter_kungsbacka_skolverket.json):
 # en skola är en rad här, och har den flera enheter ett år blir dess värde
-# ett medelvärde av enheternas, vägt med antal svar (build_enkater.py).
+# ett medelvärde av enheternas, vägt med antal svar (bygg_enkater.py).
 #
 # Det här är en förenkling med ett pris: Åsaskolan 7–9 fick Åsa
 # Gårdsskolas högstadieelever 2022 och räknas ändå som samma skola, och

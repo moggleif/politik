@@ -1,6 +1,6 @@
 """Kohortframskrivningen: vad som redan är fött och redan bor här.
 
-Del av scripts/build_data.py, vars docstring beskriver framskrivningen och
+Del av scripts/bygg_data.py, vars docstring beskriver framskrivningen och
 dess antaganden. Den är ett av sidornas två uttalade undantag från att
 inte säga något om framtiden, och står därför för sig.
 """

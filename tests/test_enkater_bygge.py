@@ -4,12 +4,12 @@ import unittest
 
 from stod import ladda
 
-build_enkater = ladda("build_enkater")
+bygg_enkater = ladda("bygg_enkater")
 enkater_serier = ladda("enkater_serier")
 
 
 class TestEnkaterBygge(unittest.TestCase):
-    """build_enkater: skolor blir serier, serier delas där de inte är samma mått."""
+    """bygg_enkater: skolor blir serier, serier delas där de inte är samma mått."""
 
     def test_enheter_vags_med_antal_svar(self):
         # (8·30 + 6·10) / 40 = 7,5 – ett ovägt medel vore 7,0
@@ -72,7 +72,7 @@ class TestEnkaterBygge(unittest.TestCase):
             self.rad(nivå="kommun", skolenhetskod="", skola_id="", antal_svar="100",
                      skolnamn_vid_tillfället="Kungsbacka kommun"),
         ]
-        d = build_enkater.bygg(rader)
+        d = bygg_enkater.bygg(rader)
         serie = d["serier"]["kollaskolan"]["elever-ak9"][0]
         self.assertEqual(serie["punkter"], [[2021, 7.5, 40, 0], [2023, 8.0, 30, 1]])
         self.assertEqual(serie["brott"], [[2023, "fragor"]])
@@ -83,17 +83,17 @@ class TestEnkaterBygge(unittest.TestCase):
 
     def test_bygg_stannar_vid_index_utanfor_skalan(self):
         with self.assertRaises(SystemExit):
-            build_enkater.bygg([self.rad(index_0_10="11")])
+            bygg_enkater.bygg([self.rad(index_0_10="11")])
 
     def test_bygg_stannar_vid_dubbla_rader(self):
         with self.assertRaises(SystemExit):
-            build_enkater.bygg([self.rad(), self.rad()])
+            bygg_enkater.bygg([self.rad(), self.rad()])
 
     def test_gr_2025_kungsbacka_i_ak5_och_ak8_tas_inte_med(self):
         gr = dict(källa="GR-enkäten", år="2025", omgång="2025", nivå="kommun",
                   skolenhetskod="", skola_id="", årskurs="åk 5", serie="Trygghet",
                   skala_original="0-100", antal_svar="", frågesats="gr-0-100-medelvärde")
-        d = build_enkater.bygg([self.rad(**gr)])
+        d = bygg_enkater.bygg([self.rad(**gr)])
         self.assertEqual(d["serier"], {})
 
     def test_riket_hor_till_kommunens_omgang(self):
@@ -103,24 +103,24 @@ class TestEnkaterBygge(unittest.TestCase):
                        år="2019")
         andra = self.rad(nivå="riket", skolenhetskod="", skola_id="", omgång="HT 2019",
                          år="2019")
-        d = build_enkater.bygg([riket, kom, andra])
+        d = bygg_enkater.bygg([riket, kom, andra])
         self.assertEqual(len(d["serier"]["riket"]["elever-ak9"][0]["punkter"]), 1)
 
     def test_kommunraden_stammer_av_mot_enheterna(self):
         rader = [self.rad(), self.rad(skolenhetskod="55017747", antal_svar="10", index_0_10="6"),
                  self.rad(nivå="kommun", skolenhetskod="", skola_id="", antal_svar="40",
                           index_0_10="7.5")]
-        build_enkater.bygg(rader)                       # 7,5 stämmer
+        bygg_enkater.bygg(rader)                       # 7,5 stämmer
         rader[2]["index_0_10"] = "9.0"
         with self.assertRaises(SystemExit):
-            build_enkater.bygg(rader)
+            bygg_enkater.bygg(rader)
         rader[2]["antal_svar"] = "30"                   # fler svar i enheterna än i kommunen
         with self.assertRaises(SystemExit):
-            build_enkater.bygg(rader)
+            bygg_enkater.bygg(rader)
 
     def test_dolt_varde_i_en_enhet_hoppar_over_avstamningen(self):
         # kommunens tal kan inte räknas om när en enhets värde saknas
         rader = [self.rad(), self.rad(skolenhetskod="55017747", antal_svar="10", index_0_10=""),
                  self.rad(nivå="kommun", skolenhetskod="", skola_id="", antal_svar="40",
                           index_0_10="5.0")]
-        build_enkater.bygg(rader)
+        bygg_enkater.bygg(rader)

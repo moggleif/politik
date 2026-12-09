@@ -1,6 +1,6 @@
 /* Från antagning till examen – läser docs/data-kull.json och ritar
    panelerna. En kull är antagningen år X ställd mot avgångseleverna år
-   X+3 för samma program. Parningen görs i scripts/build_kull.py.
+   X+3 för samma program. Parningen görs i scripts/bygg_kull.py.
 
    Sidans delar ligger i kull-paneler.js (det delade och panelerna),
    kull-tabell.js och kull-text.js; här ritas det valda programmet och

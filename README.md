@@ -113,7 +113,7 @@ redovisat dem i sina handlingar.
   inläst för hand ur en delårsrapport, årsredovisning, kvalitetsberättelse
   eller ett protokoll, med meningen där det står sparad ordagrant i
   `data/feriejobb/uppgifter.json`.
-  [`scripts/build_feriejobb.py`](scripts/build_feriejobb.py) stannar om ett
+  [`scripts/bygg_feriejobb.py`](scripts/bygg_feriejobb.py) stannar om ett
   tal inte står i sin mening. Där två handlingar anger olika tal för samma
   år visas båda, och diagrammet ritar spannet mellan dem i stället för en
   punkt; linjen går genom spannets mitt utan att mitten blir ett tal. Källorna länkas till datapoolen
@@ -247,7 +247,7 @@ webbsändningarna.
   som enligt YouTube sändes en annan dag än titeln säger &ndash; skrivs det
   ut på sidan i stället för att rättas. Visningarna är en ögonblicksbild
   från hämtningen. Hur det räknas beskrivs i
-  [`scripts/build_fullmaktige.py`](scripts/build_fullmaktige.py).
+  [`scripts/bygg_fullmaktige.py`](scripts/bygg_fullmaktige.py).
 
 **Valresultat per valdistrikt** &ndash; vad väljarna röstade på, till
 skillnad från sidan ovan. Kommunfullmäktige, regionfullmäktige och
@@ -344,7 +344,7 @@ inte vad de gör.
   nej. Inget härleds: att ett parti vill regera med ett annat räknas inte
   som ett ja på samarbetsfrågan. Beskeden skrivs för hand i
   `data/rodalinjer/besked.json` och byggs till matrisen av
-  [`scripts/build_rodalinjer.py`](scripts/build_rodalinjer.py), som stannar
+  [`scripts/bygg_rodalinjer.py`](scripts/bygg_rodalinjer.py), som stannar
   vid ett besked utan källa eller ett som motsäger ett annat (kontrollerna i
   [`scripts/rodalinjer_kontroll.py`](scripts/rodalinjer_kontroll.py)). Läget är
   den 2 oktober 2026, mitt i regeringsbildningen efter valet.
@@ -429,7 +429,7 @@ data/
                                 uppgiftsrad, ur Valmyndighetens valpresentation
   personer/<parti>.json         En post per person i partiet: kandidaturer
                                 (listplats) och uppdrag per mandatperiod, med
-                                Troman som bekräftelse. Byggs av build_personer.py
+                                Troman som bekräftelse. Byggs av bygg_personer.py
   uppdrag/kf_val_<datum>.json   Valbesluten i fullmäktiges decemberprotokoll,
                                 en rad per person och roll
   valdes_till/<val>.json        Vad personerna på valsedeln valdes till (KS, KSAU,
@@ -508,7 +508,7 @@ scripts/
                                 enkat_skolenkaten.py med enkat_layout.py
                                 och enkat_gr.py, det delade i
                                 enkat_gemensam.py)
-  build_enkater.py              Bygger docs/data-enkater.json och
+  bygg_enkater.py              Bygger docs/data-enkater.json och
                                 docs/enkater.csv: skolor, serier och brott
                                 (stegen i enkater_insamling.py,
                                 enkater_serier.py, enkater_kontroll.py och
@@ -528,56 +528,56 @@ scripts/
                                 för hela landet och sparar filen orörd
   hamta_rostberattigade.py      Hämtar antalet röstberättigade per kommun,
                                 län och rike ur Valmyndighetens Excel-filer
-  build_data.py                 Bygger docs/data.json och docs/data-16-19.json,
+  bygg_data.py                 Bygger docs/data.json och docs/data-16-19.json,
                                 inklusive kohortframskrivningen för 16–19 år
                                 – och för Varberg docs/data-varberg.json och
                                 docs/data-varberg-16-18.json (måtten i
                                 prognosmatt.py, framskrivningen i
                                 kohortframskrivning.py)
-  build_meritvarden.py          Bygger docs/data-meritvarden.json, med en
+  bygg_meritvarden.py          Bygger docs/data-meritvarden.json, med en
                                 serie per program i stället för per skola
                                 (stegen i meritvarden_ar.py och
                                 meritvarden_program.py)
-  build_platser.py              Bygger docs/data-platser.json: platser per
+  bygg_platser.py              Bygger docs/data-platser.json: platser per
                                 program och läsår, summerade över skolorna,
                                 och antalet elever i årskurs 1 på samma
                                 program ur data/gymnasieelever/ (stegen i
                                 platser_namn.py, platser_elevtal.py,
                                 platser_serier.py och platser_utdata.py)
-  build_slutbetyg.py            Bygger docs/data-slutbetyg.json, på samma sätt
+  bygg_slutbetyg.py            Bygger docs/data-slutbetyg.json, på samma sätt
                                 (stegen i slutbetyg_skolor.py,
                                 slutbetyg_rader.py, slutbetyg_serie.py,
                                 slutbetyg_utbildningar.py och
                                 slutbetyg_utdata.py)
-  build_kull.py                 Bygger docs/data-kull.json: antagningen år X
+  bygg_kull.py                 Bygger docs/data-kull.json: antagningen år X
                                 parad med avgångseleverna år X+3, per program
                                 (stegen i kull_par.py och kull_kohorter.py)
-  build_amnesbetyg.py           Bygger docs/data-amnesbetyg.json, en serie per
+  bygg_amnesbetyg.py           Bygger docs/data-amnesbetyg.json, en serie per
                                 ämne i årskurs 9 (serierna i
                                 amnesbetyg_serier.py)
-  build_grundskolor.py          Bygger docs/data-grundskolor.json: skolenheterna
+  bygg_grundskolor.py          Bygger docs/data-grundskolor.json: skolenheterna
                                 förda ihop till skolor (program.GRUNDSKOLOR),
                                 en serie per skola (stegen i
                                 grundskolor_skolor.py, grundskolor_matt.py och
                                 grundskolor_snitt.py)
-  build_befolkning.py           Bygger docs/data-befolkning.json och
+  bygg_befolkning.py           Bygger docs/data-befolkning.json och
                                 docs/data-varberg-befolkning.json: folkmängden
                                 efter ålder, enbart faktiskt utfall
-  build_kostnader.py            Bygger docs/data-kostnader.json: kostnaden
+  bygg_kostnader.py            Bygger docs/data-kostnader.json: kostnaden
                                 per elev i löpande och fasta priser, med
                                 förändringen år för år och mot riket
                                 (omräkningen i kostnader_omrade.py)
-  build_resurser.py             Bygger docs/data-resurser.json: avvikelsen
+  bygg_resurser.py             Bygger docs/data-resurser.json: avvikelsen
                                 från referenskostnaden, budgetandelen och
                                 skolålderns andel av befolkningen. Gör
                                 ingen prisomräkning – varje mått jämför
                                 inom samma år (stegen i resurser_serier.py och
                                 resurser_jamforelser.py)
-  build_nian_gymnasiet.py       Bygger docs/data-nian-gymnasiet.json: nian
+  bygg_nian_gymnasiet.py       Bygger docs/data-nian-gymnasiet.json: nian
                                 år X mot gymnasiet år X…X+3, plus pendlingen
                                 (stegen i nian_serier.py, nian_program.py och
                                 nian_pendling.py, raderna i nian_rader.py)
-  build_fortidsroster.py        Bygger docs/data-fortidsroster/<kod>.json, en
+  bygg_fortidsroster.py        Bygger docs/data-fortidsroster/<kod>.json, en
                                 fil per kommun, län och rike: förtidsröstningen
                                 på dagar kvar till valdagen, 2026 mot 2022,
                                 samt index.json med områdeslistan. Lägger in
@@ -611,7 +611,7 @@ scripts/
                                 harkomst_rakning.py)
   hamta_valsedlar.py            Hämtar kandidatlistorna (2022, 2026) till
                                 data/kandidater/; 2010–2018 finns inte i källan
-  build_personer.py             Bygger data/personer/<parti>.json ur
+  bygg_personer.py             Bygger data/personer/<parti>.json ur
                                 kandidatlistor och valbeslut; namn jämförs inom
                                 partiet, tvetydiga namn och luckor redovisas
                                 (en funktion per källa i personer_kallor.py,
@@ -634,9 +634,9 @@ scripts/
   hamta_rf_valda.py             Hämtar regionfullmäktiges ledamöter och ersättare
   extrahera_rf_uppdrag.py       Läser RS, AU och presidier ur regionens valbeslut (PDF);
                                 tolkningen av texten i valforteckning.py
-  build_efter_regionvalet.py    Bygger docs/data-efter-regionvalet.json; kopplar namn
+  bygg_efter_regionvalet.py    Bygger docs/data-efter-regionvalet.json; kopplar namn
                                 till platser med rf_matchning.py och rf_uppdrag.py
-  build_efter_valet.py          Bygger docs/data-efter-valet.json: partiernas listor i
+  bygg_efter_valet.py          Bygger docs/data-efter-valet.json: partiernas listor i
                                 nummerordning med vad varje plats blev
   hamta_narvaro.py              Hämtar närvarolistan ur första protokollet med
                                 text per organ och period till
@@ -648,7 +648,7 @@ scripts/
   hamta_uppdrag.py              Hämtar uppdrag och personer ur Troman till
                                 data/uppdrag/ och kontrollerar radantalet mot
                                 sidans eget (HTML-tolken i uppdrag_sida.py)
-  build_valresultat.py          Bygger docs/data-kommunval.json och de två
+  bygg_valresultat.py          Bygger docs/data-kommunval.json och de två
                                 andra valens filer: rösterna per distrikt,
                                 parti och val, med jämförbarheten mellan
                                 valen och en indikator bakåt för de val ett
@@ -940,20 +940,20 @@ Befolkningsprognoserna:
 ```bash
 python3 scripts/hamta_scb.py    # hämtar senaste utfallet från SCB (Kungsbacka)
 python3 scripts/hamta_scb.py --kommun varberg   # detsamma för Varberg
-python3 scripts/build_data.py   # bygger om docs/data*.json för båda kommunerna
+python3 scripts/bygg_data.py   # bygger om docs/data*.json för båda kommunerna
 ```
 
 `hamta_scb.py` hämtar också folkmängden per enskild ålder 0&ndash;19 år, som
 kohortframskrivningen bygger på, och varnar om de enskilda åldrarna inte
 summerar till åldersgrupperna &ndash; då har de två frågorna hämtat olika
-saker. `build_data.py` prövar dessutom framskrivningen bakåt mot facit och
+saker. `bygg_data.py` prövar dessutom framskrivningen bakåt mot facit och
 ställer den mot kommunens egen modell vid samma horisont, årgång för
 årgång.
 
 Nya prognosrapporter läggs till genom att spara PDF:en i `docs/rapporter/`,
 skapa en `data/prognoser/prognos_<år>.json` (Varberg:
 `data/prognoser/varberg/prognos_<år>.json`) med siffrorna och källänken, och
-köra `build_data.py` igen. En rapportfil som bara har vissa år får bara de
+köra `bygg_data.py` igen. En rapportfil som bara har vissa år får bara de
 åren; sidan ritar den då streckad med en punkt per redovisat år.
 
 Meritvärdena (kräver `pip install -r requirements.txt` &ndash; pdfplumber
@@ -964,12 +964,12 @@ för antagnings-PDF:erna; pypdf används av `extrahera_prognos.py` och
 # spara årets rapport som docs/rapporter/antagning-slutantagning-<år>.pdf
 python3 scripts/extrahera_antagning.py docs/rapporter/antagning-slutantagning-2026.pdf \
   > data/antagning/antagning_2026.json     # fyll i kallaUrl och arkivUrl för hand
-python3 scripts/build_meritvarden.py       # bygger om docs/data-meritvarden.json
+python3 scripts/bygg_meritvarden.py       # bygger om docs/data-meritvarden.json
 ```
 
 GR publicerar en ny rapport efter varje slutantagning i juni. Skriptet varnar
 om samma utbildning läses olika i rapportens två sorteringar, och
-`build_meritvarden.py` varnar om ett programnamn inte känns igen &ndash; båda
+`bygg_meritvarden.py` varnar om ett programnamn inte känns igen &ndash; båda
 är tecken på att layouten ändrats och att inläsningen behöver ses över.
 
 Efter regionvalet (regionfullmäktige i Region Halland; uppdragen kräver
@@ -981,7 +981,7 @@ och luckor står i [data/KALLOR.md](data/KALLOR.md):
 python3 scripts/hamta_rf_valsedlar.py       # valsedlarna ur Valmyndighetens valpresentation
 python3 scripts/hamta_rf_valda.py           # ledamöter, byten och ersättare
 python3 scripts/extrahera_rf_uppdrag.py     # RS, AU och presidier ur valbesluten
-python3 scripts/build_efter_regionvalet.py  # bygger om docs/data-efter-regionvalet.json
+python3 scripts/bygg_efter_regionvalet.py  # bygger om docs/data-efter-regionvalet.json
 cp docs/data-efter-regionvalet.json tests/fixtures/data/
 ```
 
@@ -989,14 +989,14 @@ Slutbetygen:
 
 ```bash
 python3 scripts/hamta_slutbetyg.py    # hämtar alla läsår från Skolverket
-python3 scripts/build_slutbetyg.py    # bygger om docs/data-slutbetyg.json
+python3 scripts/bygg_slutbetyg.py    # bygger om docs/data-slutbetyg.json
 ```
 
 Betygen per ämne i årskurs 9:
 
 ```bash
 python3 scripts/hamta_amnesbetyg.py   # hämtar alla läsår från Skolverket
-python3 scripts/build_amnesbetyg.py   # bygger om docs/data-amnesbetyg.json
+python3 scripts/bygg_amnesbetyg.py   # bygger om docs/data-amnesbetyg.json
 ```
 
 Elevenkäter (Skolenkäten och den regiongemensamma enkäten):
@@ -1004,7 +1004,7 @@ Elevenkäter (Skolenkäten och den regiongemensamma enkäten):
 ```bash
 python3 scripts/hamta_enkater.py       # hämtar nya råfiler, skriver aldrig över
 python3 scripts/extrahera_enkater.py   # data/enkater/clean/enkater.csv
-python3 scripts/build_enkater.py       # docs/data-enkater.json, docs/enkater.csv
+python3 scripts/bygg_enkater.py       # docs/data-enkater.json, docs/enkater.csv
 cp docs/data-enkater.json tests/fixtures/data/   # facit serveras ur fixturerna
 ```
 
@@ -1025,7 +1025,7 @@ cp docs/data-enkater.json tests/fixtures/data/   # facit serveras ur fixturerna
    "saknas i program.ENKATSKOLOR": lägg till koden där. Rader med
    Kungsbacka som lägeskommun men okänd kod hamnar i
    `data/enkater/clean/omatchade.csv` – kontrollera den.
-4. Kör `build_enkater.py`. Bygget stannar om kommunens antal svar eller
+4. Kör `bygg_enkater.py`. Bygget stannar om kommunens antal svar eller
    viktat index inte går ihop med skolornas.
 5. Kopiera `docs/data-enkater.json` till `tests/fixtures/data/`, kör
    `node scripts/facit_webbplats.js --skriv-om` och granska diffen.
@@ -1044,7 +1044,7 @@ trendlinjen), `kommentar` och `källfil`. GR-värden på 0–100 är delade med
 
 ```bash
 python3 scripts/hamta_grundskolor.py  # hämtar läsårena 2016/17– från Skolverket
-python3 scripts/build_grundskolor.py  # bygger om docs/data-grundskolor.json
+python3 scripts/bygg_grundskolor.py  # bygger om docs/data-grundskolor.json
 ```
 
 Hämtningen stannar om kolumnrubrikerna ändrats eller om de två rapporterna
@@ -1060,7 +1060,7 @@ Kedjan från nian till gymnasiet:
 ```bash
 python3 scripts/hamta_kullkedjan.py        # alla fyra rapporterna, alla år
 python3 scripts/hamta_kullkedjan.py --del arskurs9   # eller en i taget
-python3 scripts/build_nian_gymnasiet.py    # bygger om docs/data-nian-gymnasiet.json
+python3 scripts/bygg_nian_gymnasiet.py    # bygger om docs/data-nian-gymnasiet.json
 ```
 
 Samma exporttjänst som slutbetygen, men fyra andra rapporter: 109
@@ -1076,7 +1076,7 @@ Barn och unga 0&ndash;15 år (enbart utfall, inga prognoser):
 
 ```bash
 python3 scripts/hamta_scb.py          # hämtar 0–15 och 16–19 samtidigt
-python3 scripts/build_befolkning.py   # bygger om docs/data-befolkning.json
+python3 scripts/bygg_befolkning.py   # bygger om docs/data-befolkning.json
                                       # och docs/data-varberg-befolkning.json
 ```
 
@@ -1087,8 +1087,8 @@ python3 scripts/hamta_kolada.py       # båda delarna, Kungsbacka och riket
 python3 scripts/hamta_kpi.py          # SCB:s fastställda KPI-årsmedeltal
 python3 scripts/hamta_bnp.py          # BNP och rikets folkmängd
 python3 scripts/hamta_kostnader.py    # Skolverkets tal, kontrollkälla
-python3 scripts/build_kostnader.py    # bygger om docs/data-kostnader.json
-python3 scripts/build_resurser.py     # bygger om docs/data-resurser.json
+python3 scripts/bygg_kostnader.py    # bygger om docs/data-kostnader.json
+python3 scripts/bygg_resurser.py     # bygger om docs/data-resurser.json
 ```
 
 Kolada publicerar ett kostnadsår i slutet av augusti året efter, och
@@ -1108,7 +1108,7 @@ python3 scripts/hamta_fortidsroster.py            # 2026, Valmyndighetens fil
 python3 scripts/hamta_fortidsroster.py --ar 2022  # de historiska, en gång
 python3 scripts/hamta_fortidsroster.py --ar 2018  # (även 2014 och 2010)
 python3 scripts/hamta_rostberattigade.py          # röstberättigade, en gång
-python3 scripts/build_fortidsroster.py            # bygger om docs/data-fortidsroster/
+python3 scripts/bygg_fortidsroster.py            # bygger om docs/data-fortidsroster/
 ```
 
 Valresultatet per valdistrikt (inget extra beroende):
@@ -1118,7 +1118,7 @@ python3 scripts/hamta_valresultat.py                 # alla tre valen, fem år
 python3 scripts/hamta_valresultat.py --val riksdag  # bara ett val
 python3 scripts/hamta_valresultat.py --ar 2026      # bara ett år
 python3 scripts/hamta_harkomst.py                   # var 2022 års nya distrikt kom ifrån
-python3 scripts/build_valresultat.py                # bygger om docs/data-*val.json
+python3 scripts/bygg_valresultat.py                # bygger om docs/data-*val.json
 ```
 
 De fyra äldre valen är färdigräknade och ändras inte; de behöver hämtas en
@@ -1186,7 +1186,7 @@ Kommunfullmäktiges inspelade möten:
 
 ```bash
 python3 scripts/hamta_fullmaktige.py   # kommunens sida, Screen9 och YouTube (fullmaktige_youtube.py)
-python3 scripts/build_fullmaktige.py   # bygger om docs/data-fullmaktige.json
+python3 scripts/bygg_fullmaktige.py   # bygger om docs/data-fullmaktige.json
 ```
 
 Hämtningen väntar några sekunder mellan varje YouTube-video och försöker
@@ -1198,7 +1198,7 @@ skriptet läser de färdiga docs-filerna så att namnbyten och skolflyttar
 bara hanteras på ett ställe):
 
 ```bash
-python3 scripts/build_kull.py         # bygger om docs/data-kull.json
+python3 scripts/bygg_kull.py         # bygger om docs/data-kull.json
 python3 -m unittest discover tests    # kontrollräknar beräkningarna
 ```
 
@@ -1233,7 +1233,7 @@ Hämtningen är helt automatisk &ndash; både CSV-filerna i `docs/rapporter/`
 och JSON-filerna i `data/slutbetyg/` skrivs om. Skolverket publicerar det
 gångna läsåret i november; dessförinnan svarar exporttjänsten med en tom
 tabell och hämtningen stannar där. `hamta_slutbetyg.py` avbryter om
-kolumnerna i exportfilen har ändrats, och `build_slutbetyg.py` varnar om ett
+kolumnerna i exportfilen har ändrats, och `bygg_slutbetyg.py` varnar om ett
 skol- eller programnamn inte känns igen &ndash; ett namnbyte som inte fångas
 upp blir annars två serier i stället för en.
 

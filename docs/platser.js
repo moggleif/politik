@@ -18,7 +18,7 @@
    tvinga in den korta serien i den långas skala skulle ge mest luft.
 
    Skillnaden mellan måtten får ett eget avsnitt längst ned, ett läsår i
-   taget. Den subtraktionen görs inte här utan i build_platser.py – sidan
+   taget. Den subtraktionen görs inte här utan i bygg_platser.py – sidan
    ritar den, bygget räknar den.
 
    Skriptet är delat i en fil per avsnitt (#129), från platser-grund.js

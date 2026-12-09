@@ -87,7 +87,7 @@ not med ett tal som inte står i citatet och en förvaltning med två tal
 samma år. Kontrollerna står i feriejobb_kontroll.py och
 feriejobb_kontroll_sommarjobb.py, utdatans delar i feriejobb_delar.py.
 
-Körs:  python3 scripts/build_feriejobb.py
+Körs:  python3 scripts/bygg_feriejobb.py
 """
 
 from pathlib import Path
@@ -112,7 +112,7 @@ from feriejobb_kontroll import (
     kontrollera_uppgifter,
 )
 from feriejobb_kontroll_sommarjobb import kontrollera_sommarjobb
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 IN = ROT / "data" / "feriejobb" / "uppgifter.json"
@@ -121,7 +121,7 @@ KOLADA = ROT / "data" / "kolada" / "invanare_15_16.json"
 
 
 def las_indata():
-    return lasa_json(IN)
+    return las_json(IN)
 
 
 def anvanda_kallor(indata) -> set:
@@ -206,7 +206,7 @@ def arskullar(kolada, ar):
 
 
 def las_kolada():
-    return lasa_json(KOLADA)
+    return las_json(KOLADA)
 
 
 def bygg_fil(indata, kolada):

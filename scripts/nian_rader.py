@@ -1,6 +1,6 @@
 """Raderna i Skolverkets rapporter om nian, starten och examen.
 
-Hör till build_nian_gymnasiet.py.
+Hör till bygg_nian_gymnasiet.py.
 """
 
 HUVUDMAN = "Samtliga"

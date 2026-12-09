@@ -1,6 +1,6 @@
 """Kontrollerna av sommarjobben: grupperna, åldrarna och talen i citaten.
 
-Hör till build_feriejobb.py.
+Hör till bygg_feriejobb.py.
 """
 
 from feriejobb_kontroll import star_i, stoppa_om, unik
