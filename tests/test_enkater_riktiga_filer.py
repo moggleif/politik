@@ -6,7 +6,7 @@ import unittest
 from stod import ROT, ladda
 
 program_modul = ladda("program")
-extrahera_enkater = ladda("extrahera_enkater")
+gemensam = ladda("enkat_gemensam")
 build_enkater = ladda("build_enkater")
 
 
@@ -62,7 +62,7 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
             (ROT / "docs" / "data-enkater.json").read_bytes())
 
     def test_kolumnerna_ar_de_utlovade(self):
-        self.assertEqual(list(self.rader[0].keys()), extrahera_enkater.KOLUMNER)
+        self.assertEqual(list(self.rader[0].keys()), gemensam.KOLUMNER)
 
     def test_varje_enhetskod_har_en_skola_och_varje_skola_ett_namn(self):
         skolor = program_modul.enkatskolor()
@@ -80,7 +80,7 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
                 sett[k] = id_
 
     def test_alla_enheter_i_registret_har_en_skola(self):
-        register = extrahera_enkater.las_register()
+        register = gemensam.las_register()
         saknas = [k for k, r in register.items()
                   if set(r["typer"] or []) & {"GR", "GY", "FKLASS", "GRAN", "GYAN"}
                   and k not in {k for _, _, ks in program_modul.ENKATSKOLOR for k in ks}]
@@ -91,10 +91,10 @@ class TestEnkaterRiktigaFiler(unittest.TestCase):
             self.assertEqual(len(f.read().strip().splitlines()), 1)     # bara rubriken
 
     def test_mappningen_ar_fardig_och_tacker_alla_omraden(self):
-        kart = extrahera_enkater.las_mappning()
+        kart = gemensam.las_mappning()
         for r in self.rader:
             self.assertNotEqual(r["frågeområde_harmoniserat"], "?")
-            harm, serie = extrahera_enkater.harmonisera(
+            harm, serie = gemensam.harmonisera(
                 {"källa": r["källa"], "respondentgrupp": r["respondentgrupp"],
                  "frågeområde_original": r["frågeområde_original"], "år": int(r["år"])}, kart)
             self.assertEqual((harm, serie), (r["frågeområde_harmoniserat"], r["serie"]))

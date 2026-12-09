@@ -495,7 +495,10 @@ scripts/
                                 över en råfil
   extrahera_enkater.py          Läser råfilerna till data/enkater/clean/
                                 enkater.csv; stannar om ett frågeområde
-                                saknas i mappningen
+                                saknas i mappningen (läsarna i
+                                enkat_skolenkaten.py med enkat_layout.py
+                                och enkat_gr.py, det delade i
+                                enkat_gemensam.py)
   build_enkater.py              Bygger docs/data-enkater.json och
                                 docs/enkater.csv: skolor, serier och brott
   hamta_gymnasieelever.py       Hämtar antalet gymnasieelever per program
@@ -967,7 +970,7 @@ cp docs/data-enkater.json tests/fixtures/data/   # facit serveras ur fixturerna
    sidans adress) i `scripts/hamta_enkater.py` och kör skriptet.
    Skolenkäten: Skolinspektionens sidor har ofta nya filnamn, men
    skriptet läser länkarna ur sidan. Det stannar om en sida saknar filer.
-2. För GR: lägg in årets skala i `SKALOR` i `extrahera_enkater.py`
+2. För GR: lägg in årets skala i `SKALOR` i `enkat_gr.py`
    (rapporten säger den under "Om undersökningen").
 3. Kör `extrahera_enkater.py`. Finns ett frågeområde som inte är mappat
    lägger skriptet till det i `data/enkater/mapping_fragomraden.csv` med
