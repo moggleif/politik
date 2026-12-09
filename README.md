@@ -559,7 +559,8 @@ scripts/
                                 från referenskostnaden, budgetandelen och
                                 skolålderns andel av befolkningen. Gör
                                 ingen prisomräkning – varje mått jämför
-                                inom samma år
+                                inom samma år (stegen i resurser_serier.py och
+                                resurser_jamforelser.py)
   build_nian_gymnasiet.py       Bygger docs/data-nian-gymnasiet.json: nian
                                 år X mot gymnasiet år X…X+3, plus pendlingen
                                 (stegen i nian_serier.py, nian_program.py och
