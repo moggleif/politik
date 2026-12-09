@@ -743,7 +743,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 ordningen och delar läget genom
                                 window.PROGNOSSIDA
   kohort.js                     Kohortframskrivningens sektioner; läses bara
-                                av 16–19-sidan
+                                av 16–19-sidan. Sektionerna ligger i
+                                kohort-grund, -framskrivning, -slutsats,
+                                -alla och -fel.js, som läses in i den
+                                ordningen och delar hjälparna genom
+                                window.KOHORTSIDA; kohort.js registrerar dem
   merit.js                      Startar meritvärdessidan; avsnitten ligger i
                                 merit-grund, -utvecklingstext, -utveckling,
                                 -rangordning, -forandring, -konkurrens, -typ

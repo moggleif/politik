@@ -39,9 +39,12 @@ class TestTolkningsregler(unittest.TestCase):
     def test_kohortframskrivningen_pastas_inte_antagandefri(self):
         """Att bära kohorten rakt fram förutsätter noll nettoflyttning
         och ingen dödlighet – det är ett antagande, inte frånvaron av ett."""
-        for vag in ("docs/kohort.js", "docs/gymnasiealdern.html",
+        texter = {"kohort": sidans_skript("kohort")}
+        for vag in ("docs/gymnasiealdern.html",
                     "docs/varberg-gymnasiealdern.html", "README.md"):
-            text = self.las(vag).lower()
+            texter[vag] = self.las(vag)
+        for vag, text in texter.items():
+            text = text.lower()
             for forbjudet in ("inga antaganden", "antar ingenting alls",
                               "inte antar något alls", "fri från antaganden"):
                 if forbjudet == "fri från antaganden" and "inte" in text:
@@ -50,7 +53,7 @@ class TestTolkningsregler(unittest.TestCase):
 
     def test_framskrivningen_kallas_inte_undre_grans(self):
         """Historisk underskattning skapar ingen undre gräns för framtiden."""
-        self.assertNotIn("undre gräns</em>", self.las("docs/kohort.js"))
+        self.assertNotIn("undre gräns</em>", sidans_skript("kohort"))
 
     def test_slutbetygen_utges_inte_for_hela_kullen(self):
         """Sammanfattningen bygger på summeringsraden Nationella program."""
