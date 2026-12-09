@@ -60,10 +60,6 @@
      ut som ett system – och samma system som kostnads- och
      resurssidorna; de bor i gemensam.js. Sidan ritar en serie i taget och
      behöver därför ingen teckenförklaring. */
-  function basOptions(ytitel, tooltipEtikett) {
-    return K.arsOptions({ ytitel: ytitel, etikett: tooltipEtikett, legend: false });
-  }
-
   /* ---------- 1. Utvecklingen i antal ---------- */
 
   function ritaAntal(data) {
@@ -72,9 +68,9 @@
     var ctx = el("diagram-antal");
     ctx.parentElement.style.height = "380px";
 
-    var opt = basOptions("Antal barn och unga 0–15 år", function (it) {
+    var opt = K.arsOptions({ ytitel: "Antal barn och unga 0–15 år", etikett: function (it) {
       return talSv(it.parsed.y) + " personer";
-    });
+    }, legend: false });
     /* Antalet rör sig i ett smalt band högt över noll; en nollskalad
        axel skulle trycka ihop hela rörelsen till en rak linje. Axeln
        börjar därför vid närmaste tusental under lägsta värdet, och det
@@ -126,9 +122,9 @@
     var ctx = el("diagram-andel");
     ctx.parentElement.style.height = "380px";
 
-    var opt = basOptions("Andel av folkmängden (%)", function (it) {
+    var opt = K.arsOptions({ ytitel: "Andel av folkmängden (%)", etikett: function (it) {
       return it.dataset.label + ": " + talSv(it.parsed.y, 1) + " %";
-    });
+    }, legend: false });
     opt.plugins.legend.display = true;
     opt.scales.y.beginAtZero = false;
 
@@ -183,10 +179,10 @@
     var ctx = el("diagram-forandring");
     ctx.parentElement.style.height = "360px";
 
-    var opt = basOptions("Förändring mot föregående år (personer)", function (it) {
+    var opt = K.arsOptions({ ytitel: "Förändring mot föregående år (personer)", etikett: function (it) {
       var v = it.parsed.y;
       return K.medTecken(v) + " personer";
-    });
+    }, legend: false });
     opt.scales.y.grid.color = function (c) {
       return c.tick.value === 0 ? FARG.baseline : FARG.grid;
     };
@@ -237,9 +233,9 @@
     var ctx = el("diagram-index");
     ctx.parentElement.style.height = "380px";
 
-    var opt = basOptions("Index, " + ar[0] + " = 100", function (it) {
+    var opt = K.arsOptions({ ytitel: "Index, " + ar[0] + " = 100", etikett: function (it) {
       return it.dataset.label + ": " + talSv(it.parsed.y, 1);
-    });
+    }, legend: false });
     opt.plugins.legend.display = true;
     opt.scales.y.beginAtZero = false;
 

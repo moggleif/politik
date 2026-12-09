@@ -121,7 +121,7 @@ python3 scripts/mat_ren_kod.py
 
 Delade byggstenar ligger i `docs/gemensam.js` (`diagramStomme`,
 `kategoriAxel`, `mattAxel`, `arsOptions`, `linjeSerie`, `kallpost`,
-`visaKortSagt`, `visaMeta`, tabellverktygen) och i `scripts/program.py`
+`kallista`, `datumSv`, `visaKortSagt`, `visaMeta`, tabellverktygen) och i `scripts/program.py`
 (programlistor, skolor, namnbyten, skalor). Behöver en ny sida något som en
 annan sida redan gör, lyft det dit i stället för att kopiera – och om två
 diagram på samma sida skiljer sig bara i axelrubrik och pekruta, är det en

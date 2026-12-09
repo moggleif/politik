@@ -130,6 +130,30 @@
     }
   }
 
+  /* "ÅÅÅÅ-MM-DD" som "5 maj 2026". Valen:
+       kort      månadens förkortning, som på diagramaxlar: "5 sep"
+       utanAr    utan året
+       veckodag  sätts framför: "mån 5 sep"
+       saknas    texten när datumet saknas (annars en tom text)
+     Förkortningen är de tre första bokstäverna, men namn på högst fem
+     bokstäver (mars, april, maj, juni, juli) skrivs ut. */
+  var MANAD = ["januari", "februari", "mars", "april", "maj", "juni", "juli",
+               "augusti", "september", "oktober", "november", "december"];
+
+  function manadSv(nummer, kort) {
+    var namn = MANAD[nummer - 1];
+    return kort && namn.length > 5 ? namn.slice(0, 3) : namn;
+  }
+
+  function datumSv(iso, val) {
+    val = val || {};
+    if (!iso) return val.saknas || "";
+    var d = String(iso).split("-");
+    var text = parseInt(d[2], 10) + " " + manadSv(parseInt(d[1], 10), val.kort) +
+      (val.utanAr ? "" : " " + d[0]);
+    return val.veckodag ? val.veckodag + " " + text : text;
+  }
+
   /* Noll har inget tecken. toLocaleString skriver "−0,0" för ett litet
      negativt tal som avrundas till noll, och för −0; ett tal utan en
      enda siffra skild från noll är noll och skrivs utan minus. */
@@ -824,6 +848,14 @@
     return html + "</li>";
   }
 
+  /* Källistan i ul#id: källorna i omvänd ordning, den senaste först,
+     var och en genom kallpost. `post(k)` ger kallpostens fält för en källa. */
+  function kallista(id, kallor, post) {
+    el(id).innerHTML = kallor.slice().reverse().map(function (k) {
+      return kallpost(post(k));
+    }).join("");
+  }
+
   /* ---------- Metadataraden ----------
      En diskret rad under ingressen: källa, period, senaste data och när
      datat hämtades — samt länken till data och källkod. */
@@ -1083,6 +1115,7 @@
     /* Tal, text och små hjälpare */
     el: el,
     idagSv: idagSv,
+    datumSv: datumSv,
     talSv: talSv,
     visaTal: visaTal,
     medTecken: medTecken,
@@ -1126,6 +1159,7 @@
     visaKortSagt: visaKortSagt,
     visaMeta: visaMeta,
     kallpost: kallpost,
+    kallista: kallista,
     sattDataNot: sattDataNot
   };
 })();

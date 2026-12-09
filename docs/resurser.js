@@ -70,10 +70,6 @@
      Axlar, rutor och linjer delas med kostnads- och befolkningssidorna;
      de bor i gemensam.js, så att de tre sidorna inte kan glida isär. */
 
-  function basOptions(ytitel, tooltipEtikett) {
-    return K.arsOptions({ ytitel: ytitel, etikett: tooltipEtikett });
-  }
-
   /* Staplar kring en nollinje. Medvetet **en** färg: en tvåpolig
      färgskala skulle säga att den ena sidan av noll är bättre än den
      andra, och det är ett omdöme sidan inte fäller. Nollinjen markeras i
@@ -107,11 +103,11 @@
     var ar = aren(o);
     var varden = ar.map(function (a) { return cell(o, a); });
 
-    var opt = nollinje(basOptions("Avvikelse från referenskostnaden (%)",
-      function (it) {
+    var opt = nollinje(K.arsOptions({ ytitel: "Avvikelse från referenskostnaden (%)",
+      etikett: function (it) {
         var v = it.parsed.y;
         return K.medTecken(v, 1) + " % mot referenskostnaden";
-      }));
+      } }));
     opt.scales.y.ticks.callback = function (v) { return talSv(v, 0) + " %"; };
 
     K.rita("diagram-avvikelse", {
@@ -161,11 +157,11 @@
     var ar = aren(o);
     var varden = ar.map(function (a) { return cell(o, a); });
 
-    var opt = nollinje(basOptions("Avvikelse (miljoner kronor)",
-      function (it) {
+    var opt = nollinje(K.arsOptions({ ytitel: "Avvikelse (miljoner kronor)",
+      etikett: function (it) {
         var v = it.parsed.y;
         return K.medTecken(v, 1) + " miljoner kronor";
-      }));
+      } }));
 
     K.rita("diagram-kronor", {
       type: "bar",
@@ -208,9 +204,9 @@
     var ar = jf.ar.slice();
     if (!ar.length) { el("sektion-referens").hidden = true; return; }
 
-    var opt = basOptions("Kronor per elev", function (it) {
+    var opt = K.arsOptions({ ytitel: "Kronor per elev", etikett: function (it) {
       return it.dataset.label + ": " + talSv(it.parsed.y) + " kr";
-    });
+    } });
     opt.scales.y.beginAtZero = true;
 
     var chart = K.rita("diagram-referens", {
@@ -273,10 +269,10 @@
     if (!kb) { el("sektion-andel").hidden = true; return; }
     var ar = aren(kb);
 
-    var opt = basOptions("Andel av kommunens driftkostnad (%)",
-      function (it) {
+    var opt = K.arsOptions({ ytitel: "Andel av kommunens driftkostnad (%)",
+      etikett: function (it) {
         return it.dataset.label + ": " + talSv(it.parsed.y, 1) + " %";
-      });
+      } });
     opt.scales.y.beginAtZero = false;
     opt.scales.y.ticks.callback = function (v) { return talSv(v, 0) + " %"; };
 
@@ -327,9 +323,9 @@
     if (!j) { el("sektion-demografi").hidden = true; return; }
     var ar = j.ar;
 
-    var opt = basOptions("Index, " + j.basAr + " = 100", function (it) {
+    var opt = K.arsOptions({ ytitel: "Index, " + j.basAr + " = 100", etikett: function (it) {
       return it.dataset.label + ": " + talSv(it.parsed.y, 1);
-    });
+    } });
     opt.scales.y.beginAtZero = false;
     opt.scales.y.ticks.callback = function (v) { return talSv(v, 0); };
 
@@ -401,9 +397,9 @@
     if (!b || !Object.keys(b).length) { el("sektion-bnp").hidden = true; return; }
     var ar = Object.keys(b).map(Number).sort(function (x, y) { return x - y; });
 
-    var opt = basOptions("Andel av BNP (%)", function (it) {
+    var opt = K.arsOptions({ ytitel: "Andel av BNP (%)", etikett: function (it) {
       return talSv(it.parsed.y, 2) + " % av BNP";
-    });
+    } });
     opt.plugins.legend.display = false;
     /* Rörelsen ligger i ett smalt band; en nollskalad axel skulle trycka
        ihop den till en rak linje. Att skalan är beskuren står i bildtexten. */

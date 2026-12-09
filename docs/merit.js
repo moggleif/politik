@@ -747,16 +747,15 @@
   /* ---------- Källor ---------- */
 
   function initKallor() {
-    el("lista-kallor").innerHTML = DATA.kallor.slice().reverse()
-      .map(function (k) {
-        return K.kallpost({
-          titel: k.rapportTitel,
-          detalj: k.kalla,
-          lankar: [[k.lokalPdf, "Läs rapporten (PDF)"],
-                   [k.kallaUrl, "Original hos källan"],
-                   [k.arkivUrl, "Arkiverad kopia"]]
-        });
-      }).join("");
+    K.kallista("lista-kallor", DATA.kallor, function (k) {
+      return {
+        titel: k.rapportTitel,
+        detalj: k.kalla,
+        lankar: [[k.lokalPdf, "Läs rapporten (PDF)"],
+                 [k.kallaUrl, "Original hos källan"],
+                 [k.arkivUrl, "Arkiverad kopia"]]
+      };
+    });
     el("sektion-kallor").hidden = false;
     el("om-uppdaterad").textContent =
       "Rapporterna hämtades " + DATA.kallor[0].hamtad + ". Sidan omfattar " +

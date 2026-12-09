@@ -19,19 +19,14 @@
      sidan säger till (filen uppdateras kl. 06 och 14). */
   var GAMMALT_EFTER_TIMMAR = 30;
 
-  var MANAD = ["jan", "feb", "mars", "april", "maj", "juni",
-               "juli", "aug", "sep", "okt", "nov", "dec"];
-
   function datumSv(iso, veckodag) {
-    var d = iso.split("-");
-    var text = parseInt(d[2], 10) + " " + MANAD[parseInt(d[1], 10) - 1];
-    return veckodag ? veckodag + " " + text : text;
+    return K.datumSv(iso, { kort: true, utanAr: true, veckodag: veckodag });
   }
 
   function datumTidSv(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso || "");
     if (!m) return esc(iso);
-    var text = parseInt(m[3], 10) + " " + MANAD[parseInt(m[2], 10) - 1] + " " + m[1];
+    var text = K.datumSv(m[1] + "-" + m[2] + "-" + m[3], { kort: true });
     if (m[4]) text += " kl. " + m[4] + "." + m[5];
     return text;
   }

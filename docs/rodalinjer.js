@@ -17,18 +17,13 @@
 
   var DATAFIL = "data-rodalinjer.json";
 
-  var MANAD = ["januari", "februari", "mars", "april", "maj", "juni", "juli",
-               "augusti", "september", "oktober", "november", "december"];
-
   var TECKEN = { ja: "✓", nej: "✗", oklart: "?" };
   var ORD = { ja: "Ja", nej: "Nej", oklart: "Oklart" };
 
   var data = null;
 
   function datumSv(iso) {
-    if (!iso) return "datum saknas";
-    var d = String(iso).split("-");
-    return parseInt(d[2], 10) + " " + MANAD[parseInt(d[1], 10) - 1] + " " + d[0];
+    return K.datumSv(iso, { saknas: "datum saknas" });
   }
 
   function parti(kod) {
