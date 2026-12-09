@@ -1,6 +1,6 @@
 /* Enhetstest av resurssidans urval (#133): referensjämförelsens år, det
    största avståndet mellan budget- och barnandelen, noten om rikets
-   saknade år och tabellen med ett år per rad. Sidans filer körs i en
+   saknade år och den delade tabellen med ett år per rad (K.arstabell). Sidans filer körs i en
    sandlåda med påhittade tal där facit går att räkna för hand.
 
    Körs:  node --test tests/*.js */
@@ -14,7 +14,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const FILER = ["gemensam-farger.js", "gemensam-tal.js", "gemensam-diagram.js",
-  "gemensam-axlar.js", "resurser-grund.js", "resurser-avvikelse.js",
+  "gemensam-axlar.js", "gemensam-sida.js", "resurser-grund.js", "resurser-avvikelse.js",
   "resurser-referens.js", "resurser-andel.js", "resurser-demografi.js",
   "resurser-bnp.js"];
 
@@ -33,7 +33,7 @@ function sida(data) {
       sandlada, { filename: f });
   }
   sandlada.RESURSSIDA.lage.data = data;
-  return { S: sandlada.RESURSSIDA, element };
+  return { S: sandlada.RESURSSIDA, K: sandlada.KIS, element };
 }
 
 const serie = (nyckel, varden) => ({ nyckel, omraden: { 1384: { varden } } });
@@ -66,8 +66,8 @@ test("andelen av BNP: saknade år räknas upp i noten, inga saknade ger ingen no
 });
 
 test("tabellen: en rad per år med cellerna i ordning", () => {
-  const { S, element } = sida({ serier: [] });
-  S.arstabell("t", ["A", "B"], [2020], (a) => [a + 1, "x"]);
+  const { K, element } = sida({ serier: [] });
+  K.arstabell("t", ["A", "B"], [2020], (a) => [a + 1, "x"]);
   assert.equal(element.t.innerHTML,
     '<thead><tr><th scope="col">År</th><th scope="col">A</th><th scope="col">B</th>' +
     '</tr></thead><tbody><tr><th scope="row">2020</th><td>2021</td><td>x</td></tr></tbody>');

@@ -131,6 +131,24 @@
     }).join("");
   }
 
+  /* Källans namn som länk när adressen är säker, annars bara namnet. */
+  function lankadKalla(url, namn) {
+    var u = sakerUrl(url);
+    return u ? '<a href="' + u + '">' + esc(namn) + "</a>" : esc(namn);
+  }
+
+  /* En tabell med ett år per rad: kolumnrubrikerna efter "År" (färdig
+     markup) och en funktion som ger radens celler för ett år. */
+  function arstabell(id, rubriker, ar, celler) {
+    el(id).innerHTML = "<thead><tr><th scope=\"col\">År</th>" +
+      rubriker.map(function (r) { return "<th scope=\"col\">" + r + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + ar.map(function (a) {
+        return "<tr><th scope=\"row\">" + esc(a) + "</th>" +
+          celler(a).map(function (c) { return "<td>" + c + "</td>"; }).join("") +
+          "</tr>";
+      }).join("") + "</tbody>";
+  }
+
   /* ---------- Metadataraden ----------
      En diskret rad under ingressen: källa, period, senaste data och när
      datat hämtades — samt länken till data och källkod. */
@@ -170,4 +188,6 @@
   K.kallpost = kallpost;
   K.kallista = kallista;
   K.sattDataNot = sattDataNot;
+  K.lankadKalla = lankadKalla;
+  K.arstabell = arstabell;
 })();

@@ -14,8 +14,8 @@
   var L = S.lage;
   var KUNGSBACKA = S.KUNGSBACKA;
   var FARG_OMRADE = S.FARG_OMRADE;
-  var arstabell = S.arstabell;
-  var ritaArslinjer = S.ritaArslinjer;
+  var arstabell = K.arstabell;
+  var ritaArslinjer = K.ritaArslinjer;
 
   /* ---------- 5. Val eller demografi ---------- */
 

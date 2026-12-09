@@ -773,8 +773,12 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   amnen.js                      Driver ämnesbetygssidan
   grundskolor.js                Driver skolsidan; måttet och urvalet ligger i
                                 adressen (?matt=, ?visa=)
-  kostnader.js                  Driver kostnadssidan; måttet ligger i
-                                adressen (?matt=)
+  kostnader.js                  Startar kostnadssidan; måttet ligger i
+                                adressen (?matt=). Avsnitten ligger i
+                                kostnader-grund, -fast, -riket, -forandring,
+                                -slag, -matt och -kortsagt.js, som läses in
+                                i den ordningen och delar läget genom
+                                window.KOSTNADSSIDA
   resurser.js                   Startar resurssidan; avsnitten ligger i
                                 resurser-grund, -avvikelse, -referens,
                                 -andel, -demografi, -bnp och -kortsagt.js,
