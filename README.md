@@ -526,7 +526,9 @@ scripts/
   build_platser.py              Bygger docs/data-platser.json: platser per
                                 program och läsår, summerade över skolorna,
                                 och antalet elever i årskurs 1 på samma
-                                program ur data/gymnasieelever/
+                                program ur data/gymnasieelever/ (stegen i
+                                platser_namn.py, platser_elevtal.py,
+                                platser_serier.py och platser_utdata.py)
   build_slutbetyg.py            Bygger docs/data-slutbetyg.json, på samma sätt
   build_kull.py                 Bygger docs/data-kull.json: antagningen år X
                                 parad med avgångseleverna år X+3, per program
