@@ -143,6 +143,7 @@ module.exports = [
       "scripts/smoke_treval.js",
       "scripts/tillganglighet.js",
       "scripts/facit_webbplats.js",
+      "scripts/facit_plock.js",
       "scripts/interaktion_webbplats.js",
       "scripts/fientligt_webbplats.js"
     ],
