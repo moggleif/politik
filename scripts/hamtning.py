@@ -80,3 +80,12 @@ def las_aret(ar: int, las):
     if data is None:
         print(f"  {ar}: inga rader – året verkar inte publicerat ännu")
     return data
+
+
+def las_aren(aren, las):
+    """(år, data) för de år i `aren` som gick att läsa; de andra får sin
+    rad från las_aret."""
+    for ar in aren:
+        data = las_aret(ar, las)
+        if data is not None:
+            yield ar, data

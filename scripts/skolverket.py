@@ -53,7 +53,7 @@ def rubrikrad(rader: list, forsta_kolumn: str) -> int:
         if rad and rad[0].strip() == forsta_kolumn:
             return i
     raise SystemExit(f"Hittade ingen rubrikrad som börjar med {forsta_kolumn!r} "
-                     "– exportens layout verkar ha ändrats.")
+                     "– layouten verkar ha ändrats.")
 
 
 def lasar_ur(rader: list, etikett: str) -> str:
@@ -83,3 +83,22 @@ def tal(text: str, tilde_ar_100: bool = False):
         return float(t) if "." in t else int(t)
     except ValueError:
         return None
+
+
+def kolumner(namn: list, rubriker: dict, rapport) -> dict:
+    """{fält: kolumn} för rubrikerna i rubrikraden `namn`. Stannar om en
+    rubrik saknas, så att en ändrad layout aldrig läses i fel kolumn."""
+    saknas = [r for r in rubriker.values() if r not in namn]
+    if saknas:
+        raise SystemExit(f"Rapport {rapport} saknar kolumnen {saknas[0]!r} "
+                         "– layouten verkar ha ändrats.")
+    return {falt: namn.index(rubrik) for falt, rubrik in rubriker.items()}
+
+
+def ar_kommunens(rad: list, langd: int) -> bool:
+    return len(rad) >= langd and rad[0] == KOMMUNNAMN and rad[1] == KOMMUN
+
+
+def kommunens_rader(rader: list, langd: int) -> list:
+    """Kommunens rader bland `rader`, med minst `langd` celler."""
+    return [rad for rad in rader if ar_kommunens(rad, langd)]

@@ -31,6 +31,9 @@ Filerna sparas ett år per fil:
   data/avgangskommun/avgangskommun_<år>.json år = det år eleverna gick ut gymnasiet
   data/pendling/pendling_<år>.json           år = läsårets höst
 
+Kolumnerna hittas i kullkedjan_kolumner.py och raderna läses i
+kullkedjan_rader.py; här hämtas rapporterna och årsfilerna skrivs.
+
 Körs:  python3 scripts/hamta_kullkedjan.py                  (allt)
        python3 scripts/hamta_kullkedjan.py --del arskurs9   (en del)
        python3 scripts/hamta_kullkedjan.py --ar 2025        (ett år)
@@ -42,8 +45,12 @@ from datetime import date
 from pathlib import Path
 
 import skolverket
-from hamtning import las_aret
-from skolverket import KOMMUN, KOMMUNNAMN, hamta_csv, lasar_ur, rader_i, rubrikrad
+from hamtning import las_aren
+from kullkedjan_kolumner import (AK9_FALT, GENOM_RUBRIKER, PENDEL_FALT, ak9_kolumner,
+                                 avgang_kolumner, genom_kolumner)
+from kullkedjan_rader import las_post, programrader, tal
+from skolverket import (KOMMUN, KOMMUNNAMN, hamta_csv, kolumner, kommunens_rader,
+                        lasar_ur, rader_i, rubrikrad)
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -52,47 +59,6 @@ KODER = {
     ".": "Uppgiften saknas",
     "~100": "Färre än fem elever saknade måttet – Skolverket skriver ~100",
 }
-
-
-# ---------------------------------------------------------------- hämtning
-
-def tal(text: str):
-    """Skolverkets prickning, med '~100' läst som 100,0 – markören
-    sparas separat av `las_tal`."""
-    return skolverket.tal(text, tilde_ar_100=True)
-
-
-def las_tal(rad: list, kol: dict, namn: str, ungefarliga: list, radnamn: str):
-    """Talet i en kolumn, och en anteckning om det stod '~100' där."""
-    if namn not in kol:
-        return None
-    ratext = (rad[kol[namn]] or "").strip()
-    if ratext == "~100":
-        ungefarliga.append(f"{radnamn}: {namn}")
-    return tal(ratext)
-
-
-def las_programrader(rader: list, rubrik_i: int, kol: dict, falt: list,
-                     ungefarliga: list) -> list:
-    """Programraderna för Kungsbacka i rapport 91 och 89, deduplicerade.
-
-    Exporten upprepar sina rader, så första förekomsten per
-    (huvudman, program) vinner. Talen läses via las_tal, som antecknar
-    eventuella ~100-markörer i `ungefarliga`."""
-    ut, sedda = [], set()
-    for rad in rader[rubrik_i + 1:]:
-        if len(rad) <= max(kol.values()) or rad[0] != KOMMUNNAMN or rad[1] != KOMMUN:
-            continue
-        huvudman = rad[kol["huvudman"]].strip()
-        program = rad[kol["program"]].strip()
-        if (huvudman, program) in sedda:
-            continue
-        sedda.add((huvudman, program))
-        post = {"huvudman": huvudman, "program": program}
-        for f in falt:
-            post[f] = las_tal(rad, kol, f, ungefarliga, f"{huvudman}/{program}")
-        ut.append(post)
-    return ut
 
 
 def skriv(mapp: str, filnamn: str, data: dict) -> Path:
@@ -118,238 +84,78 @@ def gemensamt(export: int, ar: int, titel: str, niva: str) -> dict:
     }
 
 
+def rapporten(export: int, ar: int) -> tuple:
+    """(rader, rubrikradens nummer) för rapporten och året."""
+    rader = rader_i(hamta_csv(export, ar))
+    return rader, rubrikrad(rader, "Kommun")
+
+
 # ------------------------------------------------- 109: slutbetyg årskurs 9
 
-# Rapport 109 redovisar flera elevurval bredvid varandra, och vilka de är
-# har ändrats: t.o.m. 2013/14 "Totalt exklusive nyinvandrade elever" och
-# "Nyinvandrade elever", därefter "Samtliga elever" och "Samtl. elever,
-# exklusive nyinvandrade och med okänd bakgr.", och fr.o.m. 2023/24 bara
-# den sistnämnda. Det enda urval som finns *alla* år är det som utesluter
-# nyinvandrade, så det är det serien följer – kolumnerna letas upp via
-# grupprubriken, aldrig på position.
-AK9_URVAL_ORD = ("nyinvandrade",)
-AK9_URVAL_EXKL = ("exkl", "utan")
-
-AK9_FALT = {
-    "antal": ("Antal elever",),
-    "andelAllaAmnen": ("Andel (%) elever som uppfyllt betygskriterierna i alla ämnen",
-                       "Andel (%) uppnått kunskapskraven i alla ämnen"),
-    "andelBehorigYrkes": ("Andel (%) elever behöriga till yrkesprog.",),
-    "meritvarde": ("Genomsnittligt meritvärde (17 ämnen)",
-                   "Genomsnittligt meritvärde (16 ämnen)"),
-}
-
-
-def ak9_kolumner(rader: list, rubrik_i: int) -> tuple:
-    """Kolumnindex för det urval som utesluter nyinvandrade elever.
-
-    Returnerar (kolumner, urvalets namn, antal ämnen i meritvärdet)."""
-    grupper = rader[rubrik_i - 1] if rubrik_i else []
-    namn = rader[rubrik_i]
-
-    traffar = set()
-    for i, g in enumerate(grupper):
-        g = (g or "").strip()
-        low = g.lower()
-        if any(o in low for o in AK9_URVAL_ORD) and any(e in low for e in AK9_URVAL_EXKL):
-            traffar.add(g)
-    if len(traffar) != 1:
-        raise SystemExit(
-            "Kunde inte peka ut urvalet 'exklusive nyinvandrade' i rapport 109 "
-            f"– hittade {sorted(traffar)}. Layouten verkar ha ändrats.")
-    urval = traffar.pop()
-
-    kol = {}
-    for i, g in enumerate(grupper):
-        if (g or "").strip() != urval:
-            continue
-        rubrik = (namn[i] if i < len(namn) else "").strip()
-        for falt, alias in AK9_FALT.items():
-            if rubrik in alias and falt not in kol:
-                kol[falt] = i
-    saknas = [f for f in AK9_FALT if f not in kol]
-    if saknas:
-        raise SystemExit(f"Rapport 109 saknar kolumnerna {saknas} i urvalet "
-                         f"{urval!r} – layouten verkar ha ändrats.")
-
-    merit = namn[kol["meritvarde"]]
-    amnen = 17 if "17" in merit else 16
-    return kol, urval, amnen
+def arskurs9_rader(rader: list, kol: dict) -> tuple:
+    ut, ungefarliga = [], []
+    for rad in kommunens_rader(rader, 5):
+        huvudman = rad[4].strip()
+        post, anteckningar = las_post(rad, kol, list(AK9_FALT), huvudman)
+        ut.append({"huvudman": huvudman, **post})
+        ungefarliga += anteckningar
+    return ut, ungefarliga
 
 
 def las_arskurs9(ar: int) -> dict | None:
-    rader = rader_i(hamta_csv(109, ar))
-    rubrik_i = rubrikrad(rader, "Kommun")
+    rader, rubrik_i = rapporten(109, ar)
     kol, urval, meritamnen = ak9_kolumner(rader, rubrik_i)
-
-    ungefarliga = []
-    ut = []
-    for rad in rader[rubrik_i + 1:]:
-        if len(rad) < 5 or rad[0] != KOMMUNNAMN or rad[1] != KOMMUN:
-            continue
-        huvudman = rad[4].strip()
-        post = {"huvudman": huvudman}
-        for falt in AK9_FALT:
-            post[falt] = las_tal(rad, kol, falt, ungefarliga, huvudman)
-        ut.append(post)
-
+    ut, ungefarliga = arskurs9_rader(rader[rubrik_i + 1:], kol)
     if not ut:
         return None
-
     d = gemensamt(109, ar, "Grundskola – Slutbetyg årskurs 9, utan "
                            "nyinvandrade och elever med okänd bakgrund",
                   "Skolkommun, samtliga skolor i kommunen")
-    d.update({
-        "ar": ar,
-        "lasar": lasar_ur(rader, "Valt läsår"),
-        "urval": urval,
-        "meritamnen": meritamnen,
-        "ungefarliga": ungefarliga,
-        "rader": ut,
-    })
+    d.update({"ar": ar, "lasar": lasar_ur(rader, "Valt läsår"), "urval": urval,
+              "meritamnen": meritamnen, "ungefarliga": ungefarliga, "rader": ut})
     return d
 
 
 # ---------------------------------------------------- 91: genomströmning
 
-GENOM_FALT = [
-    ("examen", "Andel (%) som slutfört med examen"),
-    ("studiebevis", "Andel (%) som slutfört med studiebevis om 2500 poäng"),
-    ("sammaProgram", "Andel (%) som startat och slutfört utbildningen inom samma program"),
-]
-GENOM_AR = [("3", "Inom 3 år"), ("4", "Inom 4 år"), ("5", "Inom 5 år")]
-
-
-def genom_kolumner(rader: list, rubrik_i: int) -> dict:
-    """Kolumnindex per (mått, antal år). Rubriken är tvådelad: en rad med
-    måttets namn och en med 'Inom 3/4/5 år', så paret måste läsas ihop."""
-    grupper = rader[rubrik_i - 1]
-    namn = rader[rubrik_i]
-    kol = {}
-    for i, g in enumerate(grupper):
-        g = (g or "").strip()
-        rubrik = (namn[i] if i < len(namn) else "").strip()
-        for falt, gruppnamn in GENOM_FALT:
-            if g != gruppnamn:
-                continue
-            for suffix, arnamn in GENOM_AR:
-                if rubrik == arnamn:
-                    kol[falt + suffix] = i
-    for falt, _ in GENOM_FALT:
-        for suffix, _ in GENOM_AR:
-            if falt + suffix not in kol:
-                raise SystemExit(f"Rapport 91 saknar kolumnen {falt}{suffix} "
-                                 "– layouten verkar ha ändrats.")
-    for rubrik, falt in (("Program", "program"), ("Totalt antal", "antal"),
-                         ("Typ av huvudman", "huvudman")):
-        if rubrik not in namn:
-            raise SystemExit(f"Rapport 91 saknar kolumnen {rubrik!r}.")
-        kol[falt] = namn.index(rubrik)
-    return kol
-
-
 def las_genomstromning(ar: int) -> dict | None:
-    rader = rader_i(hamta_csv(91, ar))
-    rubrik_i = rubrikrad(rader, "Kommun")
+    rader, rubrik_i = rapporten(91, ar)
     kol = genom_kolumner(rader, rubrik_i)
-
-    ungefarliga = []
-    ut = las_programrader(
-        rader, rubrik_i, kol,
-        ["antal"] + [falt + suffix
-                     for falt, _ in GENOM_FALT for suffix, _ in GENOM_AR],
-        ungefarliga)
-
+    ut, ungefarliga = programrader(rader[rubrik_i + 1:], kol,
+                                   ["antal", *GENOM_RUBRIKER.values()])
     if not ut:
         return None
-
     d = gemensamt(91, ar, "Gymnasieskola – Genomströmning inom 3, 4 och 5 år, GY11",
                   "Skolkommun, samtliga gymnasieskolor i kommunen")
-    d.update({
-        "startAr": ar,
-        "startLasar": lasar_ur(rader, "Valt startläsår"),
-        "ungefarliga": ungefarliga,
-        "rader": ut,
-    })
+    d.update({"startAr": ar, "startLasar": lasar_ur(rader, "Valt startläsår"),
+              "ungefarliga": ungefarliga, "rader": ut})
     return d
 
 
 # ------------------------------------------------- 89: avgångselever, kommun
 
-AVGANG_FALT = {
-    "antal": "Totalt antal",
-    "andelExamen": "Andel (%) med examen",
-    "andelStudiebevis": "Andel (%) med studiebevis",
-    "andelGrundlBehorighet": "Andel (%) med grundl. behörighet",
-    "betygspoang": "GBP för elever med examen eller studiebevis",
-    "betygspoangExamen": "GBP för elever med examen",
-}
-
-
 def las_avgang(ar: int) -> dict | None:
-    rader = rader_i(hamta_csv(89, ar))
-    rubrik_i = rubrikrad(rader, "Kommun")
-    namn = rader[rubrik_i]
-    kol = {}
-    for falt, rubrik in AVGANG_FALT.items():
-        if rubrik not in namn:
-            raise SystemExit(f"Rapport 89 saknar kolumnen {rubrik!r} "
-                             "– layouten verkar ha ändrats.")
-        kol[falt] = namn.index(rubrik)
-    for rubrik, falt in (("Program", "program"), ("Typ av huvudman", "huvudman")):
-        kol[falt] = namn.index(rubrik)
-
-    ungefarliga = []
-    ut = las_programrader(rader, rubrik_i, kol, list(AVGANG_FALT), ungefarliga)
-
+    rader, rubrik_i = rapporten(89, ar)
+    kol = avgang_kolumner(rader[rubrik_i])
+    ut, ungefarliga = programrader(rader[rubrik_i + 1:], kol,
+                                   [f for f in kol if f not in ("program", "huvudman")])
     if not ut:
         return None
-
     d = gemensamt(89, ar, "Gymnasieskola – Avgångselever, nationella program",
                   "Skolkommun, samtliga gymnasieskolor i kommunen")
-    d.update({
-        "ar": ar,
-        "lasar": lasar_ur(rader, "Valt läsår"),
-        "ungefarliga": ungefarliga,
-        "rader": ut,
-    })
+    d.update({"ar": ar, "lasar": lasar_ur(rader, "Valt läsår"),
+              "ungefarliga": ungefarliga, "rader": ut})
     return d
 
 
 # ------------------------------------------------------ 60/61: pendlingen
 
-PENDEL_FALT = {
-    "folkbokforda": "Folkbokförda elever",
-    "skolorKom": "Antal skolor, kom",
-    "skolorEnsk": "Antal skolor, ensk",
-    "studerandeKom": "Studerande, kom",
-    "studerandeEnsk": "Studerande, ensk",
-    "folkbokfordaStuderandeKom": "Folkbokf. stud., kom",
-    "folkbokfordaStuderandeEnsk": "Folkbokf. stud., ensk",
-    "inpendlingKom": "Inpendling, kom",
-    "inpendlingEnsk": "Inpendling, ensk",
-    "utpendlingKom": "Utpendling, kom",
-    "utpendlingEnsk": "Utpendling, ensk",
-}
-
-
 def las_pendling_del(export: int, ar: int) -> tuple:
-    rader = rader_i(hamta_csv(export, ar))
-    rubrik_i = rubrikrad(rader, "Kommun")
-    namn = rader[rubrik_i]
-    kol = {}
-    for falt, rubrik in PENDEL_FALT.items():
-        if rubrik not in namn:
-            raise SystemExit(f"Rapport {export} saknar kolumnen {rubrik!r} "
-                             "– layouten verkar ha ändrats.")
-        kol[falt] = namn.index(rubrik)
-
-    for rad in rader[rubrik_i + 1:]:
-        if len(rad) <= max(kol.values()) or rad[0] != KOMMUNNAMN or rad[1] != KOMMUN:
-            continue
-        return ({f: tal(rad[kol[f]]) for f in PENDEL_FALT},
-                lasar_ur(rader, "Valt läsår"))
-    return None, lasar_ur(rader, "Valt läsår")
+    rader, rubrik_i = rapporten(export, ar)
+    kol = kolumner(rader[rubrik_i], PENDEL_FALT, export)
+    egna = kommunens_rader(rader[rubrik_i + 1:], max(kol.values()) + 1)
+    post = {f: tal(egna[0][kol[f]]) for f in PENDEL_FALT} if egna else None
+    return post, lasar_ur(rader, "Valt läsår")
 
 
 def las_pendling(ar: int) -> dict | None:
@@ -357,16 +163,10 @@ def las_pendling(ar: int) -> dict | None:
     gr, _ = las_pendling_del(60, ar)
     if gy is None and gr is None:
         return None
-
     d = gemensamt(61, ar, "Pendling mellan hem- och skolkommun per typ av huvudman",
                   "Hemkommun och skolkommun, Kungsbacka")
-    d.update({
-        "ar": ar,
-        "lasar": lasar,
-        "kallaUrlGrundskolan": skolverket.export_url(60, ar),
-        "gymnasiet": gy,
-        "grundskolan": gr,
-    })
+    d.update({"ar": ar, "lasar": lasar, "kallaUrlGrundskolan": skolverket.export_url(60, ar),
+              "gymnasiet": gy, "grundskolan": gr})
     return d
 
 
@@ -384,13 +184,9 @@ DELAR = {
 def kor(namn: str, ar_lista) -> int:
     mapp, prefix, las, forsta = DELAR[namn]
     print(f"{namn}:")
+    aren = [ar for ar in ar_lista or range(forsta, date.today().year + 1) if ar >= forsta]
     skrivna = 0
-    for ar in ar_lista if ar_lista else range(forsta, date.today().year + 1):
-        if ar < forsta:
-            continue
-        data = las_aret(ar, las)
-        if data is None:
-            continue
+    for ar, data in las_aren(aren, las):
         fil = skriv(mapp, f"{prefix}_{ar}.json", data)
         print(f"  {ar}: {fil.name}")
         skrivna += 1
@@ -403,7 +199,6 @@ def main() -> None:
                    help="hämta bara en av delarna")
     p.add_argument("--ar", type=int, help="hämta bara det här året")
     args = p.parse_args()
-
     ar_lista = [args.ar] if args.ar else None
     delar = [args.delen] if args.delen else list(DELAR)
     totalt = sum(kor(d, ar_lista) for d in delar)

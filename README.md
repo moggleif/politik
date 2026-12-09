@@ -519,6 +519,8 @@ scripts/
                                 att skolår 1+2+3 går ihop med totalen
   hamta_kullkedjan.py           Hämtar de fyra rapporter som sidan om nian
                                 och gymnasiet bygger på (109, 91, 89, 61/60)
+                                (kolumnerna i kullkedjan_kolumner.py, raderna
+                                i kullkedjan_rader.py)
   hamta_fortidsroster.py        Hämtar Valmyndighetens mottagna förtidsröster
                                 för hela landet och sparar filen orörd
   hamta_rostberattigade.py      Hämtar antalet röstberättigade per kommun,
