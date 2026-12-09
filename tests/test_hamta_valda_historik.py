@@ -36,8 +36,8 @@ class TestFilerna(unittest.TestCase):
                  ["K", 13.0, 80.0, "M", "", 40.0, "M", 1978.0, "M", 2.0, 77.0, 1.0]]
         blad = mock.Mock(nrows=len(rader))
         blad.row.side_effect = lambda n: [mock.Mock(value=v) for v in rader[n]]
-        xlrd = types.SimpleNamespace(open_workbook=lambda file_contents: mock.Mock(
-            sheet_by_index=lambda i: blad))
+        xlrd = types.SimpleNamespace(open_workbook=lambda **_: mock.Mock(
+            sheet_by_index=lambda _i: blad))
         with mock.patch.dict(sys.modules, {"xlrd": xlrd}):
             [rad] = valda.rader_xls(b"")
         self.assertEqual((rad["parti"], rad["personvald"], rad["fodelsear"],

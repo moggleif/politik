@@ -46,7 +46,7 @@ class TestDel(unittest.TestCase):
         with mock.patch.object(kolada, "hamta_definitioner",
                                return_value={"N1": {"titel": "T1", "definition": "D1"}}), \
              mock.patch.object(kolada, "hamta_serier", return_value=serier):
-            return kolada.bygg_del("test", self.DEL)
+            return kolada.bygg_del(self.DEL)
 
     def test_serierna_sorteras_och_riket_far_vara_tomt(self):
         ut, fil = self.bygg({"N1": {"1384": {"2021": 2, "2020": 1}}, "N2": {"0000": {"2020": 3}}})

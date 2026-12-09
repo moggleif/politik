@@ -55,7 +55,6 @@ KOMMUNER = {
     "kungsbacka": ("Kungsbacka", "1384", (16, 19)),
     "varberg": ("Varberg", "1383", (16, 18)),
 }
-REGION = KOMMUNER["kungsbacka"][1]  # sätts om av --kommun i main()
 FORSTA_AR = 2000
 
 
@@ -74,11 +73,11 @@ ENSKILDA_ALDRAR = [str(a) for a in range(0, 20)]
 
 
 
-def fraga(aldrar=None) -> dict:
+def fraga(region: str, aldrar=None) -> dict:
     """Utelämnas ålder summerar SCB över alla åldrar; annars summerar vi själva."""
     q = [
         {"code": "Region",
-         "selection": {"filter": "vs:RegionKommun07", "values": [REGION]}},
+         "selection": {"filter": "vs:RegionKommun07", "values": [region]}},
         {"code": "ContentsCode", "selection": {"filter": "item", "values": ["BE0101N1"]}},
     ]
     if aldrar:
@@ -86,9 +85,9 @@ def fraga(aldrar=None) -> dict:
     return {"query": q, "response": {"format": "json"}}
 
 
-def hamta_serie(aldrar=None) -> dict:
+def hamta_serie(region: str, aldrar=None) -> dict:
     """Folkmängd per år, summerad över de efterfrågade åldrarna."""
-    raw = posta(API_URL, fraga(aldrar))
+    raw = posta(API_URL, fraga(region, aldrar))
     per_ar = defaultdict(int)
     for rad in raw["data"]:
         ar = rad["key"][-1]  # sista nyckeln är Tid (år)
@@ -97,11 +96,11 @@ def hamta_serie(aldrar=None) -> dict:
     return dict(per_ar)
 
 
-def hamta_per_alder(aldrar: list) -> dict:
+def hamta_per_alder(region: str, aldrar: list) -> dict:
     """Folkmängd per år OCH ålder, alltså utan summering över åldrarna.
 
     Svarets nyckel är [Region, Alder, Tid] när ålder väljs som item."""
-    raw = posta(API_URL, fraga(aldrar))
+    raw = posta(API_URL, fraga(region, aldrar))
     per_ar = defaultdict(dict)
     for rad in raw["data"]:
         _, alder, ar = rad["key"]
@@ -110,14 +109,14 @@ def hamta_per_alder(aldrar: list) -> dict:
     return dict(per_ar)
 
 
-def komplettera_per_alder(serie: dict, aldrar: list) -> dict:
+def komplettera_per_alder(region: str, serie: dict, aldrar: list) -> dict:
     """De senaste åren ligger i egna tabeller i det nya API:t, som bara
     svarar för ett år i taget – där hämtas en ålder per anrop."""
     for ar, tabell in SENARE_TABELLER.items():
         rad = {}
         for alder in aldrar:
             try:
-                rad[alder] = hamta_senare_ar(ar, tabell, [alder])
+                rad[alder] = hamta_senare_ar(region, ar, tabell, [alder])
             except NATFEL as fel:
                 print(f"Varning: kunde inte hämta ålder {alder} år {ar}: {fel}")
         if rad:
@@ -126,12 +125,12 @@ def komplettera_per_alder(serie: dict, aldrar: list) -> dict:
             for a, v in sorted(serie.items())}
 
 
-def hamta_senare_ar(ar: str, tabell: str, aldrar=None) -> int:
+def hamta_senare_ar(region: str, ar: str, tabell: str, aldrar=None) -> int:
     """Ett enskilt år ur PxWeb API 2.0. TotSA/TotSa/SC = summa över ålder,
     kön och civilstånd; 000007ME är måttet Folkmängd."""
     svar = posta(API2_URL.format(tabell=tabell), {
         "selection": [
-            {"variableCode": "Region", "valueCodes": [REGION]},
+            {"variableCode": "Region", "valueCodes": [region]},
             {"variableCode": "Civilstand", "valueCodes": ["SC"]},
             {"variableCode": "Alder", "valueCodes": aldrar or ["TotSA"]},
             {"variableCode": "Kon", "valueCodes": ["TotSa"]},
@@ -142,10 +141,10 @@ def hamta_senare_ar(ar: str, tabell: str, aldrar=None) -> int:
     return sum(int(v) for v in svar["value"])
 
 
-def komplettera(serie: dict, aldrar=None) -> dict:
+def komplettera(region: str, serie: dict, aldrar=None) -> dict:
     for ar, tabell in SENARE_TABELLER.items():
         try:
-            serie[ar] = hamta_senare_ar(ar, tabell, aldrar)
+            serie[ar] = hamta_senare_ar(region, ar, tabell, aldrar)
         except NATFEL as fel:  # ett saknat år ska inte stoppa hämtningen
             print(f"Varning: kunde inte hämta {ar} ur {tabell}: {fel}")
     return dict(sorted(serie.items()))
@@ -169,26 +168,25 @@ def kontrollera(per_alder: dict, grupper: dict, grupper_def: dict) -> None:
 
 
 def main() -> None:
-    global REGION
     arg = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     arg.add_argument("--kommun", choices=sorted(KOMMUNER), default="kungsbacka")
     val = arg.parse_args()
-    kommun, REGION, gymnasie = KOMMUNER[val.kommun]
+    kommun, region, gymnasie = KOMMUNER[val.kommun]
     grupper_def = aldersgrupper(gymnasie)
 
-    folkmangd = komplettera(hamta_serie())
+    folkmangd = komplettera(region, hamta_serie(region))
 
     grupper = {}
     for namn, aldrar in grupper_def.items():
-        grupper[namn] = komplettera(hamta_serie(aldrar), aldrar)
+        grupper[namn] = komplettera(region, hamta_serie(region, aldrar), aldrar)
 
-    per_alder = komplettera_per_alder(hamta_per_alder(ENSKILDA_ALDRAR),
+    per_alder = komplettera_per_alder(region, hamta_per_alder(region, ENSKILDA_ALDRAR),
                                       ENSKILDA_ALDRAR)
     kontrollera(per_alder, grupper, grupper_def)
 
     ut = {
         "kommun": kommun,
-        "regionkod": REGION,
+        "regionkod": region,
         "matt": "Folkmängd 31 december respektive år",
         "kalla": "SCB, Befolkningsstatistik (BE0101), Folkmängden efter region, "
                  "civilstånd, ålder och kön",

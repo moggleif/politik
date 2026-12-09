@@ -21,7 +21,7 @@ def skolor(*varden):
 
 class TestKommunraden(unittest.TestCase):
     def kontrollera(self, *rader):
-        enkater.kontrollera_kommunraden({}, list(rader))
+        enkater.kontrollera_kommunraden(list(rader))
 
     def test_viktat_index_som_stammer_slapps_igenom(self):
         self.kontrollera(*skolor(("8.0", "30"), ("6.0", "10")), rad("kommun", "7.5", "40"))

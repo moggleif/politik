@@ -78,7 +78,7 @@ UTESLUTNA = {
         "Kungsbacka mätte via Skolinspektionen 2025; raden bygger troligen på enstaka enheter",
 }
 
-# Grupperna: (id, respondentgrupp, årskurs, namn, skolform)
+# Grupperna, med fälten id, respondentgrupp, årskurs, namn och skolform.
 GRUPPER = [
     ("elever-ak2", "Elever", "åk 2", "Elever åk 2", "grundskola"),
     ("elever-ak5", "Elever", "åk 5", "Elever åk 5", "grundskola"),
@@ -248,7 +248,7 @@ def bygg(rader, kallfiler=None):
             post["brott"] = brott
         serier[entitet][grupp].append(post)
 
-    kontrollera_kommunraden(per_serie, rader)
+    kontrollera_kommunraden(rader)
 
     skolor = []
     for id_ in sorted(skoldata, key=lambda i: skolnamn[i]):
@@ -289,7 +289,7 @@ def bygg(rader, kallfiler=None):
     }
 
 
-def kontrollera_kommunraden(per_serie, rader):
+def kontrollera_kommunraden(rader):
     """Se modulens docstring, avsnittet Kontroll."""
     komm = {}
     for r in rader:

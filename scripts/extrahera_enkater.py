@@ -346,7 +346,7 @@ def las_excel(sokvag, register):
 
 
 # ---------------------------------------------------------------------
-# GR (PDF)
+# GR, ur PDF
 
 # Skalan per år, såsom rapporten själv anger den. "Index" och "Medelvärde"
 # är rapportens egna ord för samma 0–100-tal; 2023 redovisades i stället

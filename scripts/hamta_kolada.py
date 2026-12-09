@@ -252,7 +252,7 @@ def hamta_serier(nyckeltal: list, omraden: list) -> dict:
     return ut
 
 
-def bygg_del(namn: str, del_: dict) -> tuple:
+def bygg_del(del_: dict) -> tuple:
     """Hämtar en del och returnerar (utdata, sökväg)."""
     nyckeltal = [m["kolada"] for m in del_["nyckeltal"]]
     koder = [o["kod"] for o in OMRADEN]
@@ -297,7 +297,7 @@ def main() -> None:
 
     valda = [args.delen] if args.delen else sorted(DELAR)
     for namn in valda:
-        ut, utfil = bygg_del(namn, DELAR[namn])
+        ut, utfil = bygg_del(DELAR[namn])
         utfil.parent.mkdir(parents=True, exist_ok=True)
         utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n",
                          encoding="utf-8")

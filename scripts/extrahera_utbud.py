@@ -253,7 +253,7 @@ def tolka_rubrik(block, lasar):
 
 # ---------- lista-2026 ----------
 
-# "• El- och energiprogrammet: 60 platser. Utökning med 12 platser."
+# Till exempel "• El- och energiprogrammet: 60 platser. Utökning med 12 platser."
 LISTRAD = re.compile(r"^[•\-\s]*(.+?):\s*(\d+)\s*platser", re.M)
 LISTRUBRIK = re.compile(r"Utbudsplanering\s+inför\s+läsåret\s+\S+\s+vid\s+(.+?):", re.I)
 # Nationell idrottsutbildning redovisas i samma lista men är inte ett

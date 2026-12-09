@@ -49,17 +49,17 @@ class TestEfterValetErsattareOchOrt(unittest.TestCase):
 
     def test_ort_ur_uppgiftsraden(self):
         """Ordningen i uppgiftsraden skiljer mellan partier; orten känns igen på namnet."""
-        self.assertEqual(self.bev.ort_ur({"ort": "Kungsbacka", "uppgift": "59, Kolla, Kommunalråd"}, 2018), "Kolla")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "undersköterska/omsorgsassistans, Vallda"}, 2014), "Vallda")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "kommunalråd, Kullavik, 55 år"}, 2014), "Kullavik")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "57 år, trädgårdsmästare, Onsala"}, 2026), "Onsala")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "72 år, Frillesås, Pensionär"}, 2026), "Frillesås")
-        self.assertEqual(self.bev.ort_ur({"uppgift": "lärare. Frillesås"}, 2014), "Frillesås")
-        self.assertIsNone(self.bev.ort_ur({"uppgift": "72 år, Lantbrukare"}, 2026))     # ingen ort angiven
-        self.assertIsNone(self.bev.ort_ur({"uppgift": "54 år"}, 2026))
-        self.assertIsNone(self.bev.ort_ur({"uppgift": "Systemutvecklare"}, 2022))    # bara yrke angivet
-        self.assertEqual(self.bev.ort_ur({"uppgift": "Köpman, 80 år, Kullavik"}, 2022), "Kullavik")
-        self.assertIsNone(self.bev.ort_ur({"uppgift": None}, 2010))
+        self.assertEqual(self.bev.ort_ur({"ort": "Kungsbacka", "uppgift": "59, Kolla, Kommunalråd"}), "Kolla")
+        self.assertEqual(self.bev.ort_ur({"uppgift": "undersköterska/omsorgsassistans, Vallda"}), "Vallda")
+        self.assertEqual(self.bev.ort_ur({"uppgift": "kommunalråd, Kullavik, 55 år"}), "Kullavik")
+        self.assertEqual(self.bev.ort_ur({"uppgift": "57 år, trädgårdsmästare, Onsala"}), "Onsala")
+        self.assertEqual(self.bev.ort_ur({"uppgift": "72 år, Frillesås, Pensionär"}), "Frillesås")
+        self.assertEqual(self.bev.ort_ur({"uppgift": "lärare. Frillesås"}), "Frillesås")
+        self.assertIsNone(self.bev.ort_ur({"uppgift": "72 år, Lantbrukare"}))     # ingen ort angiven
+        self.assertIsNone(self.bev.ort_ur({"uppgift": "54 år"}))
+        self.assertIsNone(self.bev.ort_ur({"uppgift": "Systemutvecklare"}))    # bara yrke angivet
+        self.assertEqual(self.bev.ort_ur({"uppgift": "Köpman, 80 år, Kullavik"}), "Kullavik")
+        self.assertIsNone(self.bev.ort_ur({"uppgift": None}))
 
     def test_samma_organ_med_och_utan_ordning_blir_en_rad(self):
         u = [

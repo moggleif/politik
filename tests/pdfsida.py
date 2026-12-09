@@ -29,7 +29,7 @@ class Sida:
     def extract_text(self):
         return self.text
 
-    def extract_words(self, extra_attrs=None):
+    def extract_words(self, **_valen):
         return self.words
 
 
