@@ -7,6 +7,11 @@ kopplingen bryts eller tiden går ut, vilket händer vid hundratals anrop i
 rad och mitt i Skolverkets svar. Andra HTTP-fel, som 404, är svar: de går
 direkt till den som anropar, som avgör vad de betyder.
 
+Ett svar läses aldrig längre än STORSTA_SVAR byte: ett trasigt eller elakt
+svar stannar hämtningen i stället för att fylla minnet. Gränsen har god
+marginal till den största fil som hämtas i dag (valdistriktskartan 2018,
+knappt 30 MB).
+
 Där en sajt kräver något eget (rubriker, längre paus) är det ett argument.
 Den som läser år för år använder `las_aret`: ett år som inte gick att
 hämta skrivs ut och hoppas över, men bara vid nätfel – ett fel i
@@ -22,6 +27,7 @@ import urllib.request
 ANVANDARAGENT = "kungsbacka-i-siffror/1.0"
 TIDSGRANS = 300
 FORSOK = 4
+STORSTA_SVAR = 200 * 2**20
 OMFORSOK_HTTP = {429, 500, 502, 503, 504}
 NATFEL = (urllib.error.URLError, ConnectionError, TimeoutError)
 
@@ -35,12 +41,23 @@ def ska_forsoka_igen(fel: Exception) -> bool:
     return True
 
 
+class ForStortSvar(Exception):
+    """Svaret var längre än STORSTA_SVAR."""
+
+
+def las_svar(svar, url: str) -> bytes:
+    data = svar.read(STORSTA_SVAR + 1)
+    if len(data) > STORSTA_SVAR:
+        raise ForStortSvar(f"{url}: svaret är längre än {STORSTA_SVAR // 2**20} MB – hämtningen avbryts")
+    return data
+
+
 def begar(req: urllib.request.Request, paus: float = 2) -> bytes:
     """Svaret på `req`. Efter försök n väntar den paus · 2ⁿ sekunder."""
     for n in range(FORSOK):
         try:
             with oppna(req, timeout=TIDSGRANS, context=ssl.create_default_context()) as svar:
-                return svar.read()
+                return las_svar(svar, req.full_url)
         except NATFEL as fel:
             if n == FORSOK - 1 or not ska_forsoka_igen(fel):
                 raise

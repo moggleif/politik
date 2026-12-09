@@ -660,8 +660,9 @@ scripts/
   filer.py                      Läsning och skrivning av JSON-filerna,
                                 gemensam för byggskripten
   hamtning.py                   Den gemensamma hämtningen: en User-Agent,
-                                en tidsgräns och omförsök med växande paus
-                                vid 429, 5xx och bruten koppling
+                                en tidsgräns, en största svarslängd och
+                                omförsök med växande paus vid 429, 5xx och
+                                bruten koppling
   skolverket.py                 Gemensamt för skripten som läser Skolverkets
                                 exporttjänst: adresserna, prickningen,
                                 kolumner på rubrik och åren att hämta
@@ -1371,6 +1372,10 @@ ESLint förbjuder dessutom de andra vägarna in i DOM:en som tolkar markup
 släktingar, och `javascript:`-adresser i sidskripten.
 `tests/test_sakerhet.py` håller varje sidas Content Security Policy inom
 det CLAUDE.md tillåter.
+
+Hämtskripten läser alla svar genom `scripts/hamtning.py`, med en
+tidsgräns och en största svarslängd (`STORSTA_SVAR`): ett för stort svar
+stannar hämtningen i stället för att fylla minnet.
 
 Beroendena är låsta: Python-paketen med exakta versioner i
 `requirements.txt` (extraheringen) och `requirements-kontroll.txt` (ruff,

@@ -79,6 +79,16 @@ class TestHamtning(unittest.TestCase):
         self.assertEqual(oppnare.begaran[0][0].get_header("Accept-language"), "sv")
         vanta.assert_called_once_with(10)
 
+    def test_for_stort_svar_stannar_utan_omforsok(self):
+        oppnare = Oppnare(b"x" * 11, b"ok")
+        with mock.patch.object(hamtning, "STORSTA_SVAR", 10), self.assertRaises(hamtning.ForStortSvar):
+            self.kor(oppnare, hamtning.hamta, "https://x.se/a")
+        self.assertEqual(len(oppnare.begaran), 1)
+
+    def test_svar_precis_vid_gransen_lases(self):
+        with mock.patch.object(hamtning, "STORSTA_SVAR", 10):
+            self.assertEqual(self.kor(Oppnare(b"x" * 10), hamtning.hamta, "https://x.se/a")[0], b"x" * 10)
+
     def test_json_och_posta(self):
         oppnare = Oppnare(b'{"a": 1}', b'{"b": 2}')
         self.assertEqual(self.kor(oppnare, hamtning.hamta_json, "https://x.se/a")[0], {"a": 1})
