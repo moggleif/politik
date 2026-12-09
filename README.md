@@ -759,6 +759,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 -examen, -typ och -kortsagt.js, som läses in
                                 i den ordningen och delar läget genom
                                 window.SLUTBETYGSIDA
+  platser.js                    Startar platssidan; avsnitten ligger i
+                                platser-grund, -byggstenar, -program,
+                                -borjade, -total, -skillnad och -kortsagt.js,
+                                som läses in i den ordningen och delar läget
+                                genom window.PLATSSIDA
   kull.js                       Driver antagning-till-examen-sidan
   amnen.js                      Driver ämnesbetygssidan
   grundskolor.js                Driver skolsidan; måttet och urvalet ligger i
