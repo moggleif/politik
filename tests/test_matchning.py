@@ -6,7 +6,8 @@ import unittest
 
 from stod import ROT, ladda
 
-bygg_matchning = ladda("bygg_matchning")
+grund = ladda("matchning_grund")
+lankar = ladda("matchning_lankar")
 bygg_valdes_till = ladda("bygg_valdes_till")
 
 
@@ -17,22 +18,22 @@ class TestMatchning(unittest.TestCase):
         """En kandidat; kon och namn som nyckelord."""
         return {"val": 0, "parti": "M", "plats": plats, "namn": falt.get("namn"), "alder": alder,
                 "kon": falt.get("kon"),
-                "ord": bygg_matchning.ord_ur({"uppgift": uppgift}), "uppgift": uppgift}
+                "ord": grund.ord_ur({"uppgift": uppgift}), "uppgift": uppgift}
 
     def test_poang_alder_ort_och_kon(self):
         a = self.kand(1, 49, "49 år, Trädgårdsmästare, Onsala", kon="K")
         b = self.kand(2, 53, "53 år, trädgårdsmästare, Onsala")
-        self.assertEqual(bygg_matchning.poang(a, b), 3 + 2 + 2)           # ålder +4, två gemensamma ord
-        self.assertIsNone(bygg_matchning.poang(a, self.kand(3, 60, "60 år, Onsala")))   # fel ålder
-        self.assertIsNone(bygg_matchning.poang(a, self.kand(4, 53, "53 år", kon="M")))      # fel kön
-        self.assertEqual(bygg_matchning.poang(a, self.kand(5, 54, "54 år, Onsala")), 1 + 2)   # +5 år: avdrag
+        self.assertEqual(lankar.poang(a, b), 3 + 2 + 2)           # ålder +4, två gemensamma ord
+        self.assertIsNone(lankar.poang(a, self.kand(3, 60, "60 år, Onsala")))   # fel ålder
+        self.assertIsNone(lankar.poang(a, self.kand(4, 53, "53 år", kon="M")))      # fel kön
+        self.assertEqual(lankar.poang(a, self.kand(5, 54, "54 år, Onsala")), 1 + 2)   # +5 år: avdrag
 
     def test_lanka_kraver_omsesidigt_basta_par_med_marginal(self):
         a = [self.kand(1, 40, "40 år, Lärare, Åsa"), self.kand(2, 40, "40 år, Lärare, Åsa")]
         b = [self.kand(1, 44, "44 år, Lärare, Åsa")]
-        self.assertEqual(bygg_matchning.lanka(a, b, 5, 3), [])      # två lika bra: ingen länk
+        self.assertEqual(lankar.lanka(a, b, 5, 3), [])      # två lika bra: ingen länk
         a2 = [self.kand(1, 40, "40 år, Lärare, Åsa"), self.kand(2, 41, "41 år, Ingenjör, Onsala")]
-        ut = bygg_matchning.lanka(a2, b, 5, 3)
+        ut = lankar.lanka(a2, b, 5, 3)
         self.assertEqual([(x["plats"], y["plats"], g) for x, y, _, g in ut], [(1, 1, "stark")])
 
     def test_logg_med_och_utan_lopnummer(self):

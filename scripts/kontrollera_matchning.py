@@ -24,7 +24,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from bygg_matchning import FuzzyNamn, nyckel, protokollnamn
+from matchning_grund import FuzzyNamn, nyckel
+from matchning_las import protokollnamn
 from hamta_kf_logg import logg as las_logg
 from hamta_kf_val import text_ur_html
 from hamtning import NATFEL, hamta_text

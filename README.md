@@ -571,6 +571,9 @@ scripts/
   bygg_matchning.py             Föreslår namn på platserna 2010-2018 (namnen är
                                 gallrade) via länkar mellan valen, kontrollerade
                                 mot protokollen, till data/matchning/forslag.json
+                                (stegen i matchning_grund.py, matchning_las.py,
+                                matchning_lankar.py, matchning_valda.py och
+                                matchning_logg.py)
   hamta_kf_logg.py              Hämtar fullmäktiges närvarologg (61 ledamöter),
                                 första loggen i arkivet för varje mandatperiod
   bygg_valdes_till.py           Kopplar valsedelsplats → KS/KSAU/nämnders ordförande
