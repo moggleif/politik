@@ -38,14 +38,14 @@
   }
 
   function varde(serie, parti, a) {
-    return V.varde(L.data, serie, parti, a, valtMatt());
+    return (valtMatt() === "antal" ? V.antal : V.andel)(L.data, serie, parti, a);
   }
 
   /* Diagrammet över de tre valen visar alltid andel, aldrig antal: valen
      har inte samma väljarkår, och antalet röster i tre val säger mest om
      hur många som fick rösta i vilket. Se avsnittet i sidans HTML. */
   function andelen(serie, parti, a, kalla) {
-    return V.varde(kalla || L.data, serie, parti, a, "andel");
+    return V.andel(kalla || L.data, serie, parti, a);
   }
 
   function serieData(serie, parti, kalla) {
@@ -76,43 +76,51 @@
     });
   }
 
-  function linje(serie, parti, stil, tjock, kalla) {
+  /* Indikatorpunkten ritas ihålig: samma form och samma färg, men med
+     sidans bakgrund i mitten, så att den syns som ett annat slags tal
+     utan att bli en egen serie i teckenförklaringen. */
+  function punkterna(indikatorer, farg) {
+    if (!indikatorer.some(function (v) { return v; })) return { bakgrund: farg, bredd: 1 };
+    return {
+      bakgrund: indikatorer.map(function (ind) { return ind ? FARG.surface : farg; }),
+      bredd: indikatorer.map(function (ind) { return ind ? 2 : 1; })
+    };
+  }
+
+  function indikatorTexter(serie, indikatorer) {
+    return arStr().map(function (a, i) {
+      return indikatorer[i] && serie.indikatorText ? serie.indikatorText(a) : null;
+    });
+  }
+
+  /* Seriens linje. `stil` ger färg, punktform och tjocklek (2 om den
+     inte anges); `kalla` är en annan valfil än den sidan visar. */
+  function linje(serie, parti, stil, kalla) {
     var indikatorer = indikatorAr(serie);
-    var nagon = indikatorer.some(function (v) { return v; });
+    var punkter = punkterna(indikatorer, stil.farg);
     return {
       label: serie.namn,
       data: serieData(serie, parti, kalla),
       borderColor: stil.farg,
       backgroundColor: stil.farg,
-      /* Indikatorpunkten ritas ihålig: samma form och samma färg, men
-         med sidans bakgrund i mitten, så att den syns som ett annat
-         slags tal utan att bli en egen serie i teckenförklaringen. */
-      pointBackgroundColor: nagon ? indikatorer.map(function (ind) {
-        return ind ? FARG.surface : stil.farg;
-      }) : stil.farg,
+      pointBackgroundColor: punkter.bakgrund,
       pointBorderColor: stil.farg,
-      pointBorderWidth: nagon ? indikatorer.map(function (ind) {
-        return ind ? 2 : 1;
-      }) : 1,
+      pointBorderWidth: punkter.bredd,
       pointStyle: stil.punkt || "circle",
       /* Teckenförklaringen ska visa seriens färg och inget annat: den
          ihåliga indikatorpunkten hör hemma i diagrammet, och den bleka
          linjen i partidiagrammen är en framhävning av det valda partiet,
          inte seriens identitet. */
       legendFarg: stil.farg,
-      borderWidth: tjock || 2,
+      borderWidth: stil.tjock || 2,
       pointRadius: 3,
       pointHoverRadius: 5,
-      borderDash: stil.streck && stil.streck.length ? stil.streck : undefined,
       segment: brottSegment(serie, indikatorer),
       spanGaps: false,
       tension: 0,
       /* Läses av tooltipen; Chart.js rör inte egna fält. */
       indikatorer: indikatorer,
-      indikatorText: arStr().map(function (a, i) {
-        return indikatorer[i] && serie.indikatorText
-          ? serie.indikatorText(a) : null;
-      })
+      indikatorText: indikatorTexter(serie, indikatorer)
     };
   }
 

@@ -39,7 +39,7 @@
     el("lista-kallor").innerHTML = rader.join("");
   }
 
-  function visaOm() {
+  function visaTroskel() {
     var troskel = L.data.troskelProcent;
     var egna = L.data.partier.filter(function (p) { return p.kod !== "ÖVR"; });
     el("forklaring-partier").innerHTML =
@@ -60,24 +60,25 @@
       "finns kvar oavkortat i " +
       '<a href="https://github.com/moggleif/politik/tree/main/data/' +
       esc(valetFor(L.data.valNyckel).mapp) + '">datat i repot</a>.';
+  }
 
+  function visaRakning() {
     var prel = L.data.rakningstillfalle || {};
     var preliminara = Object.keys(prel).filter(function (a) {
       return prel[a] !== "slutlig";
     });
     var rad = el("om-rakning");
-    if (preliminara.length) {
-      rad.innerHTML = "<strong>" + esc(preliminara.join(", ")) +
-        " är en preliminär räkning.</strong> Den innehåller bara de partier " +
-        "Valmyndigheten räknar på valkvällen, inte de minsta, och de sent " +
-        "inkomna förtidsrösterna och brevrösterna är ännu inte med. Antalet " +
-        "röster är därför för lågt, och andelarna kan ändras när den " +
-        "slutliga räkningen är klar.";
-      rad.hidden = false;
-    } else {
-      rad.hidden = true;
-    }
+    rad.hidden = !preliminara.length;
+    if (!preliminara.length) return;
+    rad.innerHTML = "<strong>" + esc(preliminara.join(", ")) +
+      " är en preliminär räkning.</strong> Den innehåller bara de partier " +
+      "Valmyndigheten räknar på valkvällen, inte de minsta, och de sent " +
+      "inkomna förtidsrösterna och brevrösterna är ännu inte med. Antalet " +
+      "röster är därför för lågt, och andelarna kan ändras när den " +
+      "slutliga räkningen är klar.";
+  }
 
+  function visaDistriktnoter() {
     var nedlagda = L.data.nedlagda || [];
     K.sattDataNot("not-distrikt", nedlagda.length
       ? "Listan visar de " + L.data.distrikt.length + " valdistrikt som fanns i " +
@@ -87,14 +88,18 @@
         }).join(", ") +
         " och finns inte som egen rad, men ingår i kommunens siffror."
       : "");
-
     el("forklaring-distriktval").textContent =
       "Varje markerat distrikt får dessutom en egen linje i diagrammet " +
       "nedanför och ett eget diagram med alla partier längre ned, så länge " +
       "högst " + MAX_LINJER + " distrikt är markerade. Fler linjer än så " +
       "går inte att läsa i samma bild, och då ritas bara gruppen och " +
       "kommunen.";
+  }
 
+  function visaOm() {
+    visaTroskel();
+    visaRakning();
+    visaDistriktnoter();
     el("om-uppdaterad").textContent =
       "Senast uppdaterad: " + L.data.senastUppdaterad + ".";
   }

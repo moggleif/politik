@@ -56,27 +56,27 @@
 
   /* ---------- Start ---------- */
 
-  function init(hamtat, _jamfor, extra) {
-    /* Sidans egen datafil är den som K.starta hämtat; de andra två kom
-       med som sidofiler. En som inte gick igenom blir null, och då ritas
-       den inte i diagrammet över de tre valen – resten av sidan är sig
-       lik. */
+  /* Sidans egen datafil är den som K.starta hämtat; de andra två kom
+     med som sidofiler. En som inte gick igenom blir null, och då ritas
+     den inte i diagrammet över de tre valen – resten av sidan är sig
+     lik. */
+  function sparaFilerna(hamtat, extra) {
     L.filer[hamtat.valNyckel] = hamtat;
     VALEN.forEach(function (v) {
       if (v.nyckel !== hamtat.valNyckel) L.filer[v.nyckel] = extra[v.nyckel];
     });
+  }
 
+  /* En enda lyssnare för bakåt/framåt: byter adressraden val måste
+     datafilen hämtas om innan något ritas, och då ska markeringarna
+     inte hinna ritas med det gamla valets siffror först. */
+  function kopplaValet() {
     K.fyllValjare(el("valj-val"),
       VALEN.map(function (v) { return v.nyckel; }),
       function (n) { return valetFor(n).etikett; });
-
     el("valj-val").addEventListener("change", function () {
       byteAvVal(el("valj-val").value, true);
     });
-
-    /* En enda lyssnare för bakåt/framåt: byter adressraden val måste
-       datafilen hämtas om innan något ritas, och då ska markeringarna
-       inte hinna ritas med det gamla valets siffror först. */
     K.urlLyssna(function (p) {
       var nyckel = valetFor(p.get("val")).nyckel;
       if (nyckel !== L.data.valNyckel) {
@@ -88,11 +88,12 @@
       laesUrlPartier();
       ritaAllt();
     });
+  }
 
+  function kopplaDistriktknapparna() {
     el("distriktval-fall").addEventListener("toggle", function () {
       this.dataset.rord = "1";
     });
-
     el("valj-alla").addEventListener("click", function () {
       L.data.distrikt.forEach(function (d) { L.valda[d.slug] = true; });
       K.urlSatt({ distrikt: urlDistriktVarde() });
@@ -103,13 +104,17 @@
       K.urlSatt({ distrikt: null });
       ritaAllt();
     });
+  }
 
-    ["valjarrad", "sektion-distrikt", "sektion-andel", "sektion-tre-val",
-      "sektion-forandring",
-      "sektion-partier", "sektion-enskilt", "sektion-tabell", "sektion-kallor",
-      "sektion-om"]
-      .forEach(function (id) { el(id).hidden = false; });
+  var SEKTIONER = ["valjarrad", "sektion-distrikt", "sektion-andel", "sektion-tre-val",
+    "sektion-forandring", "sektion-partier", "sektion-enskilt", "sektion-tabell",
+    "sektion-kallor", "sektion-om"];
 
+  function init(hamtat, _jamfor, extra) {
+    sparaFilerna(hamtat, extra);
+    kopplaValet();
+    kopplaDistriktknapparna();
+    SEKTIONER.forEach(function (id) { el(id).hidden = false; });
     visaValet(hamtat, null);
 
     /* Reglagen kopplas till adressraden när de väl har sina alternativ:

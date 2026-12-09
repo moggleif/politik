@@ -94,6 +94,53 @@
     };
   }
 
+  function gruppRoster(lista, parti, a) {
+    return lista.reduce(function (s, d) {
+      if (egetAr(d, a)) {
+        var p = d.roster[parti];
+        return s + ((p && p[a]) || 0);
+      }
+      var h = harkomst(d, a);
+      return s + ((h && h.roster[parti]) || 0);
+    }, 0);
+  }
+
+  function gruppGiltiga(lista, a) {
+    return lista.reduce(function (s, d) {
+      var h = egetAr(d, a) ? null : harkomst(d, a);
+      return s + ((h ? h.giltiga : d.giltiga[a]) || 0);
+    }, 0);
+  }
+
+  function lanar(d, a) { return !egetAr(d, a) && !!harkomst(d, a); }
+
+  /* Saknas något markerat distrikt ett år, och har det ingen härkomst
+     att falla tillbaka på, är gruppens summa inte gruppen. Då ritas
+     ingen punkt alls i stället för en punkt som ser ut som en nedgång. */
+  function gruppKomplett(lista, a) {
+    return lista.length > 0 && lista.every(function (d) {
+      return egetAr(d, a) || !!harkomst(d, a);
+    });
+  }
+
+  /* Gruppens år är en indikator så fort ett enda av distrikten bidrar
+     med en. */
+  function gruppIndikator(lista, a) {
+    return lista.some(function (d) { return lanar(d, a); });
+  }
+
+  function gruppIndikatorText(lista, a) {
+    var namn = lista.filter(function (d) { return lanar(d, a); })
+      .map(function (d) { return d.namn; });
+    return namn.length ? "indikator för " + namn.join(", ") : null;
+  }
+
+  /* En övergång är jämförbar för gruppen bara om den är det för varje
+     distrikt i den. */
+  function gruppJamforbart(lista, overgang) {
+    return lista.length > 0 && lista.every(function (d) { return !!d.jamforbart[overgang]; });
+  }
+
   function gruppSerie(fil, slugar) {
     var lista = slugar.map(function (s) { return distriktFor(fil, s); })
       .filter(Boolean);
@@ -102,62 +149,12 @@
         : lista.length + " markerade distrikt",
       antalDistrikt: lista.length,
       lista: lista,
-      roster: function (parti, a) {
-        var s = 0;
-        for (var i = 0; i < lista.length; i++) {
-          var d = lista[i];
-          if (egetAr(d, a)) {
-            var p = d.roster[parti];
-            s += (p && p[a]) || 0;
-          } else {
-            var h = harkomst(d, a);
-            s += (h && h.roster[parti]) || 0;
-          }
-        }
-        return s;
-      },
-      giltiga: function (a) {
-        var s = 0;
-        for (var i = 0; i < lista.length; i++) {
-          var d = lista[i];
-          var h = egetAr(d, a) ? null : harkomst(d, a);
-          s += (h ? h.giltiga : d.giltiga[a]) || 0;
-        }
-        return s;
-      },
-      /* Saknas något markerat distrikt ett år, och har det ingen
-         härkomst att falla tillbaka på, är gruppens summa inte gruppen.
-         Då ritas ingen punkt alls i stället för en punkt som ser ut som
-         en nedgång. */
-      komplett: function (a) {
-        for (var i = 0; i < lista.length; i++) {
-          if (!egetAr(lista[i], a) && !harkomst(lista[i], a)) return false;
-        }
-        return lista.length > 0;
-      },
-      /* Gruppens år är en indikator så fort ett enda av distrikten
-         bidrar med en. */
-      indikator: function (a) {
-        for (var i = 0; i < lista.length; i++) {
-          if (!egetAr(lista[i], a) && harkomst(lista[i], a)) return true;
-        }
-        return false;
-      },
-      indikatorText: function (a) {
-        var namn = lista.filter(function (d) {
-          return !egetAr(d, a) && harkomst(d, a);
-        }).map(function (d) { return d.namn; });
-        return namn.length
-          ? "indikator för " + namn.join(", ") : null;
-      },
-      /* En övergång är jämförbar för gruppen bara om den är det för
-         varje distrikt i den. */
-      jamforbart: function (overgang) {
-        for (var i = 0; i < lista.length; i++) {
-          if (!lista[i].jamforbart[overgang]) return false;
-        }
-        return lista.length > 0;
-      }
+      roster: gruppRoster.bind(null, lista),
+      giltiga: gruppGiltiga.bind(null, lista),
+      komplett: gruppKomplett.bind(null, lista),
+      indikator: gruppIndikator.bind(null, lista),
+      indikatorText: gruppIndikatorText.bind(null, lista),
+      jamforbart: gruppJamforbart.bind(null, lista)
     };
   }
 
@@ -169,39 +166,32 @@
      distriktet självt – tabellen, förändringen mellan två val, "Kort
      sagt" – ska läsa distriktets egna röster och ingenting annat, och
      ber om en sådan serie. Diagrammen ber om den vanliga. */
+  function distriktRoster(d, h, parti, a) {
+    if (!egetAr(d, a)) return h ? (h.roster[parti] || 0) : 0;
+    var p = d.roster[parti];
+    return (p && p[a] !== null && p[a] !== undefined) ? p[a] : 0;
+  }
+
+  /* Vilka distrikt indikatorn vilar på, för tooltipen. */
+  function harkomstensNamn(h) {
+    return h ? "siffrorna för " + raknaUpp(h.fran.map(function (f) { return f.namn; })) : null;
+  }
+
   function distriktSerie(d, baraEgna) {
-    function hk(a) { return baraEgna ? null : harkomst(d, a); }
+    function hk(a) { return baraEgna || egetAr(d, a) ? null : harkomst(d, a); }
     return {
       namn: d.namn,
       antalDistrikt: 1,
       lista: [d],
-      roster: function (parti, a) {
-        if (!egetAr(d, a)) {
-          var h = hk(a);
-          return h ? (h.roster[parti] || 0) : 0;
-        }
-        var p = d.roster[parti];
-        return (p && p[a] !== null && p[a] !== undefined) ? p[a] : 0;
-      },
+      roster: function (parti, a) { return distriktRoster(d, hk(a), parti, a); },
       giltiga: function (a) {
-        if (!egetAr(d, a)) {
-          var h = hk(a);
-          return h ? h.giltiga : 0;
-        }
-        return d.giltiga[a];
+        if (egetAr(d, a)) return d.giltiga[a];
+        var h = hk(a);
+        return h ? h.giltiga : 0;
       },
-      komplett: function (a) {
-        return egetAr(d, a) || !!hk(a);
-      },
-      indikator: function (a) { return !egetAr(d, a) && !!hk(a); },
-      /* Vilka distrikt indikatorn vilar på, för tooltipen. */
-      indikatorText: function (a) {
-        var h = egetAr(d, a) ? null : hk(a);
-        if (!h) return null;
-        return "siffrorna för " + raknaUpp(h.fran.map(function (f) {
-          return f.namn;
-        }));
-      },
+      komplett: function (a) { return egetAr(d, a) || !!hk(a); },
+      indikator: function (a) { return !!hk(a); },
+      indikatorText: function (a) { return harkomstensNamn(hk(a)); },
       jamforbart: function (overgang) { return !!d.jamforbart[overgang]; }
     };
   }
@@ -215,17 +205,20 @@
     return !!totalt && totalt[a] !== null && totalt[a] !== undefined;
   }
 
-  /* Områdets värde för partiet ett år: antal röster när `matt` är
-     "antal", annars andelen av de giltiga rösterna i procent. Andelen
-     räknas på områdets summor – ett medelvärde av distriktens procenttal
-     hade vägt ett litet distrikt lika tungt som ett stort. null när
-     partiet inte stod på valsedeln, när området inte är komplett och när
-     det saknas giltiga röster att dela med. */
-  function varde(fil, serie, parti, a, matt) {
-    if (!partietFanns(fil, parti, a)) return null;
-    if (!serie.komplett(a)) return null;
-    var roster = serie.roster(parti, a);
-    if (matt === "antal") return roster;
+  /* Områdets värde för partiet ett år: antalet röster, eller andelen
+     av de giltiga rösterna i procent. Andelen räknas på områdets summor
+     – ett medelvärde av distriktens procenttal hade vägt ett litet
+     distrikt lika tungt som ett stort. null när partiet inte stod på
+     valsedeln, när området inte är komplett och när det saknas giltiga
+     röster att dela med. */
+  function antal(fil, serie, parti, a) {
+    if (!partietFanns(fil, parti, a) || !serie.komplett(a)) return null;
+    return serie.roster(parti, a);
+  }
+
+  function andel(fil, serie, parti, a) {
+    var roster = antal(fil, serie, parti, a);
+    if (roster === null) return null;
     var giltiga = serie.giltiga(a);
     return giltiga ? 100 * roster / giltiga : null;
   }
@@ -242,6 +235,7 @@
     gruppSerie: gruppSerie,
     distriktSerie: distriktSerie,
     partietFanns: partietFanns,
-    varde: varde
+    antal: antal,
+    andel: andel
   };
 })();

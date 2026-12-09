@@ -58,45 +58,45 @@
      Axlarna går genom K.kategoriAxel och K.mattAxel, så att sidan ser ut
      som de andra (#72). Tickarna lämnas som de var – valåren är få nog
      att alla får plats. */
-  function basOptions(ytitel, formatera, matt) {
-    matt = matt || valtMatt();
-    var opt = K.diagramStomme({
-      pekar: "nearest",
-      /* Legenden ritar punktformen och inte bara en färgruta. Med fler
-         serier än paletten har färger är formen det som skiljer det
-         nionde distriktet från det första, och då måste den synas
-         också i legenden. */
-      legend: {
-        display: true,
-        position: "bottom",
-        labels: {
-          usePointStyle: true,
-          pointStyleWidth: 14,
-          generateLabels: function (chart) {
-            var etiketter =
-              Chart.defaults.plugins.legend.labels.generateLabels(chart);
-            etiketter.forEach(function (e) {
-              var ds = chart.data.datasets[e.datasetIndex];
-              if (ds && ds.legendFarg) {
-                e.fillStyle = ds.legendFarg;
-                e.strokeStyle = ds.legendFarg;
-              }
-            });
-            return etiketter;
-          }
-        }
-      },
-      tooltip: {
-        label: function (it) {
-          if (it.parsed.y === null) return it.dataset.label + ": –";
-          var rad = it.dataset.label + ": " + formatera(it.parsed.y);
-          var text = it.dataset.indikatorText
-            && it.dataset.indikatorText[it.dataIndex];
-          return text ? rad + " (" + text + ")" : rad;
+  /* Legenden ritar punktformen och inte bara en färgruta. Med fler
+     serier än paletten har färger är formen det som skiljer det nionde
+     distriktet från det första, och då måste den synas också i
+     legenden. */
+  function basLegend() {
+    return {
+      display: true,
+      position: "bottom",
+      labels: {
+        usePointStyle: true,
+        pointStyleWidth: 14,
+        generateLabels: function (chart) {
+          var etiketter =
+            Chart.defaults.plugins.legend.labels.generateLabels(chart);
+          etiketter.forEach(function (e) {
+            var ds = chart.data.datasets[e.datasetIndex];
+            if (ds && ds.legendFarg) {
+              e.fillStyle = ds.legendFarg;
+              e.strokeStyle = ds.legendFarg;
+            }
+          });
+          return etiketter;
         }
       }
-    });
-    opt.scales = {
+    };
+  }
+
+  function tooltipRad(formatera) {
+    return function (it) {
+      if (it.parsed.y === null) return it.dataset.label + ": –";
+      var rad = it.dataset.label + ": " + formatera(it.parsed.y);
+      var text = it.dataset.indikatorText
+        && it.dataset.indikatorText[it.dataIndex];
+      return text ? rad + " (" + text + ")" : rad;
+    };
+  }
+
+  function basAxlar(ytitel, matt) {
+    return {
       x: K.kategoriAxel({ titel: "Valår" }),
       y: K.mattAxel({
         titel: ytitel,
@@ -108,6 +108,15 @@
         }
       })
     };
+  }
+
+  function basOptions(ytitel, formatera, matt) {
+    var opt = K.diagramStomme({
+      pekar: "nearest",
+      legend: basLegend(),
+      tooltip: { label: tooltipRad(formatera) }
+    });
+    opt.scales = basAxlar(ytitel, matt || valtMatt());
     return opt;
   }
 
@@ -164,56 +173,70 @@
     return trassel;
   }
 
+  function saknas(d, a) { return d.giltiga[a] === null || d.giltiga[a] === undefined; }
+
+  /* Åren distriktet varken fanns eller har en härkomst. */
+  function saknadeAr(d) {
+    return arStr().filter(function (a) { return !egetAr(d, a) && !harkomst(d, a); })
+      .map(function (a) { return d.namn + " " + a; });
+  }
+
+  /* Övergångarna där distriktet fanns båda åren men inte går att jämföra. */
+  function omritadeOvergangar(d) {
+    return L.data.overgangar.filter(function (o) {
+      var delar = o.split("-");
+      return !d.jamforbart[o] && !saknas(d, delar[0]) && !saknas(d, delar[1]);
+    }).map(function (o) { return d.namn + " " + visaOvergang(o); });
+  }
+
+  function harkomstNot(harkomster) {
+    return "Streckad linje med ihålig punkt: valdistriktet fanns inte " +
+      "det året, och talet är i stället områdets &ndash; siffrorna för det " +
+      "distrikt marken låg i då (" + esc(harkomster.join("; ")) + "). Det " +
+      "är en indikator för området och inte distriktets resultat" +
+      (valtMatt() === "antal"
+        ? "; antalet röster är dessutom vägt efter yta och därför grovt"
+        : "") + ".";
+  }
+
+  function saknadNot(saknade, medGrupp) {
+    return "Avbrott i linjen: valdistriktet fanns inte det året, och " +
+      "ingen källa anger vilket distrikt marken låg i (" +
+      esc(saknade.join(", ")) + ")." +
+      (medGrupp ? " Gruppens linje ritas bara de år alla markerade " +
+        "distrikt har ett tal, eftersom summan annars inte är gruppen." : "");
+  }
+
+  function omritadNot(omritade) {
+    return "Streckad linje: Valmyndigheten anser inte att distriktet " +
+      "går att jämföra mellan de två valen, eftersom gränserna ritades om (" +
+      esc(omritade.join(", ")) + ").";
+  }
+
+  function dubbelNot(lista) {
+    var trassel = dubbelraknade(lista);
+    return trassel.length
+      ? "Observera: " + esc(trassel.join(", ")) + " är också " +
+        "ursprung för ett annat markerat distrikt, så gruppens " +
+        "indikatorår innehåller de rösterna två gånger."
+      : null;
+  }
+
+  function samla(lista, del) {
+    return lista.reduce(function (alla, d) { return alla.concat(del(d)); }, []);
+  }
+
   function brottsNoter(slugar, medGrupp) {
-    var saknade = [], omritade = [], harkomster = [], noter = [];
     var lista = slugar.map(function (s) { return distriktFor(s); }).filter(Boolean);
-    lista.forEach(function (d) {
-      var h = harkomstText(d);
-      if (h) harkomster.push(h);
-      arStr().forEach(function (a) {
-        if (!egetAr(d, a) && !harkomst(d, a)) {
-          saknade.push(d.namn + " " + a);
-        }
-      });
-      L.data.overgangar.forEach(function (o) {
-        var delar = o.split("-");
-        if (d.jamforbart[o]) return;
-        if (d.giltiga[delar[0]] === null || d.giltiga[delar[0]] === undefined ||
-            d.giltiga[delar[1]] === null || d.giltiga[delar[1]] === undefined) {
-          return;
-        }
-        omritade.push(d.namn + " " + visaOvergang(o));
-      });
-    });
-    if (harkomster.length) {
-      noter.push("Streckad linje med ihålig punkt: valdistriktet fanns inte " +
-        "det året, och talet är i stället områdets &ndash; siffrorna för det " +
-        "distrikt marken låg i då (" + esc(harkomster.join("; ")) + "). Det " +
-        "är en indikator för området och inte distriktets resultat" +
-        (valtMatt() === "antal"
-          ? "; antalet röster är dessutom vägt efter yta och därför grovt"
-          : "") + ".");
-    }
-    if (saknade.length) {
-      noter.push("Avbrott i linjen: valdistriktet fanns inte det året, och " +
-        "ingen källa anger vilket distrikt marken låg i (" +
-        esc(saknade.join(", ")) + ")." +
-        (medGrupp ? " Gruppens linje ritas bara de år alla markerade " +
-          "distrikt har ett tal, eftersom summan annars inte är gruppen." : ""));
-    }
-    if (omritade.length) {
-      noter.push("Streckad linje: Valmyndigheten anser inte att distriktet " +
-        "går att jämföra mellan de två valen, eftersom gränserna ritades om (" +
-        esc(omritade.join(", ")) + ").");
-    }
-    if (medGrupp) {
-      var trassel = dubbelraknade(lista);
-      if (trassel.length) {
-        noter.push("Observera: " + esc(trassel.join(", ")) + " är också " +
-          "ursprung för ett annat markerat distrikt, så gruppens " +
-          "indikatorår innehåller de rösterna två gånger.");
-      }
-    }
+    var harkomster = lista.map(harkomstText).filter(Boolean);
+    var saknade = samla(lista, saknadeAr);
+    var omritade = samla(lista, omritadeOvergangar);
+    var noter = [];
+    if (harkomster.length) noter.push(harkomstNot(harkomster));
+    if (saknade.length) noter.push(saknadNot(saknade, medGrupp));
+    if (omritade.length) noter.push(omritadNot(omritade));
+    var dubbel = medGrupp ? dubbelNot(lista) : null;
+    if (dubbel) noter.push(dubbel);
     return noter;
   }
 

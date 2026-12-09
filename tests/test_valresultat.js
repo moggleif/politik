@@ -155,15 +155,15 @@ test("varde: andelen räknas på områdets summor, inte som snitt av procenttal"
   const g = V.gruppSerie(FIL, ["gamla", "nytt"]);
   /* 2026: Gamla 60 av 100 (60 %), Nytt 160 av 400 (40 %). Summorna ger
      220 av 500 = 44 %; ett snitt av procenttalen hade gett 50 %. */
-  assert.equal(V.varde(FIL, g, "S", "2026", "andel"), 44);
-  assert.equal(V.varde(FIL, g, "S", "2022", "andel"), 50);
-  assert.equal(V.varde(FIL, g, "S", "2026", "antal"), 220);
+  assert.equal(V.andel(FIL, g, "S", "2026"), 44);
+  assert.equal(V.andel(FIL, g, "S", "2022"), 50);
+  assert.equal(V.antal(FIL, g, "S", "2026"), 220);
 });
 
 test("varde är null – aldrig noll – när partiet saknas eller området inte är komplett", () => {
   const g = V.gruppSerie(FIL, ["gamla", "nytt"]);
-  assert.equal(V.varde(FIL, g, "L", "2018", "andel"), null);
-  assert.equal(V.varde(FIL, V.distriktSerie(nytt, true), "S", "2018", "antal"), null);
+  assert.equal(V.andel(FIL, g, "L", "2018"), null);
+  assert.equal(V.antal(FIL, V.distriktSerie(nytt, true), "S", "2018"), null);
 });
 
 /* ---------- Adressraden ---------- */

@@ -50,9 +50,9 @@
     return b - a;
   }
 
-  function ritaForandring() {
-    var parti = valtParti();
-    var overgang = valdOvergang();
+  /* Distrikten som går att jämföra, störst förändring först, och
+     namnen på dem som inte gör det. */
+  function forandringar(parti, overgang) {
     var poster = [];
     var utelamnade = [];
     L.data.distrikt.forEach(function (d) {
@@ -61,59 +61,91 @@
       else poster.push({ namn: d.namn, slug: d.slug, v: f });
     });
     poster.sort(function (a, b) { return b.v - a.v; });
+    return { poster: poster, utelamnade: utelamnade };
+  }
 
+  function forandringsFarger(poster) {
     var nagraValda = valdaSlugar().length > 0;
-    var farger = poster.map(function (p) {
+    return poster.map(function (p) {
       var stark = p.v >= 0 ? FARG.bla : FARG.rod;
       return (!nagraValda || L.valda[p.slug]) ? stark : tonad(stark);
     });
+  }
 
-    var chart = K.rita("diagram-forandring", {
-      type: "bar",
-      data: {
-        labels: poster.map(function (p) { return p.namn; }),
-        datasets: [{
-          label: partiNamn(parti) + ", " + visaOvergang(overgang),
-          data: poster.map(function (p) { return p.v; }),
-          backgroundColor: farger,
-          borderColor: farger,
-          borderWidth: 1
-        }]
-      },
-      options: {
-        indexAxis: "y",
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: function (it) {
-                return valtMatt() === "antal"
-                  ? tecken(it.parsed.x) + " röster"
-                  : procentenheter(it.parsed.x);
-              }
+  function forandringsOptions() {
+    return {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (it) {
+              return valtMatt() === "antal"
+                ? tecken(it.parsed.x) + " röster"
+                : procentenheter(it.parsed.x);
             }
           }
-        },
-        scales: {
-          x: forandringsAxel(),
-          y: K.kategoriAxel({ ticks: { autoSkip: false, font: { size: 11 } } })
         }
+      },
+      scales: {
+        x: forandringsAxel(),
+        y: K.kategoriAxel({ ticks: { autoSkip: false, font: { size: 11 } } })
       }
-    }, Math.max(320, 22 * poster.length + 90));
+    };
+  }
+
+  function forandringsData(poster, etikett) {
+    var farger = forandringsFarger(poster);
+    return {
+      labels: poster.map(function (p) { return p.namn; }),
+      datasets: [{
+        label: etikett,
+        data: poster.map(function (p) { return p.v; }),
+        backgroundColor: farger,
+        borderColor: farger,
+        borderWidth: 1
+      }]
+    };
+  }
+
+  function ritaForandring() {
+    var parti = valtParti();
+    var overgang = valdOvergang();
+    var urval = forandringar(parti, overgang);
+    var chart = K.rita("diagram-forandring", {
+      type: "bar",
+      data: forandringsData(urval.poster, partiNamn(parti) + ", " + visaOvergang(overgang)),
+      options: forandringsOptions()
+    }, Math.max(320, 22 * urval.poster.length + 90));
 
     el("rubrik-forandring").textContent =
       "Var gick " + partiNamn(parti) + " fram, och var backade det?";
-
-    K.sattDataNot("not-forandring", utelamnade.length
+    K.sattDataNot("not-forandring", urval.utelamnade.length
       ? "Utelämnade, eftersom valdistriktet ritades om eller inte fanns " +
-        "båda åren: " + esc(utelamnade.join(", ")) + "."
+        "båda åren: " + esc(urval.utelamnade.join(", ")) + "."
       : "");
     return chart;
   }
 
   /* ---------- Tabellen ---------- */
+
+  function tabellRad(d, parti, overgang) {
+    var serie = distriktSerie(d, true);
+    var celler = arStr().map(function (a) {
+      var v = varde(serie, parti, a);
+      return v === null ? "–"
+        : (valtMatt() === "antal" ? talSv(v) : talSv(v, 1));
+    });
+    var f = forandring(d, overgang, parti);
+    celler.push(f === null ? "–"
+      : (valtMatt() === "antal" ? tecken(f) : tecken(f, 1)));
+    var markerad = L.valda[d.slug] ? ' class="rad-markerad"' : "";
+    return "<tr" + markerad + "><th scope=\"row\">" + esc(d.namn) + "</th>" +
+      celler.map(function (c) { return "<td>" + c + "</td>"; }).join("") +
+      "</tr>";
+  }
 
   function ritaTabell() {
     var parti = valtParti();
@@ -121,21 +153,8 @@
     var rubriker = ["Valdistrikt"].concat(arStr().map(function (a) {
       return a + (valtMatt() === "antal" ? "" : " %");
     })).concat(["Förändring " + visaOvergang(overgang)]);
-
     var kropp = L.data.distrikt.map(function (d) {
-      var serie = distriktSerie(d, true);
-      var celler = arStr().map(function (a) {
-        var v = varde(serie, parti, a);
-        return v === null ? "–"
-          : (valtMatt() === "antal" ? talSv(v) : talSv(v, 1));
-      });
-      var f = forandring(d, overgang, parti);
-      celler.push(f === null ? "–"
-        : (valtMatt() === "antal" ? tecken(f) : tecken(f, 1)));
-      var markerad = L.valda[d.slug] ? ' class="rad-markerad"' : "";
-      return "<tr" + markerad + "><th scope=\"row\">" + esc(d.namn) + "</th>" +
-        celler.map(function (c) { return "<td>" + c + "</td>"; }).join("") +
-        "</tr>";
+      return tabellRad(d, parti, overgang);
     }).join("");
 
     el("tabell-distrikt").innerHTML =
