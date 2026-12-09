@@ -6,7 +6,7 @@ from stod import ladda
 
 build_meritvarden = ladda("build_meritvarden")
 meritvarden_ar = ladda("meritvarden_ar")
-build_slutbetyg = ladda("build_slutbetyg")
+slutbetyg_serie = ladda("slutbetyg_serie")
 
 
 class TestMeritvarden(unittest.TestCase):
@@ -73,7 +73,7 @@ class TestMeritvarden(unittest.TestCase):
 
 
 class TestSlutbetyg(unittest.TestCase):
-    """build_slutbetyg: elevvägd sammanslagning och seriebygget."""
+    """slutbetyg_serie: elevvägd sammanslagning och seriebygget."""
 
     def rad(self, antal, poang, examen=None):
         r = {"antal": antal, "betygspoang": poang, "betygspoangExamen": None,
@@ -82,14 +82,14 @@ class TestSlutbetyg(unittest.TestCase):
 
     def test_vag_ihop_vager_med_antal_elever(self):
         # 10 elever à 10,0 och 30 elever à 14,0 -> (100+420)/40 = 13,0
-        ut = build_slutbetyg.vag_ihop([self.rad(10, 10.0), self.rad(30, 14.0)])
+        ut = slutbetyg_serie.vag_ihop([self.rad(10, 10.0), self.rad(30, 14.0)])
         self.assertEqual(ut["antal"], 40)
         self.assertEqual(ut["betygspoang"], 13.0)
         self.assertEqual(ut["betygspoangVikt"], 40)
 
     def test_vag_ihop_vager_varje_matt_for_sig(self):
         """En rad med dold examensandel får inte vikt i det måttet."""
-        ut = build_slutbetyg.vag_ihop([
+        ut = slutbetyg_serie.vag_ihop([
             self.rad(10, 10.0, examen=80.0),
             self.rad(30, 14.0, examen=None),
         ])
@@ -99,7 +99,7 @@ class TestSlutbetyg(unittest.TestCase):
         self.assertEqual(ut["dolda"], 0)
 
     def test_vag_ihop_helt_dolda_rader(self):
-        ut = build_slutbetyg.vag_ihop([self.rad(None, None)])
+        ut = slutbetyg_serie.vag_ihop([self.rad(None, None)])
         self.assertIsNone(ut["antal"])
         self.assertIsNone(ut["betygspoang"])
         self.assertEqual(ut["dolda"], 1)
@@ -109,7 +109,7 @@ class TestSlutbetyg(unittest.TestCase):
         v1 = {"antal": 50, "betygspoang": 13.0, "betygspoangExamen": None,
               "andelExamen": None, "andelGrundlBehorighet": None}
         v2 = dict(v1, betygspoang=14.0)
-        serie = build_slutbetyg.gor_serie(
+        serie = slutbetyg_serie.gor_serie(
             "Testprogrammet",
             {"Aranäsgymnasiet": {"2014": v1},
              "Elof Lindälvs gymnasium": {"2015": v2}},
@@ -126,7 +126,7 @@ class TestSlutbetyg(unittest.TestCase):
     def test_gor_serie_delad_far_skolan_i_namnet(self):
         v = {"antal": 50, "betygspoang": 13.0, "betygspoangExamen": None,
              "andelExamen": None, "andelGrundlBehorighet": None}
-        serie = build_slutbetyg.gor_serie(
+        serie = slutbetyg_serie.gor_serie(
             "Testprogrammet", {"Aranäsgymnasiet": {"2014": v}},
             {"Aranäsgymnasiet": ["2014"]}, delad=True)
         self.assertIn("–", serie["namn"])
@@ -137,7 +137,7 @@ class TestSlutbetyg(unittest.TestCase):
         tom = {"antal": None, "betygspoang": None, "betygspoangExamen": None,
                "andelExamen": None, "andelGrundlBehorighet": None}
         full = dict(tom, antal=50, betygspoang=13.0)
-        serie = build_slutbetyg.gor_serie(
+        serie = slutbetyg_serie.gor_serie(
             "Testprogrammet",
             {"Aranäsgymnasiet": {"2014": full},
              "Elof Lindälvs gymnasium": {"2014": tom}},
