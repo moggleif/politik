@@ -541,7 +541,8 @@ scripts/
   build_kull.py                 Bygger docs/data-kull.json: antagningen år X
                                 parad med avgångseleverna år X+3, per program
   build_amnesbetyg.py           Bygger docs/data-amnesbetyg.json, en serie per
-                                ämne i årskurs 9
+                                ämne i årskurs 9 (serierna i
+                                amnesbetyg_serier.py)
   build_grundskolor.py          Bygger docs/data-grundskolor.json: skolenheterna
                                 förda ihop till skolor (program.GRUNDSKOLOR),
                                 en serie per skola

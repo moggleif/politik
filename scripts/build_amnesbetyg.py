@@ -28,114 +28,80 @@ Körs:  python3 scripts/build_amnesbetyg.py
 import math
 from pathlib import Path
 
+from amnesbetyg_serier import HUVUDMAN, amnen
 from filer import lasa_json, skriv_json
 from program import POANG_MAX
 
 ROT = Path(__file__).resolve().parent.parent
-HUVUDMAN = "Samtliga"
+KALLFALT = ("ar", "lasar", "rapportTitel", "kalla", "kallaUrl", "statistikUrl", "hamtad")
 
-# Mått som bärs över per ämne och år
-FALT = ["antal", "antalFlickor", "antalPojkar", "betygspoang", "andelAE",
-        "betygspoangFlickor", "andelAEFlickor", "betygspoangPojkar", "andelAEPojkar"]
 
+def karnamnen(serier: list, antal_ar: int) -> list:
+    """Det fasta ämnesurvalet: de ämnen som har betygspoäng samtliga läsår.
+
+    Årssnittet räknas över det urvalet, av två skäl:
+
+     1. Annars driver sammansättningen serien. Faller ett ämne bort ett
+        år ändras snittet av vilka ämnen som ingår, inte av betygen.
+     2. Elevantalet går inte att vikta med. Läsåret 2024/25 dubbelprickar
+        Skolverket antalet elever i engelska, matematik och svenska men
+        redovisar ändå betygen. En elevviktning skulle tyst utesluta just
+        de ämnena och lyfta snittet – matematik är ett av de lägsta.
+
+    Ämnena läses av samma årskull och är nästan lika stora, så ett ovägt
+    medelvärde över det fasta urvalet ligger mycket nära ett elevviktat.
+    """
+    return [x["namn"] for x in serier if x["arMedPoang"] == antal_ar]
+
+
+def medel(varden):
+    v = [x for x in varden if x is not None]
+    return round(math.fsum(v) / len(v), 2) if v else None
+
+
+def arssumma(d: dict, serier: list, karn: list) -> dict:
+    """Ett läsårs snitt över kärnämnena och antalet ämnen som redovisas."""
+    a = d["ar"]
+    karna = [x["varden"][a] for x in serier
+             if x["namn"] in karn and x["varden"].get(a)]
+    alla = [x["varden"][a] for x in serier
+            if x["varden"].get(a) and x["varden"][a]["betygspoang"] is not None]
+    antal = [r["antal"] for r in alla if r["antal"]]
+    return {
+        "ar": a,
+        "lasar": d.get("lasar"),
+        "antalAmnen": len([x for x in serier if x["varden"].get(a)]),
+        "amnenMedPoang": len(alla),
+        "betygspoang": medel([r["betygspoang"] for r in karna]),
+        "andelAE": medel([r["andelAE"] for r in karna]),
+        "elever": max(antal) if antal else None,
+    }
 
 
 def bygg(arsfiler: list) -> dict:
     """Hela utdatan som en ren funktion av läsårsfilerna, så att den går
-    att kontrollräkna i testerna utan att skriva någon fil."""
+    att kontrollräkna i testerna utan att skriva någon fil.
+
+    Stegen: en serie per ämne (amnesbetyg_serier.py), kärnämnena och
+    snittet per läsår.
+    """
     ar = [d["ar"] for d in arsfiler]
-
-    # ämne -> år -> mätvärden
-    per_amne = {}
-    for d in arsfiler:
-        for rad in d["amnen"]:
-            if rad["huvudman"] != HUVUDMAN:
-                continue
-            per_amne.setdefault(rad["amne"], {})[d["ar"]] = rad
-
-    amnen = []
-    for namn in sorted(per_amne):
-        varden = {}
-        for a in ar:
-            rad = per_amne[namn].get(a)
-            if rad is None:
-                varden[a] = None
-                continue
-            post = {f: rad.get(f) for f in FALT}
-            f, p = rad.get("betygspoangFlickor"), rad.get("betygspoangPojkar")
-            # Könsskillnaden är bara meningsfull när båda talen redovisas
-            post["konsskillnad"] = round(f - p, 1) if f is not None and p is not None else None
-            post["dolt"] = rad.get("markor") == ".."
-            varden[a] = post
-
-        med = [a for a in ar if varden[a] and varden[a]["betygspoang"] is not None]
-        amnen.append({
-            "namn": namn,
-            "varden": varden,
-            "arMedPoang": len(med),
-            "forstaAr": med[0] if med else None,
-            "sistaAr": med[-1] if med else None,
-            "forsta": varden[med[0]]["betygspoang"] if med else None,
-            "sista": varden[med[-1]]["betygspoang"] if med else None,
-            "forandring": (round(varden[med[-1]]["betygspoang"] - varden[med[0]]["betygspoang"], 1)
-                           if len(med) > 1 else None),
-            "redovisas": bool(med),
-        })
-
-    # Årssnittet räknas över ett **fast** ämnesurval: de ämnen som har
-    # betygspoäng samtliga läsår. Två skäl:
-    #
-    #  1. Annars driver sammansättningen serien. Faller ett ämne bort ett
-    #     år ändras snittet av vilka ämnen som ingår, inte av betygen.
-    #  2. Elevantalet går inte att vikta med. Läsåret 2024/25 dubbelprickar
-    #     Skolverket antalet elever i engelska, matematik och svenska men
-    #     redovisar ändå betygen. En elevviktning skulle tyst utesluta just
-    #     de ämnena och lyfta snittet – matematik är ett av de lägsta.
-    #
-    # Ämnena läses av samma årskull och är nästan lika stora, så ett ovägt
-    # medelvärde över det fasta urvalet ligger mycket nära ett elevviktat.
-    karnamnen = [x["namn"] for x in amnen if x["arMedPoang"] == len(ar)]
-
-    def medel(varden):
-        v = [x for x in varden if x is not None]
-        return round(math.fsum(v) / len(v), 2) if v else None
-
-    sammanfattning = []
-    for d in arsfiler:
-        a = d["ar"]
-        karna = [x["varden"][a] for x in amnen
-                 if x["namn"] in karnamnen and x["varden"].get(a)]
-        alla = [x["varden"][a] for x in amnen
-                if x["varden"].get(a) and x["varden"][a]["betygspoang"] is not None]
-        antal = [r["antal"] for r in alla if r["antal"]]
-        sammanfattning.append({
-            "ar": a,
-            "lasar": d.get("lasar"),
-            "antalAmnen": len([x for x in amnen if x["varden"].get(a)]),
-            "amnenMedPoang": len(alla),
-            "betygspoang": medel([r["betygspoang"] for r in karna]),
-            "andelAE": medel([r["andelAE"] for r in karna]),
-            "elever": max(antal) if antal else None,
-        })
-
-    ut = {
+    serier = amnen(arsfiler)
+    karn = karnamnen(serier, len(ar))
+    return {
         "kommun": arsfiler[-1]["kommun"],
         "serie": "Slutbetyg per ämne i årskurs 9",
         "niva": arsfiler[-1]["niva"],
         "matt": "Genomsnittlig betygspoäng (0–20) och andel med betyget A–E (%)",
         "maxPoang": POANG_MAX,
         "huvudman": HUVUDMAN,
-        "karnamnen": karnamnen,
+        "karnamnen": karn,
         "ar": ar,
         "lasar": {d["ar"]: d.get("lasar") for d in arsfiler},
-        "amnen": amnen,
-        "sammanfattning": sammanfattning,
-        "kallor": [{k: d.get(k) for k in
-                    ("ar", "lasar", "rapportTitel", "kalla", "kallaUrl", "statistikUrl", "hamtad")}
-                   for d in arsfiler],
+        "amnen": serier,
+        "sammanfattning": [arssumma(d, serier, karn) for d in arsfiler],
+        "kallor": [{k: d.get(k) for k in KALLFALT} for d in arsfiler],
     }
-
-    return ut
 
 
 def main() -> None:
