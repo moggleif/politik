@@ -136,6 +136,11 @@ module.exports = [
        lintens skull, vilket gör skripten svårare att läsa. */
     files: [
       "scripts/smoke_webbplats.js",
+      "scripts/smoke_sida.js",
+      "scripts/smoke_valresultat.js",
+      "scripts/smoke_harkomst.js",
+      "scripts/smoke_valbyte.js",
+      "scripts/smoke_treval.js",
       "scripts/tillganglighet.js",
       "scripts/facit_webbplats.js",
       "scripts/interaktion_webbplats.js",
