@@ -29,10 +29,10 @@ Resultatet sparas till data/scb/bnp.json.
 Körs:  python3 scripts/hamta_bnp.py
 """
 
-import json
 from datetime import date
 from pathlib import Path
 
+from filer import skriv_json
 from hamtning import posta
 
 ROT = Path(__file__).resolve().parent.parent
@@ -85,13 +85,8 @@ def hamta_folkmangd() -> dict:
             if int(rad["key"][-1]) >= FORSTA_AR}
 
 
-def main() -> None:
-    bnp = hamta_bnp()
-    folk = hamta_folkmangd()
-    if not bnp or not folk:
-        raise SystemExit("SCB svarade utan tal – hämtningen avbryts.")
-
-    ut = {
+def utdata(bnp: dict, folk: dict) -> dict:
+    return {
         "omrade": "Hela riket",
         "matt": "BNP till marknadspris, löpande priser (miljoner kronor), "
                 "och folkmängd 31 december",
@@ -105,17 +100,25 @@ def main() -> None:
         "folkmangd": dict(sorted(folk.items())),
     }
 
-    utfil = ROT / "data" / "scb" / "bnp.json"
-    utfil.parent.mkdir(parents=True, exist_ok=True)
-    utfil.write_text(json.dumps(ut, ensure_ascii=False, indent=2) + "\n",
-                     encoding="utf-8")
 
+def skriv_ut(utfil: Path, bnp: dict, folk: dict) -> None:
     bar, far = sorted(bnp), sorted(folk)
     print(f"Sparade till {utfil}")
     print(f"  BNP: {bar[0]}–{bar[-1]}, {bar[-1]}: {bnp[bar[-1]]:,.0f} mnkr"
           .replace(",", " "))
     print(f"  Folkmängd: {far[0]}–{far[-1]}, {far[-1]}: {folk[far[-1]]:,}"
           .replace(",", " "))
+
+
+def main() -> None:
+    bnp = hamta_bnp()
+    folk = hamta_folkmangd()
+    if not bnp or not folk:
+        raise SystemExit("SCB svarade utan tal – hämtningen avbryts.")
+    utfil = ROT / "data" / "scb" / "bnp.json"
+    utfil.parent.mkdir(parents=True, exist_ok=True)
+    skriv_json(utfil, utdata(bnp, folk), indrag=2)
+    skriv_ut(utfil, bnp, folk)
 
 
 if __name__ == "__main__":
