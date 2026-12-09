@@ -26,9 +26,8 @@ def visas(organ: dict, post: dict) -> bool:
     return organ["slag"] in ("styrelse", "au") or post["roll"] not in ("ledamot", "ersättare")
 
 
-def satt_uppdrag(uppdrag: dict, kod: str, alla: list, index: dict, koppla_alla) -> list:
-    """Kopplar partiets poster i besluten till platserna; svarar med de okopplade."""
-    poster = [{**p, "kortnamn": o["kortnamn"], "slag": o["slag"], "som": f"{o['kortnamn']}, {p['roll']}"}
-              for b in uppdrag["beslut"] for o in b["valda_organ"] for p in o["poster"]
-              if p["parti"] == kod and visas(o, p)]
-    return koppla_alla(poster, alla, index, satt_en)
+def partiets_poster(uppdrag: dict, kod: str) -> list:
+    """Partiets poster i besluten som sidan visar, med organ och vad de är."""
+    return [{**p, "kortnamn": o["kortnamn"], "slag": o["slag"], "som": f"{o['kortnamn']}, {p['roll']}"}
+            for b in uppdrag["beslut"] for o in b["valda_organ"] for p in o["poster"]
+            if p["parti"] == kod and visas(o, p)]
