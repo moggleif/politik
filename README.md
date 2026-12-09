@@ -540,6 +540,7 @@ scripts/
                                 slutbetyg_utdata.py)
   build_kull.py                 Bygger docs/data-kull.json: antagningen år X
                                 parad med avgångseleverna år X+3, per program
+                                (stegen i kull_par.py och kull_kohorter.py)
   build_amnesbetyg.py           Bygger docs/data-amnesbetyg.json, en serie per
                                 ämne i årskurs 9 (serierna i
                                 amnesbetyg_serier.py)

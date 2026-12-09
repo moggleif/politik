@@ -5,6 +5,7 @@ import unittest
 from stod import ladda
 
 build_kull = ladda("build_kull")
+kull_par = ladda("kull_par")
 
 
 def merit_stub():
@@ -94,7 +95,7 @@ class TestKullparning(unittest.TestCase):
     """build_kull: parningen och kullarnas statusar."""
 
     def test_parning_kraver_redovisad_skola(self):
-        par, merit_utan, slut_utan = build_kull.para_program(
+        par, merit_utan, slut_utan = kull_par.para_program(
             merit_stub(), slut_stub())
         self.assertEqual([mp["namn"] for mp, _ in par], ["Testprogrammet"])
         self.assertEqual([mp["namn"] for mp in merit_utan], ["Spökprogrammet"])
