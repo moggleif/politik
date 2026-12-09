@@ -1,7 +1,7 @@
 """Personfilernas källor, en funktion per källa som lägger sina uppgifter
-på personregistret, i den ordning build_personer.bygg anropar dem.
+på personregistret, i den ordning bygg_personer.bygg anropar dem.
 
-Del av scripts/build_personer.py, som beskriver vad varje källa säger.
+Del av scripts/bygg_personer.py, som beskriver vad varje källa säger.
 """
 
 import re

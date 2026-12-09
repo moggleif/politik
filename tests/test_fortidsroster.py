@@ -4,13 +4,13 @@ import unittest
 
 from stod import ladda
 
-build_fortidsroster = ladda("build_fortidsroster")
+bygg_fortidsroster = ladda("bygg_fortidsroster")
 fortidsroster_val = ladda("fortidsroster_val")
 
 
 def bygg(*filer):
     """bygg med indatafilerna i samma ordning som Indata tar dem."""
-    return build_fortidsroster.bygg(build_fortidsroster.Indata(*filer))
+    return bygg_fortidsroster.bygg(bygg_fortidsroster.Indata(*filer))
 
 
 def fortid_csv(datum, rader):
@@ -30,7 +30,7 @@ def fortid_csv(datum, rader):
 
 
 class TestFortidsroster(unittest.TestCase):
-    """build_fortidsroster: områden, dagar kvar, vilka dagar som tas med,
+    """bygg_fortidsroster: områden, dagar kvar, vilka dagar som tas med,
     lokallistan och nämnaren – för kommun, län och rike."""
 
     # 2022: fyra dagar, valdag söndag 2022-09-11, allt klart.

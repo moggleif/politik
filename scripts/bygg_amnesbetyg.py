@@ -22,14 +22,14 @@ teckenspråk och delar av moderna språk – får inga värden alls. De tas
 med i utdatan ändå, markerade, så att sidan kan skriva ut att de finns
 men inte går att redovisa.
 
-Körs:  python3 scripts/build_amnesbetyg.py
+Körs:  python3 scripts/bygg_amnesbetyg.py
 """
 
 import math
 from pathlib import Path
 
 from amnesbetyg_serier import HUVUDMAN, amnen
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from program import POANG_MAX
 
 ROT = Path(__file__).resolve().parent.parent
@@ -109,7 +109,7 @@ def main() -> None:
     if not filer:
         raise SystemExit("Inga filer i data/amnesbetyg/ – kör hamta_amnesbetyg.py först")
 
-    arsfiler = [lasa_json(f) for f in filer]
+    arsfiler = [las_json(f) for f in filer]
     ut = bygg(arsfiler)
     ar, amnen = ut["ar"], ut["amnen"]
     utfil = ROT / "docs" / "data-amnesbetyg.json"

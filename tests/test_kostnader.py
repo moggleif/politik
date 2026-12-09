@@ -5,11 +5,11 @@ import unittest
 
 from stod import ROT, ladda
 
-build_kostnader = ladda("build_kostnader")
+bygg_kostnader = ladda("bygg_kostnader")
 
 
 class TestKostnaderFastaPriser(unittest.TestCase):
-    """build_kostnader: KPI-omräkningen och det som följer ur den.
+    """bygg_kostnader: KPI-omräkningen och det som följer ur den.
 
     Facit går att räkna för hand: med KPI 100 -> 200 är prisnivån
     dubbelt så hög, och ett belopp från det första året motsvarar det
@@ -51,12 +51,12 @@ class TestKostnaderFastaPriser(unittest.TestCase):
         raise AssertionError("måttet saknas i utdatan")
 
     def test_prisnivan_ar_senaste_aret_med_bade_kostnad_och_kpi(self):
-        ut = build_kostnader.bygg(self.kolada(), self.KPI)
+        ut = bygg_kostnader.bygg(self.kolada(), self.KPI)
         self.assertEqual(ut["prisniva"], 2022)
 
     def test_beloppen_raknas_om_med_kvoten_mellan_arens_kpi(self):
         """1000 kr år 2020 (KPI 100) är 2000 kr i 2022 års pengar (KPI 200)."""
-        ut = build_kostnader.bygg(self.kolada(), self.KPI)
+        ut = bygg_kostnader.bygg(self.kolada(), self.KPI)
         v = self.kommunal(ut)["omraden"]["1384"]["varden"]
         self.assertEqual(v[2020]["nominell"], 1000)
         self.assertEqual(v[2020]["fast"], 2000)
@@ -67,7 +67,7 @@ class TestKostnaderFastaPriser(unittest.TestCase):
     def test_forandringen_raknas_pa_fasta_priser(self):
         """Nominellt steg 2022 med 60 %, realt med 0 %: hela ökningen var
         prisnivån. Det är just den skillnaden sidan finns för."""
-        v = self.kommunal(build_kostnader.bygg(self.kolada(), self.KPI)
+        v = self.kommunal(bygg_kostnader.bygg(self.kolada(), self.KPI)
                           )["omraden"]["1384"]["varden"]
         self.assertIsNone(v[2020]["forandring"])
         self.assertEqual(v[2021]["forandring"], 20.0)   # 2000 -> 2400
@@ -79,7 +79,7 @@ class TestKostnaderFastaPriser(unittest.TestCase):
         KPI-serien börjar 2020 här, så 2019 saknar omräkningstal. Sista
         året med både kostnad och KPI är då 2020, och det blir prisnivån."""
         kolada = self.kolada(kommunal={"2019": 900.0, "2020": 1000.0})
-        ut = build_kostnader.bygg(kolada, self.KPI)
+        ut = bygg_kostnader.bygg(kolada, self.KPI)
         self.assertEqual(ut["prisniva"], 2020)
         v = self.kommunal(ut)["omraden"]["1384"]["varden"]
         self.assertEqual(v[2019]["nominell"], 900)
@@ -90,7 +90,7 @@ class TestKostnaderFastaPriser(unittest.TestCase):
 
     def test_jamforelsen_mot_riket_bara_dar_riket_finns(self):
         kolada = self.kolada(riket={"2022": 3000.0})
-        v = self.kommunal(build_kostnader.bygg(kolada, self.KPI)
+        v = self.kommunal(bygg_kostnader.bygg(kolada, self.KPI)
                           )["omraden"]["1384"]["varden"]
         self.assertIsNone(v[2020]["motRiket"])
         self.assertIsNone(v[2021]["motRiket"])
@@ -98,12 +98,12 @@ class TestKostnaderFastaPriser(unittest.TestCase):
 
     def test_riket_jamfors_inte_med_sig_sjalvt(self):
         kolada = self.kolada(riket={"2022": 3000.0})
-        riket = self.kommunal(build_kostnader.bygg(kolada, self.KPI)
+        riket = self.kommunal(bygg_kostnader.bygg(kolada, self.KPI)
                               )["omraden"]["0000"]["varden"]
         self.assertIsNone(riket[2022]["motRiket"])
 
     def test_realTotal_ar_forandringen_over_hela_serien(self):
-        o = self.kommunal(build_kostnader.bygg(self.kolada(), self.KPI)
+        o = self.kommunal(bygg_kostnader.bygg(self.kolada(), self.KPI)
                           )["omraden"]["1384"]
         self.assertEqual(o["forstaFast"], 2000)
         self.assertEqual(o["sistaFast"], 2400)
@@ -116,7 +116,7 @@ class TestKostnaderFastaPriser(unittest.TestCase):
         2021 – annars jämförs kommunens utveckling från 2020 med rikets
         från 2021, och den bilden är fel."""
         kolada = self.kolada(riket={"2021": 3000.0, "2022": 3300.0})
-        post = self.kommunal(build_kostnader.bygg(kolada, self.KPI))
+        post = self.kommunal(bygg_kostnader.bygg(kolada, self.KPI))
         self.assertEqual(post["indexBasAr"], 2021)
         self.assertEqual(post["omraden"]["1384"]["varden"][2021]["index"], 100.0)
         self.assertEqual(post["omraden"]["0000"]["varden"][2021]["index"], 100.0)
@@ -125,7 +125,7 @@ class TestKostnaderFastaPriser(unittest.TestCase):
         """Ett index på löpande priser hade mätt inflationen, inte
         kostnaden: nominellt steg 2022 med 60 %, realt med ingenting."""
         kolada = self.kolada(riket={"2020": 1000.0, "2022": 2000.0})
-        post = self.kommunal(build_kostnader.bygg(kolada, self.KPI))
+        post = self.kommunal(bygg_kostnader.bygg(kolada, self.KPI))
         v = post["omraden"]["1384"]["varden"]
         self.assertEqual(post["indexBasAr"], 2020)
         self.assertEqual(v[2020]["index"], 100.0)      # 2000 kr fast
@@ -136,7 +136,7 @@ class TestKostnaderFastaPriser(unittest.TestCase):
         """Kommunens längre historia ska inte tappas bort – de åren
         räknas mot samma bas och hamnar under 100."""
         kolada = self.kolada(riket={"2022": 3000.0})
-        post = self.kommunal(build_kostnader.bygg(kolada, self.KPI))
+        post = self.kommunal(bygg_kostnader.bygg(kolada, self.KPI))
         v = post["omraden"]["1384"]["varden"]
         self.assertEqual(post["indexBasAr"], 2022)
         self.assertEqual(v[2022]["index"], 100.0)
@@ -147,14 +147,14 @@ class TestKostnaderFastaPriser(unittest.TestCase):
         det ska synas vid bygget."""
         kolada = self.kolada(slag=[("undervisning", {"2020": 400.0}),
                                    ("lokaler", {"2020": 400.0})])
-        self.assertTrue(build_kostnader.kontrollera_kostnadsslag(kolada))
+        self.assertTrue(bygg_kostnader.kontrollera_kostnadsslag(kolada))
         kolada = self.kolada(slag=[("undervisning", {"2020": 600.0}),
                                    ("lokaler", {"2020": 400.0})])
-        self.assertEqual(build_kostnader.kontrollera_kostnadsslag(kolada), [])
+        self.assertEqual(bygg_kostnader.kontrollera_kostnadsslag(kolada), [])
 
     def test_utan_kpi_gar_bygget_inte_att_gora(self):
         with self.assertRaises(SystemExit):
-            build_kostnader.bygg(self.kolada(), dict(self.KPI, kpi={"1999": 100.0}))
+            bygg_kostnader.bygg(self.kolada(), dict(self.KPI, kpi={"1999": 100.0}))
 
 
 class TestKostnaderKallorna(unittest.TestCase):
@@ -194,4 +194,4 @@ class TestKostnaderKallorna(unittest.TestCase):
         """Inom Kolada ska slagen summera exakt till kostnaden per elev –
         annars går den staplade bilden inte ihop med linjen ovanför."""
         self.assertEqual(
-            build_kostnader.kontrollera_kostnadsslag(self.kolada), [])
+            bygg_kostnader.kontrollera_kostnadsslag(self.kolada), [])

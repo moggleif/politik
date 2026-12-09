@@ -4,7 +4,7 @@
    avgångsbetygen år X+3. Måtten har olika skalor (meritvärde 0–340,
    andelar 0–100 %, betygspoäng 0–20) och visas därför aldrig i samma
    diagram. Läser docs/data-nian-gymnasiet.json, byggd av
-   scripts/build_nian_gymnasiet.py.
+   scripts/bygg_nian_gymnasiet.py.
 
    Skriptet är delat i en fil per avsnitt (#132), från nian-grund.js
    till nian-kortsagt.js, som läses in i ordning före den här. Här står

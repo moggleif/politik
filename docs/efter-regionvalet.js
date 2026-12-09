@@ -1,7 +1,7 @@
 /* Efter regionvalet — partiernas valsedlar till regionfullmäktige i Region
    Halland i nummerordning, och vad platserna blev.
    Läser docs/data-efter-regionvalet.json, byggd av
-   scripts/build_efter_regionvalet.py ur data/regionfullmaktige/
+   scripts/bygg_efter_regionvalet.py ur data/regionfullmaktige/
    (Valmyndighetens valsedlar, ledamöter och ersättare, Region Hallands
    valbeslut).
 

@@ -1,4 +1,4 @@
-"""build_befolkning: seriernas ordning ur SCB-filen och grenarna som dagens
+"""bygg_befolkning: seriernas ordning ur SCB-filen och grenarna som dagens
 data inte går igenom – en åldersgrupp som saknas och år utan folkmängd."""
 
 import contextlib
@@ -7,7 +7,7 @@ import unittest
 
 from stod import ladda
 
-befolkning = ladda("build_befolkning")
+befolkning = ladda("bygg_befolkning")
 
 
 class TestSerierFor(unittest.TestCase):

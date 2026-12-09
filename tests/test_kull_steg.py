@@ -1,4 +1,4 @@
-"""Stegen i build_kull.py var för sig: parningens delar och kullarnas statusar."""
+"""Stegen i bygg_kull.py var för sig: parningens delar och kullarnas statusar."""
 
 import unittest
 
@@ -6,7 +6,7 @@ from stod import ladda
 
 kohorter = ladda("kull_kohorter")
 par = ladda("kull_par")
-build_kull = ladda("build_kull")
+bygg_kull = ladda("bygg_kull")
 
 
 def utbildning(program, skolor, poang):
@@ -60,7 +60,7 @@ class TestUtdata(unittest.TestCase):
     def test_kalluppgift(self):
         data = {"kallor": [{"ar": 2019, "hamtad": "2026-01-02"},
                            {"ar": 2021, "hamtad": "2026-03-04"}]}
-        self.assertEqual(build_kull.kalluppgift(data),
+        self.assertEqual(bygg_kull.kalluppgift(data),
                          {"antal": 2, "forsta": 2019, "sista": 2021,
                           "hamtad": "2026-03-04"})
 

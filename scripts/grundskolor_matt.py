@@ -1,6 +1,6 @@
 """Måtten för en grundskola ett år, ihopslagna ur skolenheterna.
 
-Hör till build_grundskolor.py, vars docstring beskriver reglerna för
+Hör till bygg_grundskolor.py, vars docstring beskriver reglerna för
 dolda värden och ~100.
 """
 
@@ -16,7 +16,7 @@ MATT = [
     ("behorigNaturTeknik", "behorigNaturTeknik", "antalBehorighet"),
 ]
 
-CIRKA_100 = 99.0      # hur ~100 ritas – se modul-docstringen i build_grundskolor.py
+CIRKA_100 = 99.0      # hur ~100 ritas – se modul-docstringen i bygg_grundskolor.py
 DOLT = {"v": None, "mark": "dolt"}
 
 
@@ -52,7 +52,7 @@ def sla_ihop(enheter: list, falt: str, vikt: str) -> dict:
     """Ett mått för en skola och ett år ur dess enheter det året.
 
     Returnerar {"v": värde eller None, "mark": None | "dolt" | "ca100" |
-    "ungefar"}. Se modul-docstringen i build_grundskolor.py för reglerna."""
+    "ungefar"}. Se modul-docstringen i bygg_grundskolor.py för reglerna."""
     varden = [enhetens_varde(e, falt) for e in enheter]
     if None in varden:
         return dict(DOLT)

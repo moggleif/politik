@@ -1,6 +1,6 @@
 """Kommunens snitt per huvudmannatyp och kontrollen mot enheterna.
 
-Hör till build_grundskolor.py.
+Hör till bygg_grundskolor.py.
 """
 
 import math

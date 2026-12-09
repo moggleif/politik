@@ -1,4 +1,4 @@
-"""Parningen i build_kull.py: varje meritvärdesserie med sin slutbetygsserie."""
+"""Parningen i bygg_kull.py: varje meritvärdesserie med sin slutbetygsserie."""
 
 
 def gemensamma_skolor(slut: dict, merit: dict) -> dict:

@@ -1,5 +1,5 @@
 /* Elevenkäter i Kungsbackas skolor.
-   Läser docs/data-enkater.json, byggd av scripts/build_enkater.py.
+   Läser docs/data-enkater.json, byggd av scripts/bygg_enkater.py.
 
    Två enkäter i samma diagram men skilda åt: Skolenkäten (blå, cirkel) och
    Göteborgsregionens regiongemensamma enkät (orange, triangel). Kommun- och

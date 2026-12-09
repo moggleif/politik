@@ -1,11 +1,11 @@
-"""Stegen i build_rodalinjer.py var för sig: kontrollerna och matrisens delar."""
+"""Stegen i bygg_rodalinjer.py var för sig: kontrollerna och matrisens delar."""
 
 import unittest
 
 from stod import ladda
 
 kontroll = ladda("rodalinjer_kontroll")
-rodalinjer = ladda("build_rodalinjer")
+rodalinjer = ladda("bygg_rodalinjer")
 
 
 def besked(**andrat):

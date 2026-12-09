@@ -1,4 +1,4 @@
-"""build_amnesbetyg.bygg i grenarna som dagens data inte går igenom: ett
+"""bygg_amnesbetyg.bygg i grenarna som dagens data inte går igenom: ett
 ämne som saknas ett år, andra huvudmän, ett ämne helt utan poäng och ett
 år utan kärnämnen eller elevantal."""
 
@@ -6,7 +6,7 @@ import unittest
 
 from stod import ladda
 
-amnesbetyg = ladda("build_amnesbetyg")
+amnesbetyg = ladda("bygg_amnesbetyg")
 
 
 def arsfil(ar, *rader):

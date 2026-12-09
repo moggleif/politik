@@ -25,12 +25,12 @@ en annan kommun. Därför byggs pendlingen in i samma datafil
 Programindelningen (yrkesprogram/högskoleförberedande) och namnbyten
 kommer ur program.py, så att de bara underhålls på ett ställe.
 
-Körs:  python3 scripts/build_nian_gymnasiet.py
+Körs:  python3 scripts/bygg_nian_gymnasiet.py
 """
 
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from nian_pendling import pendling
 from nian_program import bygg_program
 from nian_serier import brottsar, kompletta, kullar, serie_examen, serie_nian, serie_start
@@ -85,7 +85,7 @@ def kallor(*grupper) -> list:
 
 
 def las_mapp(mapp: str, prefix: str) -> list:
-    return [lasa_json(f)
+    return [las_json(f)
             for f in sorted((ROT / "data" / mapp).glob(f"{prefix}_*.json"))]
 
 

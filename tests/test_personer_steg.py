@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_personer = ladda("build_personer")
+bygg_personer = ladda("bygg_personer")
 grund = ladda("personer_grund")
 
 PARTI = grund.Parti("Moderaterna", "M")
@@ -21,7 +21,7 @@ def kandidatlista(ar, *kandidater):
 
 def bygg(**kallor):
     kallor = {"kandidater": {}, "valbeslut": {}, "troman": {"organisationer": []}, **kallor}
-    ut = build_personer.bygg(PARTI, grund.Kallor(**kallor))
+    ut = bygg_personer.bygg(PARTI, grund.Kallor(**kallor))
     return {p["namn"]: p for p in ut["personer"]}, ut
 
 
@@ -91,12 +91,12 @@ class TestOmbyggnad(unittest.TestCase):
     de byggdes."""
 
     def test_personfilerna_ar_reproducerbara(self):
-        kallor = build_personer.las_kallor()
-        utdata = {kort: build_personer.bygg(grund.Parti(namn, kort, alias), kallor)
-                  for namn, (kort, alias) in build_personer.PARTIER.items()}
+        kallor = bygg_personer.las_kallor()
+        utdata = {kort: bygg_personer.bygg(grund.Parti(namn, kort, alias), kallor)
+                  for namn, (kort, alias) in bygg_personer.PARTIER.items()}
         kopplingar = json.loads((ROT / "data" / "kopplingar.json").read_text(encoding="utf-8"))
         ladda("personer_kopplingar").tillampa_kopplingar(utdata, kopplingar)
-        for namn, (kort, _) in build_personer.PARTIER.items():
+        for namn, (kort, _) in bygg_personer.PARTIER.items():
             with self.subTest(parti=kort):
                 fil = ROT / "data" / "personer" / f"{grund.filnamn(namn)}.json"
                 sparad = json.loads(fil.read_text(encoding="utf-8"))

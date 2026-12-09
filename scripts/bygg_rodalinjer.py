@@ -40,13 +40,13 @@ men nej på att samarbeta med det (de två svaren motsäger då varandra).
 Kontrollerna och de partier och frågor som får förekomma ligger i
 rodalinjer_kontroll.py.
 
-Körs:  python3 scripts/build_rodalinjer.py
+Körs:  python3 scripts/bygg_rodalinjer.py
 """
 
 from itertools import product
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from rodalinjer_kontroll import FRAGEKODER, FRAGOR, KODER, PARTIER, SVAR, kontrollera
 
 ROT = Path(__file__).resolve().parent.parent
@@ -55,7 +55,7 @@ UT = ROT / "docs" / "data-rodalinjer.json"
 
 
 def las_indata():
-    return lasa_json(IN)
+    return las_json(IN)
 
 
 def rutor():

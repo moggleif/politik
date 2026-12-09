@@ -68,7 +68,7 @@ nybörjartalen i platser_elevtal.py, serierna per program i
 platser_serier.py och summan per år, nybörjarblocket och källorna i
 platser_utdata.py.
 
-Körs:  python3 scripts/build_platser.py
+Körs:  python3 scripts/bygg_platser.py
 """
 
 import json

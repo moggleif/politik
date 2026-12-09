@@ -7,7 +7,7 @@ from stod import ROT, ladda
 
 hamta_uppdrag = ladda("hamta_uppdrag")
 hamta_kf_val = ladda("hamta_kf_val")
-build_personer = ladda("build_personer")
+bygg_personer = ladda("bygg_personer")
 personer_grund = ladda("personer_grund")
 
 
@@ -152,7 +152,7 @@ class TestPersonfil(unittest.TestCase):
         {"fornamn": "Ermin", "efternamn": "Skoric", "person_id": "id-skoric", "parti": "M"}]}]}
 
     def setUp(self):
-        self.ut = build_personer.bygg(personer_grund.Parti("Moderaterna", "M"),
+        self.ut = bygg_personer.bygg(personer_grund.Parti("Moderaterna", "M"),
                                       personer_grund.Kallor(self.KAND, self.BESLUT, self.TROMAN))
         self.p = {p["namn"]: p for p in self.ut["personer"]}
 

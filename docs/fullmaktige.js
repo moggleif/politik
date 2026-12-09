@@ -1,6 +1,6 @@
 /* Kommunfullmäktiges inspelade möten — längd, visningar, ärenden och
    inlägg, med länk till varje inspelning.
-   Läser docs/data-fullmaktige.json, byggd av scripts/build_fullmaktige.py
+   Läser docs/data-fullmaktige.json, byggd av scripts/bygg_fullmaktige.py
    ur kommunens sida om webbsändningarna, Screen9-sändningarna och
    YouTube-spellistan.
 

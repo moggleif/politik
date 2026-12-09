@@ -41,7 +41,7 @@ import sys
 from collections import Counter
 from datetime import date
 
-from matchning_las import DATA, las_kandidater, lasa_bestamda, protokollnamn
+from matchning_las import DATA, las_kandidater, las_bestamda, protokollnamn
 from matchning_lankar import bygg_spar, kalibrera, namnge
 from matchning_logg import LOGGORDNING_KONTROLL
 from matchning_valda import valda_val
@@ -159,7 +159,7 @@ def bekrafta_enligt_argumenten(namngivna: list, valda: dict) -> None:
 def main() -> None:
     kand = las_kandidater()
     kal = kalibrera(kand)
-    bestamda = lasa_bestamda(kand)
+    bestamda = las_bestamda(kand)
     namngivna = namnge(bygg_spar(kand), protokollnamn())
     valda = alla_valda(namngivna, kand)
     stat = statistik(namngivna)

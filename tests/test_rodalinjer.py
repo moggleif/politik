@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda
 
-build_rodalinjer = ladda("build_rodalinjer")
+bygg_rodalinjer = ladda("bygg_rodalinjer")
 
 
 class TestRodalinjer(unittest.TestCase):
@@ -35,12 +35,12 @@ class TestRodalinjer(unittest.TestCase):
         return [c for c in ut["celler"] if (c["parti"], c["om"], c["fraga"]) == (parti, om, fraga)][0]
 
     def test_matrisen_har_alla_par_men_inte_diagonalen(self):
-        ut = build_rodalinjer.bygg(self.indata())
+        ut = bygg_rodalinjer.bygg(self.indata())
         self.assertEqual(len(ut["celler"]), 2 * 8 * 7)
         self.assertFalse([c for c in ut["celler"] if c["parti"] == c["om"]])
 
     def test_det_som_saknas_ar_oklart_och_inte_nej(self):
-        ut = build_rodalinjer.bygg(self.indata())
+        ut = bygg_rodalinjer.bygg(self.indata())
         self.assertEqual(self.cell(ut, "m", "v", "regera")["svar"], "oklart")
         # Ett nej om regering är inget besked om samarbete
         self.assertEqual(self.cell(ut, "s", "sd", "samarbeta")["svar"], "oklart")
@@ -48,12 +48,12 @@ class TestRodalinjer(unittest.TestCase):
         self.assertEqual(self.cell(ut, "sd", "s", "regera")["svar"], "oklart")
 
     def test_antalen_stammer(self):
-        ut = build_rodalinjer.bygg(self.indata())
+        ut = bygg_rodalinjer.bygg(self.indata())
         self.assertEqual(ut["antal"]["regera"], {"ja": 0, "nej": 2, "oklart": 54})
         self.assertEqual(ut["antal"]["samarbeta"], {"ja": 1, "nej": 0, "oklart": 55})
 
     def test_kallorna_numreras_i_den_ordning_de_forst_anvands(self):
-        ut = build_rodalinjer.bygg(self.indata())
+        ut = bygg_rodalinjer.bygg(self.indata())
         self.assertEqual(self.cell(ut, "s", "sd", "regera")["kallor"], [1])    # b först
         self.assertEqual(self.cell(ut, "c", "v", "regera")["kallor"], [2])
         self.assertEqual(self.cell(ut, "s", "c", "samarbeta")["kallor"], [2, 1])
@@ -78,14 +78,14 @@ class TestRodalinjer(unittest.TestCase):
                 {"parti": "c", "om": "v", "fraga": "samarbeta", "svar": "nej", "kallor": ["b"], "not": ""}],
         ]:
             with self.assertRaises(SystemExit, msg=besked):
-                build_rodalinjer.bygg(self.indata(besked))
+                bygg_rodalinjer.bygg(self.indata(besked))
 
     def test_oanvand_kalla_stoppar_bygget(self):
         with self.assertRaises(SystemExit):
-            build_rodalinjer.bygg(self.indata(self.indata()["besked"][:1]))
+            bygg_rodalinjer.bygg(self.indata(self.indata()["besked"][:1]))
 
     def test_oklart_far_ha_kalla(self):
-        ut = build_rodalinjer.bygg(self.indata([
+        ut = bygg_rodalinjer.bygg(self.indata([
             {"parti": "kd", "om": "sd", "fraga": "regera", "svar": "oklart",
              "kallor": ["a"], "not": "öppen"},
             {"parti": "c", "om": "v", "fraga": "regera", "svar": "nej",

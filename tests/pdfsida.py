@@ -63,7 +63,7 @@ def med_pypdf(sokvag, nummer):
     return {"text": pypdf.PdfReader(sokvag).pages[nummer].extract_text() or ""}
 
 
-def spara(data, namn):
+def skriv(data, namn):
     FIXTURER.mkdir(parents=True, exist_ok=True)
     (FIXTURER / f"{namn}.json").write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -71,4 +71,4 @@ def spara(data, namn):
 
 if __name__ == "__main__":
     las_med = med_pypdf if sys.argv[4:] == ["pypdf"] else med_pdfplumber
-    spara(las_med(sys.argv[1], int(sys.argv[2])), sys.argv[3])
+    skriv(las_med(sys.argv[1], int(sys.argv[2])), sys.argv[3])

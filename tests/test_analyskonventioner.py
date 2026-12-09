@@ -7,7 +7,7 @@ from pathlib import Path
 
 from stod import ROT, ladda
 
-build_meritvarden = ladda("build_meritvarden")
+bygg_meritvarden = ladda("bygg_meritvarden")
 
 IDENTITETSSPRAK = ("är fortfarande samma utbildning", "är samma utbildning",
                    "är samma program", "samma utbildning som bytt hus")
@@ -39,12 +39,12 @@ class TestAnalyskonventioner(unittest.TestCase):
         return (ROT / vag).read_text(encoding="utf-8")
 
     def metodtext(self):
-        return build_meritvarden.nyckla(self.las("docs/metod.html"))
+        return bygg_meritvarden.nyckla(self.las("docs/metod.html"))
 
     def sammanslagningar(self):
         """Varje fall där två eller fler gamla namn pekar på samma nya."""
         per_nytt = {}
-        for (program, gammal), ny in build_meritvarden.INRIKTNING_BYTT_NAMN.items():
+        for (program, gammal), ny in bygg_meritvarden.INRIKTNING_BYTT_NAMN.items():
             per_nytt.setdefault((program, ny), []).append(gammal)
         return {k: v for k, v in per_nytt.items() if len(v) > 1}
 
@@ -60,7 +60,7 @@ class TestAnalyskonventioner(unittest.TestCase):
         slagna = self.sammanslagningar()
         self.assertTrue(slagna, "inga sammanslagningar hittades i byggkoden")
         for (program, ny), gamla in sorted(slagna.items()):
-            self.assertIn(build_meritvarden.nyckla(program), text,
+            self.assertIn(bygg_meritvarden.nyckla(program), text,
                           f"{program} saknas på metodsidan")
             for gammal in gamla:
                 namn = gammal.removesuffix(" larling").strip()
@@ -97,12 +97,12 @@ class TestAnalyskonventioner(unittest.TestCase):
                 any("Vård- och omsorg" in n and "Anställd lärling" in n
                     for n in namn),
                 f"{ar}: Vård- och omsorg står inte som anställd lärling")
-        self.assertFalse(hasattr(build_meritvarden, "DELALIAS"))
+        self.assertFalse(hasattr(bygg_meritvarden, "DELALIAS"))
 
     def test_nycklarna_skiljer_anstalld_larling_fran_larling(self):
         self.assertNotEqual(
-            build_meritvarden.inriktningsnyckel("Svetsteknik, anställd lärling"),
-            build_meritvarden.inriktningsnyckel("Svetsteknik, Lärling"))
+            bygg_meritvarden.inriktningsnyckel("Svetsteknik, anställd lärling"),
+            bygg_meritvarden.inriktningsnyckel("Svetsteknik, Lärling"))
 
     def test_serierna_bryts_vid_formbytet(self):
         """…och serierna ska därför brytas vid formbytet, inte spänna över det."""
@@ -136,7 +136,7 @@ class TestAnalyskonventioner(unittest.TestCase):
 
     def test_konventionen_star_i_kallorna_och_byggkoden(self):
         self.assertIn("analyskonvention", flytande(ROT / "data" / "KALLOR.md"))
-        bygg = flytande(ROT / "scripts" / "build_meritvarden.py")
+        bygg = flytande(ROT / "scripts" / "bygg_meritvarden.py")
         self.assertIn("normaliseras till samma serie", bygg)
         self.assertIn("ANALYSKONVENTION", bygg)
         flyttregel = flytande(ROT / "scripts" / "meritvarden_program.py")

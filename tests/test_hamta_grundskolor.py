@@ -45,7 +45,7 @@ def kommunrader(antal="100", yrkes="90,0"):
 
 def las(*texter):
     with mock.patch.object(skolverket, "hamta_csv", side_effect=list(texter)):
-        return hamta.lasa_ar(2026)
+        return hamta.las_ar(2026)
 
 
 class TestLasaAr(unittest.TestCase):

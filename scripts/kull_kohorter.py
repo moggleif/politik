@@ -1,4 +1,4 @@
-"""Kullarna i build_kull.py: antagningen år X mot avgången år X+3, med status.
+"""Kullarna i bygg_kull.py: antagningen år X mot avgången år X+3, med status.
 
 Varje rad får en status per sida, så att sidan kan skilja på riktiga
 värden, sekretess (dubbelprickning), år utan rapport och år som ännu

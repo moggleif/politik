@@ -1,6 +1,6 @@
 """Prognosernas fel mot utfallet, mätt på fyra sätt.
 
-Del av scripts/build_data.py, som beskriver filerna som byggs. Ett mått
+Del av scripts/bygg_data.py, som beskriver filerna som byggs. Ett mått
 per funktion: felet per prognos, träffsäkerheten per avstånd, skevheten
 per årgång och felet vid en fast horisont.
 """

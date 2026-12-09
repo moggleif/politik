@@ -1,5 +1,5 @@
 /* Grundskolorna i årskurs 9, skola för skola.
-   Läser docs/data-grundskolor.json, byggd av scripts/build_grundskolor.py.
+   Läser docs/data-grundskolor.json, byggd av scripts/bygg_grundskolor.py.
 
    Måtten har olika skalor – andelar 0–100 % och meritvärde 0–340 – och
    visas därför aldrig i samma diagram: ett mått i taget, med en väljare.

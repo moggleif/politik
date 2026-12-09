@@ -1,6 +1,6 @@
 """Rapportens rader sorterade till program, programgrupper och bortsorterat.
 
-Hör till build_slutbetyg.py, vars docstring säger varför de fristående
+Hör till bygg_slutbetyg.py, vars docstring säger varför de fristående
 skolornas rader läses in men sorteras bort.
 """
 

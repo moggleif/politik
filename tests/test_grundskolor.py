@@ -5,7 +5,7 @@ import unittest
 
 from stod import ROT, ladda, GrundskolorStod
 
-build_grundskolor = ladda("build_grundskolor")
+bygg_grundskolor = ladda("bygg_grundskolor")
 grundskolor_matt = ladda("grundskolor_matt")
 grundskolor_skolor = ladda("grundskolor_skolor")
 program_modul = ladda("program")
@@ -32,7 +32,7 @@ FACIT_MERIT_2026 = {
 
 
 class TestGrundskolor(GrundskolorStod, unittest.TestCase):
-    """build_grundskolor: enheter vägs ihop till skolor."""
+    """bygg_grundskolor: enheter vägs ihop till skolor."""
 
     def test_meritvardet_vags_med_elevantal(self):
         # (240·30 + 220·10) / 40 = 235,0 – ett ovägt medel vore 230,0
@@ -102,7 +102,7 @@ class TestGrundskolor(GrundskolorStod, unittest.TestCase):
     def test_enhet_utan_mappning_stoppar_bygget(self):
         fil = self.arsfil(2026, [self.enhet("000", "Okänd", 30, 240.0)])
         with self.assertRaises(SystemExit):
-            build_grundskolor.bygg([fil])
+            bygg_grundskolor.bygg([fil])
 
     def test_enhet_i_tva_skolor_stoppar(self):
         from unittest import mock
@@ -124,7 +124,7 @@ class TestGrundskolor(GrundskolorStod, unittest.TestCase):
                  self.arsfil(2027, [self.enhet("2", "S B", 40, 250.0),
                                     self.enhet("3", "T", 20, 232.0)])]
         with mock.patch.object(grundskolor_skolor, "GRUNDSKOLOR", skolor):
-            ut = build_grundskolor.bygg(filer)
+            ut = bygg_grundskolor.bygg(filer)
         s_ = next(x for x in ut["skolor"] if x["id"] == "s")
         self.assertEqual(list(s_["varden"]), ["2025", "2027"])
         self.assertEqual(s_["varden"]["2027"]["meritvarde"]["v"], 250.0)
@@ -153,7 +153,7 @@ class TestGrundskolor(GrundskolorStod, unittest.TestCase):
     def test_data_grundskolor_ar_reproducerbar(self):
         arsfiler = [json.loads(f.read_text(encoding="utf-8")) for f in
                     sorted((ROT / "data" / "grundskolor").glob("grundskolor_*.json"))]
-        ombyggd = json.loads(json.dumps(build_grundskolor.bygg(arsfiler)))
+        ombyggd = json.loads(json.dumps(bygg_grundskolor.bygg(arsfiler)))
         self.assertEqual(ombyggd, json.loads(
             (ROT / "docs" / "data-grundskolor.json").read_text(encoding="utf-8")))
 

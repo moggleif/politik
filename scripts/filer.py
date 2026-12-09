@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 
-def lasa_json(sokvag: Path):
+def las_json(sokvag: Path):
     return json.loads(sokvag.read_text(encoding="utf-8"))
 
 

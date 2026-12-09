@@ -70,7 +70,7 @@ def amnespost(rad: list) -> dict:
     }
 
 
-def lasa_ar(ar: int) -> dict | None:
+def las_ar(ar: int) -> dict | None:
     rader = skolverket.rader_i(skolverket.hamta_csv(EXPORT_ID, ar))
     amnen = [amnespost(rad) for rad in rader if ar_kommunens(rad)]
     if not amnen:
@@ -95,7 +95,7 @@ def main() -> None:
     ut = ROT / "data" / "amnesbetyg"
     ut.mkdir(parents=True, exist_ok=True)
     skrivna = 0
-    for ar, data in las_aren(aren, lasa_ar):
+    for ar, data in las_aren(aren, las_ar):
         fil = ut / f"amnesbetyg_{ar}.json"
         skriv_json(fil, data)
         samtliga = [a for a in data["amnen"] if a["huvudman"] == "Samtliga"]

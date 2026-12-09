@@ -1,6 +1,6 @@
 """Skolverkets nybörjartal delade i programserier och summeringsrader.
 
-Hör till build_platser.py, vars docstring säger varför talen läggs
+Hör till bygg_platser.py, vars docstring säger varför talen läggs
 bredvid platserna och varför bara de nationella programmen får dem.
 """
 

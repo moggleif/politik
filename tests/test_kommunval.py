@@ -5,8 +5,8 @@ import unittest
 
 from stod import ladda, valdistrikt, valkalla
 
-build_valresultat = ladda("build_valresultat")
-Valindata = build_valresultat.Valindata
+bygg_valresultat = ladda("bygg_valresultat")
+Valindata = bygg_valresultat.Valindata
 valhamtning_form = ladda("valhamtning_form")
 val = ladda("val")
 
@@ -56,7 +56,7 @@ class TestPartinormalisering(unittest.TestCase):
 
 
 class TestKommunval(unittest.TestCase):
-    """build_valresultat: rösterna, de saknade åren, uppsamlingsdistriktet
+    """bygg_valresultat: rösterna, de saknade åren, uppsamlingsdistriktet
     och jämförbarheten mellan valen."""
 
     # Tre val. "Norr" finns hela vägen. "Söder" tillkommer först 2018.
@@ -93,7 +93,7 @@ class TestKommunval(unittest.TestCase):
     }
 
     def setUp(self):
-        self.d = build_valresultat.bygg(Valindata(self.KALLOR, self.JAMFORBARHET))
+        self.d = bygg_valresultat.bygg(Valindata(self.KALLOR, self.JAMFORBARHET))
         self.rader = {r["namn"]: r for r in self.d["distrikt"]}
 
     def test_raderna_ar_distrikten_i_senaste_valet(self):
@@ -162,7 +162,7 @@ class TestKommunval(unittest.TestCase):
         kallor = json.loads(json.dumps(self.KALLOR))
         kallor = {int(a): v for a, v in kallor.items()}
         kallor[2010]["distrikt"][0]["namn"] = "Norra distriktet"
-        d = build_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET))
+        d = bygg_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET))
         rad = [r for r in d["distrikt"] if r["namn"] == "Norr"][0]
         self.assertEqual(rad["tidigareNamn"], {"2010": "Norra distriktet"})
 

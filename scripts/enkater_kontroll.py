@@ -1,6 +1,6 @@
 """Skolenkätens kommunrad räknad om ur de kommunala skolornas enheter.
 
-Hör till build_enkater.py, vars docstring beskriver kontrollen.
+Hör till bygg_enkater.py, vars docstring beskriver kontrollen.
 """
 
 from enkater_grupper import GRUPP_AV
@@ -60,7 +60,7 @@ def kontrollera_raden(nyckel, enheter, k):
 
 
 def kontrollera_kommunraden(rader):
-    """Se modulens docstring i build_enkater.py, avsnittet Kontroll."""
+    """Se modulens docstring i bygg_enkater.py, avsnittet Kontroll."""
     kommunrad = kommunrader(rader)
     for n, enheter in kommunala_enheter(rader).items():
         k = kommunrad.get(n)

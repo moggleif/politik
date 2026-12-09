@@ -1,6 +1,6 @@
 """Enkätradernas värden samlade per serie och år, och skolornas uppgifter.
 
-Hör till build_enkater.py, vars docstring säger vad en serie är.
+Hör till bygg_enkater.py, vars docstring säger vad en serie är.
 """
 
 from collections import defaultdict

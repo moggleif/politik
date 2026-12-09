@@ -1,6 +1,6 @@
 """Kontrollerna av feriejobbens indata: varje tal ska stå i sitt citat.
 
-Hör till build_feriejobb.py, vars docstring säger varför bygget hellre
+Hör till bygg_feriejobb.py, vars docstring säger varför bygget hellre
 stannar än sparar ett tal som inte går att belägga.
 """
 

@@ -4,12 +4,12 @@ import unittest
 
 from stod import ladda
 
-build_nian_gymnasiet = ladda("build_nian_gymnasiet")
+bygg_nian_gymnasiet = ladda("bygg_nian_gymnasiet")
 skolverket = ladda("skolverket")
 
 
 class TestNianTillGymnasiet(unittest.TestCase):
-    """build_nian_gymnasiet: kullkedjan, meritvärdesbrottet, korrelationen
+    """bygg_nian_gymnasiet: kullkedjan, meritvärdesbrottet, korrelationen
     och pendlingens kontrollsumma."""
 
     def nianfil(self, ar, lasar, meritamnen, varden):
@@ -83,7 +83,7 @@ class TestNianTillGymnasiet(unittest.TestCase):
     def setUp(self):
         # Nian 2014–2017; gymnasiestart 2014–2015; examen 2017–2018.
         # Bara 2014 och 2015 har alla tre mätpunkterna.
-        self.ut = build_nian_gymnasiet.bygg(
+        self.ut = bygg_nian_gymnasiet.bygg(
             [self.nianfil(2014, "2013/14", 16, (228.0, 94.0)),
              self.nianfil(2015, "2014/15", 17, (242.0, 93.0)),
              self.nianfil(2016, "2015/16", 17, (244.0, 95.0)),

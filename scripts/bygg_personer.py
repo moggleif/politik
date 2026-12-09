@@ -34,7 +34,7 @@ Perioder utan underlag syns i `perioder` med status "saknas" och en
 anledning, i stället för att utebli. Kandidatlistor vars valbeslut inte
 fattats än (2026) står med status "valbeslut ej fattat".
 
-Körs: python3 scripts/build_personer.py [partinamn-i-kandidatfilen]
+Körs: python3 scripts/bygg_personer.py [partinamn-i-kandidatfilen]
       (utan argument: alla partier i PARTIER)
 """
 
@@ -42,7 +42,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from personer_grund import VAL, Kallor, Parti, Personer, filnamn, nyckel
 from personer_kallor import (bekrafta_troman, lagg_bekraftade, lagg_kandidaturer, lagg_narvaro,
                              lagg_valbeslut, markera_mandat)
@@ -132,7 +132,7 @@ def las_valbeslut() -> dict:
     valbeslut = {}
     for f in sorted((DATA / "uppdrag").glob("*_val_*.json")):
         organ, datum = f.stem.split("_val_")
-        valbeslut[f"{organ}/{datum}"] = lasa_json(f)
+        valbeslut[f"{organ}/{datum}"] = las_json(f)
     return valbeslut
 
 
@@ -140,14 +140,14 @@ def las_bekraftade() -> list:
     """Bekräftade platser ur matchningen, och de bestämda platserna i
     data/kopplingar_platser.json, som går före om samma plats finns i båda."""
     bek_fil = DATA / "matchning" / "bekraftade.json"
-    bekraftade = lasa_json(bek_fil)["platser"] if bek_fil.exists() else []
+    bekraftade = las_json(bek_fil)["platser"] if bek_fil.exists() else []
     best_fil = DATA / "kopplingar_platser.json"
     if not best_fil.exists():
         return bekraftade
     bestamda = {(b["parti"], b["val"], b["plats"]): {
         "parti": b["parti"], "val": b["val"], "plats": b["plats"], "namn": b["namn"],
         "sakerhet": b.get("sakerhet", "bestämd"), "grund": "bestämd av uppdragsgivaren"}
-        for b in lasa_json(best_fil)["platser"]}
+        for b in las_json(best_fil)["platser"]}
     return ([b for b in bekraftade if (b["parti"], b["val"], b["plats"]) not in bestamda]
             + list(bestamda.values()))
 
@@ -157,7 +157,7 @@ def las_valda() -> dict:
     Ersättarfilerna (ersattare_<år>.json) har en annan form och läses inte."""
     valda = {}
     for f in sorted((DATA / "valda").glob("[0-9]*.json")):
-        d = lasa_json(f)
+        d = las_json(f)
         valda[d["val"]] = {(r["parti"], r["listplats"]) for r in d["ledamoter"]}
     return valda
 
@@ -168,9 +168,9 @@ def las_kallor() -> Kallor:
         sys.exit("Ingen Troman-fil i data/uppdrag/ – kör hamta_uppdrag.py")
     narv_fil = DATA / "uppdrag" / "narvaro.json"
     return Kallor(
-        kandidater={int(f.stem): lasa_json(f) for f in sorted((DATA / "kandidater").glob("*.json"))},
-        valbeslut=las_valbeslut(), troman=lasa_json(trom[-1]),
-        narvaro=lasa_json(narv_fil) if narv_fil.exists() else None,
+        kandidater={int(f.stem): las_json(f) for f in sorted((DATA / "kandidater").glob("*.json"))},
+        valbeslut=las_valbeslut(), troman=las_json(trom[-1]),
+        narvaro=las_json(narv_fil) if narv_fil.exists() else None,
         bekraftade=las_bekraftade(), valda=las_valda())
 
 
@@ -195,7 +195,7 @@ def main(argv: list) -> None:
     UT.mkdir(parents=True, exist_ok=True)
     utdata = {PARTIER[n][0]: bygg(Parti(n, *PARTIER[n]), kallor) for n in partier}
     kopp_fil = DATA / "kopplingar.json"
-    oavgjorda = tillampa_kopplingar(utdata, lasa_json(kopp_fil)) if kopp_fil.exists() else []
+    oavgjorda = tillampa_kopplingar(utdata, las_json(kopp_fil)) if kopp_fil.exists() else []
     for partinamn in partier:
         ut = utdata[PARTIER[partinamn][0]]
         skriv_json(UT / f"{filnamn(partinamn)}.json", ut)

@@ -1,6 +1,6 @@
 """En slutbetygsserie: skolenheterna ihopvägda och åren lagda efter varandra.
 
-Hör till build_slutbetyg.py, vars docstring säger varför en flytt blir en
+Hör till bygg_slutbetyg.py, vars docstring säger varför en flytt blir en
 serie och en parallell utbildning två.
 """
 

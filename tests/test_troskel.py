@@ -5,8 +5,8 @@ import unittest
 
 from stod import ladda, valdistrikt, valkalla
 
-build_valresultat = ladda("build_valresultat")
-Valindata = build_valresultat.Valindata
+bygg_valresultat = ladda("bygg_valresultat")
+Valindata = bygg_valresultat.Valindata
 
 
 class TestTroskelnOverValen(unittest.TestCase):
@@ -29,16 +29,16 @@ class TestTroskelnOverValen(unittest.TestCase):
                               2026: {"M": 900, "Lokalt": 100}})
         region = self.kallor({2022: {"M": 990, "Lokalt": 10},
                               2026: {"M": 990, "Lokalt": 10}})
-        stora = build_valresultat.stora_over_valen(
+        stora = bygg_valresultat.stora_over_valen(
             {"kommun": kommun, "region": region})
         self.assertIn("Lokalt", stora)
-        d = build_valresultat.bygg(Valindata(region, self.JAMFORBARHET,
+        d = bygg_valresultat.bygg(Valindata(region, self.JAMFORBARHET,
                                              valnyckel="region", stora=stora))
         self.assertIn("Lokalt", [p["kod"] for p in d["partier"]])
         self.assertEqual(d["kommunTotalt"]["roster"]["Lokalt"]["2026"], 10)
 
         # Utan unionen hade partiet legat i ÖVR i regionvalet.
-        ensamt = build_valresultat.bygg(Valindata(region, self.JAMFORBARHET,
+        ensamt = bygg_valresultat.bygg(Valindata(region, self.JAMFORBARHET,
                                                   valnyckel="region"))
         self.assertNotIn("Lokalt", [p["kod"] for p in ensamt["partier"]])
 
@@ -46,7 +46,7 @@ class TestTroskelnOverValen(unittest.TestCase):
         """Partiet ställde upp 2022 men inte 2026."""
         kallor = self.kallor({2022: {"M": 900, "Lokalt": 100},
                               2026: {"M": 1000}})
-        d = build_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET,
+        d = bygg_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET,
                                              valnyckel="kommun", stora={"M", "Lokalt"}))
         self.assertEqual(d["kommunTotalt"]["roster"]["Lokalt"]["2022"], 100)
         self.assertIsNone(d["kommunTotalt"]["roster"]["Lokalt"]["2026"])
@@ -65,7 +65,7 @@ class TestTroskelnOverValen(unittest.TestCase):
                 valdistrikt("13840101", "Norr", {"M": 900, "Lokalt": 100}, 1000),
                 valdistrikt("13840102", "Söder", {"M": 1000}, 1000)]),
         }
-        d = build_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET,
+        d = bygg_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET,
                                              valnyckel="kommun", stora={"M", "Lokalt"}))
         soder = [r for r in d["distrikt"] if r["namn"] == "Söder"][0]
         self.assertEqual(soder["roster"]["Lokalt"]["2022"], 100)
@@ -78,7 +78,7 @@ class TestTroskelnOverValen(unittest.TestCase):
         bli antalet giltiga."""
         kallor = self.kallor({2022: {"M": 900, "ÖVR": 100},
                               2026: {"M": 1000}})
-        d = build_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET,
+        d = bygg_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET,
                                              valnyckel="kommun", stora={"M"}))
         self.assertEqual(d["kommunTotalt"]["roster"]["ÖVR"]["2026"], 0)
 
@@ -103,7 +103,7 @@ class TestKommunvalTroskel(unittest.TestCase):
                                    "indelning": "O"}}}}
 
     def setUp(self):
-        self.d = build_valresultat.bygg(Valindata(self.KALLOR, self.JAMFORBARHET))
+        self.d = bygg_valresultat.bygg(Valindata(self.KALLOR, self.JAMFORBARHET))
         self.norr = self.d["distrikt"][0]
 
     def test_troskeln_ar_tre_procent(self):
@@ -145,7 +145,7 @@ class TestKommunvalTroskel(unittest.TestCase):
         for a in (2022, 2026):
             kallor[a]["distrikt"].append(
                 valdistrikt("13840102", "Söder", {"M": 5, "Litet": 5}, 10))
-        d = build_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET))
+        d = bygg_valresultat.bygg(Valindata(kallor, self.JAMFORBARHET))
         self.assertNotIn("Litet", [p["kod"] for p in d["partier"]])
         soder = [r for r in d["distrikt"] if r["namn"] == "Söder"][0]
         self.assertEqual(soder["roster"]["ÖVR"]["2026"], 5)

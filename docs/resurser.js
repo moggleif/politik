@@ -1,5 +1,5 @@
 /* Grundskolans resurser — vad kommunen valde, inte vad skolan kostade.
-   Läser docs/data-resurser.json, byggd av scripts/build_resurser.py ur
+   Läser docs/data-resurser.json, byggd av scripts/bygg_resurser.py ur
    Kolada (avvikelse, referenskostnad, budgetandel) och SCB (skolåldern).
 
    Sidans genomgående egenskap: ingenting prisomräknas. Varje mått är en

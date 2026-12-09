@@ -1,6 +1,6 @@
 """Skolverkets skolenheter förda till skolorna på slutbetygssidan.
 
-Hör till build_slutbetyg.py, vars docstring säger varför enheterna vägs
+Hör till bygg_slutbetyg.py, vars docstring säger varför enheterna vägs
 ihop till skola och varför namnbyten slås ihop.
 """
 

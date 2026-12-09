@@ -50,7 +50,7 @@ def enhetspost(rad: list, rapport: Rapport) -> dict:
             "huvudmanNamn": rad[5].strip(), **post, "markor": ms}
 
 
-def lasa_rapport(rader: list, rapport: Rapport) -> dict:
+def las_rapport(rader: list, rapport: Rapport) -> dict:
     """Enheterna ur en rapport, en post per skolenhetskod.
 
     Exporten kan upprepa rader; första förekomsten vinner, och en

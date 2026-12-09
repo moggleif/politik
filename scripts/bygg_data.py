@@ -24,14 +24,14 @@ dödlighet. Hur mycket den historiskt avvikit från utfallet, och hur den
 står sig mot kommunens egen modell vid samma horisont, räknas fram här
 och redovisas på sidan.
 
-Körs:  python3 scripts/build_data.py [--kommun kungsbacka|varberg]
+Körs:  python3 scripts/bygg_data.py [--kommun kungsbacka|varberg]
 """
 
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from kohortframskrivning import bygg_kohort
 from prognosmatt import fel_per_prognos, skevhet, skevhet_per_argang, traffsakerhet_per_avstand
 
@@ -119,8 +119,8 @@ def rapportera(utfil: Path, ut: dict, utfall: dict) -> None:
 
 def bygg_kommun(kommun: str) -> None:
     konf = KOMMUNER[kommun]
-    scb = lasa_json(ROT / "data" / "scb" / konf["scb"])
-    rapporter = [lasa_json(f) for f in
+    scb = las_json(ROT / "data" / "scb" / konf["scb"])
+    rapporter = [las_json(f) for f in
                  sorted((ROT / "data" / konf["prognoser"]).glob("prognos_*.json"))]
     for nyckel, (utnamn, serie) in konf["serier"].items():
         utfall = utfallet(scb, serie.grupp)

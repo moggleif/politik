@@ -1,6 +1,6 @@
 """Sammanfattningen per år, nybörjarblocket och källorna i data-platser.json.
 
-Hör till build_platser.py, vars docstring säger varför jämförelsen bara
+Hör till bygg_platser.py, vars docstring säger varför jämförelsen bara
 täcker de program som har båda talen.
 """
 

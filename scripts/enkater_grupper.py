@@ -1,6 +1,6 @@
 """Grupperna, frågeområdena och de uteslutna raderna på enkätsidan.
 
-Hör till build_enkater.py, vars docstring säger varför raderna utesluts.
+Hör till bygg_enkater.py, vars docstring säger varför raderna utesluts.
 """
 
 # (källa, år, årskurs): rader som tas med i CSV:en men inte i serierna.

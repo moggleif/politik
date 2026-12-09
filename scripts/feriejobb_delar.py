@@ -1,7 +1,7 @@
 """Delarna av data-feriejobb.json: talen per år, noterna, enkäten,
 sommarjobben, förvaltningarna och källorna.
 
-Hör till build_feriejobb.py. Källorna numreras i den ordning de först
+Hör till bygg_feriejobb.py. Källorna numreras i den ordning de först
 används, så delarna byggs i sidans läsordning.
 """
 

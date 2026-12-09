@@ -1,6 +1,6 @@
 """Fullmäktiges möten summerade år för år.
 
-Hör till build_fullmaktige.py.
+Hör till bygg_fullmaktige.py.
 """
 
 

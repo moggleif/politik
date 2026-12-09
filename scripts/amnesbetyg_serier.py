@@ -1,6 +1,6 @@
 """Ämnesbetygen i årskurs 9 samlade till en serie per ämne.
 
-Hör till build_amnesbetyg.py.
+Hör till bygg_amnesbetyg.py.
 """
 
 HUVUDMAN = "Samtliga"

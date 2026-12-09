@@ -24,14 +24,14 @@ gällde vilket år följer med i utdatan, så att sidan kan skriva ut det.
 Där två skilda inriktningar förs ihop till en serie är det inte ens en
 normalisering utan en analyskonvention; se INRIKTNING_BYTT_NAMN nedan.
 
-Körs:  python3 scripts/build_meritvarden.py
+Körs:  python3 scripts/bygg_meritvarden.py
 """
 
 import re
 import unicodedata
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from meritvarden_ar import forandring, per_typ, sammanfattning_per_ar, utdata
 from meritvarden_program import normalisera_program
 from program import PROGRAM_BYTT_NAMN, typ_av  # noqa: F401 – delade listor
@@ -217,7 +217,7 @@ def main() -> None:
     filer = sorted((ROT / "data" / "antagning").glob("antagning_*.json"))
     if not filer:
         raise SystemExit("Hittar inga filer i data/antagning/")
-    argangar = [lasa_json(f) for f in filer]
+    argangar = [las_json(f) for f in filer]
 
     ut, okanda = bygg(argangar)
     for program in sorted(okanda):

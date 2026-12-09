@@ -4,23 +4,23 @@ import unittest
 
 from stod import ladda
 
-build_meritvarden = ladda("build_meritvarden")
+bygg_meritvarden = ladda("bygg_meritvarden")
 meritvarden_ar = ladda("meritvarden_ar")
 slutbetyg_serie = ladda("slutbetyg_serie")
 
 
 class TestMeritvarden(unittest.TestCase):
-    """build_meritvarden: namntolkning och medelvärden."""
+    """bygg_meritvarden: namntolkning och medelvärden."""
 
     def test_dela_utbildning_program_kod_inriktning(self):
-        program, inriktning, aretsnamn = build_meritvarden.dela_utbildning(
+        program, inriktning, aretsnamn = bygg_meritvarden.dela_utbildning(
             "Naturvetenskapsprogrammet NA - Naturvetenskap")
         self.assertEqual(program, "Naturvetenskapsprogrammet")
         self.assertEqual(inriktning, "Naturvetenskap")
         self.assertIsNone(aretsnamn)
 
     def test_dela_utbildning_utan_inriktning(self):
-        program, inriktning, aretsnamn = build_meritvarden.dela_utbildning(
+        program, inriktning, aretsnamn = bygg_meritvarden.dela_utbildning(
             "Teknikprogrammet TE")
         self.assertEqual(program, "Teknikprogrammet")
         self.assertEqual(inriktning, "")
@@ -28,21 +28,21 @@ class TestMeritvarden(unittest.TestCase):
 
     def test_dela_utbildning_namnbyte_ger_aretsnamn(self):
         """Handels ska föras till dagens namn men minnas rapportens."""
-        program, _, aretsnamn = build_meritvarden.dela_utbildning(
+        program, _, aretsnamn = bygg_meritvarden.dela_utbildning(
             "Handels- och administrationsprogrammet HA - Handel och service")
         self.assertEqual(program, "Försäljnings- och serviceprogrammet")
         self.assertEqual(aretsnamn, "Handels- och administrationsprogrammet")
 
     def test_inriktning_som_upprepar_programnamnet_stryks(self):
-        program, inriktning, _ = build_meritvarden.dela_utbildning(
+        program, inriktning, _ = bygg_meritvarden.dela_utbildning(
             "Vård- och omsorgsprogrammet VO - Vård- och omsorgsprogrammet")
         self.assertEqual(program, "Vård- och omsorgsprogrammet")
         self.assertEqual(inriktning, "")
 
     def test_inriktningsnyckel_ar_ordningsokanslig(self):
-        a = build_meritvarden.inriktningsnyckel(
+        a = bygg_meritvarden.inriktningsnyckel(
             "Särskild variant inom det estetiska området, Bild")
-        b = build_meritvarden.inriktningsnyckel(
+        b = bygg_meritvarden.inriktningsnyckel(
             "Bild, Särskild variant inom det estetiska området")
         self.assertEqual(a, b)
 
@@ -53,18 +53,18 @@ class TestMeritvarden(unittest.TestCase):
         som "Anställd lärling" 2025 och 2026, medan de industritekniska
         lärlingsutbildningarna bytte till "Lärling" samma år.
         """
-        self.assertNotEqual(build_meritvarden.inriktningsnyckel("Anställd lärling"),
-                            build_meritvarden.inriktningsnyckel("Lärling"))
+        self.assertNotEqual(bygg_meritvarden.inriktningsnyckel("Anställd lärling"),
+                            bygg_meritvarden.inriktningsnyckel("Lärling"))
 
     def test_typ_av(self):
-        self.assertEqual(build_meritvarden.typ_av("Naturvetenskapsprogrammet"),
+        self.assertEqual(bygg_meritvarden.typ_av("Naturvetenskapsprogrammet"),
                          "hogskoleforberedande")
-        self.assertEqual(build_meritvarden.typ_av("Vård- och omsorgsprogrammet"),
+        self.assertEqual(bygg_meritvarden.typ_av("Vård- och omsorgsprogrammet"),
                          "yrkesprogram")
         self.assertEqual(
-            build_meritvarden.typ_av("Introduktionsprogram, yrkesintroduktion"),
+            bygg_meritvarden.typ_av("Introduktionsprogram, yrkesintroduktion"),
             "introduktion")
-        self.assertEqual(build_meritvarden.typ_av("Påhittade programmet"),
+        self.assertEqual(bygg_meritvarden.typ_av("Påhittade programmet"),
                          "okant")
 
     def test_medel_ar_ovagt_och_avrundat(self):

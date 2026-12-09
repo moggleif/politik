@@ -39,7 +39,7 @@ NYCKEL = f"RF_{LAN}"
 ADRESS = "https://data.val.se/assets/valtillfallen/val{ar}/valdata/partier/kandidatur_{nyckel}.json"
 
 
-def spara(ar: int, url: str, data: dict) -> None:
+def skriv(ar: int, url: str, data: dict) -> None:
     ut = {"val": ar, "valtyp": "RF", "lan": LAN, "kalla": url, "hamtad": date.today().isoformat(),
           "partier": partier_med_listor(data)}
     (UT / f"kandidater_{ar}.json").write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -59,7 +59,7 @@ def main() -> None:
             print(f"{ar}: finns inte hos Valmyndigheten (404)")
             continue
         granska(ar, data, NYCKEL)
-        spara(ar, url, data)
+        skriv(ar, url, data)
 
 
 if __name__ == "__main__":

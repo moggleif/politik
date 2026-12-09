@@ -1,5 +1,5 @@
 /* Kostnad per elev i grundskolan — Kungsbacka och riket, i fasta priser.
-   Läser docs/data-kostnader.json, byggd av scripts/build_kostnader.py ur
+   Läser docs/data-kostnader.json, byggd av scripts/bygg_kostnader.py ur
    Kolada (kostnaderna) och SCB (konsumentprisindex).
 
    Sidans genomgående val är *måttet*: kostnaden för de elever som bor i

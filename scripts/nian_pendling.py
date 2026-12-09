@@ -1,6 +1,6 @@
 """Pendlingen till och från kommunens gymnasie- och grundskolor.
 
-Hör till build_nian_gymnasiet.py.
+Hör till bygg_nian_gymnasiet.py.
 """
 
 

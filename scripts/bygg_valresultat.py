@@ -58,15 +58,15 @@ indikator för området, inte ett valresultat för distriktet, och sidan
 ritar den med streckad linje. Tabellen och förändringstalen rör den
 inte.
 
-Körs:  python3 scripts/build_valresultat.py               (alla tre valen)
-       python3 scripts/build_valresultat.py --val region  (ett val)
+Körs:  python3 scripts/bygg_valresultat.py               (alla tre valen)
+       python3 scripts/bygg_valresultat.py --val region  (ett val)
 """
 
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from valen import AR, VALEN
 from valresultat_distrikt import (Indelning, distrikt_i_senaste_valet,
                                   distriktsrad, nedlagda)
@@ -83,7 +83,7 @@ DELAT = ROT / "data" / "valdistrikt"
 def las_kallor(valnyckel: str) -> dict:
     """Ett vals alla år: {år: innehållet i data/<valets mapp>/<år>.json}."""
     mapp = ROT / "data" / VALEN[valnyckel]["mapp"]
-    return {a: lasa_json(mapp / f"{a}.json")
+    return {a: las_json(mapp / f"{a}.json")
             for a in AR if (mapp / f"{a}.json").exists()}
 
 
@@ -144,8 +144,8 @@ def las_delat() -> tuple:
     ritas inga indikatorer för de distrikt Valmyndigheten inte anger något
     ursprung för, och resten av sidan är sig lik."""
     harkomstfil = DELAT / "harkomst.json"
-    harkomst = lasa_json(harkomstfil) if harkomstfil.exists() else {}
-    return lasa_json(DELAT / "jamforbarhet.json"), harkomst
+    harkomst = las_json(harkomstfil) if harkomstfil.exists() else {}
+    return las_json(DELAT / "jamforbarhet.json"), harkomst
 
 
 def las_alla_val() -> dict:

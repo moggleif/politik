@@ -4,11 +4,11 @@ import unittest
 
 from stod import ladda, PlatserStod
 
-build_platser = ladda("build_platser")
+bygg_platser = ladda("bygg_platser")
 
 
 class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
-    """build_platser: nybörjarna bredvid platserna, och jämförelsen."""
+    """bygg_platser: nybörjarna bredvid platserna, och jämförelsen."""
 
     def elevargang(self, ar, rader):
         """En årgång ur Skolverkets rapport, i det format bygget läser."""
@@ -28,7 +28,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_borjade_laggs_bredvid_platserna_samma_ar(self):
         """Läsåret 2026/27 är 2026 i båda källorna och ska mötas där."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)])],
             [self.elevargang(2026, [("Kommunal", "Teknikprogrammet", 64)])])
@@ -39,7 +39,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_bara_kommunala_skolor_raknas_som_borjade(self):
         """Utbudsbeslutet gäller kommunens skolor – de fristående står utanför."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)])],
             [self.elevargang(2026, [("Kommunal", "Teknikprogrammet", 64),
@@ -50,7 +50,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_ar_utan_elevstatistik_blir_null_inte_noll(self):
         """Läsåret publiceras våren efter. Tomt är inte detsamma som ingen."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)]),
              self.argang(2027, [self.rad("Aranäsgymnasiet",
@@ -67,7 +67,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
         Teckenvalet är hela poängen med måttet: stapeln ska peka åt det
         håll utfallet hamnade i förhållande till beslutet.
         """
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96),
                                 self.rad("Aranäsgymnasiet",
@@ -80,7 +80,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_skillnaden_blir_null_utan_elevtal_inte_noll(self):
         """Noll skulle betyda att beslutet träffade precis."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)]),
              self.argang(2027, [self.rad("Aranäsgymnasiet",
@@ -97,7 +97,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
         Annars vore differensen delvis ett mått på vilka rader som fanns:
         160 platser utan elevtal skulle dras av som om ingen börjat där.
         """
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96),
                                 self.rad("Aranäsgymnasiet",
@@ -111,7 +111,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_jamforelsens_skillnad_ar_summornas_skillnad(self):
         """Summan av programmens skillnader = summornas skillnad."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96),
                                 self.rad("Elof Lindälvs gymnasium",
@@ -130,7 +130,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
         De äldre elevåren ska följa med utan att tvinga in tomma år i
         platsserien – annars vore platsdiagrammet mest luft.
         """
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)])],
             [self.elevargang(2011, [("Kommunal", "Teknikprogrammet", 70)]),
@@ -143,7 +143,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_gammalt_programnamn_paras_med_dagens_serie(self):
         """Handels- och administration blev Försäljning och service 2021."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Försäljnings- och serviceprogrammet", 52)])],
             [self.elevargang(2011, [("Kommunal",
@@ -159,7 +159,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
         ett helt programs elever ur året – vilket de gjorde tills detta
         test fanns.
         """
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Försäljnings- och serviceprogrammet", 52)])],
             [self.elevargang(2022, [
@@ -176,7 +176,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
         som skolår 1. Att kalla det "började" vore fel mått, så varken
         summeringen eller de utbildningarna får ett tal.
         """
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Individuellt alternativ", 200)])],
             [self.elevargang(2026, [
@@ -193,7 +193,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_summeringsrader_blir_aldrig_programserier(self):
         """"Nationella program" är en summa i rapporten, inte ett program."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)])],
             [self.elevargang(2026, [("Kommunal", "Nationella program", 892),
@@ -203,7 +203,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
 
     def test_bygget_klarar_sig_utan_elevstatistik(self):
         """Hämtningen är ett eget steg; utan den ska sidan ändå gå att bygga."""
-        data, _ = build_platser.bygg(
+        data, _ = bygg_platser.bygg(
             [self.argang(2026, [self.rad("Aranäsgymnasiet",
                                          "Teknikprogrammet", 96)])])
         self.assertIsNone(data["borjade"])
@@ -217,7 +217,7 @@ class TestPlatserNyborjare(PlatserStod, unittest.TestCase):
         senare handling: de redovisas i efterhand och kan därför ha ett
         möte som ligger efter läsårets början.
         """
-        for argang in build_platser.las_argangar():
+        for argang in bygg_platser.las_argangar():
             forsta = int(argang["lasar"].split("/")[0])
             self.assertEqual(argang["antagningsar"], forsta)
             if argang["status"] != "redovisad":

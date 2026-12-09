@@ -180,7 +180,7 @@ def las(csvtext: str, ar: int) -> dict:
     }
 
 
-def spara(argang: dict) -> None:
+def skriv(argang: dict) -> None:
     UTKATALOG.mkdir(parents=True, exist_ok=True)
     ut = UTKATALOG / f"gymnasieelever_{argang['ar']}.json"
     ut.write_text(json.dumps(argang, ensure_ascii=False, indent=1) + "\n",
@@ -210,7 +210,7 @@ def main() -> None:
             if not args.ar:
                 break
             continue
-        spara(argang)
+        skriv(argang)
         print(sammanfattning(argang))
 
 

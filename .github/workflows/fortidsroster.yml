@@ -48,7 +48,7 @@ jobs:
       - name: Hämta Valmyndighetens fil
         run: python3 scripts/hamta_fortidsroster.py
       - name: Bygg om sidans datafil
-        run: python3 scripts/build_fortidsroster.py
+        run: python3 scripts/bygg_fortidsroster.py
       - name: Kontrollräkna
         run: python3 -m unittest discover tests -p "test_fortidsroster*.py"
       - name: Finns tokenen som får pusha till main?

@@ -34,7 +34,7 @@ på två ställen är en bugg som väntar på att glida isär.
 
 ```
 data/       Källdatat, ett uttag per fil. Ändras bara av hamta_*/extrahera_*.
-scripts/    hamta_*.py hämtar, extrahera_*.py läser PDF, build_*.py bygger
+scripts/    hamta_*.py hämtar, extrahera_*.py läser PDF, bygg_*.py bygger
             docs/data-*.json. *_webbplats.js granskar de färdiga sidorna.
 docs/       Själva hemsidan. En .html + dess .js per sida (en stor sida kan
             dela sitt skript i flera filer), plus de genererade
@@ -44,7 +44,7 @@ tests/      test_*.py (Python, en fil per område, delat i stod.py),
             sidorna ritar).
 ```
 
-Datat går åt ett håll: `data/` → `build_*.py` → `docs/data-*.json` → sidan.
+Datat går åt ett håll: `data/` → `bygg_*.py` → `docs/data-*.json` → sidan.
 **Redigera aldrig `docs/data*.json` för hand** – de är genererade, och
 reproducerbarhetstesterna faller om innehållet inte går att räkna fram ur
 `data/` igen.
@@ -92,7 +92,9 @@ reproducerbarhetstesterna faller om innehållet inte går att räkna fram ur
   aldrig för hand i en enskild sida; `--kontrollera` faller i CI om en sida
   hamnat i otakt.
 - **Namn skrivs på svenska**, i kod som i data: `varden`, `argangar`,
-  `lasaret`, `platser`. Följ omgivningens ordval.
+  `lasaret`, `platser`. Följ omgivningens ordval. Byggskripten heter
+  `bygg_*.py`, och funktioner som läser och skriver filer börjar med
+  `las_` och `skriv_`.
 
 ## Ren kod – strikt
 
@@ -142,7 +144,7 @@ funktion med parametrar, inte två.
    påhittade indata där facit går att räkna för hand, och stäms av mot de
    riktiga filerna. Försvaga eller ta aldrig bort ett befintligt test för att
    få grönt – de kodar verkliga buggar.
-3. **Bygg om datat** med berört `build_*.py` och checka in resultatet.
+3. **Bygg om datat** med berört `bygg_*.py` och checka in resultatet.
    Reproducerbarhetstestet jämför `docs/data-*.json` mot en ombyggnad.
 4. **Uppdatera fixturen.** Facit serveras ur `tests/fixtures/data/`, inte ur
    `docs/`. Ändrad datafil som ska synas i facit måste kopieras dit.

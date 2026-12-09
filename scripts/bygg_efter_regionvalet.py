@@ -30,13 +30,13 @@ Per plats:
   ordforande    [{organ}], vice [{organ, ordning}] i styrelse, utskott och nämnder
   osakra        uppdrag som kopplats på ett namn som bara liknar platsens
 
-Körs: python3 scripts/build_efter_regionvalet.py
+Körs: python3 scripts/bygg_efter_regionvalet.py
 """
 
 from datetime import date
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from rf_matchning import koppla, personnyckel
 from rf_uppdrag import partiets_poster, satt_en
 
@@ -56,7 +56,7 @@ PARTI = {
 
 def las(namn: str):
     fil = DATA / namn
-    return lasa_json(fil) if fil.exists() else None
+    return las_json(fil) if fil.exists() else None
 
 
 def tom_rad(k: dict) -> dict:

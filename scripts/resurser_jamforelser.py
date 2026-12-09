@@ -1,7 +1,7 @@
 """Jämförelserna på resurssidan: skolålderns andel av befolkningen,
 budgetandelen mot barnandelen, referenskostnaden och andelen av BNP.
 
-Hör till build_resurser.py.
+Hör till bygg_resurser.py.
 """
 
 KUNGSBACKA = "1384"

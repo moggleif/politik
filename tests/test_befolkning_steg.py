@@ -1,10 +1,10 @@
-"""Stegen i build_befolkning.py var för sig: årsraderna och seriens post."""
+"""Stegen i bygg_befolkning.py var för sig: årsraderna och seriens post."""
 
 import unittest
 
 from stod import ladda
 
-befolkning = ladda("build_befolkning")
+befolkning = ladda("bygg_befolkning")
 
 
 class TestStegen(unittest.TestCase):

@@ -96,7 +96,7 @@ def kostnadspost(rad: list, index: dict) -> dict:
             for nyckel in KOLUMNER}
 
 
-def lasa_ar(ar: int) -> dict | None:
+def las_ar(ar: int) -> dict | None:
     rader = skolverket.rader_i(skolverket.hamta_csv(EXPORT_ID, ar))
     index = kolumnindex(rader[skolverket.rubrikrad(rader, "Kommun")])
     kommunala = [rad for rad in rader if ar_kommunal(rad, index)]
@@ -122,7 +122,7 @@ def main() -> None:
     ut = ROT / "data" / "kostnader"
     ut.mkdir(parents=True, exist_ok=True)
     skrivna = 0
-    for ar, data in las_aren(aren, lasa_ar):
+    for ar, data in las_aren(aren, las_ar):
         fil = ut / f"kostnader_{ar}.json"
         skriv_json(fil, data)
         k = data["kostnader"]

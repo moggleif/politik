@@ -1,6 +1,6 @@
 """Enkätvärdena per serie: skolans enheter sammanslagna och serien i segment.
 
-Hör till build_enkater.py, vars docstring säger när en serie bryts.
+Hör till bygg_enkater.py, vars docstring säger när en serie bryts.
 """
 
 from collections import defaultdict

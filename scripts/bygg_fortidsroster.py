@@ -39,13 +39,13 @@ vilken dag det är när sidan laddas. Byggskriptet lämnar bara fakta.
 Områdena och deras adresser ligger i fortidsroster_omraden.py, ett val i
 ett område i fortidsroster_val.py.
 
-Körs:  python3 scripts/build_fortidsroster.py
+Körs:  python3 scripts/bygg_fortidsroster.py
 """
 
 from dataclasses import dataclass
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 from fortidsroster_omraden import RIKET, omradesregister, rader_for
 from fortidsroster_val import Uttag, bygg_val
 from hamta_fortidsroster import tolka_csv
@@ -135,7 +135,7 @@ def bygg(indata: Indata) -> tuple:
 
 def las_om_finns(namn: str):
     fil = IN_MAPP / namn
-    return lasa_json(fil) if fil.exists() else None
+    return las_json(fil) if fil.exists() else None
 
 
 def las_indata() -> Indata:
@@ -145,7 +145,7 @@ def las_indata() -> Indata:
         csvs[ar] = tolka_csv(f.read_bytes())
     if not csvs:
         raise SystemExit("Inga datafiler i data/fortidsroster/")
-    return Indata(csvs, lasa_json(IN_MAPP / "hamtad.json"),
+    return Indata(csvs, las_json(IN_MAPP / "hamtad.json"),
                   las_om_finns("rostberattigade.json"),
                   las_om_finns("angerroster.json"),
                   las_om_finns("prognos.json"))

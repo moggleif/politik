@@ -5,7 +5,7 @@ import unittest
 from stod import ladda
 
 serier = ladda("amnesbetyg_serier")
-bygget = ladda("build_amnesbetyg")
+bygget = ladda("bygg_amnesbetyg")
 
 
 def rad(amne, poang, huvudman="Samtliga", **falt):

@@ -1,6 +1,6 @@
 """Utbudsbeslutens utbildningsnamn tolkade till dagens programnamn.
 
-Hör till build_platser.py, vars docstring säger varför serien följer
+Hör till bygg_platser.py, vars docstring säger varför serien följer
 programmet och inte skolan.
 """
 
@@ -40,7 +40,7 @@ PROGRAM_ALIAS = {
 def nyckla(text: str) -> str:
     """Jämförelsenyckel: gemener utan accenter, bindestreck eller dubbla mellanrum.
 
-    Samma rutin som build_meritvarden.py använder. Den gör att "Barn och
+    Samma rutin som bygg_meritvarden.py använder. Den gör att "Barn och
     fritidsprogrammet" och "Barn- och fritidsprogrammet" blir samma sak
     utan att någon tabell behöver räkna upp varianterna.
     """

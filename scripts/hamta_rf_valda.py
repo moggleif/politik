@@ -94,7 +94,7 @@ def ersattare(rader: list) -> list:
     return sorted(ut.values(), key=lambda e: (e["parti"], e["grupp"], e["ordning"]))
 
 
-def spara(namn: str, innehall: dict) -> None:
+def skriv(namn: str, innehall: dict) -> None:
     (UT / namn).write_text(json.dumps(innehall, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -105,12 +105,12 @@ def main() -> None:
         rader, per = tabell(hamta(url))
         led = sorted((ledamot(r) for r in rader), key=lambda r: (r["parti"], r["mandat"], r["invalsdatum"] or ""))
         granska_ledamoter(ar, led)
-        spara(f"ledamoter_{ar}.json", {"val": ar, "valtyp": "RF", "lan": LAN, "kalla": url,
+        skriv(f"ledamoter_{ar}.json", {"val": ar, "valtyp": "RF", "lan": LAN, "kalla": url,
                                        "hamtad": date.today().isoformat(), "uppgift_per": per, "ledamoter": led})
         url = BAS.format(ar=ar, fil="ledamoter_och_ersattare_utokad")
         rader, per = tabell(hamta(url))
         ers = ersattare(rader)
-        spara(f"ersattare_{ar}.json", {"val": ar, "valtyp": "RF", "lan": LAN, "kalla": url,
+        skriv(f"ersattare_{ar}.json", {"val": ar, "valtyp": "RF", "lan": LAN, "kalla": url,
                                        "hamtad": date.today().isoformat(), "uppgift_per": per,
                                        "observera": "Ersättarna vid uppgift_per, inte de ursprungligen utsedda.",
                                        "ersattare": ers})

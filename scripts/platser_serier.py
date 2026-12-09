@@ -1,6 +1,6 @@
 """Utbudsbeslutens rader samlade till en serie per program.
 
-Hör till build_platser.py, vars docstring säger varför platserna
+Hör till bygg_platser.py, vars docstring säger varför platserna
 summeras över skolorna och paras med hur många som började.
 """
 

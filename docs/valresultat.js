@@ -1,6 +1,6 @@
 /* Valresultat per valdistrikt i Kungsbacka — de tre valen 2010–2026.
    Läser docs/data-kommunval.json, docs/data-regionval.json eller
-   docs/data-riksdagsval.json, byggda av scripts/build_valresultat.py ur
+   docs/data-riksdagsval.json, byggda av scripts/bygg_valresultat.py ur
    Valmyndighetens öppna data.
 
    Samma valdistrikt röstar i tre val samma dag, och väljaren högst upp

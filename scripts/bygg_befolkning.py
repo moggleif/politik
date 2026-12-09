@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bygger datafilerna över den faktiska befolkningen efter ålder.
 
-Till skillnad från build_data.py, som ställer kommunens prognoser mot
+Till skillnad från bygg_data.py, som ställer kommunens prognoser mot
 utfallet, innehåller de här filerna **enbart faktiskt utfall** från SCB.
 Inga prognossiffror ingår.
 
@@ -23,13 +23,13 @@ ur samma tal:
   index        utvecklingen med första året som 100, så att grupper av
                helt olika storlek går att jämföra i samma diagram
 
-Körs:  python3 scripts/build_befolkning.py [--kommun kungsbacka|varberg]
+Körs:  python3 scripts/bygg_befolkning.py [--kommun kungsbacka|varberg]
 """
 
 import argparse
 from pathlib import Path
 
-from filer import lasa_json, skriv_json
+from filer import las_json, skriv_json
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -125,7 +125,7 @@ def bygg(scb: dict) -> dict:
 
 def bygg_kommun(kommun: str) -> None:
     scbfil, utnamn = KOMMUNER[kommun]
-    scb = lasa_json(ROT / "data" / "scb" / scbfil)
+    scb = las_json(ROT / "data" / "scb" / scbfil)
     ut = bygg(scb)
     ar, serier = ut["ar"], ut["serier"]
     utfil = ROT / "docs" / utnamn

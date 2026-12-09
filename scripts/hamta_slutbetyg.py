@@ -151,7 +151,7 @@ def las(csvtext: str, ar: int) -> dict:
     }
 
 
-def spara(argang: dict, csvtext: str) -> None:
+def skriv(argang: dict, csvtext: str) -> None:
     (ROT / "data" / "slutbetyg").mkdir(parents=True, exist_ok=True)
     (ROT / "docs" / "rapporter" / Path(argang["lokalFil"]).name).write_text(
         csvtext, encoding="utf-8")
@@ -183,7 +183,7 @@ def main() -> None:
             if not args.ar:
                 break
             continue
-        spara(argang, csvtext)
+        skriv(argang, csvtext)
         print(sammanfattning(argang))
 
 
