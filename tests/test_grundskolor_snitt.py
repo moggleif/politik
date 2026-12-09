@@ -7,7 +7,7 @@ from stod import ROT, ladda, GrundskolorStod
 
 build_grundskolor = ladda("build_grundskolor")
 grundskolor_snitt = ladda("grundskolor_snitt")
-hamta_grundskolor = ladda("hamta_grundskolor")
+grundskolor_enheter = ladda("grundskolor_enheter")
 skolverket = ladda("skolverket")
 
 
@@ -87,8 +87,7 @@ class TestGrundskolorHamtning(unittest.TestCase):
             "Skola A;11;Kungsbacka;1384;Kommunal;Kungsbacka kommun;212;66;77,3;~100;223,7;",
             "Skola B;22;Kungsbacka;1384;Enskild;Ab;556;..;..;..;..;",
             "Skola C;33;Annan;9999;Kommunal;X;1;10;50,0;50,0;200,0;")
-        ut = hamta_grundskolor.lasa_rapport(
-            rader, hamta_grundskolor.RUBRIK_BETYG, hamta_grundskolor.FALT_BETYG, 139)
+        ut = grundskolor_enheter.lasa_rapport(rader, grundskolor_enheter.BETYG)
         self.assertEqual(sorted(ut), ["11", "22"])      # bara Kungsbacka
         self.assertEqual(ut["11"]["meritvarde"], 223.7)
         self.assertIsNone(ut["11"]["behorigYrkes"])
@@ -101,9 +100,7 @@ class TestGrundskolorHamtning(unittest.TestCase):
                      "Andel (%) elever som uppfyllt betygskriterierna i alla ämnen"):
             rader = self.rader(
                 "A;1;Kungsbacka;1384;Kommunal;K;2;50;80,0;90,0;230,0;", alla=alla)
-            ut = hamta_grundskolor.lasa_rapport(
-                rader, hamta_grundskolor.RUBRIK_BETYG,
-                hamta_grundskolor.FALT_BETYG, 139)
+            ut = grundskolor_enheter.lasa_rapport(rader, grundskolor_enheter.BETYG)
             self.assertEqual(ut["1"]["meritvarde"], 230.0)
 
     def test_ändrad_kolumnlayout_stoppar_hamtningen(self):
@@ -111,22 +108,16 @@ class TestGrundskolorHamtning(unittest.TestCase):
             "A;1;Kungsbacka;1384;Kommunal;K;2;50;80,0;90,0;230,0;",
             alla="En helt annan kolumn")
         with self.assertRaises(SystemExit):
-            hamta_grundskolor.lasa_rapport(
-                rader, hamta_grundskolor.RUBRIK_BETYG,
-                hamta_grundskolor.FALT_BETYG, 139)
+            grundskolor_enheter.lasa_rapport(rader, grundskolor_enheter.BETYG)
 
     def test_upprepad_rad_med_annat_innehall_stoppar(self):
         rader = self.rader(
             "A;1;Kungsbacka;1384;Kommunal;K;2;50;80,0;90,0;230,0;",
             "A;1;Kungsbacka;1384;Kommunal;K;2;50;80,0;90,0;231,0;")
         with self.assertRaises(SystemExit):
-            hamta_grundskolor.lasa_rapport(
-                rader, hamta_grundskolor.RUBRIK_BETYG,
-                hamta_grundskolor.FALT_BETYG, 139)
+            grundskolor_enheter.lasa_rapport(rader, grundskolor_enheter.BETYG)
 
     def test_identisk_upprepning_raknas_en_gang(self):
         rad = "A;1;Kungsbacka;1384;Kommunal;K;2;50;80,0;90,0;230,0;"
-        ut = hamta_grundskolor.lasa_rapport(
-            self.rader(rad, rad), hamta_grundskolor.RUBRIK_BETYG,
-            hamta_grundskolor.FALT_BETYG, 139)
+        ut = grundskolor_enheter.lasa_rapport(self.rader(rad, rad), grundskolor_enheter.BETYG)
         self.assertEqual(list(ut), ["1"])

@@ -7,6 +7,9 @@ from unittest import mock
 from stod import csvtext, ladda
 
 hamta = ladda("hamta_grundskolor")
+rubriker = ladda("grundskolor_rubriker")
+enheter = ladda("grundskolor_enheter")
+kommunen = ladda("grundskolor_kommunen")
 skolverket = ladda("skolverket")
 KOMMUN = ["Kungsbacka", "1384"]
 LASAR = ["Valt läsår: 2025/26"]
@@ -21,23 +24,23 @@ def enhet(kod):
 
 
 def rapport_139(*enheter, yrkes="90,0"):
-    return csvtext(LASAR, rubrik(hamta.RUBRIK_BETYG),
+    return csvtext(LASAR, rubrik(rubriker.RUBRIK_BETYG),
                    *[enhet(k) + ["50", "80,0", yrkes, "230,0"] for k in enheter])
 
 
 def rapport_5(*enheter, yrkes="90,0"):
-    return csvtext(LASAR, rubrik(hamta.RUBRIK_BEHORIGHET),
+    return csvtext(LASAR, rubrik(rubriker.RUBRIK_BEHORIGHET),
                    *[enhet(k) + ["Samtliga", "50", yrkes, "70,0", "60,0", "50,0"]
                      for k in enheter])
 
 
 def kommunrader(antal="100", yrkes="90,0"):
     b = [KOMMUN + ["Hallands län", "13", h, antal, "80,0", yrkes, "230,0"]
-         for h in hamta.HUVUDMAN]
+         for h in rubriker.HUVUDMAN]
     k = [KOMMUN + ["Hallands län", "13", h, "Samtliga", "100", "90,0", "70,0", "60,0", "50,0"]
-         for h in hamta.HUVUDMAN]
-    return (csvtext(LASAR, rubrik(hamta.RUBRIK_KOMMUN_BETYG), *b),
-            csvtext(LASAR, rubrik(hamta.RUBRIK_KOMMUN_BEHORIGHET), *k))
+         for h in rubriker.HUVUDMAN]
+    return (csvtext(LASAR, rubrik(rubriker.RUBRIK_KOMMUN_BETYG), *b),
+            csvtext(LASAR, rubrik(rubriker.RUBRIK_KOMMUN_BEHORIGHET), *k))
 
 
 def las(*texter):
@@ -55,7 +58,7 @@ class TestLasaAr(unittest.TestCase):
         self.assertNotIn("behorigYrkes5", ut["snitt"]["Kommunal"])
 
     def test_utan_enheter_ar_aret_inte_publicerat(self):
-        self.assertIsNone(las(csvtext(LASAR, rubrik(hamta.RUBRIK_BETYG))))
+        self.assertIsNone(las(csvtext(LASAR, rubrik(rubriker.RUBRIK_BETYG))))
 
     def test_olika_enheter_stoppar(self):
         with self.assertRaisesRegex(SystemExit, "olika enheter"):
@@ -70,7 +73,7 @@ class TestLasaAr(unittest.TestCase):
             las(rapport_139("1", yrkes=".."), rapport_5("1", yrkes="."))
 
     def test_andrad_rubrik_stoppar(self):
-        andrad = rubrik(hamta.RUBRIK_BETYG)[:-1] + ["Annat"]
+        andrad = rubrik(rubriker.RUBRIK_BETYG)[:-1] + ["Annat"]
         with self.assertRaisesRegex(SystemExit, "kolumnrubrikerna"):
             las(csvtext(LASAR, andrad, enhet("1") + ["1", "2", "3", "4"]))
 
@@ -94,6 +97,30 @@ class TestKommunen(unittest.TestCase):
         dubbel = b + ";".join(KOMMUN + ["Hallands län", "13", "Enskild", "1", "1", "1", "1"])
         with self.assertRaisesRegex(SystemExit, "väntade en rad för Enskild"):
             las(rapport_139("1"), rapport_5("1"), dubbel, k)
+
+
+class TestStegen(unittest.TestCase):
+    def test_varden_skiljer_tal_och_markorer(self):
+        self.assertEqual(enheter.varden([("a", "12"), ("b", ".."), ("c", "")]),
+                         ({"a": 12, "b": None, "c": None}, {"b": ".."}))
+
+    def test_rubrik_med_radbrytning_stammer(self):
+        self.assertTrue(rubriker.stammer("Antal\n elever", "Antal elever"))
+        self.assertTrue(rubriker.stammer("B", ("A", "B")))
+
+    def test_bara_konet_samtliga_i_rapport_5(self):
+        rad = enhet("1") + ["Flickor"] + ["1"] * 5
+        self.assertFalse(enheter.ar_med(rad, enheter.BEHORIGHET))
+        self.assertTrue(enheter.ar_med(enhet("1") + ["1"] * 4, enheter.BETYG))
+
+    def test_yrkesbehorigheten_inom_toleransen(self):
+        self.assertFalse(kommunen.yrkes_skiljer({"behorigYrkes": 90.0, "behorigYrkes5": 90.04}))
+        self.assertTrue(kommunen.yrkes_skiljer({"behorigYrkes": None, "behorigYrkes5": 90.0}))
+
+    def test_en_rad(self):
+        self.assertEqual(kommunen.en_rad([["x"]], 2026, "Kommunal"), ["x"])
+        with self.assertRaisesRegex(SystemExit, "2026: väntade en rad för Kommunal, hittade 0"):
+            kommunen.en_rad([], 2026, "Kommunal")
 
 
 if __name__ == "__main__":
