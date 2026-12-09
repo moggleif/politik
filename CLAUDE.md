@@ -97,9 +97,9 @@ reproducerbarhetstesterna faller om innehållet inte går att räkna fram ur
 ## Ren kod – strikt
 
 Små, enkla filer och funktioner, med samma gränser som systerrepona. Ny
-och ändrad kod håller målet; den hårda gränsen är den som CI ska hålla
-när koden väl klarar den. Tills dess mäts båda som en rapport som inte
-fäller bygget, i körningens sammanfattning på varje PR.
+och ändrad kod håller målet; den hårda gränsen håller CI, och ett brott
+mot den fäller bygget. Båda mäts i en rapport i körningens sammanfattning
+på varje PR.
 
 | Mått                    | Mål | Hård gräns |
 | ----------------------- | --- | ---------- |
@@ -110,11 +110,16 @@ fäller bygget, i körningens sammanfattning på varje PR.
 | Cyklomatisk komplexitet | 5   | 8          |
 
 Gränserna gäller `scripts/`, `tests/` och `docs/*.js` utom den vendrade
-`chart.umd.js`. Samma rapport lokalt, med ruff och ESLint installerade
-som för punkt 5 nedan:
+`chart.umd.js`. Ett undantag från den hårda gränsen kräver ett skäl i
+koden: `# undantag: <skäl>` på `def`-raden för en lång funktion, på en egen
+rad för en lång fil, och `# noqa: <regel>  # undantag: <skäl>` eller
+`// eslint-disable-next-line <regel> -- undantag: <skäl>` där ruff eller
+ESLint pekar. Hur undantagen läses står i `scripts/ren_kod_undantag.py`.
+Samma mätning lokalt, med ruff och ESLint installerade som för punkt 5
+nedan:
 
 ```
-python3 scripts/mat_ren_kod.py
+python3 scripts/mat_ren_kod.py --strikt
 ```
 
 ## Återanvänd – skriv inte av
@@ -147,7 +152,8 @@ funktion med parametrar, inte två.
    node scripts/facit_webbplats.js && node scripts/interaktion_webbplats.js &&
    node scripts/tillganglighet.js && node scripts/fientligt_webbplats.js &&
    python3 scripts/bygg_sidmall.py --kontrollera &&
-   python3 scripts/bygg_sokindex.py --kontrollera`
+   python3 scripts/bygg_sokindex.py --kontrollera &&
+   python3 scripts/mat_ren_kod.py --strikt > /dev/null`
 6. **Att skriva om facit är en avsedd handling, inte en utväg.** Faller
    facit är första frågan om ändringen var menad. Var den det, kör
    `node scripts/facit_webbplats.js --skriv-om` och låt diffen följa med i

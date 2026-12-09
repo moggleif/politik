@@ -15,6 +15,7 @@ ROT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROT / "scripts"))
 
 import ren_kod
+import ren_kod_undantag
 
 SMA = ren_kod.Granser(fil=6, funktion=3, parametrar=1, nastling=1, komplexitet=1)
 
@@ -131,6 +132,36 @@ class ClaudeMd(unittest.TestCase):
             namn: (getattr(ren_kod.MAL, f), getattr(ren_kod.GRANS, f))
             for namn, f in self.RADER.items()
         })
+
+
+
+class Undantag(unittest.TestCase):
+    TEXT = """def lang():  # undantag: tabell som läses i ett svep
+    return 1
+
+
+def utan_skal():  # undantag:
+    return 2
+"""
+
+    def brott(self, rad, matt="funktion", fil="x.py"):
+        return ren_kod.Brott(fil, rad, matt)
+
+    def test_funktion_med_skal_pa_def_raden(self):
+        texter = {"x.py": self.TEXT}
+        self.assertEqual(ren_kod_undantag.utan_undantag([self.brott(1), self.brott(5)], texter),
+                         [self.brott(5)])
+
+    def test_fil_med_egen_undantagsrad(self):
+        texter = {"x.py": '"""Text."""\n\n# undantag: bara tabeller\n', "y.js": "// undantag: x\n",
+                  "z.py": "x = 1  # undantag: inte på egen rad\n"}
+        brott = [self.brott(1, "fil", f) for f in texter]
+        self.assertEqual(ren_kod_undantag.utan_undantag(brott, texter), [self.brott(1, "fil", "z.py")])
+
+    def test_ruffs_och_eslints_matt_undantas_inte_har(self):
+        texter = {"x.py": self.TEXT}
+        brott = [self.brott(1, "komplexitet")]
+        self.assertEqual(ren_kod_undantag.utan_undantag(brott, texter), brott)
 
 
 if __name__ == "__main__":

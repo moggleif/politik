@@ -11,6 +11,26 @@ grundskolor_skolor = ladda("grundskolor_skolor")
 program_modul = ladda("program")
 
 
+# Meritvärdena i Skolverkets egen redovisning för läsåret 2025/26.
+FACIT_MERIT_2026 = {
+    "Internationella Engelska Skolan": 265.5,
+    "KMS Kullaviks Montessoriskola": 274.0,
+    "Maleviksskolan": 270.9,
+    "Nova Montessoriskola": 265.6,
+    "Gottskär Grundskola": 258.8,
+    "Varlaskolan": 240.3,
+    "Särö skola": 263.3,
+    "Hålabäcksskolan": 230.3,
+    "Skårbyskolan": 217.4,
+    "Kullaviksskolan": 250.4,
+    "Frillesåsskolan": 223.7,
+    "Vittra Forsgläntan": 252.4,
+    "Kollaskolan": 222.5,
+    "Smedingeskolan": 215.0,
+    "Åsaskolan": 216.0,
+}
+
+
 class TestGrundskolor(GrundskolorStod, unittest.TestCase):
     """build_grundskolor: enheter vägs ihop till skolor."""
 
@@ -145,24 +165,7 @@ class TestGrundskolor(GrundskolorStod, unittest.TestCase):
                         .read_text(encoding="utf-8"))
         nu = {s["namn"]: s["varden"]["2026"] for s in ut["skolor"]
               if "2026" in s["varden"]}
-        facit_merit = {
-            "Internationella Engelska Skolan": 265.5,
-            "KMS Kullaviks Montessoriskola": 274.0,
-            "Maleviksskolan": 270.9,
-            "Nova Montessoriskola": 265.6,
-            "Gottskär Grundskola": 258.8,
-            "Varlaskolan": 240.3,
-            "Särö skola": 263.3,
-            "Hålabäcksskolan": 230.3,
-            "Skårbyskolan": 217.4,
-            "Kullaviksskolan": 250.4,
-            "Frillesåsskolan": 223.7,
-            "Vittra Forsgläntan": 252.4,
-            "Kollaskolan": 222.5,
-            "Smedingeskolan": 215.0,
-            "Åsaskolan": 216.0,
-        }
-        for namn, merit in facit_merit.items():
+        for namn, merit in FACIT_MERIT_2026.items():
             self.assertEqual(nu[namn]["meritvarde"]["v"], merit, namn)
         # Kapareskolan: (246,9·100 + 232,7·72) / 172 = 240,96
         self.assertEqual(nu["Kapareskolan"]["meritvarde"]["v"], 241.0)

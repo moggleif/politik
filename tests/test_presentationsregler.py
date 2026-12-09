@@ -8,6 +8,18 @@ from stod import ROT, ladda, sidans_skript
 xlsx_lasare = ladda("xlsx_lasare")
 
 
+
+def tomma_prefix(rader: list):
+    """(u, annan): u saknar mätvärden och dess namn är ett äkta prefix av
+    en annan utbildning på samma skola."""
+    for u in rader:
+        if u["antagningspoang"] is not None or u["medelmeritvarde"] is not None:
+            continue
+        yield from ((u, annan) for annan in rader
+                    if annan is not u and annan["skola"] == u["skola"]
+                    and annan["utbildning"].startswith(u["utbildning"])
+                    and annan["utbildning"] != u["utbildning"])
+
 class TestAvskrifter(unittest.TestCase):
     """Vaktar avskrifterna mot kända fel i PDF-utläsningen."""
 
@@ -21,19 +33,11 @@ class TestAvskrifter(unittest.TestCase):
         """
         for fil in sorted((ROT / "data" / "antagning").glob("antagning_*.json")):
             rader = json.loads(fil.read_text(encoding="utf-8"))["utbildningar"]
-            for u in rader:
-                if (u["antagningspoang"] is not None
-                        or u["medelmeritvarde"] is not None):
-                    continue
-                for annan in rader:
-                    if (annan is u or annan["skola"] != u["skola"]
-                            or not annan["utbildning"].startswith(u["utbildning"])
-                            or annan["utbildning"] == u["utbildning"]):
-                        continue
-                    rest = annan["utbildning"][len(u["utbildning"]):]
-                    self.assertNotIn(rest[:1], (" ", ","),
-                                     f"{fil.name}: {u['utbildning']!r} ser ut att "
-                                     f"vara ett avhugget {annan['utbildning']!r}")
+            for u, annan in tomma_prefix(rader):
+                rest = annan["utbildning"][len(u["utbildning"]):]
+                self.assertNotIn(rest[:1], (" ", ","),
+                                 f"{fil.name}: {u['utbildning']!r} ser ut att "
+                                 f"vara ett avhugget {annan['utbildning']!r}")
 
 
 class TestPresentationsregler(unittest.TestCase):
@@ -99,6 +103,8 @@ class TestPresentationsregler(unittest.TestCase):
                 self.assertTrue(0 <= r["medelAbsPct"] <= 100, (namn, r))
                 self.assertTrue(-100 <= r["medelPct"] <= 100, (namn, r))
             self.assertTrue(0 <= d["skevhet"]["medelAbsPct"] <= 100, namn)
+
+    def test_procenttal_i_betyg_och_pendling_ar_rimliga(self):
         for r in self.las_json("data-slutbetyg.json")["sammanfattning"]:
             if r["andelExamen"] is not None:
                 self.assertTrue(0 <= r["andelExamen"] <= 100, r["ar"])

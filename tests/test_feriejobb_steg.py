@@ -9,11 +9,10 @@ kontroll = ladda("feriejobb_kontroll")
 sommar = ladda("feriejobb_kontroll_sommarjobb")
 
 
-def uppgift(ar, matt, varde, kalla="a", citat=None, **falt):
-    u = {"ar": ar, "matt": matt, "varde": varde, "kalla": kalla,
-         "citat": citat if citat is not None else f"{varde} ungdomar"}
-    u.update(falt)
-    return u
+def uppgift(ar, matt, varde, kalla="a", **falt):
+    """En uppgift; citatet är "<värde> ungdomar" om inget annat anges."""
+    return {"ar": ar, "matt": matt, "varde": varde, "kalla": kalla,
+            "citat": f"{varde} ungdomar", **falt}
 
 
 class TestDelar(unittest.TestCase):

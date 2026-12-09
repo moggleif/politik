@@ -1,5 +1,6 @@
 """Antagningen paras med examen tre år senare till kullar."""
 
+import copy
 import unittest
 
 from stod import ladda
@@ -40,55 +41,58 @@ def merit_stub():
     }
 
 
+SLUT = {
+    "kommun": "Testköping",
+    "maxPoang": 20,
+    "ar": [2022, 2023, 2024],
+    "skolor": [{"id": "a", "namn": "Aranäsgymnasiet", "kort": "Aranäs"},
+               {"id": "e", "namn": "Elof Lindälvs gymnasium",
+                "kort": "Elof Lindälv"}],
+    "utbildningar": [
+        {
+            "program": "Testprogrammet", "namn": "Testprogrammet",
+            "skola": "Aranäsgymnasiet",
+            "skolar": ["Aranäsgymnasiet"],
+            "skolhistorik": [{"skola": "Aranäsgymnasiet",
+                              "forstaAr": 2022, "sistaAr": 2024}],
+            "delad": False, "typ": "yrkesprogram",
+            "varden": {
+                "2022": {"betygspoang": 13.0, "betygspoangExamen": 13.5,
+                         "andelExamen": 90.0,
+                         "andelGrundlBehorighet": 50.0,
+                         "antal": 20, "skola": "Aranäsgymnasiet"},
+                # 2024: dubbelprickat år (färre än tio elever)
+                "2024": {"betygspoang": None, "betygspoangExamen": None,
+                         "andelExamen": None,
+                         "andelGrundlBehorighet": None,
+                         "antal": None, "skola": "Aranäsgymnasiet"},
+            },
+        },
+        {
+            # Spökprogrammet: fanns på Elof men alla värden kommer
+            # från Aranäs -> ska inte paras med Elof-antagningen
+            "program": "Spökprogrammet", "namn": "Spökprogrammet",
+            "skola": "Aranäsgymnasiet",
+            "skolar": ["Aranäsgymnasiet", "Elof Lindälvs gymnasium"],
+            "skolhistorik": [{"skola": "Aranäsgymnasiet",
+                              "forstaAr": 2022, "sistaAr": 2024}],
+            "delad": False, "typ": "yrkesprogram",
+            "varden": {"2022": {"betygspoang": 12.0,
+                                "betygspoangExamen": None,
+                                "andelExamen": None,
+                                "andelGrundlBehorighet": None,
+                                "antal": 15,
+                                "skola": "Aranäsgymnasiet"}},
+        },
+    ],
+    "kallor": [{"ar": 2022, "hamtad": "2026-01-01"},
+               {"ar": 2023, "hamtad": "2026-01-01"},
+               {"ar": 2024, "hamtad": "2026-01-01"}],
+}
+
+
 def slut_stub():
-    return {
-        "kommun": "Testköping",
-        "maxPoang": 20,
-        "ar": [2022, 2023, 2024],
-        "skolor": [{"id": "a", "namn": "Aranäsgymnasiet", "kort": "Aranäs"},
-                   {"id": "e", "namn": "Elof Lindälvs gymnasium",
-                    "kort": "Elof Lindälv"}],
-        "utbildningar": [
-            {
-                "program": "Testprogrammet", "namn": "Testprogrammet",
-                "skola": "Aranäsgymnasiet",
-                "skolar": ["Aranäsgymnasiet"],
-                "skolhistorik": [{"skola": "Aranäsgymnasiet",
-                                  "forstaAr": 2022, "sistaAr": 2024}],
-                "delad": False, "typ": "yrkesprogram",
-                "varden": {
-                    "2022": {"betygspoang": 13.0, "betygspoangExamen": 13.5,
-                             "andelExamen": 90.0,
-                             "andelGrundlBehorighet": 50.0,
-                             "antal": 20, "skola": "Aranäsgymnasiet"},
-                    # 2024: dubbelprickat år (färre än tio elever)
-                    "2024": {"betygspoang": None, "betygspoangExamen": None,
-                             "andelExamen": None,
-                             "andelGrundlBehorighet": None,
-                             "antal": None, "skola": "Aranäsgymnasiet"},
-                },
-            },
-            {
-                # Spökprogrammet: fanns på Elof men alla värden kommer
-                # från Aranäs -> ska inte paras med Elof-antagningen
-                "program": "Spökprogrammet", "namn": "Spökprogrammet",
-                "skola": "Aranäsgymnasiet",
-                "skolar": ["Aranäsgymnasiet", "Elof Lindälvs gymnasium"],
-                "skolhistorik": [{"skola": "Aranäsgymnasiet",
-                                  "forstaAr": 2022, "sistaAr": 2024}],
-                "delad": False, "typ": "yrkesprogram",
-                "varden": {"2022": {"betygspoang": 12.0,
-                                    "betygspoangExamen": None,
-                                    "andelExamen": None,
-                                    "andelGrundlBehorighet": None,
-                                    "antal": 15,
-                                    "skola": "Aranäsgymnasiet"}},
-            },
-        ],
-        "kallor": [{"ar": 2022, "hamtad": "2026-01-01"},
-                   {"ar": 2023, "hamtad": "2026-01-01"},
-                   {"ar": 2024, "hamtad": "2026-01-01"}],
-    }
+    return copy.deepcopy(SLUT)
 
 
 class TestKullparning(unittest.TestCase):
