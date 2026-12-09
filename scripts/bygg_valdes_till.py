@@ -28,12 +28,12 @@ Skriver data/valdes_till/<val>.json. Körs: python3 scripts/bygg_valdes_till.py
 """
 
 import json
-import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from personer_grund import nyckel, organisation
+from personer_grund import nyckel
+from valdes_till_kallor import beslutsrader, narvarorader
 
 ROT = Path(__file__).resolve().parent.parent
 DATA = ROT / "data"
@@ -45,130 +45,82 @@ KALLOR = {
     2014: ("2015–2018", ["kf_val_2014-12-09", "ks_val_2015-01-20"]),
     2010: ("2011–2014", []),
 }
-EXTERNA = re.compile(r"patientnämnd|gemensam nämnd|säkerhetsnämnden|samverkan|revision|överförmyndare i", re.I)
 
 
-def organgrupp(namn: str):
-    """('KS'|'KSAU'|'nämnd', visningsnamn) eller None för organ som inte ska med."""
-    n = (namn or "").strip()
-    nl = n.lower()
-    if EXTERNA.search(nl):
-        return None
-    if nl.startswith("kommunstyrelsens arbetsutskott") or nl == "ksau":
-        return "KSAU", "Kommunstyrelsens arbetsutskott"
-    if nl.startswith("kommunstyrelse"):
-        return "KS", "Kommunstyrelsen"
-    if "arbetsutskott" in nl or "utskott" in nl:
-        return None
-    if "nämnd" in nl:
-        return "nämnd", n[:1].upper() + n[1:]
-    return None
+def las_json(sokvag: Path) -> dict:
+    return json.loads(sokvag.read_text(encoding="utf-8"))
+
+
+def personnycklar(d: dict):
+    """((parti, nyckel(namn)), person) för varje namnvariant och äldre kortnamn."""
+    for p in d["personer"]:
+        post = {**p, "kortnamn": d["kortnamn"]}
+        for v in p["namnvarianter"]:
+            for kort in [d["kortnamn"], *d.get("aldre_kortnamn", [])]:
+                yield (kort, nyckel(v)), post
 
 
 def las_personer() -> dict:
     """{(parti, nyckel(namn)): person} ur data/personer/*.json."""
     idx = {}
     for f in sorted((DATA / "personer").glob("*.json")):
-        if f.name.startswith("_"):
-            continue
-        d = json.loads(f.read_text(encoding="utf-8"))
-        for p in d["personer"]:
-            for v in p["namnvarianter"]:
-                idx[(d["kortnamn"], nyckel(v))] = {**p, "kortnamn": d["kortnamn"]}
-                for alias in d.get("aldre_kortnamn", []):
-                    idx[(alias, nyckel(v))] = {**p, "kortnamn": d["kortnamn"]}
+        if not f.name.startswith("_"):
+            idx.update(personnycklar(las_json(f)))
     return idx
 
 
 def uppdrag_ur_beslut(filer: list) -> list:
     """[{parti, namn, organ, grupp, roll, kalla}] ur valbesluten."""
-    ut = []
-    for stam in filer:
-        d = json.loads((DATA / "uppdrag" / f"{stam}.json").read_text(encoding="utf-8"))
-        dat = d["protokoll"]["datum"]
-        organ_prot = d["protokoll"]["organ"]
-        for b in d["beslut"]:
-            g = organgrupp(organisation(b["rubrik"]) or "")
-            if g is None:
-                continue
-            for r in b["poster"]:
-                roll = r["roll"]
-                if g[0] == "nämnd" and "ordförande" not in roll:
-                    continue
-                if g[0] in ("KS", "KSAU") and roll not in ("ledamot", "ersättare", "ordförande", "vice ordförande",
-                                                          "1:e vice ordförande", "2:e vice ordförande"):
-                    continue
-                ut.append({"parti": "L" if r["parti"] == "FP" else r["parti"], "namn": r["namn"], "grupp": g[0],
-                           "organ": g[1], "roll": roll,
-                           "kalla": {"typ": "beslut", "protokoll": f"{organ_prot} {dat}", "paragraf": b["paragraf"]}})
-    return ut
+    return [rad for stam in filer
+            for rad in beslutsrader(las_json(DATA / "uppdrag" / f"{stam}.json"))]
 
 
 def uppdrag_ur_narvaro(period: str) -> list:
     """Närvarolistor: ordförande/vice (titel efter namnet), närvarande ledamöter och tjänstgörande
     ersättare i KS och KSAU, ur de (upp till) tolv första protokollen med text per organ. Samma person, organ och roll
     slås ihop med alla mötesdatum där den syns."""
-    d = json.loads((DATA / "uppdrag" / "narvaro.json").read_text(encoding="utf-8"))
-    samlat = {}
-    forsta = {}   # organets första möte med text i perioden
-    for post in d["poster"]:
-        if post["period"] != period or not post.get("datum"):
-            continue
-        g = organgrupp(post["organ"])
-        if g is None:
-            continue
-        moten = post.get("flera_moten") or [{"datum": post["datum"], "utlasning": post["utlasning"]}]
-        forsta[(post["slug"])] = post["datum"]
-        for m in moten:
-            # Ordförandens underskrift (m["ordforande_underskrift"]) är lagrad i narvaro.json men används inte
-            # som uppdragsrad: den visar vem som ledde just det mötet, så vice ordförande dyker upp som ordförande.
-            for u in m["utlasning"]:
-                # Ledamot: titeln om den står efter namnet, annars "ledamot". Tjänstgörande
-                # ersättare i KS och KSAU: "ersättare" (de ordinarie ersättarna syns aldrig i
-                # en närvarolista; bara de som tjänstgjorde vid något av mötena).
-                if u["roll"] == "ledamot":
-                    roll = u["titel"] or "ledamot"
-                elif g[0] in ("KS", "KSAU"):
-                    roll = "ersättare"
-                else:
-                    continue
-                if g[0] == "nämnd" and not u["titel"]:
-                    continue
-                parti = "L" if u["parti"] == "FP" else u["parti"]
-                k = (parti, u["namn"], g[0], g[1], roll)
-                samlat.setdefault(k, set()).add((post["slug"], m["datum"]))
-    return [{"parti": k[0], "namn": k[1], "grupp": k[2], "organ": k[3], "roll": k[4],
-             "kalla": {"typ": "närvarolista", "moten": sorted(f"{sl} {dt}" for sl, dt in v),
-                       "fran_forsta_motet": any(dt == forsta.get(sl) for sl, dt in v)}}
-            for k, v in sorted(samlat.items())]
+    return narvarorader(las_json(DATA / "uppdrag" / "narvaro.json"), period)
+
+
+def personpost(personer: dict, u: dict, p, ar: int) -> dict:
+    """Personens post, knuten till personfilen när namnet finns där."""
+    nyck = (p["kortnamn"], p["id"]) if p is not None else (u["parti"], nyckel(u["namn"]))
+    post = personer.setdefault(nyck, {"parti": u["parti"], "namn": u["namn"],
+                                      "person_id": p["id"] if p else None,
+                                      "listplats": None, "vald": None, "uppdrag": []})
+    k = [c for c in p["kandidaturer"] if c["val"] == ar] if p is not None else []
+    if k:
+        post["listplats"], post["vald"] = k[0]["plats"], k[0].get("vald")
+    return post
+
+
+def personer_med_uppdrag(uppdrag: list, idx: dict, ar: int) -> list:
+    """En post per person, med varje uppdrag en gång, i partiets listordning."""
+    personer = {}
+    for u in uppdrag:
+        post = personpost(personer, u, idx.get((u["parti"], nyckel(u["namn"]))), ar)
+        rad = {"organ": u["organ"], "roll": u["roll"], "kalla": u["kalla"]}
+        if rad not in post["uppdrag"]:
+            post["uppdrag"].append(rad)
+    return sorted(personer.values(),
+                  key=lambda p: (p["parti"], p["listplats"] is None, p["listplats"] or 0, p["namn"]))
+
+
+def luckor(lista: list) -> dict:
+    return {
+        "utan_listplats": [p["namn"] for p in lista if p["listplats"] is None],
+        "inte_valda_i_fullmaktige": [p["namn"] for p in lista
+                                     if p["listplats"] is not None and not p["vald"]],
+    }
 
 
 def bygg(ar: int, idx: dict) -> dict:
     period, filer = KALLOR[ar]
     uppdrag = uppdrag_ur_beslut(filer) if filer else uppdrag_ur_narvaro(period)
-    personer = {}
-    for u in uppdrag:
-        p = idx.get((u["parti"], nyckel(u["namn"])))
-        nyck = (u["parti"], nyckel(u["namn"]))
-        if p is not None:
-            nyck = (p["kortnamn"], p["id"])
-        post = personer.setdefault(nyck, {"parti": u["parti"], "namn": u["namn"], "person_id": p["id"] if p else None,
-                                          "listplats": None, "vald": None, "uppdrag": []})
-        if p is not None:
-            k = [c for c in p["kandidaturer"] if c["val"] == ar]
-            if k:
-                post["listplats"], post["vald"] = k[0]["plats"], k[0].get("vald")
-        rad = {"organ": u["organ"], "roll": u["roll"], "kalla": u["kalla"]}
-        if rad not in post["uppdrag"]:
-            post["uppdrag"].append(rad)
-    lista = sorted(personer.values(), key=lambda p: (p["parti"], p["listplats"] is None, p["listplats"] or 0, p["namn"]))
-    luckor = {
-        "utan_listplats": [p["namn"] for p in lista if p["listplats"] is None],
-        "inte_valda_i_fullmaktige": [p["namn"] for p in lista if p["listplats"] is not None and not p["vald"]],
-    }
+    lista = personer_med_uppdrag(uppdrag, idx, ar)
     return {"val": ar, "mandatperiod": period, "byggd": date.today().isoformat(),
             "kalla": "beslut" if filer else "närvarolistor (första protokollet med text per organ)",
-            "personer": lista, "luckor": luckor}
+            "personer": lista, "luckor": luckor(lista)}
 
 
 def main() -> None:
