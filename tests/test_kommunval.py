@@ -7,7 +7,7 @@ from stod import ladda, valdistrikt, valkalla
 
 build_valresultat = ladda("build_valresultat")
 Valindata = build_valresultat.Valindata
-hamta_valresultat = ladda("hamta_valresultat")
+valhamtning_form = ladda("valhamtning_form")
 val = ladda("val")
 
 
@@ -177,19 +177,19 @@ class TestKommunvalGranskning(unittest.TestCase):
 
     def test_partisumma_som_inte_stammer_avbryter(self):
         with self.assertRaises(SystemExit):
-            hamta_valresultat.granska(2018, self.rader(999), {})
+            valhamtning_form.granska(2018, self.rader(999), {})
 
     def test_rostande_som_inte_stammer_avbryter(self):
         with self.assertRaises(SystemExit):
-            hamta_valresultat.granska(2018, self.rader(100, rostande=999), {})
+            valhamtning_form.granska(2018, self.rader(100, rostande=999), {})
 
     def test_ratt_summor_gar_igenom(self):
-        hamta_valresultat.granska(2018, self.rader(100, rostande=100), {})
+        valhamtning_form.granska(2018, self.rader(100, rostande=100), {})
 
     def test_stort_otolkat_parti_avbryter(self):
         with self.assertRaises(SystemExit):
-            hamta_valresultat.granska(2018, self.rader(100, rostande=100),
-                                    {"Okänt parti": 40})
+            valhamtning_form.granska(2018, self.rader(100, rostande=100),
+                                     {"Okänt parti": 40})
 
     def test_litet_otolkat_parti_gar_igenom(self):
         """Enstaka röster på ett parti som inte går att tolka blir ÖVR;
@@ -197,7 +197,7 @@ class TestKommunvalGranskning(unittest.TestCase):
         import contextlib
         import io
         with contextlib.redirect_stdout(io.StringIO()) as ut:
-            hamta_valresultat.granska(
+            valhamtning_form.granska(
                 2018,
                 self.rader(10000, rostande=10000,
                            roster={"M": 6000, "S": 4000}),

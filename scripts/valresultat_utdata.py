@@ -3,7 +3,7 @@
 Del av scripts/build_valresultat.py, som beskriver filerna som byggs.
 """
 
-from hamta_valresultat import VALEN
+from valen import VALEN
 from val import KOMMUN, OVRIGA, partinamn
 
 

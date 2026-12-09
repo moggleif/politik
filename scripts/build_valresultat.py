@@ -67,7 +67,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from filer import lasa_json, skriv_json
-from hamta_valresultat import VALEN
+from valen import AR, VALEN
 from valresultat_distrikt import (Indelning, distrikt_i_senaste_valet,
                                   distriktsrad, nedlagda)
 from valresultat_harkomst import lagg_pa_harkomst
@@ -78,8 +78,6 @@ from valresultat_troskel import (TROSKEL_PROCENT, partier_over_troskeln, per_kod
 
 ROT = Path(__file__).resolve().parent.parent
 DELAT = ROT / "data" / "valdistrikt"
-
-AR = [2010, 2014, 2018, 2022, 2026]
 
 
 def las_kallor(valnyckel: str) -> dict:
