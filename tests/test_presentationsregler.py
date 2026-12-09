@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from stod import ROT, ladda
+from stod import ROT, ladda, sidans_skript
 
 val = ladda("val")
 
@@ -55,22 +55,24 @@ class TestPresentationsregler(unittest.TestCase):
         """skevhet.medelAbsPct blandar prognoshorisonter och låter gamla
         årgångar väga tyngre; startsidan ska visa felet per horisont ur
         perAvstand i stället."""
-        js = self.las_text("docs/index.js")
+        js = sidans_skript("index")
         self.assertNotIn("data.skevhet.medelAbsPct", js)
         self.assertIn("perAvstand", js)
 
     def test_startsidan_vaktar_sista_arrayelementet(self):
         """Sammanfattningsrader ska bygga på senaste post MED data, inte
         blint på sista arrayelementet."""
-        self.assertIn("sistaMed", self.las_text("docs/index.js"))
+        self.assertIn("sistaMed", sidans_skript("index"))
 
     def test_anvandartext_pastarr_inte_individuppfoljning(self):
         """Kulljämförelsen parar aggregerade grupper (antagning år X mot
         avgångselever år X+3); användartexten får inte antyda att samma
         individer följs."""
-        for vag in ("docs/index.html", "README.md",
-                    "docs/antagning-till-examen.html", "docs/index.js"):
-            text = self.las_text(vag).lower()
+        texter = {vag: self.las_text(vag) for vag in (
+            "docs/index.html", "README.md", "docs/antagning-till-examen.html")}
+        texter["docs/index*.js"] = sidans_skript("index")
+        for vag, text in texter.items():
+            text = text.lower()
             for forbjudet in ("följ samma kull", "samma kull, in och ut",
                               "följ en årskull", "kan följas hela vägen",
                               "följas från antagning till examen"):

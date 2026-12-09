@@ -213,8 +213,9 @@ class TestTolkningsregler(unittest.TestCase):
         sidan om nian till gymnasiet mäter – antalet 16–19-åringar avgör
         alltså inte antalet gymnasieplatser.
         """
-        for vag in ("docs/index.html", "docs/index.js", "docs/gymnasiealdern.html"):
-            text = self.las(vag)
+        for vag, text in (("docs/index.html", self.las("docs/index.html")),
+                          ("index-*.js", sidans_skript("index")),
+                          ("docs/gymnasiealdern.html", self.las("docs/gymnasiealdern.html"))):
             for forbjudet in ("avgör behovet", "avgör hur många gymnasieplatser",
                               "Prognoserna styr"):
                 self.assertNotIn(forbjudet, text, vag)
