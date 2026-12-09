@@ -770,16 +770,15 @@
   /* ---------- Källor ---------- */
 
   function initKallor() {
-    el("lista-kallor").innerHTML = DATA.kallor.slice().reverse()
-      .map(function (k) {
-        return K.kallpost({
-          titel: k.rapportTitel,
-          detalj: k.kalla,
-          lankar: [[k.lokalFil, "Läs filen (CSV)"],
-                   [k.kallaUrl, "Hämta från Skolverket"],
-                   [k.statistikUrl, "Skolverkets statistik"]]
-        });
-      }).join("");
+    K.kallista("lista-kallor", DATA.kallor, function (k) {
+      return {
+        titel: k.rapportTitel,
+        detalj: k.kalla,
+        lankar: [[k.lokalFil, "Läs filen (CSV)"],
+                 [k.kallaUrl, "Hämta från Skolverket"],
+                 [k.statistikUrl, "Skolverkets statistik"]]
+      };
+    });
     el("sektion-kallor").hidden = false;
     el("om-uppdaterad").textContent =
       "Statistiken hämtades " + DATA.kallor[DATA.kallor.length - 1].hamtad +

@@ -643,6 +643,9 @@ tests/
                                 docs/gemensam.js – talformat, escapning,
                                 adressnycklar, årsskalor och seriestilar
                                 (node --test tests/*.js)
+  test_gemensam_datum.js        Enhetstestar K.datumSv: varje månad, med
+                                och utan år, förkortad, med veckodag och
+                                utan datum
   test_valresultat.js           Enhetstestar valresultatsidans uppslagning och
                                 adressrad (docs/valresultat-uppslag.js och
                                 docs/valresultat-adress.js) mot en påhittad

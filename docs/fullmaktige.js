@@ -19,17 +19,11 @@
 
   var DATAFIL = "data-fullmaktige.json";
 
-  var MANAD = ["januari", "februari", "mars", "april", "maj", "juni", "juli",
-               "augusti", "september", "oktober", "november", "december"];
+  var datumSv = K.datumSv;
 
   var data = null;
 
   /* ---------- Tid och datum ---------- */
-
-  function datumSv(iso) {
-    var d = String(iso).split("-");
-    return parseInt(d[2], 10) + " " + MANAD[parseInt(d[1], 10) - 1] + " " + d[0];
-  }
 
   /* Längd som "3 h 55 min", avrundad till hel minut. */
   function langd(sek) {

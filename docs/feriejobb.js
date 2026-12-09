@@ -19,15 +19,9 @@
 
   var DATAFIL = "data-feriejobb.json";
 
-  var MANAD = ["januari", "februari", "mars", "april", "maj", "juni", "juli",
-               "augusti", "september", "oktober", "november", "december"];
+  var datumSv = K.datumSv;
 
   var data = null;
-
-  function datumSv(iso) {
-    var d = String(iso).split("-");
-    return parseInt(d[2], 10) + " " + MANAD[parseInt(d[1], 10) - 1] + " " + d[0];
-  }
 
   function varde(matt, ar) { return data.varden[matt][String(ar)]; }
 

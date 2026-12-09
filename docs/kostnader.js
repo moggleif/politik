@@ -63,10 +63,6 @@
      Axlar, rutor och linjer delas med resurs- och befolkningssidorna;
      de bor i gemensam.js, så att de tre sidorna inte kan glida isär. */
 
-  function basOptions(ytitel, tooltipEtikett) {
-    return K.arsOptions({ ytitel: ytitel, etikett: tooltipEtikett });
-  }
-
   /* ---------- 1. Löpande mot fasta priser ---------- */
 
   function ritaFast() {
@@ -74,9 +70,9 @@
     var o = omrade(post, KUNGSBACKA);
     var ar = aren(o);
 
-    var opt = basOptions("Kronor per elev", function (it) {
+    var opt = K.arsOptions({ ytitel: "Kronor per elev", etikett: function (it) {
       return it.dataset.label + ": " + kronor(it.parsed.y);
-    });
+    } });
     opt.scales.y.beginAtZero = true;
 
     var chart = K.rita("diagram-fast", {
@@ -134,10 +130,10 @@
        så att det syns var jämförelsen först går att göra. */
     var ar = aren(kb);
 
-    var opt = basOptions("Kronor per elev, " + data.prisniva + " års prisnivå",
-      function (it) {
+    var opt = K.arsOptions({ ytitel: "Kronor per elev, " + data.prisniva + " års prisnivå",
+      etikett: function (it) {
         return it.dataset.label + ": " + kronor(it.parsed.y);
-      });
+      } });
     opt.scales.y.beginAtZero = true;
 
     var dataset = [linjeSerie(omradesnamn(KUNGSBACKA), FARG_OMRADE[KUNGSBACKA],
@@ -204,9 +200,9 @@
     var bas = post.indexBasAr;
     var ar = aren(kb);
 
-    var opt = basOptions("Index, " + bas + " = 100", function (it) {
+    var opt = K.arsOptions({ ytitel: "Index, " + bas + " = 100", etikett: function (it) {
       return it.dataset.label + ": " + talSv(it.parsed.y, 1);
-    });
+    } });
     /* Skalan börjar inte vid noll: rörelsen ligger i ett smalt band
        kring 100, och en nollskalad axel trycker ihop den till en rak
        linje. Att skalan är beskuren står i bildtexten. */
@@ -267,10 +263,10 @@
     });
     var varden = ar.map(function (a) { return cell(kb, a, "forandring"); });
 
-    var opt = basOptions("Förändring mot föregående år (%)", function (it) {
+    var opt = K.arsOptions({ ytitel: "Förändring mot föregående år (%)", etikett: function (it) {
       var v = it.parsed.y;
       return it.dataset.label + ": " + K.medTecken(v, 1) + " %";
-    });
+    } });
     opt.scales.y.grid.color = function (c) {
       return c.tick.value === 0 ? FARG.baseline : FARG.grid;
     };
@@ -350,10 +346,10 @@
       return a - b;
     });
 
-    var opt = basOptions("Kronor per elev, " + data.prisniva + " års prisnivå",
-      function (it) {
+    var opt = K.arsOptions({ ytitel: "Kronor per elev, " + data.prisniva + " års prisnivå",
+      etikett: function (it) {
         return it.dataset.label + ": " + kronor(it.parsed.y);
-      });
+      } });
     opt.scales.x.stacked = true;
     opt.scales.y.stacked = true;
     opt.scales.y.beginAtZero = true;

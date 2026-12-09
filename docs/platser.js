@@ -703,19 +703,18 @@
   }
 
   function initKallor() {
-    el("lista-kallor").innerHTML = DATA.kallor.slice().reverse()
-      .map(function (k) {
-        var detalj = k.namnd + ", " + k.mote +
-          (k.paragraf ? " § " + k.paragraf : "") +
-          (k.diarienummer ? " (" + k.diarienummer + ")" : "");
-        return K.kallpost({
-          titel: "Läsår " + k.lasar + ": " + k.arendenamn,
-          detalj: detalj,
-          lankar: [[k.lokalPdf, "Läs tjänsteskrivelsen (PDF)"],
-                   [k.handlingUrl, "Hela handlingarna hos kommunen"],
-                   [k.protokollUrl, "Protokollet"]]
-        });
-      }).join("");
+    K.kallista("lista-kallor", DATA.kallor, function (k) {
+      var detalj = k.namnd + ", " + k.mote +
+        (k.paragraf ? " § " + k.paragraf : "") +
+        (k.diarienummer ? " (" + k.diarienummer + ")" : "");
+      return {
+        titel: "Läsår " + k.lasar + ": " + k.arendenamn,
+        detalj: detalj,
+        lankar: [[k.lokalPdf, "Läs tjänsteskrivelsen (PDF)"],
+                 [k.handlingUrl, "Hela handlingarna hos kommunen"],
+                 [k.protokollUrl, "Protokollet"]]
+      };
+    });
 
     if (DATA.borjade && DATA.borjade.kallor.length) {
       var elevkallor = DATA.borjade.kallor;
