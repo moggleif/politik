@@ -606,7 +606,9 @@ scripts/
                                 andelen punkter är andelen yta. Kontrollerar
                                 metoden mot Valmyndighetens egen bedömning –
                                 jämförbara distrikt ska hamna på sig själva –
-                                och avbryter annars
+                                och avbryter annars (stegen i
+                                harkomst_shapefil.py, harkomst_geometri.py och
+                                harkomst_rakning.py)
   hamta_valsedlar.py            Hämtar kandidatlistorna (2022, 2026) till
                                 data/kandidater/; 2010–2018 finns inte i källan
   build_personer.py             Bygger data/personer/<parti>.json ur
