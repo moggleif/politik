@@ -776,7 +776,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   kostnader.js                  Driver kostnadssidan; måttet ligger i
                                 adressen (?matt=)
   resurser.js                   Driver resurssidan
-  nian.js                       Driver sidan om nian och gymnasiet
+  nian.js                       Startar sidan om nian och gymnasiet;
+                                avsnitten ligger i nian-grund, -nian,
+                                -gymnasiet, -kedjan, -pendling, -program och
+                                -kortsagt.js, som läses in i den ordningen och
+                                delar läget genom window.NIANSIDA
   befolkning.js                 Driver sidan om barn och unga 0–15 år
   fortidsrostning.js            Startar förtidsröstningssidan: väljaren och
                                 visningen av ett område. Ritningen ligger i
