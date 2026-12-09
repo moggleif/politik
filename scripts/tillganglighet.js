@@ -13,13 +13,10 @@
 
 "use strict";
 
-const http = require("http");
 const fs = require("fs");
-const path = require("path");
 const { chromium } = require("playwright");
-const { giffasMeny } = require("./testserver");
+const { giffasMeny, startaServer } = require("./testserver");
 
-const DOCS = path.join(__dirname, "..", "docs");
 const AXE = require.resolve("axe-core/axe.min.js");
 
 const SIDOR = [
@@ -34,26 +31,6 @@ const SIDOR = [
   "fortidsrostning.html", "valresultat.html", "fullmaktige.html", "efter-valet.html", "efter-regionvalet.html", "rodalinjer.html", "feriejobb.html", "metod.html",
 ];
 
-const MIME = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
-  ".pdf": "application/pdf", ".csv": "text/csv; charset=utf-8",
-};
-
-function startaServer() {
-  return new Promise(function (klar) {
-    const server = http.createServer(function (req, res) {
-      const url = decodeURIComponent(req.url.split("?")[0]);
-      const fil = path.join(DOCS, url === "/" ? "index.html" : url);
-      if (!fil.startsWith(DOCS) || !fs.existsSync(fil) || !fs.statSync(fil).isFile()) {
-        res.writeHead(404); res.end("saknas"); return;
-      }
-      res.writeHead(200, { "Content-Type": MIME[path.extname(fil)] || "application/octet-stream" });
-      fs.createReadStream(fil).pipe(res);
-    });
-    server.listen(0, "127.0.0.1", function () { klar(server); });
-  });
-}
 
 /* Sidorna läser in GoatCounters count.js; besvaras lokalt så att
    kontrollen går utan nät (samma stubb som i smoke_webbplats.js).
@@ -157,7 +134,7 @@ async function granska(browser, bas, sida) {
 }
 
 (async function () {
-  const server = await startaServer();
+  const server = await startaServer("docs");
   const bas = "http://127.0.0.1:" + server.address().port;
   const exe = process.env.CHROMIUM_BIN;
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});

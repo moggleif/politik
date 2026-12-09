@@ -608,9 +608,11 @@ scripts/
   val.py                        Gemensamt för de skript som läser
                                 Valmyndighetens filer: xlsx-läsaren,
                                 valdistriktskoden och partinormaliseringen
-  testserver.js                 Serverar docs/ med fryst fixturdata och
-                                Giffås meny ur tests/fixtures/giffa/ till
-                                facit- och interaktionskontrollerna
+  testserver.js                 Serverar docs/ till alla sidkontroller:
+                                med fryst fixturdata till facit och
+                                interaktion, med de riktiga datafilerna
+                                till rök-testet och tillgängligheten, och
+                                Giffås meny ur tests/fixtures/giffa/
   bygg_sidmall.py               Skriver in samma meny och samma sidfot på
                                 alla sidor i docs/. Menyn finns bara här;
                                 --kontrollera faller om någon sida hamnat
@@ -1154,9 +1156,9 @@ node scripts/interaktion_webbplats.js
 ```
 
 Kontrollen körs mot samma frysta fixturdata som facit, via
-`scripts/testserver.js`. Rök-testet delar medvetet *inte* den servern: det
-ska ladda de riktiga datafilerna, eftersom en av dess uppgifter är att
-upptäcka ett trasigt databygge.
+`scripts/testserver.js`. Rök-testet startar samma server men medvetet
+*utan* fixturerna: det ska ladda de riktiga datafilerna, eftersom en av
+dess uppgifter är att upptäcka ett trasigt databygge.
 
 Två fel hittades när kontrollen skrevs, båda av samma sort som den bugg
 som föranledde den &ndash; ett reglage vars läge inte gick att lita på:
