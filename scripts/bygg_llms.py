@@ -17,9 +17,10 @@ from bygg_sidmall import DOCS, GITHUB, START
 from bygg_sokindex import menyplatser
 
 UT = DOCS / "llms.txt"
+SAJTEN = "https://moggleif.github.io/politik/"
 SKRIPT = re.compile(r'<script src="([\w-]+\.js)"')
 DATAFIL = re.compile(r'"(data[\w-]*(?:\.json|/))"')
-SIDANS_DATAFIL = re.compile(r'data-datafil="([^"]+)"')
+SIDANS_DATAFILER = re.compile(r'data-(?:datafil|jamforfil)="([^"]+)"')
 
 INLEDNING = f"""# Kungsbacka i siffror
 
@@ -30,9 +31,10 @@ INLEDNING = f"""# Kungsbacka i siffror
 Sidorna är sammanställda med AI. Ange källan till varje uppgift och be
 läsaren kontrollera mot den. Sidorna visar siffrorna och drar inga
 slutsatser. Siffrorna ritas med JavaScript ur JSON-filerna som står vid
-varje sida; läs dem i stället för sidan.
+varje sida; läs dem i stället för sidan. Förtidsröstningens index räknar
+upp områdena, och varje områdes siffror ligger i `data-fortidsroster/<kod>.json`
+bredvid (Kungsbacka är 1384). Startsidan sammanfattar de andra sidorna.
 
-- [Metod och källor](metod.html)
 - [Var varje rapport hittades]({GITHUB}/blob/main/data/KALLOR.md)
 - [Hur varje siffra räknats fram]({GITHUB}/tree/main/scripts): byggskriptens docstring
 - [Giffå](https://moggleif.github.io/giffa/llms.txt): ingången till projektets alla sajter
@@ -43,11 +45,11 @@ varje sida; läs dem i stället för sidan.
 
 
 def datafiler(fil):
-    """Sidans egen datafil (data-datafil) eller de som sidans skript
-    nämner; en mapp pekas ut med sitt index.json."""
+    """Sidans egna datafiler (data-datafil, data-jamforfil) eller de som
+    sidans skript nämner; en mapp pekas ut med sitt index.json."""
     html = (DOCS / fil).read_text(encoding="utf-8")
-    if egen := SIDANS_DATAFIL.search(html):
-        return [egen.group(1)]
+    if egna := SIDANS_DATAFILER.findall(html):
+        return egna
     skripten = [DOCS / s for s in SKRIPT.findall(html) if (DOCS / s).exists()]
     hittade = {d for s in skripten for d in DATAFIL.findall(s.read_text(encoding="utf-8"))}
     filer = (d + "index.json" if d.endswith("/") else d for d in hittade)
@@ -55,12 +57,12 @@ def datafiler(fil):
 
 
 def rad(fil, etikett, stig):
-    data = ", ".join(f"[{d}]({d})" for d in datafiler(fil))
-    return f"- [{' · '.join(stig + [etikett])}]({fil})" + (f": {data}" if data else "") + "\n"
+    data = ", ".join(f"[{d}]({SAJTEN}{d})" for d in datafiler(fil))
+    return f"- [{' · '.join(stig + [etikett])}]({SAJTEN}{fil})" + (f": {data}" if data else "") + "\n"
 
 
 def llms():
-    rader = [rad(START, "Start", [])] + [rad(*plats) for plats in menyplatser()]
+    rader = [f"- [Start]({SAJTEN}{START})\n"] + [rad(*plats) for plats in menyplatser()]
     return INLEDNING + "".join(rader)
 
 

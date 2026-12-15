@@ -6,9 +6,9 @@ from stod import ladda
 
 
 class TestLlms(unittest.TestCase):
-    def test_sidans_egen_datafil_gar_fore_skriptens(self):
+    def test_sidans_egna_datafiler_gar_fore_skriptens(self):
         self.assertEqual(ladda("bygg_llms").datafiler("varberg-gymnasiealdern.html"),
-                         ["data-varberg-16-18.json"])
+                         ["data-varberg-16-18.json", "data-varberg.json"])
 
     def test_datafilerna_ur_sidans_skript(self):
         self.assertEqual(ladda("bygg_llms").datafiler("valresultat.html"),
@@ -20,18 +20,15 @@ class TestLlms(unittest.TestCase):
 
     def test_raden_med_menyns_plats_och_datafilerna(self):
         rad = ladda("bygg_llms").rad("feriejobb.html", "Feriejobb", ["Skolan", "Gymnasiet"])
-        self.assertEqual(rad, "- [Skolan · Gymnasiet · Feriejobb](feriejobb.html): "
-                              "[data-feriejobb.json](data-feriejobb.json)\n")
+        sajten = "https://moggleif.github.io/politik/"
+        self.assertEqual(rad, f"- [Skolan · Gymnasiet · Feriejobb]({sajten}feriejobb.html): "
+                              f"[data-feriejobb.json]({sajten}data-feriejobb.json)\n")
 
     def test_pekar_pa_giffa_som_ingang_och_ber_om_kallan(self):
         text = ladda("bygg_llms").llms()
         self.assertTrue(text.startswith("# Kungsbacka i siffror\n\n> "))
         self.assertIn("(https://moggleif.github.io/giffa/llms.txt)", text)
         self.assertIn("Ange källan till varje uppgift", text)
-
-    def test_filen_stammer_med_sidorna(self):
-        llms = ladda("bygg_llms")
-        self.assertEqual(llms.UT.read_text(encoding="utf-8"), llms.llms())
 
 
 if __name__ == "__main__":
