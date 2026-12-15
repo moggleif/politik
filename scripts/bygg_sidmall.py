@@ -90,6 +90,7 @@ SIDFOT_LANKAR = [
     ("metod.html", "Metod och källor"),
     (GITHUB, "Källkod och data på GitHub"),
     (GITHUB + "/issues", "Hittade du ett fel?"),
+    ("llms.txt", "För AI-chattar: llms.txt"),
 ]
 
 SIDFOT_NOT = (
