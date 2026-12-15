@@ -1,0 +1,43 @@
+# Kungsbacka i siffror
+
+> Offentliga siffror om Kungsbacka – befolkning, skola och val – från
+> kommunen, SCB, Skolverket, Kolada, Göteborgsregionen och Valmyndigheten,
+> med källan till varje tal.
+
+Sidorna är sammanställda med AI. Ange källan till varje uppgift och be
+läsaren kontrollera mot den. Sidorna visar siffrorna och drar inga
+slutsatser. Siffrorna ritas med JavaScript ur JSON-filerna som står vid
+varje sida; läs dem i stället för sidan.
+
+- [Metod och källor](metod.html)
+- [Var varje rapport hittades](https://github.com/moggleif/politik/blob/main/data/KALLOR.md)
+- [Hur varje siffra räknats fram](https://github.com/moggleif/politik/tree/main/scripts): byggskriptens docstring
+- [Giffå](https://moggleif.github.io/giffa/llms.txt): ingången till projektets alla sajter
+
+## Sidorna
+
+- [Start](index.html): [data-16-19.json](data-16-19.json), [data-amnesbetyg.json](data-amnesbetyg.json), [data-befolkning.json](data-befolkning.json), [data-fortidsroster/index.json](data-fortidsroster/index.json), [data-kostnader.json](data-kostnader.json), [data-kull.json](data-kull.json), [data-meritvarden.json](data-meritvarden.json), [data-nian-gymnasiet.json](data-nian-gymnasiet.json), [data-platser.json](data-platser.json), [data-resurser.json](data-resurser.json), [data-slutbetyg.json](data-slutbetyg.json), [data-varberg-16-18.json](data-varberg-16-18.json), [data-varberg-befolkning.json](data-varberg-befolkning.json), [data-varberg.json](data-varberg.json), [data.json](data.json)
+- [Befolkning · Hela befolkningen](befolkningsprognos.html): [data.json](data.json)
+- [Befolkning · 0–15 år](barn-och-unga.html): [data-befolkning.json](data-befolkning.json)
+- [Befolkning · 16–19 år](gymnasiealdern.html): [data-16-19.json](data-16-19.json)
+- [Skolan · Grundskolan · Skola för skola i nian](grundskolor.html): [data-grundskolor.json](data-grundskolor.json)
+- [Skolan · Grundskolan · Betyg per ämne i nian](amnesbetyg.html): [data-amnesbetyg.json](data-amnesbetyg.json)
+- [Skolan · Grundskolan · Kostnad per elev](kostnad-per-elev.html): [data-kostnader.json](data-kostnader.json)
+- [Skolan · Grundskolan · Resurser mot referenskostnad](resurser-till-skolan.html): [data-resurser.json](data-resurser.json)
+- [Skolan · Gymnasiet · Platser på programmen](platser.html): [data-platser.json](data-platser.json)
+- [Skolan · Gymnasiet · Meritvärden vid antagningen](meritvarden.html): [data-meritvarden.json](data-meritvarden.json)
+- [Skolan · Gymnasiet · Slutbetyg från gymnasiet](slutbetyg.html): [data-slutbetyg.json](data-slutbetyg.json)
+- [Skolan · Gymnasiet · Från antagning till examen](antagning-till-examen.html): [data-kull.json](data-kull.json)
+- [Skolan · Gymnasiet · Från nian till gymnasiet](nian-till-gymnasiet.html): [data-nian-gymnasiet.json](data-nian-gymnasiet.json)
+- [Skolan · Gymnasiet · Feriejobb för ettorna](feriejobb.html): [data-feriejobb.json](data-feriejobb.json)
+- [Skolan · Elevenkäter · Skola för skola](enkater.html): [data-enkater.json](data-enkater.json)
+- [Valen och fullmäktige · Förtidsröstningen 2026](fortidsrostning.html): [data-fortidsroster/index.json](data-fortidsroster/index.json)
+- [Valen och fullmäktige · Valresultat per distrikt](valresultat.html): [data-kommunval.json](data-kommunval.json), [data-regionval.json](data-regionval.json), [data-riksdagsval.json](data-riksdagsval.json)
+- [Valen och fullmäktige · Efter valet: listor och uppdrag](efter-valet.html): [data-efter-valet.json](data-efter-valet.json)
+- [Valen och fullmäktige · Efter regionvalet: listor och uppdrag](efter-regionvalet.html): [data-efter-regionvalet.json](data-efter-regionvalet.json)
+- [Valen och fullmäktige · Röda linjer i regeringsfrågan](rodalinjer.html): [data-rodalinjer.json](data-rodalinjer.json)
+- [Valen och fullmäktige · Inspelade möten i fullmäktige](fullmaktige.html): [data-fullmaktige.json](data-fullmaktige.json)
+- [Jämför · Varberg · Hela befolkningen](varberg-befolkningsprognos.html): [data-varberg.json](data-varberg.json)
+- [Jämför · Varberg · 0–15 år](varberg-barn-och-unga.html): [data-varberg-befolkning.json](data-varberg-befolkning.json)
+- [Jämför · Varberg · 16–18 år](varberg-gymnasiealdern.html): [data-varberg-16-18.json](data-varberg-16-18.json)
+- [Metod](metod.html)

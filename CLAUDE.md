@@ -26,6 +26,7 @@ vägledningen i samma ändring. Tydlighet före fyndighet.
 | Knappen Sök och sökindexets format             | Giffås `docs/sokruta.js` (beslut 0018 där); `docs/sok.json` byggs av `scripts/bygg_sokindex.py` |
 | Vad sidorna faktiskt ritar                     | `tests/facit/*.json`                      |
 | Hur måtten i "Ren kod – strikt" mäts          | `scripts/ren_kod.py`                      |
+| Ingången för AI-chattar (`docs/llms.txt`)      | `scripts/bygg_llms.py`; Giffås `llms.txt` (beslut 0023 där) är projektets ingång |
 
 Skriv aldrig om ett annat dokuments fakta – länka till dem. Ett faktum som står
 på två ställen är en bugg som väntar på att glida isär.
@@ -155,6 +156,7 @@ funktion med parametrar, inte två.
    node scripts/tillganglighet.js && node scripts/fientligt_webbplats.js &&
    python3 scripts/bygg_sidmall.py --kontrollera &&
    python3 scripts/bygg_sokindex.py --kontrollera &&
+   python3 scripts/bygg_llms.py --kontrollera &&
    python3 scripts/mat_ren_kod.py --strikt > /dev/null`
 6. **Att skriva om facit är en avsedd handling, inte en utväg.** Faller
    facit är första frågan om ändringen var menad. Var den det, kör

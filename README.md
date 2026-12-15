@@ -692,6 +692,9 @@ scripts/
   bygg_sokindex.py              Skriver docs/sok.json, sidorna som knappen
                                 Sök i sajtraden söker i; --kontrollera
                                 faller om filen hamnat i otakt (körs i CI)
+  bygg_llms.py                  Skriver docs/llms.txt, ingången för en
+                                AI-chatt: varje sida med sina datafiler;
+                                --kontrollera som ovan (körs i CI)
   gor_prognos.py                Engångsskript: ställde prognosen för valet
                                 2026 och frös den till
                                 data/fortidsroster/prognos.json. Körs inte
