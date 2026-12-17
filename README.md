@@ -77,6 +77,18 @@ i stället för av att utbildningen ändrats.
   &ndash; betygspoäng, examensgrad och högskolebehörighet hos avgångseleverna
   på Aranäsgymnasiet och Elof Lindälvs gymnasium, ur Skolverkets statistik,
   2014–2025
+- [Kursbetyg per program](https://moggleif.github.io/politik/kursbetyg.html)
+  &ndash; andelen avgångselever med minst E i var och en av de
+  gymnasiegemensamma kurserna och gymnasiearbetet, program för program, i
+  kommunens egna gymnasieskolor och i riket, läsåren 2013/14&ndash;2025/26,
+  ur Skolverkets statistik. Antalet elever står vid varje tal och i
+  pekrutan, och en tabell visar hur många procentenheter en elev väger på
+  varje program. Kursen ställs också bredvid samma årskulls betyg i
+  motsvarande ämne i nian. Riket räknas ur kommunernas tal, vägda med
+  antalet elever. Nämndens huvudmannarapporter 2024 och 2026 har samma tal
+  för programgrupperna; ett test i
+  [`tests/test_kursbetyg_filer.py`](tests/test_kursbetyg_filer.py) håller
+  det.
 - [Från antagning till examen](https://moggleif.github.io/politik/antagning-till-examen.html)
   &ndash; antagningen år X ställd mot avgångseleverna år X&nbsp;+&nbsp;3 för
   samma program. Grupperna jämförs som helheter &ndash; inga individer
@@ -370,6 +382,10 @@ data/
                                 antagningsåret, alltså läsårets första år
   slutbetyg/slutbetyg_<år>.json Avgångselevernas slutbetyg per skolenhet och
                                 program, ur Skolverkets statistik
+  kursbetyg/kursbetyg_<år>.json Andel med minst E per gymnasiegemensam kurs
+                                och program: Kungsbackas rader och rikets
+                                tal summerade ur kommunerna, ur Skolverkets
+                                rapport 89
   amnesbetyg/amnesbetyg_<år>.json Niondeklassarnas slutbetyg per ämne, hela
                                 kommunen, ur Skolverkets statistik
   enkater/                      Elevenkäter. raw/ (inte incheckad) har
@@ -492,6 +508,9 @@ scripts/
   hamta_bnp.py                  Hämtar BNP och rikets folkmängd från SCB
   hamta_slutbetyg.py            Hämtar avgångselevernas slutbetyg ur
                                 Skolverkets exporttjänst, ett läsår per fil
+  hamta_kursbetyg.py            Hämtar kursbetygen per program för Kungsbacka
+                                och alla kommuner ur samma exporttjänst
+                                (rikets summa i kursbetyg_riket.py)
   hamta_amnesbetyg.py           Hämtar niondeklassarnas betyg per ämne ur
                                 samma exporttjänst, ett läsår per fil
   hamta_grundskolor.py          Hämtar årskurs 9 per skolenhet (rapport 139
@@ -552,6 +571,10 @@ scripts/
   bygg_kull.py                 Bygger docs/data-kull.json: antagningen år X
                                 parad med avgångseleverna år X+3, per program
                                 (stegen i kull_par.py och kull_kohorter.py)
+  bygg_kursbetyg.py            Bygger docs/data-kursbetyg.json, en serie per
+                                program för kommunens skolor och riket, med
+                                nians ämnesbetyg för samma årskull (serierna
+                                i kursbetyg_serier.py)
   bygg_amnesbetyg.py           Bygger docs/data-amnesbetyg.json, en serie per
                                 ämne i årskurs 9 (serierna i
                                 amnesbetyg_serier.py)
@@ -772,6 +795,8 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 antalet som började på dem
   meritvarden.html              Meritvärden vid antagningen till gymnasiet
   slutbetyg.html                Slutbetyg från gymnasiet, program för program
+  kursbetyg.html                Kursbetygen per program och kurs, mot riket
+                                (?kurs=, ?year=)
   antagning-till-examen.html    Antagningen mot examen tre år senare
   fortidsrostning.html          Förtidsröstningen inför valet 2026, mot 2022,
                                 för valfri kommun, län eller riket (?omrade=)
@@ -837,6 +862,11 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 -examen, -typ och -kortsagt.js, som läses in
                                 i den ordningen och delar läget genom
                                 window.SLUTBETYGSIDA
+  kursbetyg.js                  Startar kursbetygssidan; avsnitten ligger i
+                                kursbetyg-grund, -trend, -matris, -program,
+                                -nian och -kortsagt.js, som läses in i den
+                                ordningen och delar läget genom
+                                window.KURSSIDA
   platser.js                    Startar platssidan; avsnitten ligger i
                                 platser-grund, -byggstenar, -program,
                                 -borjade, -total, -skillnad och -kortsagt.js,
@@ -914,6 +944,7 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   data-meritvarden.json         Data till meritvärdessidan (genereras)
   data-slutbetyg.json           Data till slutbetygssidan (genereras)
   data-kull.json                Data till antagning-till-examen (genereras)
+  data-kursbetyg.json           Data till kursbetygssidan (genereras)
   data-amnesbetyg.json          Data till ämnesbetygssidan (genereras)
   data-grundskolor.json         Data till skolsidan (genereras)
   data-nian-gymnasiet.json      Data till sidan om nian och gymnasiet (genereras)
@@ -994,6 +1025,18 @@ Slutbetygen:
 python3 scripts/hamta_slutbetyg.py    # hämtar alla läsår från Skolverket
 python3 scripts/bygg_slutbetyg.py    # bygger om docs/data-slutbetyg.json
 ```
+
+Kursbetygen i gymnasiet (läser också docs/data-amnesbetyg.json, så bygg
+den först när båda ändras):
+
+```bash
+python3 scripts/hamta_kursbetyg.py   # hämtar alla läsår från Skolverket
+python3 scripts/bygg_kursbetyg.py   # bygger om docs/data-kursbetyg.json
+cp docs/data-kursbetyg.json tests/fixtures/data/
+```
+
+Samma rapport 89 som kedjan från nian till gymnasiet läser, men med
+kurskolumnerna och för alla kommuner, eftersom riket saknas som egen rad.
 
 Betygen per ämne i årskurs 9:
 

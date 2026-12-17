@@ -49,6 +49,7 @@ MENY = [
             ("platser.html", "Platser på programmen"),
             ("meritvarden.html", "Meritvärden vid antagningen"),
             ("slutbetyg.html", "Slutbetyg från gymnasiet"),
+            ("kursbetyg.html", "Kursbetyg per program"),
             ("antagning-till-examen.html", "Från antagning till examen"),
             ("nian-till-gymnasiet.html", "Från nian till gymnasiet"),
             ("feriejobb.html", "Feriejobb för ettorna"),

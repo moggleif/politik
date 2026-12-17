@@ -40,7 +40,7 @@ const DIAGRAMSIDOR = [
   "nian-till-gymnasiet.html",
   "platser.html",
   "meritvarden.html",
-  "slutbetyg.html", "antagning-till-examen.html", "fortidsrostning.html",
+  "slutbetyg.html", "kursbetyg.html", "antagning-till-examen.html", "fortidsrostning.html",
   /* Samma sida för ett län och för riket – servern bortser från
      frågesträngen, sidan läser den. */
   "fortidsrostning.html?omrade=hallands-lan", "fortidsrostning.html?omrade=hela-riket",

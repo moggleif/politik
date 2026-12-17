@@ -13,8 +13,8 @@ KOL = {"kommun": 0, "kommunkod": 1, "huvudman": 2, "program": 3, "antal": 4}
 KURS = {"Historia 1": 5}
 
 
-def rad(kommun, huvudman, program, antal, historia):
-    return [kommun, "0", huvudman, program, antal, historia]
+def rad(huvudman, program, antal, historia):
+    return ["Kommun", "0", huvudman, program, antal, historia]
 
 
 class TestRiket(unittest.TestCase):
@@ -33,10 +33,10 @@ class TestRiket(unittest.TestCase):
         self.assertIsNone(riket.vagd_andel([(None, None)])["andel"])
 
     def test_bara_samtliga_raknas_sa_att_ingen_elev_raknas_tva_ganger(self):
-        rader = [rad("A", "Samtliga", "Elprogrammet", "20", "50,0"),
-                 rad("A", "Kommunal", "Elprogrammet", "20", "50,0"),
-                 rad("B", "Samtliga", "Elprogrammet", "..", ".."),
-                 rad("C", "Samtliga", "Elprogrammet", "60", "90,0")]
+        rader = [rad("Samtliga", "Elprogrammet", "20", "50,0"),
+                 rad("Kommunal", "Elprogrammet", "20", "50,0"),
+                 rad("Samtliga", "Elprogrammet", "..", ".."),
+                 rad("Samtliga", "Elprogrammet", "60", "90,0")]
         ut = riket.riket(rader, KOL, KURS)
         self.assertEqual(len(ut), 1)
         self.assertEqual(ut[0]["kommuner"], 3)
@@ -49,13 +49,13 @@ class TestInlasning(unittest.TestCase):
     """En kommunrad läses med prickningen bevarad."""
 
     def test_prickar_sparas_som_de_star(self):
-        r = hamta.kommunrad(rad("K", "Kommunal", "Fordon", "37", ".."), KOL, KURS)
+        r = hamta.kommunrad(rad("Kommunal", "Fordon", "37", ".."), KOL, KURS)
         self.assertEqual(r["antal"], 37)
         self.assertIsNone(r["andelar"]["Historia 1"])
         self.assertEqual(r["prickar"], {"Historia 1": ".."})
 
     def test_dolt_antal_markeras(self):
-        r = hamta.kommunrad(rad("K", "Kommunal", "Fordon", "..", "."), KOL, KURS)
+        r = hamta.kommunrad(rad("Kommunal", "Fordon", "..", "."), KOL, KURS)
         self.assertIsNone(r["antal"])
         self.assertEqual(r["antalPrickat"], "..")
 
