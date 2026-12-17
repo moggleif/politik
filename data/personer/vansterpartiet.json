@@ -2,7 +2,7 @@
  "parti": "Vänsterpartiet",
  "kortnamn": "V",
  "aldre_kortnamn": [],
- "byggd": "2026-12-09",
+ "byggd": "2026-12-17",
  "kallor": {
   "kandidatlistor": "data/kandidater/<år>.json (Valmyndighetens valpresentation)",
   "valbeslut": "data/uppdrag/kf_val_<datum>.json (fullmäktiges protokoll)",
@@ -55,15 +55,41 @@
    "val": 2026,
    "mandatperiod": "2027–2030",
    "kandidatlista": "finns",
-   "valbeslut": "valbeslut ej fattat",
-   "protokoll": [],
+   "valbeslut": "finns",
+   "protokoll": [
+    "kf/2026-12-08"
+   ],
    "narvarolista": 0,
-   "anledning": "Valbeslut ej fattat (nytt fullmäktige konstituerat 2026-10-15)"
+   "anledning": null
   }
  ],
  "tvetydiga_namn": [],
  "ej_personer": [],
  "personer": [
+  {
+   "namn": "Alvaro Diaz Ibarra",
+   "namnvarianter": [
+    "Alvaro Diaz Ibarra"
+   ],
+   "kandidaturer": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 226,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Miljö & Hälsoskydd 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Miljö & Hälsoskydd",
+     "roll": "ledamot",
+     "ordning": 9,
+     "kalla": "valbeslut"
+    }
+   ],
+   "troman": {
+    "funnen": false
+   },
+   "id": "v-001"
+  },
   {
    "namn": "Anna Sjöholm Skarin",
    "namnvarianter": [
@@ -85,7 +111,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-001"
+   "id": "v-002"
   },
   {
    "namn": "AnnKi Bryhn Jansson",
@@ -118,7 +144,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-002"
+   "id": "v-003"
   },
   {
    "namn": "Bert Öjerskog",
@@ -151,7 +177,46 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-003"
+   "id": "v-004"
+  },
+  {
+   "namn": "Bert Olof Öjerskog",
+   "namnvarianter": [
+    "Bert Olof Öjerskog"
+   ],
+   "kandidaturer": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 229,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till valnämnden 2027-01-01–2030-12-31",
+     "organisation": "Valnämnden",
+     "roll": "ledamot",
+     "ordning": 9,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "partirepresentant",
+     "ordning": 8,
+     "kalla": "valbeslut"
+    }
+   ],
+   "troman": {
+    "funnen": true,
+    "id": "40fe95dd-3802-4b42-a918-30e807e74940",
+    "parti": [
+     "V"
+    ]
+   },
+   "id": "v-005"
   },
   {
    "namn": "Bert Örjeskog",
@@ -175,7 +240,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-004"
+   "id": "v-006"
   },
   {
    "namn": "Cecilia Wiklund",
@@ -199,7 +264,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-005"
+   "id": "v-007"
   },
   {
    "namn": "Charlotta Gingfelt",
@@ -223,7 +288,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-006"
+   "id": "v-008"
   },
   {
    "namn": "Conny Brandell",
@@ -246,7 +311,42 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-007"
+   "id": "v-009"
+  },
+  {
+   "namn": "Farugh Ebrahimpur",
+   "namnvarianter": [
+    "Farugh Ebrahimpur"
+   ],
+   "kandidaturer": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 221,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till byggnadsnämnden 2027-01-01–2030-12-31",
+     "organisation": "Byggnadsnämnden",
+     "roll": "ersättare",
+     "ordning": 7,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "partirepresentant",
+     "ordning": 8,
+     "kalla": "valbeslut"
+    }
+   ],
+   "troman": {
+    "funnen": false
+   },
+   "id": "v-010"
   },
   {
    "namn": "Gunnar Frii Johansson",
@@ -269,7 +369,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-008"
+   "id": "v-011"
   },
   {
    "namn": "Hannes Rydberg",
@@ -292,7 +392,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-009"
+   "id": "v-012"
   },
   {
    "namn": "Hans Vebeck",
@@ -327,7 +427,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-010"
+   "id": "v-013"
   },
   {
    "namn": "Inger Hygrell",
@@ -360,7 +460,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-011"
+   "id": "v-014"
   },
   {
    "namn": "Jan Björkdahl",
@@ -397,7 +497,7 @@
      "V"
     ]
    },
-   "id": "v-012"
+   "id": "v-015"
   },
   {
    "namn": "Jan-Christer Jansson",
@@ -459,7 +559,7 @@
      "V"
     ]
    },
-   "id": "v-013"
+   "id": "v-016"
   },
   {
    "namn": "Jan Svärd",
@@ -482,7 +582,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-014"
+   "id": "v-017"
   },
   {
    "namn": "Jerker Eklund",
@@ -505,7 +605,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-015"
+   "id": "v-018"
   },
   {
    "namn": "Johanna Kviberg",
@@ -528,7 +628,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-016"
+   "id": "v-019"
   },
   {
    "namn": "Jon Thorbjörnson",
@@ -627,7 +727,7 @@
      "V"
     ]
    },
-   "id": "v-017"
+   "id": "v-020"
   },
   {
    "namn": "Jon Thorbjörnsson",
@@ -668,12 +768,45 @@
      "roll": "ersättare",
      "ordning": 8,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 229,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till valnämnden 2027-01-01–2030-12-31",
+     "organisation": "Valnämnden",
+     "roll": "ersättare",
+     "ordning": 9,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "ersättare",
+     "ordning": 8,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "ersättare",
+     "ordning": 8,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
     "funnen": false
    },
-   "id": "v-018"
+   "id": "v-021"
   },
   {
    "namn": "Kent Lökholm",
@@ -696,7 +829,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-019"
+   "id": "v-022"
   },
   {
    "namn": "Kristina Gellingskog",
@@ -715,7 +848,19 @@
      "vald": false
     }
    ],
-   "uppdrag": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 230,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Vård & Omsorg 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Vård & Omsorg",
+     "roll": "ersättare",
+     "ordning": 7,
+     "kalla": "valbeslut"
+    }
+   ],
    "troman": {
     "funnen": true,
     "id": "6a040dff-0614-4dc0-a5da-7d42580e6cb4",
@@ -723,7 +868,7 @@
      "V"
     ]
    },
-   "id": "v-020"
+   "id": "v-023"
   },
   {
    "namn": "Kristina Rasmussen",
@@ -785,7 +930,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-021"
+   "id": "v-024"
   },
   {
    "namn": "Lothar Karnert",
@@ -842,7 +987,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-022"
+   "id": "v-025"
   },
   {
    "namn": "Lothar Karnet",
@@ -866,7 +1011,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-023"
+   "id": "v-026"
   },
   {
    "namn": "Maria Rasmussen",
@@ -917,7 +1062,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-024",
+   "id": "v-027",
    "koppling": {
     "id": "k-rasmussen",
     "avgorande": "samma",
@@ -954,7 +1099,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-025"
+   "id": "v-028"
   },
   {
    "namn": "Markus Rüdén",
@@ -973,7 +1118,19 @@
      "vald": false
     }
    ],
-   "uppdrag": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 222,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Förskola & Grundskola 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Förskola & Grundskola",
+     "roll": "ledamot",
+     "ordning": 13,
+     "kalla": "valbeslut"
+    }
+   ],
    "troman": {
     "funnen": true,
     "id": "1127fa16-f26e-4318-8ca2-65158b859496",
@@ -981,7 +1138,7 @@
      "V"
     ]
    },
-   "id": "v-026"
+   "id": "v-029"
   },
   {
    "namn": "Olof Nellgård",
@@ -1016,7 +1173,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-027"
+   "id": "v-030"
   },
   {
    "namn": "Patrik Jervne Henestam",
@@ -1057,6 +1214,17 @@
      "roll": "ersättare",
      "ordning": 7,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 219,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till kommunstyrelsen 2027-01-01–2030-12-31",
+     "organisation": "Kommunstyrelsen",
+     "roll": "ledamot",
+     "ordning": 15,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -1066,7 +1234,7 @@
      "V"
     ]
    },
-   "id": "v-028"
+   "id": "v-031"
   },
   {
    "namn": "Qarin Franker",
@@ -1089,7 +1257,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-029"
+   "id": "v-032"
   },
   {
    "namn": "Sanna Persson",
@@ -1122,7 +1290,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-030"
+   "id": "v-033"
   },
   {
    "namn": "Sebastian Lindberg",
@@ -1162,6 +1330,17 @@
      "roll": "ledamot",
      "ordning": 11,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 223,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Gymnasium & Arbetsmarknad 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Gymnasium & Arbetsmarknad",
+     "roll": "ledamot",
+     "ordning": 11,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -1171,7 +1350,7 @@
      "V"
     ]
    },
-   "id": "v-031"
+   "id": "v-034"
   },
   {
    "namn": "Victoria Heimersson",
@@ -1194,7 +1373,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-032"
+   "id": "v-035"
   },
   {
    "namn": "Viking Bengtsson",
@@ -1229,7 +1408,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "v-033"
+   "id": "v-036"
   },
   {
    "namn": "Violet Dunér",
@@ -1306,6 +1485,17 @@
      "roll": "ledamot",
      "ordning": 8,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 225,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden Kultur & Fritid för 2027-01-01–2030-12-31",
+     "organisation": "Nämnden Kultur & Fritid",
+     "roll": "ersättare",
+     "ordning": 7,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -1315,7 +1505,7 @@
      "V"
     ]
    },
-   "id": "v-034"
+   "id": "v-037"
   }
  ]
 }

@@ -786,7 +786,7 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
                                 under namnet (2014–2026) (?val=, ?parti=; val=alla visar ett parti över alla val).
                                 Med ett parti valt: platskarta och lista över var på listan
                                 uppdragen hamnade, val för val. Källor och
-                                luckor (2018/2010 delvis, 2026 ej beslutat) längst ner
+                                luckor (2018/2010 delvis, KSAU 2027–2030 ej valt än) längst ner
   efter-regionvalet.html        Samma sak för regionfullmäktige i Region Halland, 2022
                                 och 2026: valsedlarna i nummerordning, ledamöter (med
                                 personval och byten), ersättare per ersättargrupp, RS,
