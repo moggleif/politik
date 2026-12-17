@@ -14,7 +14,8 @@
   var STATUS = {
     komplett: { tagg: "Komplett", text: "Uppdragen kommer ur fullmäktiges beslut." },
     partiell: { tagg: "Delvis kartlagt", text: "Ur närvarolistor: en tom ruta betyder &quot;inte funnet&quot;, inte &quot;nej&quot;." },
-    ejBeslutat: { tagg: "Inte beslutat", text: "KS, KSAU och nämnder väljs i december 2026." }
+    ejBeslutat: { tagg: "Inte beslutat", text: "KS, KSAU och nämnder väljs i december 2026." },
+    ksauVantar: { tagg: "KSAU väntar", text: "KS och nämnderna ur fullmäktiges beslut; KSAU väljs av KS i januari 2027." }
   };
 
   function statusRad(v, medAr) {
@@ -37,6 +38,10 @@
     },
     ejBeslutat: function () {
       return ["Fullmäktige väljer KS och nämnder 2026-12-08 och KSAU i början av 2027."];
+    },
+    ksauVantar: function () {
+      return ["KS, ordförande och vice ordförande enligt fullmäktiges valbeslut 2026-12-08.",
+        "KSAU väljs av kommunstyrelsen vid dess första möte 2027-01-12 och är inte beslutat än."];
     }
   };
 
@@ -72,7 +77,7 @@
       ['<span class="liten">ers. 3</span>', "ersättare (ordning)"],
       ['<span class="nej">✗</span>', "inte aktuell"]
     ];
-    if (status.ejBeslutat) poster.push(['<span class="vantar">·</span>', "inte beslutat än"]);
+    if (status.ejBeslutat || status.ksauVantar) poster.push(['<span class="vantar">·</span>', "inte beslutat än"]);
     if (status.partiell) poster.push(['<span class="senare">*</span>', "byte under perioden"]);
     poster.push(['<span class="osaker">(osäker)</span>', "namnet är en möjlig träff"]);
     return poster.map(function (x) {
@@ -101,7 +106,7 @@
       "fullmäktiges närvarologg. De flesta bygger på att loggen listar ledamöterna i en bestämd ordning " +
       "(2014: stämmer för alla 38 kända namn; 2018 och 2010: för nästan alla). Ersättare som tagit över en plats syns inte som valda. " +
       "Där ett namn är en möjlig men inte säker träff står <em>(osäker)</em>. Namn som inte gått att få fram står som &quot;Namn saknas&quot;.</p>" +
-      "<p><strong>Uppdragen</strong> (KS, KSAU, ordförande och vice ordförande) kommer 2014 och 2022 ur fullmäktiges och kommunstyrelsens beslut. " +
+      "<p><strong>Uppdragen</strong> (KS, KSAU, ordförande och vice ordförande) kommer 2014 och 2022 ur fullmäktiges och kommunstyrelsens beslut, och 2026 ur fullmäktiges beslut 2026-12-08 (KSAU väljs i januari 2027). " +
       "För 2010 och 2018 saknas besluten i arkivet, och uppdragen är hämtade ur närvarolistorna i de första protokollen med text per organ " +
       "(datumet står över tabellen; för KS 2019–2022 är det först 2021-01-19, två år in i perioden). Ersättare i KS och KSAU syns där bara om de " +
       "tjänstgjorde vid något av de lästa mötena. Övriga poster (revisorer, bolag, nämndledamöter) ingår inte.</p>" +

@@ -69,12 +69,14 @@
 
   /* ---------- Platskartan: ett parti, alla val ---------- */
 
-  /* Kartans rader: ett val per rad, med * för delvis kartlagda och † för obeslutade. */
+  /* Kartans rader: ett val per rad, med * för delvis kartlagda och † för obeslutade
+     (också när bara KSAU återstår). */
+  var TECKEN = { partiell: "*", ejBeslutat: "†", ksauVantar: "†" };
   function platskarta(kod) {
     var rader = data.val.map(function (v) {
       var p = v.partier.filter(function (q) { return q.kod === kod; })[0];
       if (!p) return null;
-      var etikett = String(v.ar) + (v.uppdragStatus === "partiell" ? "*" : (v.uppdragStatus === "ejBeslutat" ? "†" : ""));
+      var etikett = String(v.ar) + (TECKEN[v.uppdragStatus] || "");
       return { etikett: etikett, delvis: v.uppdragStatus !== "komplett", rader: p.rader, namn: p.namn };
     }).filter(function (x) { return x; });
     if (!rader.length) return "";
@@ -82,7 +84,7 @@
   }
 
   function kartforklaring() {
-    return EV.kartforklaring(KONF, "* delvis kartlagt (tomt = inte funnet) · † inte beslutat än · Peka på en plats för namn och uppdrag.");
+    return EV.kartforklaring(KONF, "* delvis kartlagt (tomt = inte funnet) · † inte beslutat än (2026: KSAU) · Peka på en plats för namn och uppdrag.");
   }
 
   /* ---------- Listan under kartan: var på listan uppdragen hamnade ---------- */
@@ -102,7 +104,8 @@
           t += '<li class="liten">Delvis kartlagd ur närvarolistor: KS enligt protokollet ' + esc(d.KS || "saknas") +
             ", KSAU " + esc(d.KSAU || "saknas") + ". Platser som inte syns där är &quot;inte funna&quot;, inte &quot;nej&quot;.</li>";
         }
-        t += EV.organRad(p.rader, "ks", "KS") + EV.organRad(p.rader, "ksau", "KSAU") +
+        t += EV.organRad(p.rader, "ks", "KS") +
+          (v.uppdragStatus === "ksauVantar" ? "<li>KSAU väljs av kommunstyrelsen i januari 2027 och är inte beslutat än.</li>" : EV.organRad(p.rader, "ksau", "KSAU")) +
           EV.posterRad(p.rader, "ordforande", "Ordförande") + EV.posterRad(p.rader, "vice", "Vice ordförande");
       }
       return t + "</ul>";

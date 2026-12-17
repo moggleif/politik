@@ -15,7 +15,7 @@ VAL = {
     2014: ("2015–2018", ["kf/2014-12-09", "ks/2015-01-20"], None),
     2018: ("2019–2022", [], "Fullmäktiges decemberprotokoll 2018 ej funnet; kandidatlistor saknas hos data.val.se"),
     2022: ("2023–2026", ["kf/2022-12-06", "ks/2023-01-10"], None),
-    2026: ("2027–2030", [], "Valbeslut ej fattat (nytt fullmäktige konstituerat 2026-10-15)"),
+    2026: ("2027–2030", ["kf/2026-12-08"], None),
 }
 
 
@@ -43,8 +43,10 @@ def nyckel(namn: str) -> str:
 
 def organisation(rubrik: str):
     """'Val av ledamöter … till nämnden för Teknik 2023-01-01–2026-12-31'
-    -> 'Nämnden för Teknik'; '"Kommunstyrelsen 2015-…' -> 'Kommunstyrelsen'."""
-    m = re.match(r"^Val av .*? till (.+?)(?:\s+\d{4}-\d\d-\d\d.*)?$", rubrik)
+    -> 'Nämnden för Teknik'; '"Kommunstyrelsen 2015-…' -> 'Kommunstyrelsen'.
+    Ett "för" före perioden hör inte till namnet ("till nämnden Kultur &
+    Fritid för 2027-01-01–…", 2026)."""
+    m = re.match(r"^Val av .*? till (.+?)(?:\s+för)?(?:\s+\d{4}-\d\d-\d\d.*)?$", rubrik)
     if not m and not rubrik.startswith("Val av"):
         m = re.match(r"^(.+?)\s+\d{4}-\d\d-\d\d", rubrik)
     if not m:

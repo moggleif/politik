@@ -140,7 +140,7 @@ class TestValdesTill(unittest.TestCase):
         rader = [(p["parti"], p["namn"], u["organ"], u["roll"]) for p in d["personer"] for u in p["uppdrag"]]
         ks = [r for r in rader if r[2] == "Kommunstyrelsen"]
         self.assertEqual(sum(1 for r in ks if r[3] == "ledamot"), 15)
-        self.assertEqual(sum(1 for r in ks if r[3] == "ersättare"), 14)
+        self.assertEqual(sum(1 for r in ks if r[3] == "ersättare"), 15)   # Ermin Škorić föll tidigare bort
         self.assertIn(("M", "Lisa Andersson", "Kommunstyrelsen", "ordförande"), rader)
         self.assertIn(("M", "Lisa Andersson", "Kommunstyrelsens arbetsutskott", "ordförande"), rader)
         ordf_namnder = {r[2] for r in rader if r[3] == "ordförande" and r[2] not in ("Kommunstyrelsen", "Kommunstyrelsens arbetsutskott")}
@@ -148,6 +148,17 @@ class TestValdesTill(unittest.TestCase):
         self.assertEqual(d["luckor"]["utan_listplats"], [])      # alla är knutna till en plats på valsedeln
         lisa = next(p for p in d["personer"] if p["namn"] == "Lisa Andersson")
         self.assertEqual((lisa["listplats"], lisa["vald"]), (1, True))
+
+    def test_2026_ur_fullmaktiges_beslut_utan_ksau(self):
+        d = json.loads((ROT / "data" / "valdes_till" / "2026.json").read_text(encoding="utf-8"))
+        rader = [(p["parti"], p["namn"], u["organ"], u["roll"]) for p in d["personer"] for u in p["uppdrag"]]
+        ks = [r for r in rader if r[2] == "Kommunstyrelsen"]
+        self.assertEqual(sum(1 for r in ks if r[3] == "ledamot"), 15)
+        self.assertEqual(sum(1 for r in ks if r[3] == "ersättare"), 15)
+        self.assertIn(("S", "Ermin Škorić", "Kommunstyrelsen", "ledamot"), rader)
+        self.assertIn(("M", "Marianne Pleijel", "Nämnden Kultur & Fritid", "ordförande"), rader)
+        self.assertFalse([r for r in rader if r[2] == "Kommunstyrelsens arbetsutskott"])   # väljs 2027-01-12
+        self.assertEqual(d["luckor"]["utan_listplats"], [])
 
     def test_2018_narvaro_markerar_senare_byten(self):
         d = json.loads((ROT / "data" / "valdes_till" / "2018.json").read_text(encoding="utf-8"))

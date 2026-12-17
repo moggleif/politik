@@ -62,7 +62,7 @@ UT = ROT / "docs" / "data-efter-valet.json"
 
 VAL = [2026, 2022, 2018, 2014, 2010]
 PERIOD = {2010: "2011–2014", 2014: "2015–2018", 2018: "2019–2022", 2022: "2023–2026", 2026: "2027–2030"}
-UPPDRAG_STATUS = {2022: "komplett", 2014: "komplett", 2018: "partiell", 2010: "partiell", 2026: "ejBeslutat"}
+UPPDRAG_STATUS = {2022: "komplett", 2014: "komplett", 2018: "partiell", 2010: "partiell", 2026: "ksauVantar"}
 def las(sokvag: str):
     return las_json(DATA / sokvag)
 
