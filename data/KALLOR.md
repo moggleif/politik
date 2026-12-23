@@ -29,7 +29,7 @@ och vad som återstår.
 | Röstberättigade 2022 och 2026 (Valmyndigheten) | Klara |
 | Kommunfullmäktiges inspelade möten 2022–2026 (kommunen, Screen9, YouTube) | Klara, hämtas om för hand |
 | Kandidatlistor till kommunfullmäktige 2022 och 2026 (Valmyndighetens valpresentation) | Klara, `data/kandidater/`. 2010, 2014 och 2018 saknas: samma adress ger 404, listorna måste hämtas ur annan källa |
-| Valbeslut i fullmäktige, decembermötena 2014 och 2022 (arkivet Kungsbacka kommun) | Klara, `data/uppdrag/kf_val_<datum>.json`. 2018 och 2010 saknas, se Luckor |
+| Valbeslut i fullmäktige, decembermötena 2014, 2022 och 2026 (arkivet Kungsbacka kommun) | Klara, `data/uppdrag/kf_val_<datum>.json`. 2018 och 2010 saknas, se Luckor |
 | Förtroendevalda och uppdrag, nuläget (kommunens register Troman) | Hämtat 2026-11-08, `data/uppdrag/`. Bara nuläget; se "Luckor" i avsnittet Kandidater och uppdrag |
 
 Prognosdelen bygger på tolv prognosårgångar (2015–2026) och ger 54
@@ -1709,6 +1709,7 @@ kandidatlistorna i ett senare steg.
 |---|---|---|
 | 2014 | 2014-12-09, §§ 172–204 | KS, krisledning och alla nämnder 2015–2018, revisorer, bolag, stiftelser |
 | 2022 | 2022-12-06, §§ 193–226 | KS, krisledning och alla nämnder 2023–2026, revisorer, arvodesberedning, bolag m.m. |
+| 2026 | 2026-12-08, §§ 218–251 | KS, krisledning och alla nämnder 2027–2030, revisorer, arvodesberedning, bolag m.m. Protokollet justerades 2026-12-16; [kommunens PDF](https://kungsbacka.se/download/18.1bfbe0351a24fb81368822ea/1797433779816/Kommunfullm%C3%A4ktige%20protokoll%202026-12-08.pdf). Ordförande och vice i alla 31 beslut och KS:s 15 ledamöter och 15 ersättare stämda mot PDF:en rad för rad (2026-12-17) |
 
 **Luckor**
 
@@ -1727,7 +1728,13 @@ kandidatlistorna i ett senare steg.
   ordförande. 2023 stämmer med KSAU:s eget första möte 2023-01-17
   (beslutande ledamöter med ordförande och vice) och med Troman.
   KSAU:s första möte 2015-01-27 finns i arkivet men utan text
-  (`ej-hamtad`). **KSAU 2019–2022 och 2011–2014 saknas.**
+  (`ej-hamtad`). **KSAU 2019–2022 och 2011–2014 saknas.** KSAU 2027–2030
+  väljs av kommunstyrelsen 2027-01-12 och läggs till som `ks/2027-01-12`
+  när protokollet finns.
+- **Namn med Š** ("Ermin Škorić S") föll före 2026-12-17 bort ur
+  tolkningen och hamnade i `ej_tolkade`. 2022 föll därmed en KS-ersättare
+  och en 2:e vice ordförande i Vård & Omsorg bort; de finns nu med (2022
+  års fil hämtades om).
 - **Rader som inte är personer** hamnar i `ej_tolkade` i stället för att
   försvinna (t.ex. stiftelsernas namn i beslutet om donationsstiftelser,
   § 221 2022). Inga av dem rör KS, KSAU eller nämndernas ordförande.
@@ -2152,7 +2159,8 @@ ersättare, ordförande, 1:e/2:e vice), **KSAU** (samma) och **ordförande/vice 
 
 | Val | Källa | Läge |
 |---|---|---|
-| 2022 (2023–2026) | fullmäktiges beslut 2022-12-06 + KS 2023-01-10 | **komplett**: 37 personer; KS 15 ledamöter + 14 ersättare, KSAU 6 + 6, 28 nämndposter (ordförande/vice); alla knutna till plats på valsedeln, 34 valda i fullmäktige |
+| 2026 (2027–2030) | fullmäktiges beslut 2026-12-08 | **KSAU väntar**: 35 personer; KS 15 ledamöter + 15 ersättare, 27 nämndposter (ordförande/vice); alla knutna till plats på valsedeln, 33 valda i fullmäktige. KSAU väljs av KS 2027-01-12 |
+| 2022 (2023–2026) | fullmäktiges beslut 2022-12-06 + KS 2023-01-10 | **komplett**: 38 personer; KS 15 ledamöter + 15 ersättare, KSAU 6 + 6, 28 nämndposter (ordförande/vice); alla knutna till plats på valsedeln, 35 valda i fullmäktige |
 | 2018 (2019–2022) | närvarolistor, upp till sex första protokoll med text per organ | **partiell**: 28 personer; KS 15 av 15 (12 ledamöter + ordförande + två vice), KSAU 5 av 6, nämnders ordförande/vice där titeln står direkt efter namnet; inga ersättare. Varje uppdrag har `fran_forsta_motet`: de som syns först senare är byten under perioden (10 rader, bl.a. Vård & Omsorg: Björck först, Lisa Andersson senare) |
 | 2014 (2015–2018) | fullmäktiges beslut 2014-12-09 + KS 2015-01-20 | **komplett**: 43 personer; 9 saknar plats på valsedeln eftersom de inte var valda och platser utanför de valda saknar namn |
 | 2010 (2011–2014) | närvarolistor | **partiell**: 22 personer; KS 15 av 15 (1:e vice saknas pga titel på egen rad), inga KSAU-protokoll med text; flera nämnder saknas i arkivet |
@@ -2187,7 +2195,8 @@ Sidan visar `data/valdes_till/` och `data/personer/` per listplats; inget nytt d
   uppdragsgivaren och märks `styrkt: false` på sidan. 2027–2030 saknas: ingen koalition är känd.
 - **2018 och 2010**: valbeslut saknas, uppdragen kommer ur närvarolistor. En tom ruta betyder
   "inte funnet", inte "nej"; ersättare saknas. 2022 och 2014 är kompletta ur besluten.
-- **2026**: fullmäktige väljer KS och nämnder 2026-12-08 och KSAU i början av 2027; kolumnerna är tomma tills dess.
+- **2026**: KS, ordförande och vice ordförande ur fullmäktiges beslut 2026-12-08. KSAU väljs av KS
+  2027-01-12; den kolumnen visar "inte beslutat än" tills dess (status `ksauVantar`).
 - **Platser utan namn** (ersättare på mandatplats): 2018 C4, L2, S6, M18; 2010 C1, M19, MP1, S6.
 - SD 2010 plats 3 saknas på Valmyndighetens lista och läggs till ur mandatfilen (`platsSaknasPaLista`).
 

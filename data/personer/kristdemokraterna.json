@@ -2,7 +2,7 @@
  "parti": "Kristdemokraterna",
  "kortnamn": "KD",
  "aldre_kortnamn": [],
- "byggd": "2026-12-09",
+ "byggd": "2026-12-17",
  "kallor": {
   "kandidatlistor": "data/kandidater/<år>.json (Valmyndighetens valpresentation)",
   "valbeslut": "data/uppdrag/kf_val_<datum>.json (fullmäktiges protokoll)",
@@ -55,10 +55,12 @@
    "val": 2026,
    "mandatperiod": "2027–2030",
    "kandidatlista": "finns",
-   "valbeslut": "valbeslut ej fattat",
-   "protokoll": [],
+   "valbeslut": "finns",
+   "protokoll": [
+    "kf/2026-12-08"
+   ],
    "narvarolista": 0,
-   "anledning": "Valbeslut ej fattat (nytt fullmäktige konstituerat 2026-10-15)"
+   "anledning": null
   }
  ],
  "tvetydiga_namn": [],
@@ -87,11 +89,69 @@
      "vald": false
     }
    ],
-   "uppdrag": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 221,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till byggnadsnämnden 2027-01-01–2030-12-31",
+     "organisation": "Byggnadsnämnden",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "partirepresentant",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    }
+   ],
    "troman": {
     "funnen": false
    },
    "id": "kd-001"
+  },
+  {
+   "namn": "Andreas Holmström",
+   "namnvarianter": [
+    "Andreas Holmström"
+   ],
+   "kandidaturer": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 222,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Förskola & Grundskola 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Förskola & Grundskola",
+     "roll": "ersättare",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    }
+   ],
+   "troman": {
+    "funnen": false
+   },
+   "id": "kd-002"
   },
   {
    "namn": "Ann Breitfeld",
@@ -190,7 +250,7 @@
      "KD"
     ]
    },
-   "id": "kd-002"
+   "id": "kd-003"
   },
   {
    "namn": "Annika Ulfsdotter",
@@ -225,7 +285,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-003"
+   "id": "kd-004"
   },
   {
    "namn": "Annika Ulfsdotter Strandhede",
@@ -244,7 +304,63 @@
      "vald": true
     }
    ],
-   "uppdrag": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 219,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till kommunstyrelsen 2027-01-01–2030-12-31",
+     "organisation": "Kommunstyrelsen",
+     "roll": "ersättare",
+     "ordning": 9,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 220,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till krisledningsnämnden 2027-01-01–2030-12-31",
+     "organisation": "Krisledningsnämnden",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 224,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Individ & Familjeomsorg 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Individ & Familjeomsorg",
+     "roll": "ledamot",
+     "ordning": 7,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "partirepresentant",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    }
+   ],
    "troman": {
     "funnen": true,
     "id": "9774c0d0-ca02-49c8-8de8-9fe6eec15a51",
@@ -252,7 +368,7 @@
      "KD"
     ]
    },
-   "id": "kd-004"
+   "id": "kd-005"
   },
   {
    "namn": "Christian Düring",
@@ -301,7 +417,7 @@
      "KD"
     ]
    },
-   "id": "kd-005"
+   "id": "kd-006"
   },
   {
    "namn": "Daniel Kvist",
@@ -347,7 +463,31 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-006"
+   "id": "kd-007"
+  },
+  {
+   "namn": "Edvin Jäderberg",
+   "namnvarianter": [
+    "Edvin Jäderberg"
+   ],
+   "kandidaturer": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 223,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Gymnasium & Arbetsmarknad 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Gymnasium & Arbetsmarknad",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    }
+   ],
+   "troman": {
+    "funnen": false
+   },
+   "id": "kd-008"
   },
   {
    "namn": "Elin Waserbrot",
@@ -370,7 +510,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-007"
+   "id": "kd-009"
   },
   {
    "namn": "Eva Glansén",
@@ -405,7 +545,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-008"
+   "id": "kd-010"
   },
   {
    "namn": "Evelyn Orest",
@@ -428,7 +568,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-009"
+   "id": "kd-011"
   },
   {
    "namn": "Fredrik Kollberg",
@@ -538,6 +678,83 @@
      "kalla": "valbeslut"
     },
     {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 219,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till kommunstyrelsen 2027-01-01–2030-12-31",
+     "organisation": "Kommunstyrelsen",
+     "roll": "ledamot",
+     "ordning": 10,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 220,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till krisledningsnämnden 2027-01-01–2030-12-31",
+     "organisation": "Krisledningsnämnden",
+     "roll": "ledamot",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 225,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden Kultur & Fritid för 2027-01-01–2030-12-31",
+     "organisation": "Nämnden Kultur & Fritid",
+     "roll": "ledamot",
+     "ordning": 2,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 225,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden Kultur & Fritid för 2027-01-01–2030-12-31",
+     "organisation": "Nämnden Kultur & Fritid",
+     "roll": "vice ordförande",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 230,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Vård & Omsorg 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Vård & Omsorg",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "ersättare",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 234,
+     "rubrik": "Val av ledamot, suppleant, ställföreträdare och lekmannarevisorer till Fastighets AB Sankta Gertrud",
+     "organisation": "Fastighets AB Sankta Gertrud",
+     "roll": "ersättare",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
      "mandatperiod": "2023–2026",
      "val": 2022,
      "protokoll": "ks/2023-01-10",
@@ -556,7 +773,7 @@
      "KD"
     ]
    },
-   "id": "kd-010"
+   "id": "kd-012"
   },
   {
    "namn": "Gerhard Isacsson",
@@ -591,7 +808,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-011"
+   "id": "kd-013"
   },
   {
    "namn": "Gunnar Riksén",
@@ -631,6 +848,28 @@
      "roll": "ersättare",
      "ordning": 5,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 224,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Individ & Familjeomsorg 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Individ & Familjeomsorg",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 236,
+     "rubrik": "Val av ledamot, ersättare och revisorer samt nominering av vice ordförande till nämnden för överförmyndare i samverkan 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för överförmyndare i samverkan",
+     "roll": "ersättare",
+     "ordning": 1,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -640,7 +879,7 @@
      "KD"
     ]
    },
-   "id": "kd-012"
+   "id": "kd-014"
   },
   {
    "namn": "Hans Engstrand",
@@ -675,7 +914,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-013"
+   "id": "kd-015"
   },
   {
    "namn": "Helena Nyborg",
@@ -772,6 +1011,28 @@
      "roll": "partirepresentant",
      "ordning": 6,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 223,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Gymnasium & Arbetsmarknad 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Gymnasium & Arbetsmarknad",
+     "roll": "ledamot",
+     "ordning": 7,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 229,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till valnämnden 2027-01-01–2030-12-31",
+     "organisation": "Valnämnden",
+     "roll": "ledamot",
+     "ordning": 5,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -781,7 +1042,7 @@
      "KD"
     ]
    },
-   "id": "kd-014"
+   "id": "kd-016"
   },
   {
    "namn": "Helene Engstrand",
@@ -847,6 +1108,17 @@
      "roll": "ledamot",
      "ordning": 10,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 230,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Vård & Omsorg 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Vård & Omsorg",
+     "roll": "ledamot",
+     "ordning": 7,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -856,7 +1128,7 @@
      "KD"
     ]
    },
-   "id": "kd-015"
+   "id": "kd-017"
   },
   {
    "namn": "Helene Nyborg",
@@ -880,7 +1152,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-016"
+   "id": "kd-018"
   },
   {
    "namn": "Ingvar Henriksson",
@@ -1013,6 +1285,94 @@
      "kalla": "valbeslut"
     },
     {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 218,
+     "rubrik": "Val av revisorer för granskning av kommunens verksamhet 2027–2030",
+     "organisation": null,
+     "roll": "revisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "lekmannarevisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "lekmannarevisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 234,
+     "rubrik": "Val av ledamot, suppleant, ställföreträdare och lekmannarevisorer till Fastighets AB Sankta Gertrud",
+     "organisation": "Fastighets AB Sankta Gertrud",
+     "roll": "lekmannarevisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 236,
+     "rubrik": "Val av ledamot, ersättare och revisorer samt nominering av vice ordförande till nämnden för överförmyndare i samverkan 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för överförmyndare i samverkan",
+     "roll": "revisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 237,
+     "rubrik": "Val av ledamot, ersättare och revisorer till Patientnämnden Halland 2027-01-01–2030-12-31",
+     "organisation": "Patientnämnden Halland",
+     "roll": "revisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 238,
+     "rubrik": "Val av ledamot, ersättare och revisorer till Gemensam nämnd för hemsjukvård och hjälpmedel 2027-01-01–2030-12-31",
+     "organisation": "Gemensam nämnd för hemsjukvård och hjälpmedel",
+     "roll": "revisor",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 245,
+     "rubrik": "Val av revisorer i donationsstiftelser som förvaltas av kommunen 2027-01-01–2030-12-31",
+     "organisation": null,
+     "roll": "revisor",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
      "mandatperiod": "2019–2022",
      "val": 2018,
      "protokoll": "2021-02-18",
@@ -1031,7 +1391,7 @@
      "KD"
     ]
    },
-   "id": "kd-017"
+   "id": "kd-019"
   },
   {
    "namn": "inte lämnat förklaring",
@@ -1054,7 +1414,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-018"
+   "id": "kd-020"
   },
   {
    "namn": "Jenny Thorbjörnsson",
@@ -1107,6 +1467,28 @@
      "roll": "ledamot",
      "ordning": 12,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 222,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Förskola & Grundskola 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Förskola & Grundskola",
+     "roll": "ledamot",
+     "ordning": 9,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 227,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Service 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Service",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -1116,7 +1498,7 @@
      "KD"
     ]
    },
-   "id": "kd-019"
+   "id": "kd-021"
   },
   {
    "namn": "Jörgen Knudtzon",
@@ -1135,11 +1517,34 @@
      "vald": false
     }
    ],
-   "uppdrag": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "suppleant",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "suppleant",
+     "ordning": 2,
+     "kalla": "valbeslut"
+    }
+   ],
    "troman": {
     "funnen": false
    },
-   "id": "kd-020"
+   "id": "kd-022"
   },
   {
    "namn": "Larry Söder",
@@ -1295,6 +1700,28 @@
      "roll": "ordförande",
      "ordning": 1,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 231,
+     "rubrik": "Val av ledamöter, ersättare och ordförande till arvodesberedningen 2027-01-01–2030-12-31",
+     "organisation": "Arvodesberedningen",
+     "roll": "ledamot",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 231,
+     "rubrik": "Val av ledamöter, ersättare och ordförande till arvodesberedningen 2027-01-01–2030-12-31",
+     "organisation": "Arvodesberedningen",
+     "roll": "ordförande",
+     "ordning": 1,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
@@ -1304,7 +1731,7 @@
      "KD"
     ]
    },
-   "id": "kd-021"
+   "id": "kd-023"
   },
   {
    "namn": "Lilli-Ann Lindgård",
@@ -1363,7 +1790,31 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-022"
+   "id": "kd-024"
+  },
+  {
+   "namn": "Linda Sahlén",
+   "namnvarianter": [
+    "Linda Sahlén"
+   ],
+   "kandidaturer": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 237,
+     "rubrik": "Val av ledamot, ersättare och revisorer till Patientnämnden Halland 2027-01-01–2030-12-31",
+     "organisation": "Patientnämnden Halland",
+     "roll": "ledamot",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    }
+   ],
+   "troman": {
+    "funnen": false
+   },
+   "id": "kd-025"
   },
   {
    "namn": "Marianne Kronbäck",
@@ -1441,7 +1892,7 @@
      "KD"
     ]
    },
-   "id": "kd-023"
+   "id": "kd-026"
   },
   {
    "namn": "Marie Wadström",
@@ -1541,7 +1992,7 @@
      "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till kommunstyrelsen 2023-01-01–2026-12-31",
      "organisation": "Kommunstyrelsen",
      "roll": "ersättare",
-     "ordning": 14,
+     "ordning": 15,
      "kalla": "valbeslut"
     },
     {
@@ -1600,6 +2051,28 @@
      "kalla": "valbeslut"
     },
     {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 231,
+     "rubrik": "Val av ledamöter, ersättare och ordförande till arvodesberedningen 2027-01-01–2030-12-31",
+     "organisation": "Arvodesberedningen",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 235,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande och revisorer till Stiftelsen Tjolöholm",
+     "organisation": "Stiftelsen Tjolöholm",
+     "roll": "ledamot",
+     "ordning": 5,
+     "kalla": "valbeslut"
+    },
+    {
      "mandatperiod": "2023–2026",
      "val": 2022,
      "protokoll": "ks/2023-01-10",
@@ -1640,7 +2113,7 @@
      "KD"
     ]
    },
-   "id": "kd-024"
+   "id": "kd-027"
   },
   {
    "namn": "Markus Riksén",
@@ -1664,7 +2137,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-025"
+   "id": "kd-028"
   },
   {
    "namn": "Mats Hansson",
@@ -1688,7 +2161,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-026"
+   "id": "kd-029"
   },
   {
    "namn": "Mats Nyberg",
@@ -1737,7 +2210,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-027"
+   "id": "kd-030"
   },
   {
    "namn": "Mika Hagnevik",
@@ -1760,7 +2233,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-028"
+   "id": "kd-031"
   },
   {
    "namn": "Mikael Bokerud",
@@ -1795,7 +2268,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-029"
+   "id": "kd-032"
   },
   {
    "namn": "My Clingston",
@@ -1857,7 +2330,7 @@
      "KD"
     ]
    },
-   "id": "kd-030"
+   "id": "kd-033"
   },
   {
    "namn": "Niklas Mattsson",
@@ -1985,7 +2458,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-031"
+   "id": "kd-034"
   },
   {
    "namn": "Ola Hansson",
@@ -2004,7 +2477,41 @@
      "vald": false
     }
    ],
-   "uppdrag": [],
+   "uppdrag": [
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 226,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Miljö & Hälsoskydd 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Miljö & Hälsoskydd",
+     "roll": "ledamot",
+     "ordning": 2,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 226,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Miljö & Hälsoskydd 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Miljö & Hälsoskydd",
+     "roll": "vice ordförande",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 229,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till valnämnden 2027-01-01–2030-12-31",
+     "organisation": "Valnämnden",
+     "roll": "ersättare",
+     "ordning": 4,
+     "kalla": "valbeslut"
+    }
+   ],
    "troman": {
     "funnen": true,
     "id": "9cd3a0aa-4e49-4e42-ae63-100911ff6a70",
@@ -2012,7 +2519,7 @@
      "KD"
     ]
    },
-   "id": "kd-032"
+   "id": "kd-035"
   },
   {
    "namn": "Peter Wesley",
@@ -2168,6 +2675,61 @@
      "kalla": "valbeslut"
     },
     {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 228,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Teknik 2027-01-01–2030-12-31",
+     "organisation": "Nämnden för Teknik",
+     "roll": "ledamot",
+     "ordning": 6,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "ledamot",
+     "ordning": 2,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 232,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, ställföreträdare, lekmannarevisorer och partirepresentanter till Eksta Bostads AB",
+     "organisation": "Eksta Bostads AB",
+     "roll": "vice ordförande",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "ledamot",
+     "ordning": 2,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 233,
+     "rubrik": "Val av ledamöter, suppleanter, ordförande och vice ordförande, lekmannarevisorer och partirepresentanter till Tempohus Kungsbacka AB",
+     "organisation": "Tempohus Kungsbacka AB",
+     "roll": "vice ordförande",
+     "ordning": 1,
+     "kalla": "valbeslut"
+    },
+    {
      "mandatperiod": "2019–2022",
      "val": 2018,
      "protokoll": "2021-02-18",
@@ -2197,7 +2759,7 @@
      "KD"
     ]
    },
-   "id": "kd-033"
+   "id": "kd-036"
   },
   {
    "namn": "Revisorssuppleant Ingvar Henriksson",
@@ -2216,12 +2778,23 @@
      "roll": "revisor",
      "ordning": 2,
      "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 245,
+     "rubrik": "Val av revisorer i donationsstiftelser som förvaltas av kommunen 2027-01-01–2030-12-31",
+     "organisation": null,
+     "roll": "revisor",
+     "ordning": 2,
+     "kalla": "valbeslut"
     }
    ],
    "troman": {
     "funnen": false
    },
-   "id": "kd-034"
+   "id": "kd-037"
   },
   {
    "namn": "Robert Lisborg",
@@ -2254,7 +2827,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-035"
+   "id": "kd-038"
   },
   {
    "namn": "Sara Edén",
@@ -2289,7 +2862,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-036"
+   "id": "kd-039"
   },
   {
    "namn": "Stefan Strömgren",
@@ -2337,7 +2910,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-037"
+   "id": "kd-040"
   },
   {
    "namn": "Stig Norfeldt",
@@ -2360,7 +2933,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-038"
+   "id": "kd-041"
   },
   {
    "namn": "Tomas Thorvaldsson",
@@ -2395,7 +2968,7 @@
    "troman": {
     "funnen": false
    },
-   "id": "kd-039"
+   "id": "kd-042"
   },
   {
    "namn": "Ulrika Högstrand",
@@ -2470,7 +3043,18 @@
      "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Vård & Omsorg 2023-01-01–2026-12-31",
      "organisation": "Nämnden för Vård & Omsorg",
      "roll": "ledamot",
-     "ordning": 10,
+     "ordning": 11,
+     "kalla": "valbeslut"
+    },
+    {
+     "mandatperiod": "2027–2030",
+     "val": 2026,
+     "protokoll": "kf/2026-12-08",
+     "paragraf": 221,
+     "rubrik": "Val av ledamöter, ersättare, ordförande och vice ordförande till byggnadsnämnden 2027-01-01–2030-12-31",
+     "organisation": "Byggnadsnämnden",
+     "roll": "ledamot",
+     "ordning": 8,
      "kalla": "valbeslut"
     },
     {
@@ -2492,7 +3076,7 @@
      "KD"
     ]
    },
-   "id": "kd-040"
+   "id": "kd-043"
   }
  ]
 }

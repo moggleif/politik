@@ -129,6 +129,11 @@ class TestKfValProtokoll(unittest.TestCase):
             return [(p["namn"], p["parti"]) for p in b["poster"] if p["roll"] == "ordförande"]
         self.assertEqual(ordf("2022-12-06", "kommunstyrelsen"), [("Lisa Andersson", "M")])
         self.assertEqual(ordf("2014-12-09", "Kommunstyrelsen"), [("Hans Forsberg", "M")])
+        self.assertEqual(ordf("2026-12-08", "kommunstyrelsen"), [("Lisa Andersson", "M")])
+
+    def test_versal_med_hacek_i_efternamnet(self):
+        # "Ermin Škorić S" föll tidigare bort ur KS-listorna 2022 och 2026.
+        self.assertEqual(hamta_kf_val.namn_och_parti("Ermin Škorić S"), ("Ermin Škorić", "S"))
 
 
 class TestPersonfil(unittest.TestCase):
@@ -181,12 +186,13 @@ class TestPersonfil(unittest.TestCase):
         self.assertEqual(per[2018]["valbeslut"], "saknas")
         self.assertEqual(per[2022]["valbeslut"], "saknas")   # ks/2023-01-10 saknas i testdatat
         self.assertIn("2018", per[2018]["anledning"])
-        self.assertEqual(per[2026]["valbeslut"], "valbeslut ej fattat")
+        self.assertEqual(per[2026]["valbeslut"], "saknas")   # kf/2026-12-08 saknas i testdatat
 
     def test_organisation_ur_rubriker(self):
         o = personer_grund.organisation
         self.assertEqual(o("Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden för Teknik 2023-01-01–2026-12-31"), "Nämnden för Teknik")
         self.assertEqual(o("Kommunstyrelsen 2015-01-01-2018-12-31"), "Kommunstyrelsen")
+        self.assertEqual(o("Val av ledamöter, ersättare, ordförande och vice ordförande till nämnden Kultur & Fritid för 2027-01-01–2030-12-31"), "Nämnden Kultur & Fritid")
         self.assertEqual(o("Val av ledamöter, suppleanter och ordförande till Tempohus Kungsbacka AB"), "Tempohus Kungsbacka AB")
         self.assertIsNone(o("Val av revisorer i donationsstiftelser som förvaltas av kommunen 2023-01-01–2026-12-31"))
 

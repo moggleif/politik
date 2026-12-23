@@ -73,15 +73,23 @@
     return EV.nej();
   }
 
-  function rad(r, status) {
+  /* När bara KSAU återstår att välja är KSAU-cellen "inte beslutat än". */
+  var KSAU_STATUS = { ksauVantar: "ejBeslutat" };
+
+  function cellLage(r, status) {
     var harUppdrag = !!(r.ks || r.ksau || r.ordforande.length || r.vice.length);
-    var inteAktuell = !r.vald && !r.kfErsattare && !harUppdrag && status !== "ejBeslutat";
-    var U = { vald: r.vald, harUppdrag: harUppdrag, status: status };
+    return { vald: r.vald, harUppdrag: harUppdrag, status: status };
+  }
+
+  function rad(r, status) {
+    var U = cellLage(r, status);
+    var Uau = cellLage(r, KSAU_STATUS[status] || status);
+    var inteAktuell = !r.vald && !r.kfErsattare && !U.harUppdrag && status !== "ejBeslutat";
     return "<tr" + (inteAktuell ? ' class="inte-aktuell"' : "") + ">" +
       '<th scope="row" class="plats">' + r.plats + "</th>" +
       "<td>" + namnCell(r) + "</td>" +
       '<td class="mitt">' + kfCell(r) + "</td>" +
-      '<td class="mitt">' + EV.nivaCell(r.ksau, U) + "</td>" +
+      '<td class="mitt">' + EV.nivaCell(r.ksau, Uau) + "</td>" +
       '<td class="mitt">' + EV.nivaCell(r.ks, U) + "</td>" +
       "<td>" + EV.postCell(r.ordforande, false, U) + "</td>" +
       "<td>" + EV.postCell(r.vice, true, U) + "</td></tr>";
