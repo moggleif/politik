@@ -72,6 +72,10 @@ const SIDOR = [
   "slutbetyg.html?grupp=yrkesprogram",
   "slutbetyg.html?matt=andelgrundlbehorighet",
   "slutbetyg.html?year=2014",
+  /* Kursbetygen: förvalet, en annan kurs (Naturvetenskap 1 saknas på två
+     program och har inget ämne i nian) och ett äldre läsår i tabellen. */
+  "kursbetyg.html",
+  "kursbetyg.html?kurs=na1&year=2020",
   /* Ett program med få elever, där kullarna är små och glesa. */
   "antagning-till-examen.html?program=industritekniska-programmet",
 

@@ -1071,3 +1071,18 @@ table.efter-valet td.mitt .liten { white-space: nowrap; }
 h3.ev-lista { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
 h3.ev-lista:first-child { margin-top: 0; }
 .osaker-koppling { font-size: 0.85rem; color: var(--ink-2); font-style: italic; }   /* som .osaker i teckenförklaringen: orange klarar inte kontrastkravet */
+
+/* ---------- Kursbetygen: program × kurs ----------
+   Tonen följer andelen i steg om fem procentenheter under 100. Talet står
+   alltid i rutan, så tonen bär ingen information ensam. */
+
+table.kursmatris td { text-align: right; }
+table.kursmatris th:first-child { white-space: normal; min-width: 11rem; }
+table.kursmatris tr.riket th, table.kursmatris tr.riket td { color: var(--ink-2); font-style: italic; }
+table.kursmatris tbody tr.riket:first-of-type th,
+table.kursmatris tr.riket { border-top: 2px solid var(--baseline); }
+.kurs-niva-0 { background: transparent; }
+.kurs-niva-1 { background: light-dark(#fbefd6, #3a2f17); }
+.kurs-niva-2 { background: light-dark(#f6dca6, #523f14); }
+.kurs-niva-3 { background: light-dark(#f0c46e, #6b4f12); }
+.kurs-niva-4 { background: light-dark(#e8a93a, #85600f); }

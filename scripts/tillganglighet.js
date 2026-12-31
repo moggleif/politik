@@ -27,7 +27,7 @@ const SIDOR = [
   "amnesbetyg.html", "grundskolor.html", "enkater.html", "kostnad-per-elev.html",
   "resurser-till-skolan.html",
   "nian-till-gymnasiet.html",
-  "platser.html", "meritvarden.html", "slutbetyg.html",
+  "platser.html", "meritvarden.html", "slutbetyg.html", "kursbetyg.html",
   "antagning-till-examen.html",
   "fortidsrostning.html", "valresultat.html", "fullmaktige.html", "efter-valet.html", "efter-regionvalet.html", "rodalinjer.html", "feriejobb.html", "metod.html",
 ];

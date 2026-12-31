@@ -53,6 +53,7 @@ const SIDOR = [
   "platser.html",
   "meritvarden.html",
   "slutbetyg.html",
+  "kursbetyg.html",
   "antagning-till-examen.html",
   "fortidsrostning.html",
   "valresultat.html",

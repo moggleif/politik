@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://moderat.goatcounter.com; img-src 'self' data: https://moderat.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kursbetygen i gymnasiet i Kungsbacka</title>
+<meta name="description" content="Andel avgångselever med minst E i de gymnasiegemensamma kurserna per program i Kungsbackas kommunala gymnasieskolor och i riket, läsåren 2013/14–2025/26, ur Skolverkets statistik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/giffa/sajter.css">
+<script src="/giffa/tema.js"></script>
+<script src="/giffa/sajter.js" defer></script>
+</head>
+<body>
+
+<a class="hoppa" href="#huvudinnehall">Hoppa till innehållet</a>
+
+<header class="sidhuvud">
+<nav class="sajtmeny" aria-label="Webbplatsens sidor">
+  <a class="sajtnamn" href="index.html">Kungsbacka i siffror</a>
+  <ul>
+    <li>
+      <details>
+        <summary>Befolkning</summary>
+        <ul>
+          <li><a href="befolkningsprognos.html">Hela befolkningen</a></li>
+          <li><a href="barn-och-unga.html">0–15 år</a></li>
+          <li><a href="gymnasiealdern.html">16–19 år</a></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Skolan</summary>
+        <div class="grupper">
+          <div>
+            <p class="grupp">Grundskolan</p>
+            <ul>
+              <li><a href="grundskolor.html">Skola för skola i nian</a></li>
+              <li><a href="amnesbetyg.html">Betyg per ämne i nian</a></li>
+              <li><a href="kostnad-per-elev.html">Kostnad per elev</a></li>
+              <li><a href="resurser-till-skolan.html">Resurser mot referenskostnad</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="grupp">Gymnasiet</p>
+            <ul>
+              <li><a href="platser.html">Platser på programmen</a></li>
+              <li><a href="meritvarden.html">Meritvärden vid antagningen</a></li>
+              <li><a href="slutbetyg.html">Slutbetyg från gymnasiet</a></li>
+              <li><a href="kursbetyg.html" aria-current="page">Kursbetyg per program</a></li>
+              <li><a href="antagning-till-examen.html">Från antagning till examen</a></li>
+              <li><a href="nian-till-gymnasiet.html">Från nian till gymnasiet</a></li>
+              <li><a href="feriejobb.html">Feriejobb för ettorna</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="grupp">Elevenkäter</p>
+            <ul>
+              <li><a href="enkater.html">Skola för skola</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Valen och fullmäktige</summary>
+        <ul>
+          <li><a href="fortidsrostning.html">Förtidsröstningen 2026</a></li>
+          <li><a href="valresultat.html">Valresultat per distrikt</a></li>
+          <li><a href="efter-valet.html">Efter valet: listor och uppdrag</a></li>
+          <li><a href="efter-regionvalet.html">Efter regionvalet: listor och uppdrag</a></li>
+          <li><a href="rodalinjer.html">Röda linjer i regeringsfrågan</a></li>
+          <li><a href="fullmaktige.html">Inspelade möten i fullmäktige</a></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Jämför</summary>
+        <div class="grupper">
+          <div>
+            <p class="grupp">Varberg</p>
+            <ul>
+              <li><a href="varberg-befolkningsprognos.html">Hela befolkningen</a></li>
+              <li><a href="varberg-barn-och-unga.html">0–15 år</a></li>
+              <li><a href="varberg-gymnasiealdern.html">16–18 år</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </li>
+    <li><a href="metod.html">Metod</a></li>
+  </ul>
+</nav>
+  <div class="sidhuvud-inre">
+    <h1>Kursbetygen i gymnasiet</h1>
+    <p class="ingress">
+      Hur stor andel av eleverna som går ut gymnasiet har minst betyget E
+      i de kurser som alla program läser: engelska, historia, idrott och
+      hälsa, matematik, naturvetenskap, religionskunskap,
+      samhällskunskap, svenska och gymnasiearbetet. Program för program
+      och läsår för läsår sedan 2013/14, för <strong>kommunens egna
+      gymnasieskolor</strong>, med riket som jämförelse och med antalet
+      elever bredvid varje tal.
+    </p>
+    <p class="meta-rad" id="meta-rad" hidden></p>
+  </div>
+</header>
+
+<main id="huvudinnehall">
+
+  <div id="status" class="status-ruta" hidden></div>
+
+  <section id="kort-sagt" class="kort-sagt" aria-labelledby="kort-sagt-rubrik" hidden>
+    <h2 id="kort-sagt-rubrik">Kort sagt</h2>
+    <ul id="kort-sagt-lista"></ul>
+    <p class="kort-sagt-not">Punkterna är beräknade direkt ur sidans datafil
+      och uppdateras när datat uppdateras.</p>
+  </section>
+
+  <section id="sektion-trend" hidden>
+    <h2>Hur har en kurs utvecklats?</h2>
+    <p class="forklaring">
+      Välj en kurs. Diagrammet visar andelen avgångselever med minst E,
+      läsår för läsår, på yrkesprogrammen och de högskoleförberedande
+      programmen i kommunens skolor och i riket. Peka på en punkt för att
+      se hur många elever talet bygger på. Valet syns i adressraden och
+      gäller också de små diagrammen per program längre ned.
+    </p>
+    <div class="valj-ar">
+      <label for="kurs-valjare">Visa kursen:</label>
+      <select id="kurs-valjare"></select>
+    </div>
+    <div class="kort">
+      <div class="diagram-wrap"><canvas id="diagram-trend" aria-label="Diagram: andel med minst E i vald kurs över tid, yrkesprogram och högskoleförberedande program, kommunens skolor och riket" role="img"></canvas></div>
+      <p class="kalla-rad" id="antal-trend"></p>
+      <p class="kalla-rad" id="kalla-trend"></p>
+    </div>
+    <details>
+      <summary>Visa siffrorna som tabell</summary>
+      <div class="tabell-rull"><table id="tabell-trend"></table></div>
+    </details>
+  </section>
+
+  <section id="sektion-matris" hidden>
+    <h2>Alla program och kurser ett läsår</h2>
+    <p class="forklaring">
+      Andelen med minst E i varje kurs, program för program, för ett valt
+      läsår. Kolumnen <strong>En elev</strong> säger hur många
+      procentenheter en enda elev flyttar andelen: på ett program med 20
+      elever är det fem enheter. Rutans ton följer talet, i steg om fem
+      procentenheter under 100; talet står alltid utskrivet.
+    </p>
+    <div class="valj-ar">
+      <label for="ar-valjare">Visa läsåret:</label>
+      <select id="ar-valjare"></select>
+    </div>
+    <div class="kort">
+      <div class="tabell-rull" tabindex="0"><table id="tabell-matris" class="matris kursmatris"></table></div>
+      <p class="tabell-teckenforklaring">&rdquo;..&rdquo; betyder att färre än tio
+        elever ligger bakom talet och att Skolverket därför inte redovisar
+        det. &rdquo;.&rdquo; betyder att uppgiften saknas, till exempel
+        Naturvetenskap 1, som inte läses på Natur- och Teknikprogrammen.
+        &rdquo;&ndash;&rdquo; betyder att programmet inte hade avgångselever
+        det läsåret.</p>
+      <p class="kalla-rad" id="kalla-matris"></p>
+    </div>
+  </section>
+
+  <section id="sektion-program" hidden>
+    <h2>Kursen program för program</h2>
+    <p class="forklaring">
+      Ett litet diagram per program för den kurs som är vald ovanför, med
+      rikets värde för samma program som streckad linje. Raden under
+      programmets namn säger hur många avgångselever programmet hade det
+      senaste läsåret och hur många det varierat mellan över åren. Peka
+      på en punkt för att se antalet just det året.
+    </p>
+    <div class="diagramrutnat" id="program-rutnat"></div>
+    <p class="kalla-rad" id="kalla-program"></p>
+  </section>
+
+  <section id="sektion-nian" hidden>
+    <h2>Samma årskull i nian</h2>
+    <p class="forklaring">
+      Eleverna som gick ut gymnasiet ett läsår gick i regel ut nian tre
+      läsår tidigare. Tabellen ställer kursens resultat bredvid andelen
+      med betyget A&ndash;E i motsvarande ämne i nian för den årskullen.
+      Det är inte exakt samma elever: nians tal gäller alla skolor i
+      Kungsbacka, och en del elever byter kommun mellan nian och
+      gymnasiet.
+    </p>
+    <p class="forklaring" id="nian-lank"></p>
+    <div class="kort">
+      <div class="tabell-rull" tabindex="0"><table id="tabell-nian"></table></div>
+      <p class="kalla-rad" id="kalla-nian"></p>
+    </div>
+  </section>
+
+  <section id="sektion-kallor" hidden>
+    <h2>Källor</h2>
+    <p class="forklaring">
+      Ett läsår per fil, hämtade ur Skolverkets exporttjänst: Kungsbackas
+      rader och, för riket, alla kommuners rader.
+    </p>
+    <ul class="kallista" id="lista-kallor"></ul>
+  </section>
+
+  <section id="sektion-om" hidden>
+    <h2>Om den här sidan</h2>
+    <p class="forklaring">
+      <strong>Måttet.</strong> Skolverkets andel avgångselever med minst
+      betyget E i kursen. Nämnaren är alla som gick ut programmet det
+      läsåret, och antalet står bredvid varje tal. Kurserna heter olika
+      på olika program: Historia 1 är Historia 1a1 (50 poäng) på
+      yrkesprogrammen och Teknikprogrammet och Historia 1b (100 poäng) på
+      de övriga högskoleförberedande programmen; Matematik 1,
+      Naturvetenskap 1 och Samhällskunskap 1 skiljer på samma sätt.
+    </p>
+    <p class="forklaring">
+      <strong>Kommunens egna skolor.</strong> Sidan visar huvudmannatypen
+      Kommunal, alltså de skolor Nämnden för Gymnasium &amp;
+      Arbetsmarknad ansvarar för. Fristående skolor i Kungsbacka ingår
+      inte. Lärlingarna ingår i sina program.
+    </p>
+    <p class="forklaring">
+      <strong>Riket</strong> redovisas inte som egen rad hos Skolverket.
+      Det är räknat ur alla kommuners tal för programmet, vägda med
+      antalet avgångselever. Kommuner där Skolverket inte redovisar talet
+      (färre än tio elever) kan inte vägas in, och rikets tal gäller
+      därför kommunerna med redovisade värden.
+    </p>
+    <p class="forklaring">
+      <strong>Jämfört med nämndens huvudmannarapport.</strong> Nämndens
+      tabell över kursbetyg i huvudmannarapporten
+      (<a href="https://moggleif.github.io/kungsbackakommun/kungsbacka/ga/2026/2026-12-17/handlingar.html#sida-21">2026, s. 21</a>,
+      <a href="https://moggleif.github.io/kungsbackakommun/kungsbacka/ga/2025/2025-12-18/handlingar.html#sida-41">2025, s. 41</a>,
+      <a href="https://moggleif.github.io/kungsbackakommun/kungsbacka/ga/2024/2024-12-19/handlingar.html#sida-23">2024, s. 23</a>)
+      har samma tal som den här sidan för yrkesprogrammen, de
+      högskoleförberedande programmen och alla nationella program 2024 och
+      2026. I 2025 års rapport skiljer tolv av talen, som mest 1,1
+      procentenheter. Rapporternas rader för enskilda program skiljer sig
+      mer. Där står lärlingsutbildningen som en egen rad, medan
+      Skolverket räknar lärlingarna till sina program.
+    </p>
+    <p class="forklaring">
+      <strong>Programmens namn.</strong> Handels- och
+      administrationsprogrammet ersattes 2021 av Försäljnings- och
+      serviceprogrammet och visas i samma serie under det nya namnet.
+      Teknikprogrammet visas som ett program, för båda skolorna
+      tillsammans.
+    </p>
+    <p class="forklaring">
+      Sidan är fristående och drivs inte av Kungsbacka kommun. Alla
+      beräkningar är öppna: källkoden och alla data finns på
+      <a href="https://github.com/moggleif/politik">GitHub (moggleif/politik)</a>.
+      Hittar du ett fel? Lämna gärna en rättelse där.
+    </p>
+    <p class="forklaring" id="om-uppdaterad"></p>
+  </section>
+
+</main>
+
+<footer class="sidfot">
+  <div class="sidfot-inre">
+    <nav class="sidfot-nav" aria-label="Om webbplatsen">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="metod.html">Metod och källor</a></li>
+        <li><a href="https://github.com/moggleif/politik">Källkod och data på GitHub</a></li>
+        <li><a href="https://github.com/moggleif/politik/issues">Hittade du ett fel?</a></li>
+        <li><a href="llms.txt">För AI-chattar: llms.txt</a></li>
+      </ul>
+    </nav>
+    <p class="sidfot-data">Data: Skolverkets utbildningsstatistik.</p>
+    <p class="sidfot-not">Fristående sammanställning av offentliga siffror &ndash; sidorna drivs inte av Kungsbacka kommun. Alla beräkningar är öppna och koden är MIT-licensierad.</p>
+  </div>
+</footer>
+
+<script src="chart.umd.js"></script>
+<script src="gemensam-farger.js"></script>
+<script src="gemensam-tal.js"></script>
+<script src="gemensam-diagram.js"></script>
+<script src="gemensam-axlar.js"></script>
+<script src="gemensam-tabell.js"></script>
+<script src="gemensam-adress.js"></script>
+<script src="gemensam-sida.js"></script>
+<script src="kursbetyg-grund.js"></script>
+<script src="kursbetyg-trend.js"></script>
+<script src="kursbetyg-matris.js"></script>
+<script src="kursbetyg-program.js"></script>
+<script src="kursbetyg-nian.js"></script>
+<script src="kursbetyg-kortsagt.js"></script>
+<script src="kursbetyg.js"></script>
+<script data-goatcounter="https://moderat.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

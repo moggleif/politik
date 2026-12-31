@@ -1,0 +1,7650 @@
+{
+ "diagram": [
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       230,
+       225,
+       234,
+       219,
+       194,
+       212,
+       210,
+       244,
+       234,
+       250,
+       216,
+       275,
+       222
+      ],
+      "backgroundColor": "#e69f00",
+      "borderColor": "#e69f00",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       94.3,
+       90.2,
+       89.3,
+       86.8,
+       91.2,
+       86.8,
+       90.5,
+       90.2,
+       86.3,
+       72,
+       76.4,
+       85.8,
+       77
+      ],
+      "label": "Kungsbacka, yrkesprogram",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "pointStyle": "circle",
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       30851,
+       29096,
+       27239,
+       26652,
+       25898,
+       26516,
+       27846,
+       31041,
+       30617,
+       30785,
+       30008,
+       31760,
+       33292
+      ],
+      "backgroundColor": "#e69f00",
+      "borderColor": "#e69f00",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       90.3,
+       90.6,
+       91.7,
+       91.6,
+       91.4,
+       91.2,
+       91.8,
+       91.8,
+       91.7,
+       91.4,
+       91.7,
+       91.2,
+       91.1
+      ],
+      "label": "Riket, yrkesprogram",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "pointStyle": "rect",
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       449,
+       468,
+       501,
+       542,
+       486,
+       528,
+       570,
+       603,
+       564,
+       611,
+       568,
+       586,
+       576
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       98,
+       97.6,
+       97.2,
+       98.3,
+       97.7,
+       96.7,
+       97.9,
+       96.5,
+       95.6,
+       94.6,
+       94.4,
+       92.5,
+       94.4
+      ],
+      "label": "Kungsbacka, högskoleförberedande",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "pointStyle": "circle",
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       53720,
+       55205,
+       53683,
+       54760,
+       55542,
+       57732,
+       59855,
+       62488,
+       64484,
+       65641,
+       66509,
+       68306,
+       68434
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       97.8,
+       97.8,
+       97.9,
+       98.1,
+       98.1,
+       98.3,
+       98.3,
+       98.3,
+       98.3,
+       98.2,
+       98.1,
+       98.3,
+       98.3
+      ],
+      "label": "Riket, högskoleförberedande",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "pointStyle": "rect",
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-trend",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": true
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function etikett(it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "suggestedMax": 100,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel med minst E (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       679,
+       693,
+       735,
+       761,
+       680,
+       740,
+       780,
+       847,
+       798,
+       861,
+       784,
+       861,
+       798
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       96.8,
+       95.2,
+       94.6,
+       94.9,
+       95.8,
+       93.9,
+       95.9,
+       94.7,
+       92.9,
+       88,
+       89.4,
+       90.4,
+       89.6
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       84714,
+       84415,
+       81019,
+       81547,
+       81505,
+       84335,
+       87760,
+       93580,
+       95152,
+       96477,
+       96598,
+       100111,
+       101768
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       95.1,
+       95.3,
+       95.8,
+       95.9,
+       96,
+       96,
+       96.2,
+       96.1,
+       96.2,
+       96,
+       96.1,
+       96.1,
+       95.9
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-0",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       230,
+       225,
+       234,
+       219,
+       194,
+       212,
+       210,
+       244,
+       234,
+       250,
+       216,
+       275,
+       222
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       94.3,
+       90.2,
+       89.3,
+       86.8,
+       91.2,
+       86.8,
+       90.5,
+       90.2,
+       86.3,
+       72,
+       76.4,
+       85.8,
+       77
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       30851,
+       29096,
+       27239,
+       26652,
+       25898,
+       26516,
+       27846,
+       31041,
+       30617,
+       30785,
+       30008,
+       31760,
+       33292
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       90.3,
+       90.6,
+       91.7,
+       91.6,
+       91.4,
+       91.2,
+       91.8,
+       91.8,
+       91.7,
+       91.4,
+       91.7,
+       91.2,
+       91.1
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-1",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       449,
+       468,
+       501,
+       542,
+       486,
+       528,
+       570,
+       603,
+       564,
+       611,
+       568,
+       586,
+       576
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       98,
+       97.6,
+       97.2,
+       98.3,
+       97.7,
+       96.7,
+       97.9,
+       96.5,
+       95.6,
+       94.6,
+       94.4,
+       92.5,
+       94.4
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       53720,
+       55205,
+       53683,
+       54760,
+       55542,
+       57732,
+       59855,
+       62488,
+       64484,
+       65641,
+       66509,
+       68306,
+       68434
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       97.8,
+       97.8,
+       97.9,
+       98.1,
+       98.1,
+       98.3,
+       98.3,
+       98.3,
+       98.3,
+       98.2,
+       98.1,
+       98.3,
+       98.3
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-2",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       82,
+       82,
+       100,
+       118,
+       114,
+       143,
+       145,
+       140,
+       136,
+       142,
+       137,
+       151,
+       152
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       95.1,
+       93.9,
+       97,
+       100,
+       96.5,
+       93.7,
+       96.6,
+       94.3,
+       83.8,
+       81,
+       78.8,
+       75.5,
+       81.6
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       8131,
+       9225,
+       9820,
+       10888,
+       11611,
+       12705,
+       13514,
+       14720,
+       15524,
+       16364,
+       17130,
+       18794,
+       19994
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       98.2,
+       98,
+       98.1,
+       98.2,
+       98.3,
+       98.3,
+       98,
+       98.4,
+       98.4,
+       98.1,
+       97.9,
+       98.3,
+       98.4
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-3",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       46,
+       38,
+       55,
+       44,
+       19,
+       33,
+       35,
+       35,
+       24,
+       19,
+       16,
+       21,
+       34
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       97.8,
+       94.7,
+       90.9,
+       93.2,
+       100,
+       87.9,
+       85.7,
+       88.6,
+       95.8,
+       100,
+       100,
+       100,
+       91.2
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       7521,
+       7162,
+       6485,
+       6005,
+       5705,
+       5552,
+       5421,
+       5773,
+       5924,
+       5762,
+       5715,
+       6013,
+       5852
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       95.1,
+       95.9,
+       96.8,
+       97,
+       96.4,
+       96.9,
+       97,
+       97.1,
+       97,
+       96.6,
+       96.5,
+       97.2,
+       96.6
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-4",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       79,
+       82,
+       91,
+       82,
+       91,
+       98,
+       107,
+       125,
+       115,
+       89,
+       82,
+       111,
+       92
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       98.7,
+       100,
+       100,
+       98.8,
+       100,
+       100,
+       99.1,
+       95.2,
+       99.1,
+       94.4,
+       97.6,
+       95.5,
+       98.9
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       12003,
+       12112,
+       11756,
+       11881,
+       12243,
+       12680,
+       13615,
+       13756,
+       13852,
+       13632,
+       13485,
+       13405,
+       13225
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       98.6,
+       98.4,
+       98.3,
+       98.6,
+       98.6,
+       98.6,
+       98.7,
+       98.4,
+       98.4,
+       98.5,
+       98.5,
+       98.8,
+       98.8
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-5",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       128,
+       152,
+       133,
+       177,
+       145,
+       131,
+       130,
+       167,
+       177,
+       197,
+       189,
+       153,
+       174
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       99.2,
+       98.7,
+       99.2,
+       98.3,
+       97.2,
+       98.5,
+       100,
+       98.8,
+       99.4,
+       99.5,
+       99.5,
+       100,
+       100
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       17068,
+       17313,
+       16299,
+       16403,
+       16068,
+       16103,
+       16522,
+       17663,
+       18626,
+       19166,
+       19530,
+       19964,
+       19956
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       98.4,
+       98.3,
+       98.1,
+       98.4,
+       98.5,
+       98.6,
+       98.9,
+       98.8,
+       98.9,
+       98.6,
+       98.7,
+       98.6,
+       98.6
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-6",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       110,
+       114,
+       113,
+       107,
+       104,
+       117,
+       146,
+       136,
+       112,
+       164,
+       144,
+       150,
+       124
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       98.2,
+       98.2,
+       95.6,
+       98.1,
+       97.1,
+       98.3,
+       99.3,
+       99.3,
+       100,
+       100,
+       100,
+       98.7,
+       100
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       6582,
+       7130,
+       7106,
+       7296,
+       7569,
+       8463,
+       8648,
+       9287,
+       9214,
+       9493,
+       9401,
+       8889,
+       8162
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       97.5,
+       97.1,
+       97.6,
+       97.4,
+       97.8,
+       97.9,
+       97.8,
+       97.6,
+       97.9,
+       98.1,
+       97.8,
+       97.9,
+       97.6
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-7",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       22,
+       18,
+       18,
+       12,
+       11,
+       15,
+       26,
+       28,
+       31,
+       29,
+       19,
+       19,
+       null
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       95.5,
+       83.3,
+       88.9,
+       100,
+       100,
+       93.3,
+       100,
+       100,
+       100,
+       96.6,
+       89.5,
+       100,
+       null
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       2449,
+       2177,
+       2159,
+       2058,
+       1927,
+       2063,
+       2177,
+       2892,
+       2997,
+       3002,
+       2682,
+       2830,
+       3133
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       92.8,
+       92.6,
+       93.7,
+       93.7,
+       93.1,
+       93.2,
+       93.9,
+       93.6,
+       93.9,
+       92.8,
+       92.9,
+       93.4,
+       92.3
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-8",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       27,
+       28,
+       24,
+       26,
+       29,
+       36,
+       36,
+       35,
+       45,
+       41,
+       41,
+       44,
+       29
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       70.4,
+       75,
+       95.8,
+       76.9,
+       96.6,
+       77.8,
+       91.7,
+       88.6,
+       97.8,
+       70.7,
+       85.4,
+       97.7,
+       72.4
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       4532,
+       4052,
+       3530,
+       3367,
+       3165,
+       3415,
+       3704,
+       3950,
+       3793,
+       3989,
+       3829,
+       4134,
+       3955
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       88.4,
+       89.7,
+       89.9,
+       88.6,
+       89.2,
+       90,
+       90,
+       89.7,
+       90.1,
+       90.1,
+       91.5,
+       89.2,
+       90.7
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-9",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       46,
+       45,
+       46,
+       43,
+       36,
+       49,
+       42,
+       45,
+       42,
+       45,
+       43,
+       55,
+       44
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       100,
+       82.2,
+       93.5,
+       83.7,
+       86.1,
+       95.9,
+       97.6,
+       100,
+       92.9,
+       91.1,
+       69.8,
+       72.7,
+       56.8
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       3915,
+       4032,
+       3889,
+       3739,
+       3729,
+       3834,
+       4039,
+       4521,
+       4510,
+       4555,
+       4561,
+       4754,
+       4888
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       94.2,
+       92.2,
+       93.6,
+       93.9,
+       94.3,
+       94,
+       94.1,
+       94.4,
+       94.9,
+       94.6,
+       93.2,
+       93.2,
+       92.7
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-10",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       35,
+       28,
+       33,
+       36,
+       29,
+       22,
+       24,
+       33,
+       35,
+       41,
+       37,
+       36,
+       37
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       100,
+       100,
+       78.8,
+       80.6,
+       89.7,
+       81.8,
+       75,
+       90.9,
+       74.3,
+       53.7,
+       75.7,
+       80.6,
+       75.7
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       2760,
+       2694,
+       2609,
+       2822,
+       2625,
+       2525,
+       2764,
+       3205,
+       3472,
+       3757,
+       3641,
+       3701,
+       3751
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       86.7,
+       89.1,
+       89.8,
+       89.6,
+       89.1,
+       87.6,
+       90.7,
+       89.3,
+       89.9,
+       89.5,
+       91.3,
+       89.8,
+       90.4
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-11",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       28,
+       33,
+       42,
+       43,
+       25,
+       34,
+       46,
+       45,
+       31,
+       53,
+       47,
+       66,
+       52
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       92.9,
+       97,
+       90.5,
+       95.3,
+       100,
+       94.1,
+       87,
+       73.3,
+       67.7,
+       66,
+       59.6,
+       90.9,
+       82.7
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       2188,
+       2012,
+       1881,
+       2017,
+       1962,
+       2157,
+       2476,
+       2747,
+       2722,
+       2716,
+       2567,
+       2927,
+       3193
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       90.8,
+       90.8,
+       90.6,
+       91.3,
+       88.2,
+       90.5,
+       91.6,
+       91.6,
+       90.9,
+       91.1,
+       90,
+       89.9,
+       88.9
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-12",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       24,
+       19,
+       19,
+       21,
+       23,
+       28,
+       13,
+       13,
+       15,
+       14,
+       null,
+       17,
+       14
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       100,
+       89.5,
+       94.7,
+       100,
+       100,
+       92.9,
+       100,
+       76.9,
+       73.3,
+       null,
+       null,
+       58.8,
+       92.9
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       968,
+       906,
+       865,
+       858,
+       796,
+       712,
+       584,
+       653,
+       595,
+       462,
+       303,
+       613,
+       814
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       95,
+       92.7,
+       93.3,
+       93.5,
+       92.8,
+       90,
+       90.4,
+       91.9,
+       90.9,
+       88.8,
+       87.5,
+       91.2,
+       90.4
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-13",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       null,
+       14,
+       12,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       10,
+       null
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       null,
+       100,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       1134,
+       1253,
+       958,
+       866,
+       819,
+       683,
+       809,
+       1076,
+       977,
+       925,
+       855,
+       1011,
+       1031
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       93,
+       93.9,
+       95.5,
+       94.9,
+       96.3,
+       95.3,
+       94.2,
+       94.9,
+       93.6,
+       95.4,
+       92.2,
+       91.6,
+       94.9
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-14",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       20,
+       15,
+       17,
+       14,
+       18,
+       14,
+       null,
+       16,
+       11,
+       null,
+       null,
+       13,
+       16
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       90,
+       93.3,
+       88.2,
+       78.6,
+       55.6,
+       null,
+       null,
+       87.5,
+       null,
+       null,
+       null,
+       84.6,
+       100
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       1879,
+       1573,
+       1529,
+       1518,
+       1151,
+       1057,
+       994,
+       1144,
+       1052,
+       930,
+       934,
+       1219,
+       1385
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       88.2,
+       89.1,
+       90.4,
+       91.5,
+       89.2,
+       89.8,
+       92.5,
+       92.7,
+       93.3,
+       91.1,
+       91,
+       93.5,
+       92.3
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-15",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  },
+  {
+   "data": {
+    "datasets": [
+     {
+      "antal": [
+       24,
+       25,
+       23,
+       17,
+       21,
+       null,
+       15,
+       24,
+       19,
+       18,
+       13,
+       14,
+       18
+      ],
+      "backgroundColor": "#1c5cab",
+      "borderColor": "#1c5cab",
+      "borderDash": [],
+      "borderWidth": 2,
+      "data": [
+       100,
+       100,
+       91.3,
+       82.4,
+       100,
+       null,
+       80,
+       100,
+       100,
+       88.9,
+       92.3,
+       100,
+       83.3
+      ],
+      "label": "Kungsbacka",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 3,
+      "spanGaps": false,
+      "tension": 0.1
+     },
+     {
+      "antal": [
+       2154,
+       2196,
+       2286,
+       2278,
+       2457,
+       2411,
+       2592,
+       2903,
+       2561,
+       2439,
+       2540,
+       2440,
+       2468
+      ],
+      "backgroundColor": "#8f8d85",
+      "borderColor": "#8f8d85",
+      "borderDash": [
+       7,
+       4
+      ],
+      "borderWidth": 2,
+      "data": [
+       93.1,
+       94.6,
+       95.4,
+       95.3,
+       94.2,
+       94.2,
+       94.2,
+       93.1,
+       91.9,
+       91.7,
+       93,
+       93.4,
+       92.1
+      ],
+      "label": "Riket",
+      "pointBorderColor": "#fcfcfb",
+      "pointBorderWidth": 2,
+      "pointHoverRadius": 5,
+      "pointRadius": 0,
+      "spanGaps": false,
+      "tension": 0.1
+     }
+    ],
+    "labels": [
+     "2013/14",
+     "2014/15",
+     "2015/16",
+     "2016/17",
+     "2017/18",
+     "2018/19",
+     "2019/20",
+     "2020/21",
+     "2021/22",
+     "2022/23",
+     "2023/24",
+     "2024/25",
+     "2025/26"
+    ]
+   },
+   "id": "diagram-program-16",
+   "options": {
+    "interaction": {
+     "intersect": false,
+     "mode": "index"
+    },
+    "maintainAspectRatio": false,
+    "plugins": {
+     "legend": {
+      "display": false
+     },
+     "tooltip": {
+      "callbacks": {
+       "label": "fn:function (it) { return S.pekrad(it.dataset.label, it.parsed.y, it.dataset.antal[it.dataIndex]); }",
+       "title": "fn:function (it) { return \"Läsåret \" + it[0].label; }"
+      }
+     }
+    },
+    "responsive": true,
+    "scales": {
+     "x": {
+      "axis": "x",
+      "beginAtZero": false,
+      "border": {
+       "color": "#c3c2b7",
+       "dash": [],
+       "dashOffset": 0,
+       "display": true,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": false,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "x",
+      "offset": false,
+      "position": "bottom",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 12,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:function mo(t){const e=this.getLabels();return t>=0&&t<e.length?e[t]:t}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 0,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#52514e",
+       "display": false,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": ""
+      },
+      "type": "category"
+     },
+     "y": {
+      "axis": "y",
+      "beginAtZero": false,
+      "border": {
+       "color": "#e1e0d9",
+       "dash": [],
+       "dashOffset": 0,
+       "display": false,
+       "width": 1
+      },
+      "bounds": "ticks",
+      "clip": true,
+      "display": true,
+      "grace": 0,
+      "grid": {
+       "color": "#e1e0d9",
+       "display": true,
+       "drawOnChartArea": true,
+       "drawTicks": true,
+       "lineWidth": 1,
+       "offset": false,
+       "tickColor": "fn:(t,e)=>e.color",
+       "tickLength": 8,
+       "tickWidth": "fn:(t,e)=>e.lineWidth"
+      },
+      "id": "y",
+      "max": 100,
+      "min": 50,
+      "offset": false,
+      "position": "left",
+      "reverse": false,
+      "ticks": {
+       "align": "center",
+       "autoSkip": true,
+       "autoSkipPadding": 3,
+       "backdropColor": "rgba(255, 255, 255, 0.75)",
+       "backdropPadding": 2,
+       "callback": "fn:numeric(t,e,i){if(0===t)return\"0\";const s=this.chart.options.locale;let n,o=t;if(i.length>1){const e=Math.max(Math.abs(i[0].value),Math.abs(i[i.length-1].value));(e<1e-4||e>1e15)&&(n=\"scientific\"),o=function(t,e){let i=e.length>3?e[2].value-e[1].value:e[1].value-e[0].value;Math.abs(i)>=1&&t!==Math.floor(t)&&(i=t-Math.floor(t));return i}(t,i)}const a=z(Math.abs(o)),r=isNaN(a)?1:Math.max(Math.min(-1*Math.floor(a),20),0),l={notation:n,minimumFractionDigits:r,maximumFractionDigits:r};return Object.assign(l,this.options.ticks.format),ne(t,s,l)}",
+       "color": "#52514e",
+       "crossAlign": "near",
+       "display": true,
+       "labelOffset": 0,
+       "major": {},
+       "maxRotation": 50,
+       "minRotation": 0,
+       "minor": {},
+       "mirror": false,
+       "padding": 3,
+       "showLabelBackdrop": false,
+       "textStrokeColor": "",
+       "textStrokeWidth": 0
+      },
+      "title": {
+       "color": "#6e6c66",
+       "display": true,
+       "padding": {
+        "bottom": 4,
+        "top": 4
+       },
+       "text": "Andel (%)"
+      },
+      "type": "linear"
+     }
+    }
+   },
+   "skalor": {
+    "x": {
+     "max": 12,
+     "min": 0,
+     "tickar": [
+      {
+       "text": "2013/14",
+       "varde": 0
+      }
+     ]
+    },
+    "y": {
+     "max": 100,
+     "min": 50,
+     "tickar": [
+      {
+       "text": "50",
+       "varde": 50
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "reglage": [
+  {
+   "alternativ": [
+    "eng5=Engelska 5",
+    "hi1=Historia 1",
+    "idh1=Idrott och hälsa 1",
+    "ma1=Matematik 1",
+    "na1=Naturvetenskap 1",
+    "re1=Religionskunskap 1",
+    "sam1=Samhällskunskap 1",
+    "sv1=Svenska 1",
+    "sva1=Svenska som andraspråk 1",
+    "gyarb=Gymnasiearbetet"
+   ],
+   "id": "kurs-valjare",
+   "varde": "hi1"
+  },
+  {
+   "alternativ": [
+    "2026=2025/26",
+    "2025=2024/25",
+    "2024=2023/24",
+    "2023=2022/23",
+    "2022=2021/22",
+    "2021=2020/21",
+    "2020=2019/20",
+    "2019=2018/19",
+    "2018=2017/18",
+    "2017=2016/17",
+    "2016=2015/16",
+    "2015=2014/15",
+    "2014=2013/14"
+   ],
+   "id": "ar-valjare",
+   "varde": "2026"
+  }
+ ],
+ "tabeller": [
+  {
+   "caption": null,
+   "id": "tabell-trend",
+   "rader": [
+    [
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "År"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Kungsbacka, yrkesprogram"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Elever"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Riket, yrkesprogram"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Kungsbacka, högskoleförberedande"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Elever"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Riket, högskoleförberedande"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2013/14"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "230"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "449"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,8"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2014/15"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "225"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "468"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,8"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2015/16"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "89,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "234"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "501"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,9"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2016/17"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "86,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "219"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "542"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,1"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2017/18"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "194"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "486"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,1"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2018/19"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "86,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "212"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "528"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2019/20"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "210"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "570"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2020/21"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "244"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "603"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2021/22"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "86,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "234"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "564"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2022/23"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "72,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "250"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "611"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,2"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2023/24"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "76,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "216"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "568"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,1"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2024/25"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "85,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "275"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "586"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2025/26"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "77,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "222"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "576"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "id": "tabell-matris",
+   "rader": [
+    [
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Program"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Elever"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "En elev (enheter)"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Engelska 5"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Historia 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Idrott och hälsa 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Matematik 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Naturvetenskap 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Religionskunskap 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Samhällskunskap 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Svenska 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Svenska som andraspråk 1"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Gymnasiearbetet"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Nationella program"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "798"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "0,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "89,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,1"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Yrkesprogram"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "222"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "0,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "77,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "79,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Högskoleförberedande program"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "576"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "0,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,7"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Ekonomiprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "152"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "0,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "81,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Estetiska programmet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "34"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "88,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Naturvetenskapsprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "1,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,9"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Samhällsvetenskapsprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "174"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "0,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,4"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Teknikprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "124"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "0,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Barn- och fritidsprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "–"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Bygg- och anläggningsprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "29"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "3,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "72,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "89,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "El- och energiprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "44"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "56,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "84,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Fordons- och transportprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "37"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "75,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "59,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "78,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Försäljnings- och serviceprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "52"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "1,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "82,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "76,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,2"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Hotell- och turismprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "14"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "7,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "85,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Industritekniska programmet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "–"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Restaurang- och livsmedelsprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "16"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "6,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,8"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Vård- och omsorgsprogrammet"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "18"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "5,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "83,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "83,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "83,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "83,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ".."
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "100,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Riket: nationella program"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "101 768"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ""
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,4"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Riket: yrkesprogram"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "33 292"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ""
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "89,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "93,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,7"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,8"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "Riket: högskoleförberedande program"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "68 434"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": ""
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "99,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     }
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "id": "tabell-nian",
+   "rader": [
+    [
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "År"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Gick ut nian"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Nian: andel A–E i Historia"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Historia 1, yrkesprogram"
+     },
+     {
+      "scope": "col",
+      "tagg": "TH",
+      "text": "Historia 1, högskoleförberedande"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2013/14"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2010/11"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "–"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,0"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2014/15"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2011/12"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "–"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,6"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2015/16"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2012/13"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,6"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "89,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,2"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2016/17"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2013/14"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "86,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "98,3"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2017/18"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2014/15"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "91,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,7"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2018/19"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2015/16"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "86,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,7"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2019/20"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2016/17"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,9"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2020/21"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2017/18"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "90,2"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "96,5"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2021/22"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2018/19"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "86,3"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,6"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2022/23"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2019/20"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,5"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "72,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,6"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2023/24"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2020/21"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "97,1"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "76,4"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2024/25"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2021/22"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,9"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "85,8"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "92,5"
+     }
+    ],
+    [
+     {
+      "scope": "row",
+      "tagg": "TH",
+      "text": "2025/26"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "2022/23"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "95,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "77,0"
+     },
+     {
+      "scope": null,
+      "tagg": "TD",
+      "text": "94,4"
+     }
+    ]
+   ]
+  }
+ ],
+ "text": {
+  "#antal-trend": {
+   "dold": false,
+   "html": "Antal avgångselever i kommunens skolor läsåret 2025/26: yrkesprogram 222, högskoleförberedande 576. Peka på en punkt för antalet ett annat läsår."
+  },
+  "#ar-valjare": {
+   "dold": false,
+   "html": "<option value=\"2026\">2025/26</option><option value=\"2025\">2024/25</option><option value=\"2024\">2023/24</option><option value=\"2023\">2022/23</option><option value=\"2022\">2021/22</option><option value=\"2021\">2020/21</option><option value=\"2020\">2019/20</option><option value=\"2019\">2018/19</option><option value=\"2018\">2017/18</option><option value=\"2017\">2016/17</option><option value=\"2016\">2015/16</option><option value=\"2015\">2014/15</option><option value=\"2014\">2013/14</option>"
+  },
+  "#diagram-program-0": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-1": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-10": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-11": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-12": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-13": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-14": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-15": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-16": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-2": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-3": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-4": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-5": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-6": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-7": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-8": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-program-9": {
+   "dold": false,
+   "html": ""
+  },
+  "#diagram-trend": {
+   "dold": false,
+   "html": ""
+  },
+  "#huvudinnehall": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#kalla-matris": {
+   "dold": false,
+   "html": "Källa: Skolverket, läsåret 2025/26. Kommunens egna skolor; de sista raderna är riket, vägt ur alla kommuner."
+  },
+  "#kalla-nian": {
+   "dold": false,
+   "html": "Källa: Skolverket. Nian: alla skolor i Kungsbacka, andel med betyget A–E i ämnet. Gymnasiet: kommunens egna skolor, andel med minst E."
+  },
+  "#kalla-program": {
+   "dold": false,
+   "html": "Källa: Skolverket. Kurs: Historia 1. Heldragen linje med punkter: kommunens egna skolor. Streckad: riket, samma program. Utan redovisade värden i kursen (färre än tio elever): International Baccalaureate."
+  },
+  "#kalla-trend": {
+   "dold": false,
+   "html": "Källa: Skolverket, avgångselever per kommun och program. Kungsbacka: kommunens egna skolor. Riket: alla kommuner, vägda med antalet elever. Kurs: Historia 1."
+  },
+  "#kort-sagt": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#kort-sagt-lista": {
+   "dold": false,
+   "html": "<li>På <strong>yrkesprogram</strong> i kommunens skolor var Historia 1 den kurs där lägst andel nådde minst E läsåret 2025/26: <strong>77,0 %</strong> av 222 elever, mot 91,1 % i riket.</li><li>På <strong>högskoleförberedande program</strong> i kommunens skolor var Historia 1 den kurs där lägst andel nådde minst E läsåret 2025/26: <strong>94,4 %</strong> av 576 elever, mot 98,3 % i riket.</li><li>Lägst av alla program och kurser: El- och energiprogrammet i Historia 1, 56,8 % av 44 elever. Där flyttar en elev andelen 2,3 procentenheter.</li><li>5 av 14 program hade färre än 20 avgångselever läsåret 2025/26. Där flyttar en enda elev andelen mer än fem procentenheter.</li>"
+  },
+  "#kort-sagt-rubrik": {
+   "dold": false,
+   "html": "Kort sagt"
+  },
+  "#kurs-valjare": {
+   "dold": false,
+   "html": "<option value=\"eng5\">Engelska 5</option><option value=\"hi1\">Historia 1</option><option value=\"idh1\">Idrott och hälsa 1</option><option value=\"ma1\">Matematik 1</option><option value=\"na1\">Naturvetenskap 1</option><option value=\"re1\">Religionskunskap 1</option><option value=\"sam1\">Samhällskunskap 1</option><option value=\"sv1\">Svenska 1</option><option value=\"sva1\">Svenska som andraspråk 1</option><option value=\"gyarb\">Gymnasiearbetet</option>"
+  },
+  "#lista-kallor": {
+   "dold": false,
+   "html": "<li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2025/26</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2026&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2026&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2024/25</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2025&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2025&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2023/24</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2024&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2024&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2022/23</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2023&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2023&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2021/22</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2022&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2022&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2020/21</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2021&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2021&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2019/20</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2020&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2020&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2018/19</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2019&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2019&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2017/18</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2018&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2018&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2016/17</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2017&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2017&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2015/16</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2016&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2016&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2014/15</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2015&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2015&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li><li><span class=\"titel\">Gymnasieskola – Avgångselever, nationella program, per kommun, läsåret 2013/14</span><br><span class=\"detalj\">Skolverket, utbildningsstatistik, hämtad 2026-12-17.</span><div class=\"lankar\"><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2014&amp;pKommun=1384&amp;pFlikar=0\">Kungsbacka (CSV)</a><a href=\"https://siris.skolverket.se/siris/reports/export_api/runexport/?pFormat=csv&amp;pExportID=89&amp;pAr=2014&amp;pKommun=&amp;pFlikar=0\">Alla kommuner (CSV)</a></div></li>"
+  },
+  "#meta-rad": {
+   "dold": false,
+   "html": "<span>Källa: Skolverket, utbildningsstatistik</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Period: 2013/14–2025/26</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Senaste data: 2025/26</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Data hämtad: 2026-12-17</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Data och källkod: <a href=\"https://github.com/moggleif/politik\">GitHub</a></span>"
+  },
+  "#nian-lank": {
+   "dold": false,
+   "html": "Ämnet i nian är Historia. Hela serien finns på sidan <a href=\"amnesbetyg.html?amne=historia\">Betyg per ämne i nian</a>."
+  },
+  "#om-uppdaterad": {
+   "dold": false,
+   "html": "Datat på den här sidan hämtades 2026-12-17."
+  },
+  "#program-rutnat": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sektion-kallor": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sektion-matris": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sektion-nian": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sektion-om": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sektion-program": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sektion-trend": {
+   "dold": false,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#sokfalt": {
+   "dold": false,
+   "html": ""
+  },
+  "#sokpanel": {
+   "dold": true,
+   "innehall": "…tabell, diagram eller egna id:n"
+  },
+  "#status": {
+   "dold": true,
+   "html": ""
+  },
+  "#tabell-matris": {
+   "dold": false,
+   "html": "<thead><tr><th scope=\"col\">Program</th><th scope=\"col\">Elever</th><th scope=\"col\">En elev <small>(enheter)</small></th><th scope=\"col\">Engelska 5</th><th scope=\"col\">Historia 1</th><th scope=\"col\">Idrott och hälsa 1</th><th scope=\"col\">Matematik 1</th><th scope=\"col\">Naturvetenskap 1</th><th scope=\"col\">Religionskunskap 1</th><th scope=\"col\">Samhällskunskap 1</th><th scope=\"col\">Svenska 1</th><th scope=\"col\">Svenska som andraspråk 1</th><th scope=\"col\">Gymnasiearbetet</th></tr></thead><tbody><tr><th scope=\"row\">Nationella program</th><td>798</td><td>0,1</td><td class=\"kurs-niva-0\">99,4</td><td class=\"kurs-niva-2\">89,6</td><td class=\"kurs-niva-0\">98,9</td><td class=\"kurs-niva-0\">99,5</td><td class=\"kurs-niva-0\">97,8</td><td class=\"kurs-niva-1\">91,9</td><td class=\"kurs-niva-0\">97,5</td><td class=\"kurs-niva-0\">99,7</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">99,1</td></tr><tr><th scope=\"row\">Yrkesprogram</th><td>222</td><td>0,5</td><td class=\"kurs-niva-0\">97,7</td><td class=\"kurs-niva-4\">77,0</td><td class=\"kurs-niva-0\">98,2</td><td class=\"kurs-niva-0\">98,2</td><td class=\"kurs-niva-0\">95,5</td><td class=\"kurs-niva-4\">79,3</td><td class=\"kurs-niva-1\">91,9</td><td class=\"kurs-niva-0\">99,1</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">97,7</td></tr><tr><th scope=\"row\">Högskoleförberedande program</th><td>576</td><td>0,2</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-1\">94,4</td><td class=\"kurs-niva-0\">99,1</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">99,2</td><td class=\"kurs-niva-0\">96,7</td><td class=\"kurs-niva-0\">99,7</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">99,7</td></tr><tr><th scope=\"row\">Ekonomiprogrammet</th><td>152</td><td>0,7</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-3\">81,6</td><td class=\"kurs-niva-0\">99,3</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">99,3</td><td class=\"kurs-niva-1\">91,4</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>.</td><td class=\"kurs-niva-0\">100,0</td></tr><tr><th scope=\"row\">Estetiska programmet</th><td>34</td><td>2,9</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-1\">91,2</td><td class=\"kurs-niva-1\">91,2</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">97,1</td><td class=\"kurs-niva-2\">88,2</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">100,0</td></tr><tr><th scope=\"row\">Naturvetenskapsprogrammet</th><td>92</td><td>1,1</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">98,9</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>.</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">98,9</td></tr><tr><th scope=\"row\">Samhällsvetenskapsprogrammet</th><td>174</td><td>0,6</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">99,4</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">99,4</td></tr><tr><th scope=\"row\">Teknikprogrammet</th><td>124</td><td>0,8</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">99,2</td><td class=\"kurs-niva-0\">100,0</td><td>.</td><td class=\"kurs-niva-0\">98,4</td><td class=\"kurs-niva-0\">98,4</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">100,0</td></tr><tr><th scope=\"row\">Barn- och fritidsprogrammet</th><td>..</td><td>–</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>.</td><td>..</td></tr><tr><th scope=\"row\">Bygg- och anläggningsprogrammet</th><td>29</td><td>3,4</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-4\">72,4</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-1\">93,1</td><td class=\"kurs-niva-2\">89,7</td><td class=\"kurs-niva-0\">100,0</td><td>.</td><td class=\"kurs-niva-0\">100,0</td></tr><tr><th scope=\"row\">El- och energiprogrammet</th><td>44</td><td>2,3</td><td class=\"kurs-niva-0\">97,7</td><td class=\"kurs-niva-4\">56,8</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-3\">84,1</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">97,7</td></tr><tr><th scope=\"row\">Fordons- och transportprogrammet</th><td>37</td><td>2,7</td><td class=\"kurs-niva-0\">97,3</td><td class=\"kurs-niva-4\">75,7</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">97,3</td><td class=\"kurs-niva-4\">59,5</td><td class=\"kurs-niva-4\">78,4</td><td class=\"kurs-niva-1\">94,3</td><td>..</td><td class=\"kurs-niva-0\">100,0</td></tr><tr><th scope=\"row\">Försäljnings- och serviceprogrammet</th><td>52</td><td>1,9</td><td class=\"kurs-niva-0\">98,1</td><td class=\"kurs-niva-3\">82,7</td><td class=\"kurs-niva-1\">94,2</td><td class=\"kurs-niva-0\">98,1</td><td class=\"kurs-niva-1\">92,3</td><td class=\"kurs-niva-4\">76,9</td><td class=\"kurs-niva-0\">96,2</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">96,2</td></tr><tr><th scope=\"row\">Hotell- och turismprogrammet</th><td>14</td><td>7,1</td><td class=\"kurs-niva-1\">92,9</td><td class=\"kurs-niva-1\">92,9</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-1\">92,9</td><td class=\"kurs-niva-2\">85,7</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td>.</td><td class=\"kurs-niva-0\">100,0</td></tr><tr><th scope=\"row\">Industritekniska programmet</th><td>..</td><td>–</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>.</td><td>..</td></tr><tr><th scope=\"row\">Restaurang- och livsmedelsprogrammet</th><td>16</td><td>6,3</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-1\">93,8</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-1\">93,8</td><td class=\"kurs-niva-1\">93,8</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-1\">93,8</td></tr><tr><th scope=\"row\">Vård- och omsorgsprogrammet</th><td>18</td><td>5,6</td><td class=\"kurs-niva-1\">94,4</td><td class=\"kurs-niva-3\">83,3</td><td class=\"kurs-niva-0\">100,0</td><td class=\"kurs-niva-3\">83,3</td><td class=\"kurs-niva-3\">83,3</td><td class=\"kurs-niva-3\">83,3</td><td class=\"kurs-niva-1\">94,4</td><td class=\"kurs-niva-0\">100,0</td><td>..</td><td class=\"kurs-niva-0\">100,0</td></tr><tr class=\"riket\"><th scope=\"row\">Riket: nationella program</th><td>101&nbsp;768</td><td></td><td>99,2</td><td>95,9</td><td>97,1</td><td>97,3</td><td>95,4</td><td>94,8</td><td>97,1</td><td>99,5</td><td>98,3</td><td>97,4</td></tr><tr class=\"riket\"><th scope=\"row\">Riket: yrkesprogram</th><td>33&nbsp;292</td><td></td><td>97,9</td><td>91,1</td><td>93,9</td><td>94,8</td><td>91,8</td><td>89,2</td><td>93,4</td><td>98,7</td><td>96,4</td><td>96,8</td></tr><tr class=\"riket\"><th scope=\"row\">Riket: högskoleförberedande program</th><td>68&nbsp;434</td><td></td><td>99,8</td><td>98,3</td><td>98,6</td><td>98,5</td><td>97,8</td><td>97,5</td><td>98,9</td><td>99,8</td><td>99,2</td><td>97,7</td></tr></tbody>"
+  },
+  "#tabell-nian": {
+   "dold": false,
+   "html": "<thead><tr><th scope=\"col\">År</th><th scope=\"col\">Gick ut nian</th><th scope=\"col\">Nian: andel A–E i Historia</th><th scope=\"col\">Historia 1, yrkesprogram</th><th scope=\"col\">Historia 1, högskoleförberedande</th></tr></thead><tbody><tr><th scope=\"row\">2013/14</th><td>2010/11</td><td>–</td><td>94,3</td><td>98,0</td></tr><tr><th scope=\"row\">2014/15</th><td>2011/12</td><td>–</td><td>90,2</td><td>97,6</td></tr><tr><th scope=\"row\">2015/16</th><td>2012/13</td><td>97,6</td><td>89,3</td><td>97,2</td></tr><tr><th scope=\"row\">2016/17</th><td>2013/14</td><td>97,0</td><td>86,8</td><td>98,3</td></tr><tr><th scope=\"row\">2017/18</th><td>2014/15</td><td>96,9</td><td>91,2</td><td>97,7</td></tr><tr><th scope=\"row\">2018/19</th><td>2015/16</td><td>97,4</td><td>86,8</td><td>96,7</td></tr><tr><th scope=\"row\">2019/20</th><td>2016/17</td><td>94,1</td><td>90,5</td><td>97,9</td></tr><tr><th scope=\"row\">2020/21</th><td>2017/18</td><td>96,5</td><td>90,2</td><td>96,5</td></tr><tr><th scope=\"row\">2021/22</th><td>2018/19</td><td>97,1</td><td>86,3</td><td>95,6</td></tr><tr><th scope=\"row\">2022/23</th><td>2019/20</td><td>97,5</td><td>72,0</td><td>94,6</td></tr><tr><th scope=\"row\">2023/24</th><td>2020/21</td><td>97,1</td><td>76,4</td><td>94,4</td></tr><tr><th scope=\"row\">2024/25</th><td>2021/22</td><td>95,9</td><td>85,8</td><td>92,5</td></tr><tr><th scope=\"row\">2025/26</th><td>2022/23</td><td>95,0</td><td>77,0</td><td>94,4</td></tr></tbody>"
+  },
+  "#tabell-trend": {
+   "dold": false,
+   "html": "<thead><tr><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på År\">År</th><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på Kungsbacka, yrkesprogram\">Kungsbacka, yrkesprogram</th><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på Elever\">Elever</th><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på Riket, yrkesprogram\">Riket, yrkesprogram</th><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på Kungsbacka, högskoleförberedande\">Kungsbacka, högskoleförberedande</th><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på Elever\">Elever</th><th scope=\"col\" aria-sort=\"none\" tabindex=\"0\" title=\"Sortera på Riket, högskoleförberedande\">Riket, högskoleförberedande</th></tr></thead><tbody><tr><th scope=\"row\">2013/14</th><td>94,3</td><td>230</td><td>90,3</td><td>98,0</td><td>449</td><td>97,8</td></tr><tr><th scope=\"row\">2014/15</th><td>90,2</td><td>225</td><td>90,6</td><td>97,6</td><td>468</td><td>97,8</td></tr><tr><th scope=\"row\">2015/16</th><td>89,3</td><td>234</td><td>91,7</td><td>97,2</td><td>501</td><td>97,9</td></tr><tr><th scope=\"row\">2016/17</th><td>86,8</td><td>219</td><td>91,6</td><td>98,3</td><td>542</td><td>98,1</td></tr><tr><th scope=\"row\">2017/18</th><td>91,2</td><td>194</td><td>91,4</td><td>97,7</td><td>486</td><td>98,1</td></tr><tr><th scope=\"row\">2018/19</th><td>86,8</td><td>212</td><td>91,2</td><td>96,7</td><td>528</td><td>98,3</td></tr><tr><th scope=\"row\">2019/20</th><td>90,5</td><td>210</td><td>91,8</td><td>97,9</td><td>570</td><td>98,3</td></tr><tr><th scope=\"row\">2020/21</th><td>90,2</td><td>244</td><td>91,8</td><td>96,5</td><td>603</td><td>98,3</td></tr><tr><th scope=\"row\">2021/22</th><td>86,3</td><td>234</td><td>91,7</td><td>95,6</td><td>564</td><td>98,3</td></tr><tr><th scope=\"row\">2022/23</th><td>72,0</td><td>250</td><td>91,4</td><td>94,6</td><td>611</td><td>98,2</td></tr><tr><th scope=\"row\">2023/24</th><td>76,4</td><td>216</td><td>91,7</td><td>94,4</td><td>568</td><td>98,1</td></tr><tr><th scope=\"row\">2024/25</th><td>85,8</td><td>275</td><td>91,2</td><td>92,5</td><td>586</td><td>98,3</td></tr><tr><th scope=\"row\">2025/26</th><td>77,0</td><td>222</td><td>91,1</td><td>94,4</td><td>576</td><td>98,3</td></tr></tbody>"
+  },
+  ".meta-rad[meta-rad]": {
+   "dold": false,
+   "html": "<span>Källa: Skolverket, utbildningsstatistik</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Period: 2013/14–2025/26</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Senaste data: 2025/26</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Data hämtad: 2026-12-17</span><span class=\"meta-skilje\" aria-hidden=\"true\">·</span><span>Data och källkod: <a href=\"https://github.com/moggleif/politik\">GitHub</a></span>"
+  }
+ }
+}

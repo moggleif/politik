@@ -15,6 +15,7 @@ och vad som återstår.
 | Varberg: prognoser 2017–2026, nio årgångar (2022 saknas) | Klara, se avsnittet om Varberg |
 | Meritvärden 2017 och 2019–2026 (GR) | Klara, 2018 saknas |
 | Slutbetyg 2014–2025 (Skolverket) | Klara, samtliga läsår |
+| Kursbetyg per program 2014–2026, Kungsbacka och riket (Skolverket) | Klara, samtliga läsår |
 | Ämnesbetyg åk 9, 2013–2025 (Skolverket) | Klara, samtliga läsår |
 | Årskurs 9 per skolenhet, 2017–2026 (Skolverket) | Klara, samtliga läsår |
 | Grundskolans kostnader 1998–2025, Kungsbacka och riket (Kolada) | Klara |
@@ -977,6 +978,51 @@ under det nya namnet. Det är en räkneregel som gör serien följbar, inte ett
 påstående om att utbildningen är densamma före och efter reformen. I slutbetygen sker bytet 2025 och i
 antagningen 2022 – tre års skillnad, eftersom slutbetygen avser den kull
 som antogs tre år tidigare.
+
+## Kursbetyg per program i gymnasiet (Skolverkets utbildningsstatistik)
+
+Skolverkets rapport *Avgångselever, nationella program* finns per
+skolenhet (88) och per kommun (89). Båda har, utöver examen och
+betygspoäng, andelen avgångselever med minst E i var och en av de
+gymnasiegemensamma kurserna och gymnasiearbetet. Kolumnerna finns sedan
+läsåret 2013/14. Kursbetygssidan läser rapport 89:
+
+```
+https://siris.skolverket.se/siris/reports/export_api/runexport/
+    ?pFormat=csv&pExportID=89&pAr=<år>&pKommun=1384&pFlikar=0
+```
+
+**Kommunens egna skolor.** Sidan visar huvudmannatypen Kommunal. Det är de
+skolor nämnden ansvarar för, och samma urval som kursbetygstabellen i
+nämndens huvudmannarapport.
+
+**Riket finns inte som egen rad.** Med tom `pKommun` ger rapporten en rad
+per kommun, program och huvudmannatyp. Rikets andel räknas ur kommunernas
+rader för Samtliga, vägda med antalet avgångselever. Att nämnaren är
+avgångseleverna går att se i Kungsbackas egna tal: 59,5 % av 37 elever på
+Fordons- och transportprogrammet 2025/26 är exakt 22 elever. Kommuner där
+talet eller antalet är prickat vägs inte in; hur många det är per kurs
+sparas i `utanVarde`. Rikets yrkesprogram hamnar på 89–92 % i Historia 1
+och Religionskunskap 1, vilket stämmer med huvudmannarapportens "cirka
+90 %" 2026.
+
+**Avstämt mot nämndens huvudmannarapport** (datapoolen
+kungsbackakommun, `data/kungsbacka/ga/`):
+
+| Rapport | Tabell | Programgrupperna | Enskilda program |
+|---|---|---|---|
+| 2024-12-19, s. 23 | `handlingar.tabeller/23-24-1.csv` | Samma tal | Skiljer |
+| 2025-12-18, s. 41 | `handlingar.tabeller/41-42-1.csv` | 12 tal skiljer, högst 1,1 enheter | Skiljer |
+| 2026-12-17, s. 21 | `handlingar.tabeller/21-22-1.csv` | Samma tal | Skiljer |
+
+Rapporternas rader för enskilda program skiljer sig från Skolverkets.
+Rapporterna har lärlingsutbildningen som en egen rad, medan Skolverket
+räknar lärlingarna till sina program, och programgruppernas summor är
+desamma i båda. El- och energiprogrammet 2026 har exakt samma tal i båda. Rapporterna visar också värden som
+Skolverket prickar (färre än tio elever), till exempel Svenska som
+andraspråk 1, och 2024 och 2025 delar de Natur- och Teknikprogrammen per
+skola. Programgruppernas tal hålls av `tests/test_kursbetyg_filer.py`
+mot en avskrift i `tests/fixtures/kursbetyg_namnden.json`.
 
 ## Slutbetyg per ämne i årskurs 9 (Skolverkets utbildningsstatistik)
 
