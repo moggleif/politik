@@ -49,7 +49,7 @@ ARKIV = "https://moggleif.github.io/kungsbackakommun/kungsbacka/{organ}/{ar}/{da
 # arkivet (inga möten 2018), 2010 ligger före dess början (2013-08-13).
 # organ/datum. Kommunstyrelsens första möte efter valet väljer
 # kommunstyrelsens arbetsutskott (KSAU), som inte väljs av fullmäktige.
-MOTEN = ["kf/2014-12-09", "kf/2022-12-06", "ks/2015-01-20", "ks/2023-01-10"]
+MOTEN = ["kf/2014-12-09", "kf/2022-12-06", "kf/2026-12-08", "ks/2015-01-20", "ks/2023-01-10"]
 
 PARTIER = {"M", "S", "C", "L", "KD", "V", "MP", "SD", "KB", "FP"}
 
@@ -84,7 +84,7 @@ BRUS = re.compile(r"^(Justerare|Sida \d+|Kommunfullmäktige$|Datum$|\d{4}-\d\d-\
                   r"Kvalitet:|KUNGSBACKA KOMMUN)")
 PARAGRAF = re.compile(r"^§ (\d+)(?: Dnr ([\w/:.-]+))?\s*$")
 VALRUBRIK = re.compile(r"(?i)\bval\b|\d{4}-\d\d-\d\d\s*[-–]\s*\d{4}")
-NAMN = re.compile(r"^[A-ZÅÄÖÉÜ][\wÅÄÖåäöéüáèçš'’.\-]*(?: [A-Za-zÅÄÖåäöéüáèçšć'’.\-]+){1,4}$")
+NAMN = re.compile(r"^[A-ZÅÄÖÉÜ][\wÅÄÖåäöéüáèçš'’.\-]*(?: [A-Za-zÅÄÖŠåäöéüáèçšć'’.\-]+){1,4}$")
 
 
 def text_ur_html(html: str) -> str:

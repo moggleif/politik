@@ -6,6 +6,8 @@ nämndledamöter) tas inte med.
 Utgår från personfilerna (data/personer/<parti>.json: plats på valsedeln och om
 platsen blev ett mandat i fullmäktige) och från protokollen:
 
+  2026 (period 2027–2030)  fullmäktiges beslut 2026-12-08; KSAU väljs av KS
+                           2027-01-12 och saknas tills dess
   2022 (period 2023–2026)  fullmäktiges beslut 2022-12-06 + KS 2023-01-10 (KSAU)
   2014 (period 2015–2018)  fullmäktiges beslut 2014-12-09 + KS 2015-01-20 (KSAU)
   2018 (period 2019–2022)  beslut saknas: närvarolistor ur första protokollet
@@ -40,6 +42,7 @@ DATA = ROT / "data"
 UT = DATA / "valdes_till"
 
 KALLOR = {
+    2026: ("2027–2030", ["kf_val_2026-12-08"]),
     2022: ("2023–2026", ["kf_val_2022-12-06", "ks_val_2023-01-10"]),
     2018: ("2019–2022", []),
     2014: ("2015–2018", ["kf_val_2014-12-09", "ks_val_2015-01-20"]),
@@ -122,7 +125,7 @@ def bygg(ar: int, idx: dict) -> dict:
 def main() -> None:
     idx = las_personer()
     UT.mkdir(parents=True, exist_ok=True)
-    for ar in (2022, 2018, 2014, 2010):
+    for ar in KALLOR:
         d = bygg(ar, idx)
         skriv_json(UT / f"{ar}.json", d)
         p = d["personer"]

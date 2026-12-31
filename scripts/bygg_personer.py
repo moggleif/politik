@@ -31,8 +31,7 @@ Det som sparas är det källorna säger, ihopparat på namn *inom partiet*:
     avskalad, och `null` när det inte går.
 
 Perioder utan underlag syns i `perioder` med status "saknas" och en
-anledning, i stället för att utebli. Kandidatlistor vars valbeslut inte
-fattats än (2026) står med status "valbeslut ej fattat".
+anledning, i stället för att utebli.
 
 Körs: python3 scripts/bygg_personer.py [partinamn-i-kandidatfilen]
       (utan argument: alla partier i PARTIER)
@@ -86,7 +85,7 @@ def perioden(ar: int, kallor: Kallor) -> dict:
     return {
         "val": ar, "mandatperiod": period,
         "kandidatlista": kandidatlistans_status(kallor.kandidater, ar),
-        "valbeslut": "finns" if beslut else "valbeslut ej fattat" if ar == 2026 else "saknas",
+        "valbeslut": "finns" if beslut else "saknas",
         "protokoll": datum,
         "narvarolista": sum(1 for q in (kallor.narvaro or {}).get("poster", [])
                             if q["period"] == period and q.get("datum")),
