@@ -3,6 +3,6 @@
 # extrahering går att göra om med samma resultat; Dependabot föreslår nya
 # versioner och CI frågar pip-audit om kända sårbarheter.
 pdfplumber==0.11.11  # extrahera_antagning.py
-pypdf==7.3.1         # extrahera_prognos.py, extrahera_budget.py
+pypdf==7.4.2         # extrahera_prognos.py, extrahera_budget.py
 openpyxl==3.1.5      # extrahera_enkater.py
 xlrd==2.0.2          # hamta_valda_historik.py (Excel 97, valda ledamöter 2018)
