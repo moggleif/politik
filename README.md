@@ -928,7 +928,7 @@ docs/                           Själva hemsidan (serveras av GitHub Pages)
   data-riksdagsval.json
   rapporter/*.pdf               Lokala kopior av käll­rapporterna
   rapporter/slutbetyg-*.csv     Skolverkets exportfiler, en per läsår
-  chart.umd.js                  Chart.js v4.5.1 (vendrad UMD-build från
+  chart.umd.js                  Chart.js v4.6.4 (vendrad UMD-build från
                                 npm-paketet chart.js, ingen CDN)
 eslint.config.js                Granskningsreglerna för JavaScript. Sidorna
                                 granskas som ES5, kontrollskripten som Node
